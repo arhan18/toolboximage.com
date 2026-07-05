@@ -1,0 +1,820 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('circle-crop')!;
+
+const outputFormats = [
+  { id: 'png', key: 'circleCrop.png' },
+  { id: 'jpeg', key: 'circleCrop.jpeg' },
+];
+---
+
+<section class="cc-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-cc-file-input hidden aria-hidden="true" />
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-cc-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <fieldset class="cc-fieldset">
+        <legend class="text-caption-mono cc-label">{_('circleCrop.format')}</legend>
+        <div class="cc-btn-row" data-cc-format>
+          {outputFormats.map((f) => (
+            <button type="button" class="cc-opt-btn" data-cc-opt={f.id}>{_(f.key)}</button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="cc-fieldset">
+        <legend class="text-caption-mono cc-label">{_('circleCrop.border')}</legend>
+        <div class="cc-border-controls">
+          <label class="cc-switch">
+            <input type="checkbox" data-cc-border-toggle />
+            <span class="cc-switch-track"></span>
+          </label>
+          <div class="cc-border-options" data-cc-border-options hidden>
+            <label class="cc-color-label">
+              <span class="text-caption-mono">{_('circleCrop.borderColor')}</span>
+              <input type="color" data-cc-border-color value="#ffffff" class="cc-color-input" />
+            </label>
+            <label class="cc-width-label">
+              <span class="text-caption-mono">{_('circleCrop.borderWidth')}</span>
+              <input type="range" data-cc-border-width min="1" max="20" value="4" class="cc-range" />
+              <span class="text-body-sm-strong" data-cc-border-width-value>4px</span>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="cc-fieldset">
+        <legend class="text-caption-mono cc-label">{_('circleCrop.zoom')}</legend>
+        <div class="cc-zoom-controls">
+          <button type="button" class="cc-zoom-btn" data-cc-zoom-out aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <input type="range" data-cc-zoom data-cc-zoom-range min="1" max="4" step="0.1" value="1" class="cc-range" />
+          <button type="button" class="cc-zoom-btn" data-cc-zoom-in aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <span class="text-body-sm-strong" data-cc-zoom-level>100%</span>
+        </div>
+      </fieldset>
+      <fieldset class="cc-fieldset">
+        <legend class="text-caption-mono cc-label">{_('circleCrop.size')}</legend>
+        <div class="cc-btn-row" data-cc-size>
+          <button type="button" class="cc-opt-btn" data-cc-opt="original" data-active="true">{_('circleCrop.sizeOriginal')}</button>
+          <button type="button" class="cc-opt-btn" data-cc-opt="128">{_('circleCrop.size128')}</button>
+          <button type="button" class="cc-opt-btn" data-cc-opt="256">{_('circleCrop.size256')}</button>
+          <button type="button" class="cc-opt-btn" data-cc-opt="400">{_('circleCrop.size400')}</button>
+          <button type="button" class="cc-opt-btn" data-cc-opt="512">{_('circleCrop.size512')}</button>
+          <button type="button" class="cc-opt-btn" data-cc-opt="1024">{_('circleCrop.size1024')}</button>
+        </div>
+      </fieldset>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="cc-crop-area" data-cc-preview hidden>
+    <div class="cc-canvas-wrap">
+      <canvas class="cc-canvas" data-cc-canvas></canvas>
+    </div>
+    <div class="cc-crop-actions" data-cc-crop-actions hidden>
+      <button type="button" class="results-btn results-btn-primary" data-cc-apply>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        {_('circleCrop.apply')}
+      </button>
+      <button type="button" class="results-btn results-btn-ghost" data-cc-clear-preview>
+        {_('circleCrop.clear')}
+      </button>
+    </div>
+  </section>
+
+  <section class="cc-result" data-cc-result hidden>
+    <div class="cc-result-grid">
+      <div class="cc-result-card">
+        <span class="text-caption-mono cc-result-label">{_('circleCrop.original')}</span>
+        <div class="cc-result-img-wrap">
+          <img data-cc-original alt="" class="cc-result-img" />
+        </div>
+        <span class="text-caption-mono cc-result-size" data-cc-original-size></span>
+      </div>
+      <div class="cc-result-card">
+        <span class="text-caption-mono cc-result-label">{_('circleCrop.cropped')}</span>
+        <div class="cc-result-img-wrap cc-result-crop-wrap">
+          <img data-cc-result alt="" class="cc-result-crop-img" />
+        </div>
+        <span class="text-caption-mono cc-result-size" data-cc-cropped-size></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-download" data-cc-download hidden>
+    <div class="cc-download-bar">
+      <div class="cc-download-info">
+        <p class="text-caption-mono cc-download-label">{_('circleCrop.download')}</p>
+        <p class="text-body-sm-strong" data-cc-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-cc-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('circleCrop.download')}
+      </button>
+      <button type="button" class="results-btn results-btn-ghost" data-cc-copy-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span data-cc-copy-text>{_('circleCrop.copyToClipboard')}</span>
+      </button>
+      <button type="button" class="results-btn results-btn-ghost" data-cc-clear>
+        {_('circleCrop.clear')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-cc-canvas]');
+  const previewArea = document.querySelector<HTMLElement>('[data-cc-preview]');
+  const resultArea = document.querySelector<HTMLElement>('[data-cc-result]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-cc-download]');
+  const orignalImg = document.querySelector<HTMLImageElement>('[data-cc-original]');
+  const resultImg = document.querySelector<HTMLImageElement>('img[data-cc-result]');
+  const orignalSize = document.querySelector<HTMLElement>('[data-cc-original-size]');
+  const croppedSize = document.querySelector<HTMLElement>('[data-cc-cropped-size]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-cc-download-btn]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-cc-copy-btn]');
+  const copyText = document.querySelector<HTMLElement>('[data-cc-copy-text]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-cc-download-name]');
+  const applyBtn = document.querySelector<HTMLButtonElement>('[data-cc-apply]');
+  const clearBtns = document.querySelectorAll<HTMLButtonElement>('[data-cc-clear]');
+  const clearPreviewBtn = document.querySelector<HTMLButtonElement>('[data-cc-clear-preview]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-cc-file-name]');
+  const cropActions = document.querySelector<HTMLElement>('[data-cc-crop-actions]');
+
+  const formatBtns = document.querySelectorAll<HTMLButtonElement>('[data-cc-format] [data-cc-opt]');
+  const sizeBtns = document.querySelectorAll<HTMLButtonElement>('[data-cc-size] [data-cc-opt]');
+  const zoomRange = document.querySelector<HTMLInputElement>('[data-cc-zoom-range]');
+  const zoomLevel = document.querySelector<HTMLElement>('[data-cc-zoom-level]');
+  const zoomInBtn = document.querySelector<HTMLButtonElement>('[data-cc-zoom-in]');
+  const zoomOutBtn = document.querySelector<HTMLButtonElement>('[data-cc-zoom-out]');
+  const borderToggle = document.querySelector<HTMLInputElement>('[data-cc-border-toggle]');
+  const borderOptions = document.querySelector<HTMLElement>('[data-cc-border-options]');
+  const borderColorInput = document.querySelector<HTMLInputElement>('[data-cc-border-color]');
+  const borderWidthInput = document.querySelector<HTMLInputElement>('[data-cc-border-width]');
+  const borderWidthValue = document.querySelector<HTMLElement>('[data-cc-border-width-value]');
+  const ccFileInput = document.querySelector<HTMLInputElement>('[data-cc-file-input]');
+
+  formatBtns[0] && (formatBtns[0].dataset.active = 'true');
+
+  const handleOptClick = (btns: NodeListOf<HTMLButtonElement>, cb: (v: string) => void) => {
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+        cb(btn.dataset.ccOpt!);
+      });
+    });
+  };
+
+  interface CropState {
+    cx: number;
+    cy: number;
+    r: number;
+  }
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let currentBlob: Blob | null = null;
+  let currentBlobUrl: string | null = null;
+  let selectedFormat = 'png';
+  let selectedSize: number | 'original' = 'original';
+  let enableBorder = false;
+  let borderColor = '#ffffff';
+  let borderWidth = 4;
+  let processing = false;
+
+  // Circle state relative to canvas display size
+  let state: CropState = { cx: 0, cy: 0, r: 0 };
+  let isDragging = false;
+  let isResizing = false;
+  let dragOffX = 0;
+  let dragOffY = 0;
+  let scaleX = 1;
+  let scaleY = 1;
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let isPanning = false;
+  let panStartX = 0;
+  let panStartY = 0;
+
+  const formatBytes = (b: number): string => {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(1) + ' MB';
+  };
+
+  handleOptClick(formatBtns, (v) => { selectedFormat = v; });
+  handleOptClick(sizeBtns, (v) => {
+    selectedSize = v === 'original' ? 'original' : Number(v);
+  });
+
+  const setZoom = (v: number) => {
+    zoom = Math.max(1, Math.min(4, v));
+    if (zoomRange) zoomRange.value = String(zoom);
+    if (zoomLevel) zoomLevel.textContent = Math.round(zoom * 100) + '%';
+    if (zoom <= 1) { panX = 0; panY = 0; }
+    if (currentImg && !previewArea?.hidden) renderPreview();
+  };
+
+  if (zoomRange) {
+    zoomRange.addEventListener('input', () => {
+      setZoom(Number(zoomRange.value));
+    });
+  }
+  if (zoomInBtn) zoomInBtn.addEventListener('click', () => setZoom(zoom + 0.2));
+  if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => setZoom(zoom - 0.2));
+
+  if (borderToggle) {
+    borderToggle.addEventListener('change', () => {
+      enableBorder = borderToggle.checked;
+      if (borderOptions) borderOptions.hidden = !enableBorder;
+      if (currentImg && !previewArea?.hidden) renderPreview();
+    });
+  }
+
+  if (borderColorInput) {
+    borderColorInput.addEventListener('input', () => {
+      borderColor = borderColorInput.value;
+      if (currentImg && !previewArea?.hidden) renderPreview();
+    });
+  }
+
+  if (borderWidthInput && borderWidthValue) {
+    borderWidthInput.addEventListener('input', () => {
+      borderWidth = Number(borderWidthInput.value);
+      borderWidthValue.textContent = borderWidth + 'px';
+      if (currentImg && !previewArea?.hidden) renderPreview();
+    });
+  }
+
+  const renderPreview = () => {
+    if (!canvas || !currentImg) return;
+    const wrap = canvas.parentElement!;
+    const maxW = wrap.clientWidth;
+    const maxH = Math.min(window.innerHeight * 0.55, 560);
+    const imgAspect = currentImg.naturalWidth / currentImg.naturalHeight;
+    let dispW: number, dispH: number;
+    if (imgAspect > maxW / maxH) {
+      dispW = maxW;
+      dispH = maxW / imgAspect;
+    } else {
+      dispH = maxH;
+      dispW = maxH * imgAspect;
+    }
+    dispW = Math.round(dispW);
+    dispH = Math.round(dispH);
+
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = dispW * dpr;
+    canvas.height = dispH * dpr;
+    canvas.style.width = dispW + 'px';
+    canvas.style.height = dispH + 'px';
+
+    scaleX = currentImg.naturalWidth / (dispW * zoom);
+    scaleY = currentImg.naturalHeight / (dispH * zoom);
+
+    const ctx = canvas.getContext('2d')!;
+    ctx.scale(dpr, dpr);
+
+    // Draw image with zoom applied (centered on canvas, then panned)
+    ctx.save();
+    ctx.translate(dispW / 2 + panX, dispH / 2 + panY);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-dispW / 2, -dispH / 2);
+    ctx.drawImage(currentImg, 0, 0, dispW, dispH);
+    ctx.restore();
+
+    // Initialize/resize circle if needed
+    const minDim = Math.min(dispW, dispH);
+    if (!state.cx && !state.cy) {
+      state.cx = dispW / 2;
+      state.cy = dispH / 2;
+      state.r = minDim * 0.42;
+    }
+    state.r = Math.max(12, Math.min(state.r, minDim * 0.48));
+
+    // Dim outside the circle
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, dispW, dispH);
+    ctx.arc(state.cx, state.cy, state.r, 0, Math.PI * 2, true);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fill();
+    ctx.restore();
+
+    // Draw circle outline
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(state.cx, state.cy, state.r, 0, Math.PI * 2);
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw border indicator (dashed line just inside the crop)
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(state.cx, state.cy, state.r - 1, 0, Math.PI * 2);
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+
+    // Draw resize handles at edges
+    const handles = [
+      { x: state.cx, y: state.cy - state.r },
+      { x: state.cx, y: state.cy + state.r },
+      { x: state.cx - state.r, y: state.cy },
+      { x: state.cx + state.r, y: state.cy },
+    ];
+    ctx.fillStyle = '#fff';
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 1.5;
+    for (const h of handles) {
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    if (cropActions) cropActions.hidden = false;
+  };
+
+  const getCanvasPos = (clientX: number, clientY: number): { x: number; y: number } => {
+    if (!canvas) return { x: 0, y: 0 };
+    const rect = canvas.getBoundingClientRect();
+    return { x: clientX - rect.left, y: clientY - rect.top };
+  };
+
+  const handlePointerDown = (e: PointerEvent) => {
+    if (!canvas) return;
+    const pos = getCanvasPos(e.clientX, e.clientY);
+    const dx = pos.x - state.cx;
+    const dy = pos.y - state.cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+
+    // Check if near a handle (resize)
+    const handleThreshold = 14;
+    const handles = [
+      { x: state.cx, y: state.cy - state.r, resize: true },
+      { x: state.cx, y: state.cy + state.r, resize: true },
+      { x: state.cx - state.r, y: state.cy, resize: true },
+      { x: state.cx + state.r, y: state.cy, resize: true },
+    ];
+    for (const h of handles) {
+      if (Math.abs(pos.x - h.x) < handleThreshold && Math.abs(pos.y - h.y) < handleThreshold) {
+        isResizing = true;
+        isDragging = false;
+        canvas.setPointerCapture(e.pointerId);
+        return;
+      }
+    }
+
+    // Check if inside the circle (drag)
+    if (dist < state.r) {
+      isDragging = true;
+      isResizing = false;
+      dragOffX = pos.x - state.cx;
+      dragOffY = pos.y - state.cy;
+      canvas.setPointerCapture(e.pointerId);
+    }
+  };
+
+  const handlePointerMove = (e: PointerEvent) => {
+    if (!canvas || (!isDragging && !isResizing)) return;
+    const pos = getCanvasPos(e.clientX, e.clientY);
+
+    if (isDragging) {
+      const minDim = Math.min(canvas.width / (window.devicePixelRatio || 1), canvas.height / (window.devicePixelRatio || 1));
+      const maxR = minDim * 0.48;
+      state.cx = Math.max(maxR, Math.min(pos.x - dragOffX, canvas.width / (window.devicePixelRatio || 1) - maxR));
+      state.cy = Math.max(maxR, Math.min(pos.y - dragOffY, canvas.height / (window.devicePixelRatio || 1) - maxR));
+    }
+
+    if (isResizing) {
+      const dx = pos.x - state.cx;
+      const dy = pos.y - state.cy;
+      const newR = Math.sqrt(dx * dx + dy * dy);
+      const minDim = Math.min(canvas.width / (window.devicePixelRatio || 1), canvas.height / (window.devicePixelRatio || 1));
+      state.r = Math.max(12, Math.min(newR, minDim * 0.48));
+    }
+
+    renderPreview();
+  };
+
+  const handlePointerUp = () => {
+    isDragging = false;
+    isResizing = false;
+  };
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (!currentImg || previewArea?.hidden) return;
+    const step = e.shiftKey ? 10 : 2;
+    const dispW = (canvas?.width || 0) / (window.devicePixelRatio || 1);
+    const dispH = (canvas?.height || 0) / (window.devicePixelRatio || 1);
+    const minDim = Math.min(dispW, dispH);
+    let changed = false;
+    switch (e.key) {
+      case 'ArrowUp': state.cy = Math.max(state.r, state.cy - step); changed = true; break;
+      case 'ArrowDown': state.cy = Math.min(dispH - state.r, state.cy + step); changed = true; break;
+      case 'ArrowLeft': state.cx = Math.max(state.r, state.cx - step); changed = true; break;
+      case 'ArrowRight': state.cx = Math.min(dispW - state.r, state.cx + step); changed = true; break;
+      case '=': case '+': state.r = Math.min(state.r * 1.1, minDim * 0.48); changed = true; break;
+      case '-': state.r = Math.max(12, state.r * 0.9); changed = true; break;
+    }
+    if (changed) {
+      e.preventDefault();
+      renderPreview();
+    }
+  };
+
+  if (ccFileInput) {
+    ccFileInput.addEventListener('change', () => {
+      const files = Array.from(ccFileInput.files || []);
+      ccFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => ccFileInput?.click());
+  }, { capture: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => ccFileInput?.click());
+  }, { capture: true });
+
+  const handleWheel = (e: WheelEvent) => {
+    if (!currentImg || previewArea?.hidden) return;
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.2 : 0.2;
+    setZoom(zoom + delta);
+  };
+
+  const handlePanStart = (e: PointerEvent) => {
+    if (zoom <= 1 || !canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    isPanning = true;
+    panStartX = e.clientX - panX;
+    panStartY = e.clientY - panY;
+    canvas.setPointerCapture(e.pointerId);
+  };
+
+  const handlePanMove = (e: PointerEvent) => {
+    if (!isPanning || !canvas) return;
+    const maxPan = (canvas.width / (window.devicePixelRatio || 1)) * (zoom - 1) / 2;
+    panX = Math.max(-maxPan, Math.min(e.clientX - panStartX, maxPan));
+    panY = Math.max(-maxPan, Math.min(e.clientY - panStartY, maxPan));
+    renderPreview();
+  };
+
+  const handlePanEnd = () => { isPanning = false; };
+
+  if (canvas) {
+    canvas.addEventListener('pointerdown', (e: PointerEvent) => {
+      if (zoom > 1) {
+        const pos = getCanvasPos(e.clientX, e.clientY);
+        const dx = pos.x - state.cx;
+        const dy = pos.y - state.cy;
+        if (Math.sqrt(dx * dx + dy * dy) > state.r + 8) {
+          handlePanStart(e);
+          return;
+        }
+      }
+      handlePointerDown(e);
+    });
+    canvas.addEventListener('pointermove', (e: PointerEvent) => {
+      if (isPanning) { handlePanMove(e); return; }
+      handlePointerMove(e);
+    });
+    canvas.addEventListener('pointerup', (e: PointerEvent) => {
+      if (isPanning) { handlePanEnd(); return; }
+      handlePointerUp();
+    });
+    canvas.addEventListener('pointercancel', () => { isPanning = false; isDragging = false; isResizing = false; });
+    canvas.addEventListener('wheel', handleWheel, { passive: false });
+  }
+  window.addEventListener('keydown', handleKeyDown);
+
+  const doCrop = async () => {
+    if (!currentImg || processing) return;
+    processing = true;
+
+    const size = Math.round(state.r * 2 * Math.max(scaleX, scaleY));
+    const outSize = selectedSize === 'original'
+      ? Math.max(64, size)
+      : Math.min(selectedSize as number, currentImg.naturalWidth, currentImg.naturalHeight);
+
+    const outCanvas = document.createElement('canvas');
+    outCanvas.width = outSize;
+    outCanvas.height = outSize;
+    const ctx = outCanvas.getContext('2d')!;
+
+    const halfW = currentImg.naturalWidth / 2;
+    const halfH = currentImg.naturalHeight / 2;
+    const cxSrc = (state.cx - panX) * scaleX + halfW * (zoom - 1) / zoom;
+    const cySrc = (state.cy - panY) * scaleY + halfH * (zoom - 1) / zoom;
+    const rSrc = state.r * Math.max(scaleX, scaleY);
+
+    // For JPEG, fill with white first
+    if (selectedFormat === 'jpeg') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outSize, outSize);
+    }
+
+    // Clip to circle
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(outSize / 2, outSize / 2, outSize / 2, 0, Math.PI * 2);
+    ctx.clip();
+
+    ctx.drawImage(
+      currentImg,
+      cxSrc - rSrc, cySrc - rSrc, rSrc * 2, rSrc * 2,
+      0, 0, outSize, outSize
+    );
+    ctx.restore();
+
+    // Draw border after clip
+    if (enableBorder && borderWidth > 0) {
+      const bW = Math.max(1, Math.round(borderWidth * (outSize / (state.r * 2))));
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(outSize / 2, outSize / 2, outSize / 2 - bW / 2, 0, Math.PI * 2);
+      ctx.strokeStyle = borderColor;
+      ctx.lineWidth = bW;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const mime = selectedFormat === 'jpeg' ? 'image/jpeg' : 'image/png';
+    const blob = await new Promise<Blob>((resolve, reject) => {
+      outCanvas.toBlob((b) => {
+        if (b) resolve(b);
+        else reject(new Error('Crop failed'));
+      }, mime, 0.92);
+    });
+
+    currentBlob = blob;
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = URL.createObjectURL(blob);
+
+    if (resultImg) resultImg.src = currentBlobUrl;
+    if (resultArea) resultArea.hidden = false;
+    if (downloadSection) downloadSection.hidden = false;
+    if (croppedSize) croppedSize.textContent = formatBytes(blob.size);
+
+    const baseName = currentFile?.name.replace(/\.[^.]+$/, '') || 'image';
+    const ext = selectedFormat === 'jpeg' ? 'jpg' : 'png';
+    const displayName = `${baseName}_circle.${ext}`;
+    if (downloadNameEl) {
+      downloadNameEl.textContent = `${displayName} · ${formatBytes(blob.size)}`;
+      downloadNameEl.dataset.filename = displayName;
+    }
+
+    processing = false;
+    previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  if (applyBtn) applyBtn.addEventListener('click', doCrop);
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = currentBlobUrl;
+      a.download = downloadNameEl?.dataset.filename || 'circle_cropped.png';
+      a.click();
+    });
+  }
+
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener('click', async () => {
+      if (!currentBlob) return;
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ [currentBlob.type]: currentBlob })
+        ]);
+        const orig = copyText.textContent;
+        copyText.textContent = 'Copied!';
+        setTimeout(() => { if (copyText) copyText.textContent = orig; }, 2000);
+      } catch {
+        // Fallback: ignore silently
+      }
+    });
+  }
+
+  const doClear = () => {
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+    currentFile = null;
+    currentImg = null;
+    currentBlob = null;
+    currentBlobUrl = null;
+    state = { cx: 0, cy: 0, r: 0 };
+    isDragging = false;
+    isResizing = false;
+    processing = false;
+    if (previewArea) previewArea.hidden = true;
+    if (resultArea) resultArea.hidden = true;
+    if (downloadSection) downloadSection.hidden = true;
+    if (cropActions) cropActions.hidden = true;
+    if (fileNameEl) fileNameEl.textContent = '';
+    if (canvas) { canvas.width = 0; canvas.height = 0; canvas.style.width = ''; canvas.style.height = ''; }
+    const ctx = canvas?.getContext('2d');
+    ctx?.clearRect(0, 0, canvas!.width, canvas!.height);
+    const uploadZone = document.querySelector<HTMLElement>('[data-tool-upload]');
+    uploadZone?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  clearBtns.forEach((b) => b.addEventListener('click', doClear));
+  if (clearPreviewBtn) clearPreviewBtn.addEventListener('click', doClear);
+
+  const showError = (msg: string) => {
+    const errorsEl = document.querySelector<HTMLElement>('[data-tool-errors]');
+    const errorsList = document.querySelector<HTMLElement>('[data-tool-errors-list]');
+    if (errorsEl && errorsList) {
+      errorsList.innerHTML = `<li>${msg}</li>`;
+      errorsEl.hidden = false;
+    }
+  };
+
+  const onFilesReceived = async (files: File[]) => {
+    if (processing || !files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load image'));
+      img.src = url;
+    });
+    currentImg = img;
+
+    if (orignalImg) orignalImg.src = url;
+    if (orignalSize) orignalSize.textContent = `${img.naturalWidth}×${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    state = { cx: 0, cy: 0, r: 0 };
+
+    requestAnimationFrame(() => {
+      if (previewArea) previewArea.hidden = false;
+      renderPreview();
+      previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  window.addEventListener('toolboximage:files', (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) onFilesReceived(detail.files);
+  });
+
+  window.addEventListener('resize', () => {
+    if (currentImg && !previewArea?.hidden) renderPreview();
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) onFilesReceived(files);
+    }
+  })();
+
+  window.addEventListener('beforeunload', () => {
+    if (currentFile && sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      import('../../lib/file-transfer').then((m) => m.storeFiles([currentFile]));
+    }
+  });
+</script>
+
+<style>
+  .cc-workflow { display: flex; flex-direction: column; gap: var(--space-2xl); }
+
+  .cc-fieldset { border: none; margin: 0; padding: 0; }
+  .cc-label { color: var(--color-mute); margin: 0 0 var(--space-sm); display: block; }
+
+  .cc-btn-row { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+  .cc-opt-btn {
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    color: var(--color-body);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--text-body-sm);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .cc-opt-btn:hover { background: var(--color-canvas-soft); border-color: var(--color-hairline-strong); }
+  .cc-opt-btn[data-active="true"] { border-color: var(--color-link); background: color-mix(in srgb, var(--color-link) 10%, transparent); color: var(--color-link-deep); }
+
+  .cc-border-controls { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .cc-switch { display: inline-flex; align-items: center; gap: var(--space-sm); cursor: pointer; }
+  .cc-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .cc-switch-track {
+    display: inline-block;
+    width: 36px; height: 20px;
+    border-radius: 10px;
+    background: var(--color-hairline-strong);
+    position: relative;
+    transition: background 0.2s ease;
+  }
+  .cc-switch-track::after {
+    content: '';
+    position: absolute; top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+  .cc-switch input:checked + .cc-switch-track { background: var(--color-link); }
+  .cc-switch input:checked + .cc-switch-track::after { transform: translateX(16px); }
+  .cc-border-options { display: flex; gap: var(--space-md); align-items: flex-end; flex-wrap: wrap; }
+  .cc-border-options[hidden] { display: none; }
+  .cc-color-label { display: flex; flex-direction: column; gap: 4px; }
+  .cc-color-input { width: 40px; height: 32px; border: 1px solid var(--color-hairline); border-radius: var(--radius-sm); padding: 2px; cursor: pointer; background: none; }
+  .cc-width-label { display: flex; align-items: center; gap: var(--space-sm); }
+  .cc-range { width: 100px; accent-color: var(--color-link); cursor: pointer; }
+  .cc-zoom-controls { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+  .cc-zoom-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1px solid var(--color-hairline); border-radius: var(--radius-sm); background: var(--color-canvas); color: var(--color-body); cursor: pointer; transition: background 0.15s ease; }
+  .cc-zoom-btn:hover { background: var(--color-canvas-soft); }
+
+  .cc-crop-area { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; padding: var(--space-lg); }
+  .cc-canvas-wrap { display: flex; justify-content: center; width: 100%; }
+  .cc-canvas { max-width: 100%; touch-action: none; cursor: grab; border-radius: var(--radius-md); }
+  .cc-canvas:active { cursor: grabbing; }
+  .cc-crop-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-md); justify-content: center; }
+  .cc-crop-actions[hidden] { display: none; }
+  .cc-crop-actions .results-btn { appearance: none; display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-medium); transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart); white-space: nowrap; }
+  .cc-crop-actions .results-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .cc-crop-actions .results-btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .cc-crop-actions .results-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28); }
+  .cc-crop-actions .results-btn-ghost { background: transparent; color: var(--color-body); border-color: var(--color-hairline); }
+  .cc-crop-actions .results-btn-ghost:hover { background: var(--color-canvas-soft); color: var(--color-error-deep); border-color: var(--color-hairline-strong); }
+
+  .cc-result { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; padding: var(--space-lg); }
+  .cc-result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+  .cc-result-card { display: flex; flex-direction: column; gap: var(--space-sm); align-items: center; }
+  .cc-result-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cc-result-img-wrap {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 12px 12px;
+    border-radius: var(--radius-md); overflow: hidden;
+  }
+  .cc-result-crop-wrap { border-radius: 50%; }
+  .cc-result-img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .cc-result-crop-img { max-width: 100%; max-height: 100%; display: block; border-radius: 50%; }
+  .cc-result-size { color: var(--color-mute); }
+
+  .cc-download { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; }
+  .cc-download-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg); }
+  .cc-download-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .cc-download-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cc-download .results-btn { appearance: none; display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-medium); transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart); white-space: nowrap; }
+  .cc-download .results-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .cc-download .results-btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .cc-download .results-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28); }
+  .cc-download .results-btn-ghost { background: transparent; color: var(--color-body); border-color: var(--color-hairline); }
+  .cc-download .results-btn-ghost:hover { background: var(--color-canvas-soft); color: var(--color-error-deep); border-color: var(--color-hairline-strong); }
+
+  [data-cc-preview][hidden] { display: none; }
+  [data-cc-result][hidden] { display: none; }
+  [data-cc-download][hidden] { display: none; }
+
+  @media (max-width: 600px) {
+    .cc-result-grid { grid-template-columns: 1fr; }
+    .cc-crop-actions { flex-direction: column; align-items: stretch; }
+    .cc-crop-actions .results-btn { justify-content: center; }
+  }
+</style>

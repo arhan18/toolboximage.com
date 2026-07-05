@@ -35,6 +35,7 @@ const fits = [
 
 <section class="pdf-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" multiple accept={tool.inputFormats?.join(',') ?? 'image/*'} data-pdf-file-input hidden aria-hidden="true" />
 
   <ToolSettingsPanel {tool} {lang}>
     <div slot="settings-actions">
@@ -156,12 +157,11 @@ const fits = [
   }
 
   let images: PdfImage[] = [];
-  let filesBeingProcessed = false;
+  let processing = false;
   let pdfLoaded = false;
   let currentPdfBlob: Blob | null = null;
   let currentPdfUrl: string | null = null;
 
-  // Default selections
   let selectedPageSize = 'fit';
   let selectedOrientation = 'auto';
   let selectedMargins = 'none';
@@ -180,7 +180,14 @@ const fits = [
     normal: 56.69,
   };
 
-  // Set initial active states
+  const ACCEPTED_EXT = new Set(['jpg', 'jpeg', 'png', 'webp', 'avif', 'gif', 'svg', 'heic', 'heif']);
+
+  const isImage = (f: File) => {
+    if (f.type.startsWith('image/')) return true;
+    const ext = f.name.split('.').pop()?.toLowerCase() ?? '';
+    return ACCEPTED_EXT.has(ext);
+  };
+
   pageSizeBtns[0] && (pageSizeBtns[0].dataset.active = 'true');
   orientationBtns[0] && (orientationBtns[0].dataset.active = 'true');
   marginBtns[0] && (marginBtns[0].dataset.active = 'true');
@@ -205,8 +212,8 @@ const fits = [
     if (qualitySection) qualitySection.hidden = v !== 'jpeg';
     if (formatHintEl) {
       formatHintEl.textContent = v === 'jpeg'
-        ? formatHintEl.dataset.jpegHint || 'JPEG reduces quality slightly but makes the PDF file 5–10× smaller'
-        : formatHintEl.dataset.pngHint || 'PNG preserves perfect quality but makes the PDF file much larger';
+        ? formatHintEl.dataset.jpegHint || ''
+        : formatHintEl.dataset.pngHint || '';
     }
     if (images.length) generatePdf();
   });
@@ -338,24 +345,20 @@ const fits = [
       let width = item.img.naturalWidth;
       let height = item.img.naturalHeight;
 
-      // Determine page dimensions
       let pageW: number, pageH: number;
 
       if (selectedPageSize === 'fit') {
-        // Use image dimensions in points (1pt = 1/72 inch, assume 72 DPI)
         pageW = width;
         pageH = height;
       } else {
         [pageW, pageH] = PAGE_DIMS[selectedPageSize] || PAGE_DIMS.a4;
       }
 
-      // Apply orientation
       if (selectedOrientation === 'portrait' && pageW > pageH) {
         [pageW, pageH] = [pageH, pageW];
       } else if (selectedOrientation === 'landscape' && pageH > pageW) {
         [pageW, pageH] = [pageH, pageW];
       } else if (selectedOrientation === 'auto') {
-        // Auto: match orientation to image
         const imgIsLandscape = width > height;
         const pageIsLandscape = pageW > pageH;
         if (imgIsLandscape !== pageIsLandscape) {
@@ -367,7 +370,6 @@ const fits = [
       const availW = pageW - margin * 2;
       const availH = pageH - margin * 2;
 
-      // Calculate image position/size
       let drawW: number, drawH: number;
       const imgAspect = width / height;
       const availAspect = availW / availH;
@@ -381,7 +383,6 @@ const fits = [
           drawW = availH * imgAspect;
         }
       } else {
-        // cover
         if (imgAspect > availAspect) {
           drawH = availH;
           drawW = availH * imgAspect;
@@ -394,7 +395,6 @@ const fits = [
       const x = margin + (availW - drawW) / 2;
       const y = margin + (availH - drawH) / 2;
 
-      // Embed image
       const encodedBlob = await imageEncodeBlob(item.img, selectedEncoding, selectedQuality);
       const encodedBytes = new Uint8Array(await encodedBlob.arrayBuffer());
       const pdfImg = selectedEncoding === 'jpeg'
@@ -402,12 +402,7 @@ const fits = [
         : await doc.embedPng(encodedBytes);
 
       const page = doc.addPage([pageW, pageH]);
-      page.drawImage(pdfImg, {
-        x,
-        y,
-        width: drawW,
-        height: drawH,
-      });
+      page.drawImage(pdfImg, { x, y, width: drawW, height: drawH });
     }
 
     const pdfBytes = await doc.save();
@@ -449,7 +444,7 @@ const fits = [
 
   const doClear = () => {
     images = [];
-    filesBeingProcessed = false;
+    processing = false;
     if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
     currentPdfBlob = null;
     currentPdfUrl = null;
@@ -476,8 +471,8 @@ const fits = [
   };
 
   const onFilesReceived = async (files: File[]) => {
-    if (filesBeingProcessed || !files.length) return;
-    filesBeingProcessed = true;
+    if (processing || !files.length) return;
+    processing = true;
 
     let validCount = 0;
     for (const file of files) {
@@ -492,6 +487,7 @@ const fits = [
 
     if (validCount === 0) {
       showError('No valid images could be loaded. Try a different file format (JPEG, PNG, WebP, etc.)');
+      processing = false;
       return;
     }
 
@@ -507,20 +503,55 @@ const fits = [
     }
   };
 
-  window.addEventListener('toolboximage:files', async (e: Event) => {
+  // Use our own file input completely independent of ToolUpload's handlers
+  const pdfFileInput = document.querySelector<HTMLInputElement>('[data-pdf-file-input]')!;
+  const uploadZone = document.querySelector<HTMLElement>('[data-tool-upload]');
+
+  pdfFileInput.addEventListener('change', () => {
+    const allFiles = Array.from(pdfFileInput.files || []);
+    const valid: File[] = [];
+    const skipped: string[] = [];
+    for (const f of allFiles) {
+      if (isImage(f)) valid.push(f);
+      else skipped.push(f.name);
+    }
+    if (skipped.length) {
+      const errorsEl = document.querySelector<HTMLElement>('[data-tool-errors]');
+      const errorsList = document.querySelector<HTMLElement>('[data-tool-errors-list]');
+      if (errorsEl && errorsList) {
+        errorsList.innerHTML = skipped.map((n) => `<li>${n}</li>`).join('');
+        errorsEl.hidden = false;
+      }
+    }
+    pdfFileInput.value = '';
+    if (valid.length) onFilesReceived(valid);
+  });
+
+  // Capture-phase listeners: fire before ToolUpload's target-phase handlers
+  // Prevents ToolUpload from opening its own file input and creating event conflicts
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => pdfFileInput.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => pdfFileInput.click());
+  }, { capture: true });
+
+  // Fallback for drag-and-drop and paste (ToolUpload dispatches CustomEvent for these)
+  window.addEventListener('toolboximage:files', (e: Event) => {
     const detail = (e as CustomEvent).detail;
     if (detail?.files?.length) onFilesReceived(detail.files);
   });
-
-  // Document capture-phase listener (fires BEFORE event reaches file input, before ToolUpload clears it)
-  document.addEventListener('change', (e) => {
-    const target = e.target as HTMLInputElement;
-    if (!target.matches('[data-action="file-input"]') || !target.files?.length) return;
-    const files = Array.from(target.files);
-    setTimeout(() => {
-      if (!filesBeingProcessed) onFilesReceived(files);
-    }, 0);
-  }, { capture: true });
 
   (async () => {
     if (sessionStorage.getItem('toolboximage:transfer') === '1') {

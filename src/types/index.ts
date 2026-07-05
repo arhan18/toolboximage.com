@@ -107,7 +107,8 @@ export type ToolId =
   | 'flipper'
   | 'format-viewer'
   | 'signature'
-  | 'image-to-pdf';
+  | 'image-to-pdf'
+  | 'circle-crop';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

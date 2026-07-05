@@ -276,6 +276,18 @@ export const posts: BlogPost[] = [
     tags: ['crop-image', 'image-cropper', 'aspect-ratio', 'photo-editing', 'social-media', 'privacy'],
     readMinutes: 5,
   },
+  {
+    slug: 'circle-crop-image-online',
+    title: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+    description:
+      'Learn how to crop an image into a perfect circle online with our free browser-based circle crop tool. Circular avatars, profile pictures, and round thumbnails — no uploads, no sign-up.',
+    date: '2026-07-05',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+    readMinutes: 5,
+    featured: true,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

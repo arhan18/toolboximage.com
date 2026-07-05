@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop';
   lang?: string;
 }
 
@@ -32,9 +32,10 @@ const isPassport = toolId === 'passport';
 const isHeicConverter = toolId === 'heic-converter';
 const isSignature = toolId === 'signature';
 const isImageToPdf = toolId === 'image-to-pdf';
+const isCircleCrop = toolId === 'circle-crop';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : 'Image to PDF';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : 'tools/image-to-pdf';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : 'Circle Crop';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : 'tools/circle-crop';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -63,6 +64,8 @@ const appSchema = softwareAppSchema({
     ? 'Free online signature resizer — resize your signature image for email, documents, and digital forms. Preset sizes, custom dimensions, white or transparent background. No uploads, no sign-up.'
     : isImageToPdf
     ? 'Free online image to PDF converter — combine JPG, PNG, WebP, and more into a single PDF. Reorder pages, choose page size, orientation, margins. No uploads, no sign-up.'
+    : isCircleCrop
+    ? 'Free online circle crop tool — crop images into perfect circles with drag-and-drop. Circular profile pictures, avatars, thumbnails. Transparent PNG output. No uploads, no sign-up.'
     : 'Free online passport photo maker — create passport and ID photos with correct dimensions and background color. Print-ready layout. No uploads, no sign-up.',
   url: `${SITE_URL}${toolSlug}`,
 });
@@ -161,6 +164,18 @@ const howTo = isCropper
         { name: 'Choose page settings', text: 'Select page size (Fit to Image, A4, or Letter), orientation (Auto, Portrait, or Landscape), margins (None, Small, or Normal), and image fit (Contain or Cover).' },
         { name: 'Preview the result', text: 'The PDF is generated automatically as you add and arrange images. Review the file name and size information.' },
         { name: 'Download your PDF', text: 'Click the download button to save your PDF. All processing stays on your device — no uploads, no servers.' },
+      ],
+    }
+      : isCircleCrop
+      ? {
+      name: 'How to Crop an Image into a Circle Online',
+      description: 'A step-by-step guide to cropping images into perfect circles using ToolBox Image Circle Crop tool.',
+      steps: [
+        { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, and AVIF.' },
+        { name: 'Adjust the circle', text: 'Drag the circle overlay to reposition it over the area you want to keep. Drag the corner handles to resize the circle.' },
+        { name: 'Customize border', text: 'Toggle the border on or off. When enabled, adjust the border color and width to create a framed circular image.' },
+        { name: 'Choose output format', text: 'Select PNG for a transparent background (perfect for profile pictures and logos) or JPEG for a solid white background.' },
+        { name: 'Download', text: 'Preview the result side by side with the original, then download your circular image. All processing stays on your device.' },
       ],
     }
       : isSignature
@@ -268,6 +283,13 @@ const faqItems = isConverter
       { q: 'What image formats can I convert to PDF?', a: 'The tool supports JPG, PNG, WebP, AVIF, GIF, BMP, and TIFF formats. All images are converted to PNG internally before embedding in the PDF, which ensures compatibility regardless of the source format.' },
       { q: 'Is it free to convert images to PDF online?', a: 'Yes, ToolBox Image to PDF is completely free. There are no sign-up requirements, no usage limits, no watermarks, and no hidden charges. You can convert as many images as you want, as often as you need.' },
       { q: 'Are my images uploaded to a server during PDF conversion?', a: 'No. All conversion happens locally in your browser using pdf-lib, a PDF generation library that runs entirely in JavaScript. Your images never leave your device. You can verify this by opening your browser\'s Network tab — there are zero outbound requests during PDF generation.' },
+    ]
+  : isCircleCrop
+  ? [
+      { q: 'How do I crop an image into a circle online?', a: 'Upload your image to ToolBox Image Circle Crop, then drag the circle overlay to position it over the area you want to keep. Use the corner handles to resize the circle. When satisfied, click download to save your circular image as PNG with transparency or JPEG with a white background.' },
+      { q: 'Can I make a transparent circular image?', a: 'Yes. Select PNG as the output format and the tool will preserve transparency around the circle. This is ideal for profile pictures, logos, and overlays where you want the circular image to blend seamlessly with any background.' },
+      { q: 'What file formats are supported for circle cropping?', a: 'ToolBox Image Circle Crop supports JPG, PNG, WebP, and AVIF as input formats. Output can be PNG (with transparent background) or JPEG (with white background).' },
+      { q: 'Is it safe to use this circle crop tool?', a: 'Yes. All image processing happens locally in your browser using the HTML5 Canvas API. Your images never leave your device — there are no uploads, no servers, and no data storage.' },
     ]
   : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
@@ -976,11 +998,66 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>WebP to PDF for archiving:</strong> WebP images are great for the web but less common in offline contexts. Convert them to PDF for universal archiving and sharing.</li>
         </ul>
       </>}
+      {isCircleCrop && <>
+        <h2>Free Online Circle Crop Tool — Crop Images into Perfect Circles</h2>
+        <p>
+          ToolBox Image <strong>Circle Crop</strong> is a fast, private browser-based tool for <strong>cropping images into perfect circles</strong>
+          with a drag-and-drop overlay. Whether you need <strong>circular profile pictures</strong>, <strong>round avatars</strong>,
+          <strong>circular thumbnails</strong>, or <strong>circle-shaped product photos</strong>, this free online
+          circle crop tool lets you create perfectly round images instantly — with no uploads, no sign-up, and no watermarks.
+        </p>
+        <p>
+          Unlike online circle crop tools that send your images to a remote server, ToolBox Image Circle Crop
+          processes everything locally using the <strong>HTML5 Canvas API</strong>. Your images never leave your device,
+          making this one of the most private <strong>circle image croppers</strong> available online. Upload your image,
+          drag the circle overlay to frame the perfect crop, and download a circular PNG with a transparent background
+          or a JPEG with a white background — all from your browser.
+        </p>
+
+        <h3>Why Use ToolBox Image Circle Crop?</h3>
+        <ul>
+          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All circle cropping happens in your browser using the Canvas API.</li>
+          <li><strong>Draggable Circle Overlay:</strong> Drag the circle to position it exactly where you want. Use corner handles to resize the circle while maintaining its perfect round shape.</li>
+          <li><strong>Transparent PNG Output:</strong> Export your circular image with a transparent background for use on any colored background — perfect for profile pictures and logos.</li>
+          <li><strong>Custom Border:</strong> Add a border around your circle crop with adjustable color and width. Great for social media avatars and circular frames.</li>
+          <li><strong>Side-by-Side Preview:</strong> See the original and cropped image side by side before downloading, so you can fine-tune the circle position.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited circle crops.</li>
+        </ul>
+
+        <h3>Supported Formats</h3>
+        <p>
+          The Circle Crop tool accepts <strong>JPG, PNG, WebP, and AVIF</strong> images as input.
+          Output is available in <strong>PNG</strong> (with transparent background, ideal for overlays) or
+          <strong>JPEG</strong> (with white background, ideal for social media and general use).
+        </p>
+
+        <h3>Common Use Cases for Circle Cropping</h3>
+        <ul>
+          <li><strong>Profile pictures for social media:</strong> Most social platforms display profile photos as circles. Use the Circle Crop tool to see exactly how your photo will look as a circular avatar on Twitter, LinkedIn, Facebook, and Instagram before uploading.</li>
+          <li><strong>Team member photos:</strong> Create consistent circular headshots for your company website, team page, or email signatures. Circle cropping creates a uniform, professional look.</li>
+          <li><strong>App icons and logos:</strong> Many app stores and website themes display icons as circles. Crop your app icon or logo into a perfect circle for iOS, Android, or favicon use.</li>
+          <li><strong>YouTube and gaming thumbnails:</strong> Add circular profile overlays to video thumbnails for a polished, professional appearance that matches platform conventions.</li>
+          <li><strong>Circular product badges:</strong> Crop product photos into circles for sale badges, discount tags, or feature highlights on e-commerce product pages.</li>
+        </ul>
+
+        <h3>Recommended Avatar Sizes by Platform</h3>
+        <p>Different platforms display circular profile photos at different sizes. Use the preset output sizes in the Circle Crop tool to match each platform's recommended dimensions:</p>
+        <ul>
+          <li><strong>LinkedIn profile photo:</strong> 400×400 pixels. LinkedIn displays profile pictures as circles at up to 400px on desktop. Use the 400×400 preset for a crisp professional headshot.</li>
+          <li><strong>Twitter / X profile photo:</strong> 400×400 pixels. Displayed at 48px in the feed and up to 400px on the profile page. The 400×400 preset ensures sharpness at all sizes.</li>
+          <li><strong>Instagram profile photo:</strong> 320×320 pixels. Use the 256×256 or 400×400 preset — Instagram resizes and masks your upload to a circle. Output as JPEG since Instagram fills transparency with white.</li>
+          <li><strong>Facebook profile photo:</strong> 180×180 pixels minimum, 400×400 recommended. Facebook auto-masks square uploads to circles on profiles.</li>
+          <li><strong>Discord avatar:</strong> 128×128 pixels for standard, up to 256×256 for high quality. Nitro users can use animated PNGs.</li>
+          <li><strong>YouTube channel icon:</strong> 800×800 pixels. YouTube recommends square images at 800px — your upload will be displayed as a circle on the channel page.</li>
+          <li><strong>Slack and messaging apps:</strong> 256×256 pixels. Most messaging platforms display profile photos as small circles (96-256px).</li>
+          <li><strong>Email signature photo:</strong> 64×128 pixels. Keep it small for email clients — use the 128×128 preset or choose Original for a smaller custom crop.</li>
+        </ul>
+      </>}
     </Prose>
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -1112,6 +1189,23 @@ const howToLd = howToSchema(howTo.steps);
             <span>Create passport and ID photos</span>
           </a>
         </> : isSignature ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
+            <strong>Image Cropper</strong>
+            <span>Crop images with preset ratios</span>
+          </a>
+        </> : isCircleCrop ? <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
             <strong>Image Compressor</strong>
             <span>Compress images without losing quality</span>

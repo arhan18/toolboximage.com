@@ -2474,4 +2474,1028 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <p><a href="/tr/tools/cropper/">Görüntü Kırpıcı</a>'yı açın.</p>`,
     },
   ),
+  'circle-crop-image-online': t(
+    {
+      en: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      es: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      fr: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      de: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      it: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      pt: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      ru: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      zh: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      ja: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      ko: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      ar: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      hi: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+      tr: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+    },
+    {
+      en: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      es: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      fr: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      de: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      it: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      pt: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      ru: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      zh: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      ja: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      ko: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      ar: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      hi: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+      tr: 'Learn how to crop images into perfect circles online for free. Create circular avatars, round profile pictures, and circular thumbnails — all processed locally in your browser with zero uploads.',
+    },
+    {
+      en: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      es: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      fr: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      de: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      it: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      pt: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      ru: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      zh: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      ja: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      ko: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      ar: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      hi: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+      tr: ['circle-crop', 'crop-circular', 'profile-picture', 'avatar', 'photo-editing', 'privacy'],
+    },
+    {
+      en: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      es: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/es/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/es/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/es/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/es/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/es/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/es/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/es/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/es/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      fr: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/fr/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/fr/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/fr/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/fr/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/fr/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/fr/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/fr/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/fr/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      de: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/de/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/de/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/de/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/de/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/de/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/de/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/de/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/de/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      it: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/it/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/it/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/it/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/it/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/it/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/it/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/it/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/it/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      pt: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/pt/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/pt/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/pt/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/pt/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/pt/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/pt/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/pt/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/pt/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      ru: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/ru/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/ru/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/ru/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/ru/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/ru/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/ru/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/ru/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/ru/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      zh: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/zh/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/zh/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/zh/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/zh/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/zh/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/zh/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/zh/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/zh/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      ja: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/ja/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/ja/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/ja/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/ja/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/ja/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/ja/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/ja/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/ja/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      ko: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/ko/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/ko/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/ko/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/ko/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/ko/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/ko/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/ko/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/ko/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      ar: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/ar/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/ar/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/ar/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/ar/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/ar/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/ar/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/ar/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/ar/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      hi: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/hi/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/hi/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/hi/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/hi/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/hi/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/hi/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/hi/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/hi/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+      tr: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
+
+<p>In this guide, we'll show you exactly how to circle crop images using <a href="/tr/tools/circle-crop/">ToolBox Image's free online Circle Crop tool</a>. No downloads, no sign-ups, and no uploads to any server — everything happens locally in your browser.</p>
+
+<h2>Why Circle Crop Images Online?</h2>
+<p>Social media platforms, messaging apps, and websites increasingly display profile photos and avatars as circles. LinkedIn, Twitter/X, Facebook, Instagram, Discord, Slack, and even email clients all mask profile images to circles. By <strong>cropping images into circles</strong> before uploading, you see exactly how your photo will look — no surprises.</p>
+
+<ul>
+<li><strong>Profile picture cropping:</strong> Preview your circular avatar before it goes live. Adjust the crop area, zoom level, and border to get the perfect look.</li>
+<li><strong>Team directory photos:</strong> Create uniform circular headshots for your company's team page. Consistent shapes make your site look professional.</li>
+<li><strong>Product icons and badges:</strong> E-commerce stores and app marketplaces use circular icons for product badges, sale tags, and app icons.</li>
+<li><strong>Video thumbnails:</strong> Add a circular profile overlay to YouTube thumbnails or gaming streams for a polished, channel-branded look.</li>
+</ul>
+
+<h2>How to Crop an Image Into a Circle — Step by Step</h2>
+<ol>
+<li><strong>Open the Circle Crop Tool:</strong> Go to <a href="/tr/tools/circle-crop/">ToolBox Image Circle Crop</a>.</li>
+<li><strong>Upload your image:</strong> Drag and drop any image, or click the upload area to select a file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF.</li>
+<li><strong>Adjust the circle:</strong> Drag the circle overlay to position it over the part of the image you want to keep. Use the corner handles to resize the circle, or drag the center to reposition.</li>
+<li><strong>Choose output size (optional):</strong> Select a preset size (128×128, 256×256, 400×400, 512×512, 1024×1024) or keep the original resolution. These presets match common platform avatar sizes.</li>
+<li><strong>Add a border (optional):</strong> Toggle the border on and choose a color and width for a circular frame around your avatar.</li>
+<li><strong>Apply the crop and download:</strong> Click "Apply" to process the circle crop. Preview the result, choose PNG (transparent background) or JPEG, then download or copy to clipboard.</li>
+</ol>
+
+<h2>Best Platforms for Circular Profile Photos</h2>
+<p>Each platform displays profile photos at different sizes and shapes. Here are the most common circular avatar platforms:</p>
+<ul>
+<li><strong>LinkedIn:</strong> 400×400 pixels. Your profile photo appears as a circle on your profile page and as a small circle in search results and the feed.</li>
+<li><strong>Twitter / X:</strong> 400×400 pixels recommended. Displayed as a circle at 48px in the timeline and up to 400px on the profile page.</li>
+<li><strong>Instagram:</strong> 320×320 pixels minimum. Profile pictures are masked to circles and appear in feeds, stories, and DMs.</li>
+<li><strong>Facebook:</strong> 180×180 pixels minimum, 400×400 recommended. Profile photos are circles on desktop timelines.</li>
+<li><strong>Discord:</strong> 128×128 pixels standard, 256×256 for higher quality. All server and user avatars display as circles.</li>
+<li><strong>YouTube:</strong> 800×800 pixels. Channel icons display as circles on channel pages and video watch pages.</li>
+<li><strong>Slack:</strong> Profile photos display as small circles in messages, sidebar, and mentions.</li>
+</ul>
+
+<h2>Benefits of Browser-Based Circle Cropping</h2>
+<p>Our Circle Crop tool runs entirely in your browser using HTML5 Canvas. There are no servers involved — your image never leaves your device. This means:</p>
+<ul>
+<li><strong>Privacy-first:</strong> Your photos stay on your computer. No uploads, no storage, no data collection.</li>
+<li><strong>No file size limits:</strong> Crop images of any size — browsers can handle large images efficiently.</li>
+<li><strong>No sign-ups:</strong> Start cropping immediately. No accounts, no email, no subscriptions.</li>
+<li><strong>Fast processing:</strong> Circle crops are applied instantly using your device's GPU-accelerated canvas.</li>
+<li><strong>Unlimited use:</strong> Crop as many images as you want, as often as you want. No quotas or daily limits.</li>
+</ul>
+
+<h2>Circle Crop Tips for Best Results</h2>
+<ul>
+<li><strong>Center your subject:</strong> When cropping a portrait to a circle, position the face or focal point in the center of the circle area.</li>
+<li><strong>Leave breathing room:</strong> Don't crop too tightly — a small margin around the subject prevents the circle from cutting off important details.</li>
+<li><strong>Use PNG for transparency:</strong> If you're overlaying your circular crop on a colored background, export as PNG to preserve the transparent edges.</li>
+<li><strong>Use JPEG for social media:</strong> Most social platforms fill transparent areas with white anyway, so JPEG (which doesn't support transparency) produces smaller file sizes.</li>
+<li><strong>Match platform sizes:</strong> Use the preset size dropdown to match your target platform's recommended dimensions exactly. This avoids unwanted compression or stretching.</li>
+</ul>
+
+<h2>Why Choose ToolBox Image for Circle Cropping?</h2>
+<p>Unlike other online circle crop tools that upload your images to a server (and often delete them after processing — or worse, keep them), ToolBox Image processes everything client-side. Your images are never transmitted over the internet. Combined with our intuitive drag-and-drop circle overlay, preset sizes, and border customization, you get a powerful <strong>circular image cropper</strong> that respects your privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is circle cropping?</strong> Circle cropping is the process of cutting an image into a circular shape, removing everything outside the circle. The result is a round image with a transparent or colored background.</p>
+<p><strong>Can I crop a photo into a circle online for free?</strong> Yes. Use <a href="/tr/tools/circle-crop/">ToolBox Image's free Circle Crop tool</a>. It's completely free with no sign-ups, no uploads, and no limits.</p>
+<p><strong>How do I make a picture round for my profile?</strong> Upload your photo to the Circle Crop tool, adjust the circle overlay to frame your face or subject, and download the result. The output will be a perfect circle ready for any platform.</p>
+<p><strong>Is circle cropping private?</strong> Yes. All processing happens in your browser. Your image is never uploaded to any server, so your privacy is guaranteed.</p>
+<p><strong>What image formats does the circle crop tool support?</strong> JPEG, PNG, WebP, AVIF, GIF, BMP, and TIFF. Output is available as PNG (with transparent background) or JPEG (with white background).</p>
+<p><strong>Can I set a specific output size for my circle crop?</strong> Yes. The tool offers preset sizes: 128×128, 256×256, 400×400, 512×512, and 1024×1024 pixels. You can also keep the original resolution or choose a custom size.</p>
+<p><strong>Does the circle crop tool work on mobile?</strong> Yes. The tool is fully responsive and works on smartphones, tablets, and desktops with touch and mouse support.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tr/tools/circle-crop/">Circle Crop</a> — Crop images into perfect circles</li>
+<li><a href="/tr/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
+<li><a href="/tr/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/tr/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tr/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+</ul>`,
+    },
+  ),
 };
