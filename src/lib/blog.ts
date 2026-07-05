@@ -288,6 +288,18 @@ export const posts: BlogPost[] = [
     readMinutes: 5,
     featured: true,
   },
+  {
+    slug: 'how-to-redact-an-image-online',
+    title: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+    description:
+      'Learn how to redact images online for free. Blur faces, pixelate license plates, black out text — all processed locally in your browser with no uploads.',
+    date: '2026-07-16',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+    readMinutes: 6,
+    featured: true,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

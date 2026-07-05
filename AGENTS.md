@@ -83,6 +83,70 @@ Consult these guides before working on related tasks:
 ### 3. Reusable Architecture
 Every new tool must reuse shared layouts, components, UI, upload/download systems, and localization. Never duplicate existing code.
 
+### 3b. New Tool Checklist (Mandatory — Do Not Skip)
+
+When adding a new live tool component (e.g., `ImageRedactorTool.astro`), apply ALL of these or the tool will not work:
+
+**1. Upload fix — Add hidden file input + click interceptor**
+Every tool component needs a hidden `<input type="file">` and document-level capture-phase click/keydown interceptors that stop the ToolUpload component's own click handler and redirect to the hidden input. Copy this exact pattern from `CircleCropTool.astro` lines 23, 450-471:
+```astro
+<ToolUpload {tool} {lang} />
+<input type="file" accept="image/*" data-TOOL-file-input hidden aria-hidden="true" />
+```
+```js
+// In script: query the hidden input
+const toolFileInput = document.querySelector<HTMLInputElement>('[data-TOOL-file-input]');
+
+// Add change handler
+if (toolFileInput) {
+  toolFileInput.addEventListener('change', () => {
+    const files = Array.from(toolFileInput.files || []);
+    toolFileInput.value = '';
+    if (files.length) onFilesReceived(files);
+  });
+}
+
+// Click interceptor (capture phase stops ToolUpload's own handler)
+document.addEventListener('click', (e) => {
+  const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+  if (!zone) return;
+  if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  requestAnimationFrame(() => toolFileInput?.click());
+}, { capture: true });
+
+// Keyboard interceptor
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+  if (!zone) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  requestAnimationFrame(() => toolFileInput?.click());
+}, { capture: true });
+```
+
+**2. HomeContent.astro mappings — Three objects must have an entry**
+In `src/components/home/HomeContent.astro`, the tool must appear in ALL three mapping objects (lines ~62-80):
+- `toolCatFromId`: `'tool-id': 'Edit'` (or 'Convert' / 'Resize' / 'Analyze')
+- `toolKeyFromId`: `'tool-id': 'tools.toolCamelCase'`
+- `toolDescFromId`: `'tool-id': 'tools.toolCamelCaseDesc'`
+
+**3. Translations — Add to ALL 13 language sections**
+The `tools.toolCamelCase` and `tools.toolCamelCaseDesc` translation keys must exist in EVERY language section of `src/i18n/translations.ts`, not just English. Insert them right after `tools.passportDesc` in each section.
+
+**4. Routing pages — Three files to update**
+- `src/types/index.ts` — Add tool ID to `ToolId` union
+- `src/lib/tools.ts` — Add `ToolConfig` entry
+- `src/pages/[lang]/[...slug].astro` — Import component, add to `isLiveTool` check, add to `toolKeyFromId`/`toolDescFromId` maps, add to `getStaticPaths()`, add `ogImageMap`, add to rendering ternary
+- `src/pages/tools/[tool].astro` — Import and add to rendering ternary
+
+**5. e2e tests — Three files**
+- `e2e/helpers.ts` — Add to `LIVE_TOOL_PAGES` and `classifyUrl`
+- `e2e/tools.spec.ts` — Add test suite with upload, mode buttons, interaction, download
+- `e2e/translations.spec.ts` — Add translation checks for 3-4 languages
+
 ### 4. SEO Requirements (Mandatory)
 
 Every new tool must include complete SEO before it is considered finished.

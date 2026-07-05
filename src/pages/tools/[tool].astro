@@ -16,6 +16,7 @@ import HeicConverterTool from '../../components/tools/HeicConverterTool.astro';
 import SignatureTool from '../../components/tools/SignatureTool.astro';
 import ImageToPdfTool from '../../components/tools/ImageToPdfTool.astro';
 import CircleCropTool from '../../components/tools/CircleCropTool.astro';
+import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -99,6 +100,8 @@ if (!tool) {
           <><ImageToPdfTool /><ToolSeoContent toolId="image-to-pdf" lang="en" /></>
         ) : tool.id === 'circle-crop' ? (
           <><CircleCropTool /><ToolSeoContent toolId="circle-crop" lang="en" /></>
+        ) : tool.id === 'image-redactor' ? (
+          <><ImageRedactorTool /><ToolSeoContent toolId="image-redactor" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

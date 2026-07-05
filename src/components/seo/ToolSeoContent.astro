@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor';
   lang?: string;
 }
 
@@ -33,9 +33,10 @@ const isHeicConverter = toolId === 'heic-converter';
 const isSignature = toolId === 'signature';
 const isImageToPdf = toolId === 'image-to-pdf';
 const isCircleCrop = toolId === 'circle-crop';
+const isImageRedactor = toolId === 'image-redactor';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : 'Circle Crop';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : 'tools/circle-crop';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : 'tools/image-redactor';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -66,6 +67,8 @@ const appSchema = softwareAppSchema({
     ? 'Free online image to PDF converter — combine JPG, PNG, WebP, and more into a single PDF. Reorder pages, choose page size, orientation, margins. No uploads, no sign-up.'
     : isCircleCrop
     ? 'Free online circle crop tool — crop images into perfect circles with drag-and-drop. Circular profile pictures, avatars, thumbnails. Transparent PNG output. No uploads, no sign-up.'
+    : isImageRedactor
+    ? 'Free online image redactor — redact sensitive information from images by blurring, pixelating, or blacking out text, faces, and regions. No uploads, no sign-up.'
     : 'Free online passport photo maker — create passport and ID photos with correct dimensions and background color. Print-ready layout. No uploads, no sign-up.',
   url: `${SITE_URL}${toolSlug}`,
 });
@@ -176,6 +179,18 @@ const howTo = isCropper
         { name: 'Customize border', text: 'Toggle the border on or off. When enabled, adjust the border color and width to create a framed circular image.' },
         { name: 'Choose output format', text: 'Select PNG for a transparent background (perfect for profile pictures and logos) or JPEG for a solid white background.' },
         { name: 'Download', text: 'Preview the result side by side with the original, then download your circular image. All processing stays on your device.' },
+      ],
+    }
+      : isImageRedactor
+      ? {
+      name: 'How to Redact an Image Online',
+      description: 'A step-by-step guide to redacting sensitive information from images using ToolBox Image Redactor.',
+      steps: [
+        { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, and AVIF.' },
+        { name: 'Choose redaction mode', text: 'Select Blur (Gaussian blur), Pixelate (mosaic effect), or Blackout (solid black fill) from the mode buttons.' },
+        { name: 'Adjust brush settings', text: 'Use the brush size slider to control the area affected per stroke. Adjust intensity to control blur strength or pixel block size.' },
+        { name: 'Paint over sensitive areas', text: 'Click and drag on the canvas to redact the areas you want to hide. Each stroke is applied in real time.' },
+        { name: 'Undo and refine', text: 'Use the Undo button to revert the last stroke, or Clear to restart. Download when satisfied.' },
       ],
     }
       : isSignature
@@ -290,6 +305,14 @@ const faqItems = isConverter
       { q: 'Can I make a transparent circular image?', a: 'Yes. Select PNG as the output format and the tool will preserve transparency around the circle. This is ideal for profile pictures, logos, and overlays where you want the circular image to blend seamlessly with any background.' },
       { q: 'What file formats are supported for circle cropping?', a: 'ToolBox Image Circle Crop supports JPG, PNG, WebP, and AVIF as input formats. Output can be PNG (with transparent background) or JPEG (with white background).' },
       { q: 'Is it safe to use this circle crop tool?', a: 'Yes. All image processing happens locally in your browser using the HTML5 Canvas API. Your images never leave your device — there are no uploads, no servers, and no data storage.' },
+    ]
+  : isImageRedactor
+  ? [
+      { q: 'What is image redaction and how does it work?', a: 'Image redaction is the process of permanently hiding or obscuring sensitive information in an image. ToolBox Image Redactor applies blur, pixelation, or blackout effects directly to the pixel data, making it impossible to recover the original content from the downloaded file. Unlike simply placing a layer on top, the redacted pixels are permanently modified.' },
+      { q: 'Is blur or pixelation better for redacting sensitive information?', a: 'Pixelation (mosaic effect) is generally more secure than blur for redacting text and numbers because it replaces groups of pixels with a single averaged color, permanently destroying detail. Gaussian blur may sometimes be partially reversible with deblurring algorithms. For maximum security, use the Blackout mode which completely replaces pixels with solid black.' },
+      { q: 'Can someone undo the redaction on a downloaded image?', a: 'No. Once you download the redacted image, the original pixel data is permanently destroyed. The tool modifies the actual pixel data in the canvas it doesn\'t just place a visual overlay on top. The downloaded image is a flat, rasterized file with no recoverable layers.' },
+      { q: 'Are my images uploaded to a server during redaction?', a: 'No. All redaction happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
+      { q: 'What file formats are supported for image redaction?', a: 'You can upload JPEG, PNG, WebP, and AVIF images. The redacted result is always downloaded as a high-quality PNG file to preserve the integrity of the redaction.' },
     ]
   : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
@@ -1053,11 +1076,62 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>Email signature photo:</strong> 64×128 pixels. Keep it small for email clients — use the 128×128 preset or choose Original for a smaller custom crop.</li>
         </ul>
       </>}
+      {isImageRedactor && <>
+        <h2>Free Online Image Redactor — Blur, Pixelate & Blackout Sensitive Information</h2>
+        <p>
+          ToolBox Image <strong>Redactor</strong> is a fast, private browser-based tool for <strong>redacting sensitive information from images</strong>
+          by applying blur, pixelation, or blackout effects. Whether you need to <strong>blur faces in photos</strong>,
+          <strong>pixelate license plates</strong>, <strong>black out text</strong>, or <strong>censor confidential data in screenshots</strong>,
+          this free online image redactor handles it instantly — with no uploads, no sign-up, and no watermarks.
+        </p>
+        <p>
+          Unlike online image redaction tools that send your images to a remote server, ToolBox Image Redactor
+          processes everything locally using the <strong>HTML5 Canvas API</strong>. Your images never leave your device,
+          making this one of the most private <strong>image redaction tools</strong> available online. The redacted pixels
+          are permanently modified in the output — there is no way to recover the original content from the downloaded file.
+        </p>
+
+        <h3>Three Redaction Modes</h3>
+        <ul>
+          <li><strong>Blur (Gaussian Blur):</strong> Applies a smooth, natural-looking blur over the selected area. Best for hiding text, email addresses, and personal details in screenshots while maintaining a clean appearance.</li>
+          <li><strong>Pixelate (Mosaic Effect):</strong> Replaces groups of pixels with an averaged color block, creating a chunky mosaic effect. More secure than blur for hiding sensitive information. Best for faces, license plates, and identifiable details.</li>
+          <li><strong>Blackout (Solid Black Fill):</strong> Completely replaces pixels with solid black. The most secure redaction method — original content is entirely destroyed. Best for highly sensitive information like social security numbers, credit card details, and passwords.</li>
+        </ul>
+
+        <h3>Why Use ToolBox Image Redactor?</h3>
+        <ul>
+          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All redaction happens in your browser using the Canvas API.</li>
+          <li><strong>Permanent Redaction:</strong> The original pixel data is destroyed in the output. Unlike visual overlays, the redacted pixels cannot be separated or removed.</li>
+          <li><strong>Adjustable Brush:</strong> Control the brush size for precise redaction of small text or broad coverage of large areas.</li>
+          <li><strong>Undo Support:</strong> Made a mistake? Undo individual strokes or clear all redactions and start over.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited image redactions.</li>
+        </ul>
+
+        <h3>How to Redact Images Online</h3>
+        <p>Redacting images with ToolBox Image is quick and easy:</p>
+        <ol>
+          <li><strong>Upload</strong> — Click the upload area or drag and drop an image file onto this page.</li>
+          <li><strong>Choose Redaction Mode</strong> — Select Blur, Pixelate, or Blackout depending on the level of security you need.</li>
+          <li><strong>Adjust Brush</strong> — Set the brush size for your redaction. Use a smaller brush for precise text, a larger one for broad areas.</li>
+          <li><strong>Paint Over Sensitive Areas</strong> — Click and drag on the canvas to redact. Each stroke applies the effect in real time.</li>
+          <li><strong>Undo or Clear</strong> — Use Undo to revert the last stroke, or Clear to remove all redactions and start fresh.</li>
+          <li><strong>Download</strong> — Click download to save your redacted image as a PNG. Your original file is never modified.</li>
+        </ol>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Anonymize screenshots:</strong> Blur or black out email addresses, names, phone numbers, and account details before sharing screenshots on social media, in bug reports, or with support teams.</li>
+          <li><strong>Blur faces in photos:</strong> Protect privacy by blurring or pixelating faces in group photos, event coverage, and street photography before publishing online.</li>
+          <li><strong>Redact documents:</strong> Censor sensitive fields in scanned documents, invoices, contracts, and medical records. Blackout mode ensures complete information removal.</li>
+          <li><strong>Hide API keys and credentials:</strong> Pixelate or black out API keys, database credentials, environment variables, and tokens in code screenshots before sharing with colleagues or in public forums.</li>
+          <li><strong>GDPR and privacy compliance:</strong> Redact personally identifiable information (PII) from images to comply with data protection regulations. All processing is local, avoiding data transfer concerns.</li>
+        </ul>
+      </>}
     </Prose>
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -1206,6 +1280,23 @@ const howToLd = howToSchema(howTo.steps);
             <span>Crop images with preset ratios</span>
           </a>
         </> : isCircleCrop ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
+            <strong>Image Cropper</strong>
+            <span>Crop images with preset ratios</span>
+          </a>
+        </> : isImageRedactor ? <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
             <strong>Image Compressor</strong>
             <span>Compress images without losing quality</span>

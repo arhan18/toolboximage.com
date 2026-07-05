@@ -1,0 +1,461 @@
+---
+import ToolUpload from '../../components/tools/ToolUpload.astro';
+import ToolSettingsPanel from '../../components/tools/ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('image-redactor')!;
+---
+<section class="ir-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-ir-file-input hidden aria-hidden="true" />
+
+  <section class="ir-preview-area" data-ir-preview hidden>
+    <div class="ir-preview-fig">
+      <p class="text-caption-mono ir-preview-label">{_('ir.original')}</p>
+      <div class="ir-preview-frame">
+        <img data-ir-original-img alt={_('ir.original')} class="ir-preview-img" />
+      </div>
+      <p class="text-caption ir-preview-size" data-ir-original-size></p>
+    </div>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-controls">
+      <div class="ir-controls">
+        <div class="ir-tools">
+          <button type="button" class="ir-mode-btn" data-ir-mode="blur" data-active="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+            <span data-i18n="ir.blur">{_('ir.blur')}</span>
+          </button>
+          <button type="button" class="ir-mode-btn" data-ir-mode="pixelate">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+            <span data-i18n="ir.pixelate">{_('ir.pixelate')}</span>
+          </button>
+          <button type="button" class="ir-mode-btn" data-ir-mode="blackout">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor"/></svg>
+            <span data-i18n="ir.blackout">{_('ir.blackout')}</span>
+          </button>
+        </div>
+
+        <div class="ir-sliders">
+          <label class="ir-slider-group">
+            <span class="text-caption-mono ir-slider-label" data-i18n="ir.brushSize">{_('ir.brushSize')}</span>
+            <input type="range" class="ir-range" data-ir-brush min="5" max="300" value="50" />
+            <span class="text-caption ir-slider-val" data-ir-brush-val>50</span>
+          </label>
+          <label class="ir-slider-group">
+            <span class="text-caption-mono ir-slider-label" data-i18n="ir.intensity">{_('ir.intensity')}</span>
+            <input type="range" class="ir-range" data-ir-intensity min="1" max="40" value="12" />
+            <span class="text-caption ir-slider-val" data-ir-intensity-val>12</span>
+          </label>
+        </div>
+
+        <div class="ir-actions">
+          <button type="button" class="ir-action-btn" data-ir-undo disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.12-9.36L1 10"/></svg>
+            <span data-i18n="ir.undo">{_('ir.undo')}</span>
+          </button>
+          <button type="button" class="ir-action-btn" data-ir-clear disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            <span data-i18n="ir.clear">{_('ir.clear')}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="ir-result-area" data-ir-result hidden>
+    <div class="ir-preview-fig">
+      <p class="text-caption-mono ir-preview-label" data-i18n="ir.redacted">{_('ir.redacted')}</p>
+      <div class="ir-preview-frame">
+        <canvas data-ir-result-canvas class="ir-result-canvas"></canvas>
+      </div>
+      <p class="text-caption ir-preview-size" data-ir-result-size></p>
+    </div>
+  </section>
+
+  <section class="ir-download" data-ir-download hidden>
+    <div class="ir-download-bar">
+      <div class="ir-download-info">
+        <p class="text-caption-mono ir-download-label" data-i18n="ir.result">{_('ir.result')}</p>
+        <p class="text-body-sm-strong" data-ir-download-name></p>
+      </div>
+      <div class="ir-download-actions">
+        <button type="button" class="results-btn results-btn-primary" data-ir-download-btn>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          {_('ir.download')}
+        </button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script>
+  const i18n = (key: string): string => {
+    const el = document.querySelector<HTMLElement>(`[data-i18n="${key}"]`);
+    return el?.textContent ?? key;
+  };
+
+  const origImg = document.querySelector<HTMLImageElement>('[data-ir-original-img]');
+  const origSize = document.querySelector<HTMLElement>('[data-ir-original-size]');
+  const previewArea = document.querySelector<HTMLElement>('[data-ir-preview]');
+  const resultArea = document.querySelector<HTMLElement>('[data-ir-result]');
+  const resultCanvas = document.querySelector<HTMLCanvasElement>('[data-ir-result-canvas]');
+  const resultSize = document.querySelector<HTMLElement>('[data-ir-result-size]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-ir-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-ir-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-ir-download-name]');
+  const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-ir-mode]');
+  const brushRange = document.querySelector<HTMLInputElement>('[data-ir-brush]');
+  const brushVal = document.querySelector<HTMLElement>('[data-ir-brush-val]');
+  const intensityRange = document.querySelector<HTMLInputElement>('[data-ir-intensity]');
+  const intensityVal = document.querySelector<HTMLElement>('[data-ir-intensity-val]');
+  const undoBtn = document.querySelector<HTMLButtonElement>('[data-ir-undo]');
+  const clearBtn = document.querySelector<HTMLButtonElement>('[data-ir-clear]');
+  const irFileInput = document.querySelector<HTMLInputElement>('[data-ir-file-input]');
+
+  let currentFile: File | null = null;
+  let sourceImg: HTMLImageElement | null = null;
+  let currentBlobUrl: string | null = null;
+  let isDrawing = false;
+  let redactionLayers: ImageData[] = [];
+
+  const formatBytes = (b: number): string => {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(1) + ' MB';
+  };
+
+  function getCtx(): CanvasRenderingContext2D | null {
+    return resultCanvas?.getContext('2d') ?? null;
+  }
+
+  function updateResultInfo() {
+    if (!resultCanvas) return;
+    resultCanvas.toBlob((blob) => {
+      if (blob && resultSize) {
+        resultSize.textContent = `${resultCanvas!.width} × ${resultCanvas!.height} · ${formatBytes(blob.size)}`;
+      }
+    }, 'image/png');
+  }
+
+  function saveLayer() {
+    const ctx = getCtx();
+    if (!ctx) return;
+    redactionLayers.push(ctx.getImageData(0, 0, resultCanvas!.width, resultCanvas!.height));
+    if (undoBtn) undoBtn.disabled = false;
+    if (clearBtn) clearBtn.disabled = false;
+  }
+
+  function restoreLayer(idx: number) {
+    const ctx = getCtx();
+    if (!ctx || idx < 0) return;
+    ctx.putImageData(redactionLayers[idx], 0, 0);
+    redactionLayers = redactionLayers.slice(0, idx + 1);
+    updateResultInfo();
+    if (undoBtn) undoBtn.disabled = redactionLayers.length <= 1;
+    if (clearBtn) clearBtn.disabled = redactionLayers.length <= 1;
+  }
+
+  function initCanvas(img: HTMLImageElement) {
+    if (!resultCanvas) return;
+    resultCanvas.width = img.naturalWidth;
+    resultCanvas.height = img.naturalHeight;
+    const ctx = getCtx();
+    if (ctx) ctx.drawImage(img, 0, 0);
+    redactionLayers = [];
+    saveLayer();
+    if (resultArea) resultArea.hidden = false;
+    if (downloadSection) downloadSection.hidden = true;
+    updateResultInfo();
+  }
+
+  function applyRedaction(x: number, y: number) {
+    const ctx = getCtx();
+    if (!ctx || !sourceImg) return;
+    const activeMode = document.querySelector<HTMLButtonElement>('[data-ir-mode][data-active="true"]');
+    const mode = activeMode?.dataset.irMode ?? 'blur';
+    const brushR = parseInt(brushRange?.value ?? '30', 10);
+    const intensity = parseInt(intensityRange?.value ?? '12', 10);
+
+    saveLayer();
+
+    if (mode === 'blackout') {
+      ctx.fillStyle = '#000000';
+      ctx.beginPath();
+      ctx.arc(x, y, brushR / 2, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (mode === 'pixelate') {
+      const r = brushR / 2;
+      const blockSize = Math.max(2, Math.round(intensity));
+      const left = Math.max(0, Math.floor((x - r) / blockSize) * blockSize);
+      const top = Math.max(0, Math.floor((y - r) / blockSize) * blockSize);
+      const right = Math.min(resultCanvas!.width, Math.ceil((x + r) / blockSize) * blockSize);
+      const bottom = Math.min(resultCanvas!.height, Math.ceil((y + r) / blockSize) * blockSize);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      for (let py = top; py < bottom; py += blockSize) {
+        for (let px = left; px < right; px += blockSize) {
+          const bW = Math.min(blockSize, right - px);
+          const bH = Math.min(blockSize, bottom - py);
+          const imgData = ctx.getImageData(px, py, bW, bH);
+          let rr = 0, gg = 0, bb = 0, aa = 0, count = 0;
+          for (let i = 0; i < imgData.data.length; i += 4) {
+            rr += imgData.data[i];
+            gg += imgData.data[i + 1];
+            bb += imgData.data[i + 2];
+            aa += imgData.data[i + 3];
+            count++;
+          }
+          ctx.fillStyle = `rgba(${Math.round(rr / count)},${Math.round(gg / count)},${Math.round(bb / count)},${aa / count / 255})`;
+          ctx.fillRect(px, py, bW, bH);
+        }
+      }
+      ctx.restore();
+    } else {
+      const r = brushR / 2;
+      const blurRadius = Math.max(1, intensity);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const blurCanvas = document.createElement('canvas');
+      blurCanvas.width = resultCanvas!.width;
+      blurCanvas.height = resultCanvas!.height;
+      const blurCtx = blurCanvas.getContext('2d')!;
+      blurCtx.filter = `blur(${blurRadius}px)`;
+      blurCtx.drawImage(sourceImg, 0, 0);
+
+      ctx.drawImage(blurCanvas, 0, 0);
+      ctx.restore();
+    }
+
+    updateResultInfo();
+    if (downloadSection) downloadSection.hidden = false;
+  }
+
+  function getCanvasPos(e: MouseEvent | Touch): { x: number; y: number } | null {
+    if (!resultCanvas) return null;
+    const rect = resultCanvas.getBoundingClientRect();
+    const scaleX = resultCanvas.width / rect.width;
+    const scaleY = resultCanvas.height / rect.height;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+    };
+  }
+
+  if (resultCanvas) {
+    resultCanvas.addEventListener('mousedown', (e) => {
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      if (pos) applyRedaction(pos.x, pos.y);
+    });
+
+    resultCanvas.addEventListener('mousemove', (e) => {
+      if (!isDrawing) return;
+      const pos = getCanvasPos(e);
+      if (pos) applyRedaction(pos.x, pos.y);
+    });
+
+    resultCanvas.addEventListener('mouseup', () => { isDrawing = false; });
+    resultCanvas.addEventListener('mouseleave', () => { isDrawing = false; });
+
+    resultCanvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isDrawing = true;
+      const touch = e.touches[0];
+      const pos = getCanvasPos(touch);
+      if (pos) applyRedaction(pos.x, pos.y);
+    }, { passive: false });
+
+    resultCanvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isDrawing) return;
+      const touch = e.touches[0];
+      const pos = getCanvasPos(touch);
+      if (pos) applyRedaction(pos.x, pos.y);
+    }, { passive: false });
+
+    resultCanvas.addEventListener('touchend', () => { isDrawing = false; });
+  }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modeBtns.forEach((b) => b.dataset.active = 'false');
+      btn.dataset.active = 'true';
+    });
+  });
+
+  if (brushRange && brushVal) {
+    brushRange.addEventListener('input', () => {
+      brushVal.textContent = brushRange.value;
+    });
+  }
+
+  if (intensityRange && intensityVal) {
+    intensityRange.addEventListener('input', () => {
+      intensityVal.textContent = intensityRange.value;
+    });
+  }
+
+  if (undoBtn) {
+    undoBtn.addEventListener('click', () => {
+      if (redactionLayers.length > 1) {
+        restoreLayer(redactionLayers.length - 2);
+      }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (!sourceImg) return;
+      initCanvas(sourceImg);
+      if (downloadSection) downloadSection.hidden = true;
+    });
+  }
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentFile || !resultCanvas) return;
+      const ext = currentFile.name.split('.').pop() || 'jpg';
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_redacted.' + ext;
+      resultCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+      }, 'image/png');
+    });
+  }
+
+  if (irFileInput) {
+    irFileInput.addEventListener('change', () => {
+      const files = Array.from(irFileInput.files || []);
+      irFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => irFileInput?.click());
+  }, { capture: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => irFileInput?.click());
+  }, { capture: true });
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = url;
+    });
+
+    sourceImg = img;
+
+    if (origImg) origImg.src = url;
+    if (origSize) origSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (previewArea) previewArea.hidden = false;
+
+    initCanvas(img);
+
+    if (downloadNameEl) {
+      downloadNameEl.textContent = file.name.replace(/\.[^.]+$/, '') + '_redacted.png';
+    }
+
+    previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) onFilesReceived(detail.files);
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) onFilesReceived(files);
+    }
+  })();
+
+  window.addEventListener('beforeunload', () => {
+    if (currentFile && sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      import('../../lib/file-transfer').then(m => m.storeFiles([currentFile]));
+    }
+  });
+</script>
+
+<style>
+  .ir-workflow { display: flex; flex-direction: column; gap: var(--space-2xl); }
+  .ir-controls { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .ir-tools { display: flex; gap: var(--space-xs); }
+  .ir-mode-btn { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-medium); transition: background 0.15s ease, border-color 0.15s ease; }
+  .ir-mode-btn:hover { background: var(--color-canvas-soft); border-color: var(--color-hairline-strong); }
+  .ir-mode-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .ir-mode-btn[data-active="true"] { border-color: var(--color-link); background: color-mix(in srgb, var(--color-link) 10%, transparent); }
+  .ir-sliders { display: flex; flex-direction: column; gap: var(--space-md); }
+  .ir-slider-group { display: flex; align-items: center; gap: var(--space-sm); }
+  .ir-slider-label { color: var(--color-mute); min-width: 80px; }
+  .ir-range { flex: 1; max-width: 200px; accent-color: var(--color-link); }
+  .ir-slider-val { color: var(--color-body); min-width: 24px; text-align: right; font-family: var(--font-mono); }
+  .ir-actions { display: flex; gap: var(--space-xs); }
+  .ir-action-btn { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); transition: background 0.15s ease, border-color 0.15s ease; }
+  .ir-action-btn:hover:not(:disabled) { background: var(--color-canvas-soft); border-color: var(--color-hairline-strong); }
+  .ir-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .ir-action-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .ir-preview-area, .ir-result-area { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: var(--space-lg); }
+  .ir-preview-fig { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .ir-preview-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ir-preview-frame { width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px; border-radius: var(--radius-sm); overflow: hidden; }
+  .ir-preview-img, .ir-result-canvas { max-width: 100%; max-height: 400px; object-fit: contain; display: block; }
+  .ir-result-canvas { cursor: crosshair; }
+  .ir-preview-size { margin: 0; color: var(--color-body); }
+  .ir-download { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; }
+  .ir-download-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg); }
+  .ir-download-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ir-download-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .ir-download-actions { display: flex; gap: var(--space-xs); }
+  .ir-download .results-btn { appearance: none; display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-medium); transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .ir-download .results-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .ir-download .results-btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .ir-download .results-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28); }
+  @media (max-width: 600px) {
+    .ir-tools { flex-wrap: wrap; }
+    .ir-download-bar { flex-direction: column; align-items: stretch; }
+    .ir-slider-group { flex-wrap: wrap; }
+  }
+</style>

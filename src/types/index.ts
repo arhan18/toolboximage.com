@@ -108,7 +108,8 @@ export type ToolId =
   | 'format-viewer'
   | 'signature'
   | 'image-to-pdf'
-  | 'circle-crop';
+  | 'circle-crop'
+  | 'image-redactor';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

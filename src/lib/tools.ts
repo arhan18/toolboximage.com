@@ -197,6 +197,22 @@ export const tools: ToolConfig[] = [
     steps: ['upload', 'configure', 'process', 'results'],
   },
 
+  {
+    id: 'image-redactor',
+    name: 'Image Redactor',
+    shortName: 'Redactor',
+    description: 'Redact sensitive information from images — blur, pixelate, or blackout text, faces, and regions',
+    longDescription: 'Redact sensitive information from images with pixelation, Gaussian blur, or blackout effects. Perfect for anonymizing screenshots, blurring faces, hiding confidential data, and preparing images for public sharing. All processing is local — no uploads.',
+    icon: 'eye-off',
+    path: '/tools/image-redactor/',
+    category: 'transform',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+    outputFormats: ['JPEG', 'PNG', 'WebP'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+
   // ── Planned ───────────────────────────────────────────────────────
   {
     id: 'background-remover',

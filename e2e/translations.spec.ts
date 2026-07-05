@@ -48,6 +48,11 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/signature/', present: ['Preset Sizes', 'Custom Dimensions'] },
   { url: '/fr/tools/signature/', present: ['Preset Sizes', 'Custom Dimensions'] },
   { url: '/de/tools/signature/', present: ['Preset Sizes', 'Custom Dimensions'] },
+  /* Image Redactor translations (UI mostly EN fallback) */
+  { url: '/es/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  { url: '/fr/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  { url: '/de/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  { url: '/ja/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
   /* Image to PDF translations */
   { url: '/es/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
   { url: '/fr/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },

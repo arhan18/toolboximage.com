@@ -3498,4 +3498,146 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 </ul>`,
     },
   ),
+  'how-to-redact-an-image-online': t(
+    {
+      en: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      es: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      fr: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      de: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      it: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      pt: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      ru: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      zh: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      ja: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      ko: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      ar: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      hi: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+      tr: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+    },
+    {
+      en: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      es: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      fr: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      de: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      it: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      pt: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      ru: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      zh: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      ja: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      ko: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      ar: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      hi: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+      tr: 'Learn how to redact images online for free. Blur faces, pixelate license plates, black out confidential text — all processed locally in your browser with zero uploads. Complete guide to image redaction.',
+    },
+    {
+      en: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      es: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      fr: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      de: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      it: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      pt: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      ru: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      zh: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      ja: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      ko: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      ar: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      hi: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+      tr: ['image-redaction', 'blur-image', 'pixelate-image', 'censor-image', 'privacy', 'photo-editing'],
+    },
+    {
+      en: en`<p>Every day, people share screenshots, scanned documents, and photos that contain sensitive information — email addresses, phone numbers, faces, license plates, API keys, and confidential text. Posting these without <strong>redacting sensitive information</strong> can lead to privacy breaches, data leaks, and identity theft.</p>
+
+<p><strong>Image redaction</strong> is the process of permanently hiding or obscuring specific regions of an image to protect private information. Unlike simply placing a shape on top (which can be removed), proper redaction modifies the actual pixel data so the original content is unrecoverable. Whether you need to <strong>blur faces in photos</strong>, <strong>pixelate license plates</strong>, or <strong>black out text in screenshots</strong>, this guide covers everything you need to know.</p>
+
+<p>We'll show you how to use <a href="/tools/image-redactor/">ToolBox Image Redactor</a> — a free, browser-based tool that processes everything locally with no uploads — to redact images securely in three different ways.</p>
+
+<h2>Why Image Redaction Matters</h2>
+<p>Posting unredacted images online is one of the most common privacy mistakes people make. A screenshot of a support conversation might reveal your email address. A photo of your workspace might show confidential documents in the background. A picture of your car might include the license plate.</p>
+<p>Once something is online, it's effectively permanent. Search engines index it, people screenshot it, and AI tools can extract text from it. That's why <strong>redacting images before sharing them</strong> is a critical privacy practice for everyone — individuals, businesses, journalists, and healthcare professionals alike.</p>
+<p>Beyond personal privacy, there are legal requirements. Regulations like GDPR, HIPAA, and CCPA mandate the protection of personally identifiable information (PII). Redacting images properly helps organizations stay compliant when sharing data internally or publicly.</p>
+
+<h2>Three Methods of Image Redaction</h2>
+<p>ToolBox Image Redactor offers three distinct redaction modes, each suited for different scenarios:</p>
+
+<h3>1. Gaussian Blur — Smooth and Natural</h3>
+<p><strong>Best for:</strong> Hiding text in screenshots, email addresses, usernames, and non-critical personal details where a clean appearance matters.</p>
+<p>Gaussian blur applies a mathematical blur effect that smooths the selected area. The result looks natural and doesn't draw attention — ideal for social media screenshots, bug reports, and tutorial images where you want to hide details without a harsh visual interruption.</p>
+<p>Adjust the intensity slider to control blur strength. A lower intensity (5-12) is enough to obscure text, while higher values (20-40) make areas completely unreadable.</p>
+
+<h3>2. Pixelate (Mosaic Effect) — More Secure</h3>
+<p><strong>Best for:</strong> Faces, license plates, identifiable objects, and moderately sensitive information.</p>
+<p>Pixelation replaces blocks of pixels with a single averaged color, creating a chunky mosaic effect. This is <strong>more secure than blur</strong> because it permanently destroys the detail within each block — there is no mathematical blur kernel that could theoretically be reversed.</p>
+<p>The intensity slider controls block size. Larger blocks (15-40) provide stronger redaction but cover more area. Smaller blocks (2-10) still obscure details while preserving the general appearance of the region.</p>
+
+<h3>3. Blackout (Solid Fill) — Maximum Security</h3>
+<p><strong>Best for:</strong> Social security numbers, credit card details, passwords, classified information, and any content that must be completely unreadable.</p>
+<p>Blackout mode fills the selected area with solid black, completely destroying the original pixels. This is the <strong>most secure redaction method</strong> — there is absolutely no way to recover the original content from blacked-out regions.</p>
+<p>Use blackout mode for the most sensitive information. The visual result clearly signals that content has been intentionally removed, which is important for legal and compliance purposes.</p>
+
+<h2>How to Redact an Image Online — Step by Step</h2>
+<p>Redacting an image with ToolBox Image is straightforward:</p>
+<ol>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image onto the <a href="/tools/image-redactor/">Image Redactor</a> page. Supports JPEG, PNG, WebP, and AVIF formats.</li>
+<li><strong>Choose a redaction mode.</strong> Select Blur, Pixelate, or Blackout depending on the level of security you need.</li>
+<li><strong>Adjust brush size and intensity.</strong> Use the brush size slider for broad or precise redaction. Adjust intensity to control blur strength or pixel block size.</li>
+<li><strong>Paint over sensitive areas.</strong> Click and drag on the canvas to apply redaction. The effect appears in real time as you paint.</li>
+<li><strong>Undo or clear if needed.</strong> Made a mistake? Use Undo to revert the last stroke, or Clear to remove all redactions and restart.</li>
+<li><strong>Download the redacted image.</strong> Click Download to save the result as a PNG. The original image is never modified.</li>
+</ol>
+
+<h2>Common Use Cases</h2>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Whether you're a journalist protecting a source, a photographer publishing street photography, or a parent sharing a school event photo, <strong>blurring or pixelating faces</strong> is essential for privacy. Use the blur mode for a natural look or pixelation for stronger anonymity. Adjust brush size to match the face region and paint over each face individually.</p>
+
+<h3>Anonymizing Screenshots</h3>
+<p>Screenshots often contain email addresses, names, phone numbers, and account details. Before sharing screenshots on social media, in bug reports, or with support teams, <strong>redact all personally identifiable information</strong>. Blackout mode is safest for this — it completely removes the data and makes it obvious that content was hidden.</p>
+
+<h3>Redacting Documents</h3>
+<p>Scanned documents, invoices, contracts, and medical records contain sensitive fields that must be redacted before sharing. Use blackout mode for maximum security on financial data and personal identifiers. The black solid fill meets most legal redaction requirements because the underlying pixels are permanently destroyed.</p>
+
+<h3>Hiding API Keys and Credentials</h3>
+<p>Developers frequently share code screenshots in pull requests, documentation, and forums. <strong>API keys, database credentials, environment variables, and tokens</strong> must be redacted before sharing. Pixelate or blackout these values — even partially visible credentials can be exploited.</p>
+
+<h3>Censoring Content for Compliance</h3>
+<p>Organizations handling personal data under GDPR, HIPAA, or CCPA must <strong>redact personally identifiable information (PII)</strong> when sharing images. ToolBox Image Redactor's browser-based processing means no data transfer, making it suitable even for sensitive regulated data.</p>
+
+<h2>Blur vs Pixelate vs Blackout — Which Should You Use?</h2>
+<table>
+<thead>
+<tr><th>Method</th><th>Security Level</th><th>Best For</th><th>Recoverable?</th></tr>
+</thead>
+<tbody>
+<tr><td>Gaussian Blur</td><td>Low-Medium</td><td>Text, email addresses, non-critical data</td><td>Partially with advanced deblurring</td></tr>
+<tr><td>Pixelate</td><td>Medium-High</td><td>Faces, license plates, identifiable objects</td><td>No (detail permanently destroyed)</td></tr>
+<tr><td>Blackout</td><td>Maximum</td><td>SSNs, credit cards, passwords, classified info</td><td>No (pixels completely replaced)</td></tr>
+</tbody>
+</table>
+<p><strong>Key takeaway:</strong> For text and numbers that someone might try to read (or use OCR on), pixelation or blackout is safer than blur. For visual privacy (faces, backgrounds) where appearance matters, blur is sufficient and looks better.</p>
+
+<h2>Privacy and Security Considerations</h2>
+<p>ToolBox Image Redactor processes everything <strong>entirely in your browser</strong> using the HTML5 Canvas API. Your images never leave your device. There are no server uploads, no data storage, no third-party processing, and no network requests during redaction.</p>
+<p>This browser-based approach is fundamentally different from online image redaction tools that require uploading to a remote server — where your sensitive images are transmitted, stored, and processed on infrastructure you don't control. With ToolBox Image, the redaction happens locally, making it suitable even for highly confidential or regulated data.</p>
+<p>You can verify this yourself: open your browser's Developer Tools (F12), go to the Network tab, and use the Image Redactor. You'll see zero outbound requests during the entire process.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What does image redaction mean?</strong> Image redaction is the process of permanently hiding or obscuring sensitive information within an image by modifying the underlying pixel data. Unlike visual overlays (like placing a shape on top), proper redaction destroys the original content so it cannot be recovered.</p>
+<p><strong>Is blur or pixelation better for redacting text?</strong> Pixelation is generally more secure for redacting text because it replaces groups of pixels with a single averaged color, permanently destroying the detail. Gaussian blur can sometimes be partially reversed using deblurring algorithms. For maximum security, use blackout mode.</p>
+<p><strong>Can redaction be undone?</strong> No. Once an image is downloaded from ToolBox Image Redactor, the redacted pixels are permanently modified. The tool operates on the actual pixel data in the canvas — it doesn't place visual overlays. The downloaded file is a flat, rasterized PNG with no recoverable layers.</p>
+<p><strong>How do I blur a face in a photo for free?</strong> Upload your photo to <a href="/tools/image-redactor/">ToolBox Image Redactor</a>, select the Blur mode, adjust the brush size to match the face, and paint over the face region. Download the result as PNG. No sign-up required and no uploads to any server.</p>
+<p><strong>How do I pixelate an image online?</strong> Use the Pixelate mode in ToolBox Image Redactor. The mosaic effect replaces blocks of pixels with averaged colors, creating a secure anonymization effect. Adjust intensity to control block size.</p>
+<p><strong>How do I black out text in an image?</strong> Upload your image to the Image Redactor, select Blackout mode, and paint over the text you want to hide. The black solid fill completely replaces the underlying pixels — the text cannot be recovered.</p>
+<p><strong>What image formats does the redactor support?</strong> You can upload JPEG, PNG, WebP, and AVIF images. The output is always a high-quality PNG file to preserve the integrity of the redaction.</p>
+<p><strong>Is it legal to redact images from other sources?</strong> You should only redact images you have the right to modify. Redacting copyrighted or confidential images without permission may violate terms of service or laws. Always ensure you own or have permission to modify the image.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Blur, pixelate, or blackout sensitive information</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom aspect ratios</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/metadata/">Metadata Viewer</a> — View and strip EXIF data from photos</li>
+</ul>`,
+    },
+  ),
 };

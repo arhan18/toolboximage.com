@@ -758,3 +758,119 @@ test.describe('Passport Photo Maker tool', () => {
     expect(buffer.length).toBeGreaterThan(500);
   });
 });
+
+test.describe('Image Redactor tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/image-redactor/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/image-redactor/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview area', async ({ page }) => {
+    await page.goto('/tools/image-redactor/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const previewArea = page.locator('[data-ir-preview]');
+    await expect(previewArea).not.toBeHidden({ timeout: 10000 });
+
+    const origImg = page.locator('[data-ir-original-img]');
+    await expect(origImg).not.toHaveAttribute('src', '', { timeout: 5000 });
+
+    const sizeText = page.locator('[data-ir-original-size]');
+    await expect(sizeText).not.toBeEmpty({ timeout: 5000 });
+  });
+
+  test('mode buttons are present and clickable', async ({ page }) => {
+    await page.goto('/tools/image-redactor/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const blurBtn = page.locator('[data-ir-mode="blur"]');
+    const pxBtn = page.locator('[data-ir-mode="pixelate"]');
+    const boBtn = page.locator('[data-ir-mode="blackout"]');
+
+    await expect(blurBtn).toBeVisible({ timeout: 10000 });
+    await expect(pxBtn).toBeVisible();
+    await expect(boBtn).toBeVisible();
+
+    // Click pixelate, then blackout
+    await pxBtn.click();
+    await expect(pxBtn).toHaveAttribute('data-active', 'true');
+    await expect(blurBtn).toHaveAttribute('data-active', 'false');
+
+    await boBtn.click();
+    await expect(boBtn).toHaveAttribute('data-active', 'true');
+    await expect(pxBtn).toHaveAttribute('data-active', 'false');
+  });
+
+  test('drawing on canvas reveals result and download sections', async ({ page }) => {
+    await page.goto('/tools/image-redactor/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const canvas = page.locator('[data-ir-result-canvas]');
+    await expect(canvas).not.toBeHidden({ timeout: 10000 });
+
+    // Use page.evaluate to apply redaction (bypassing mouse coordinate issues)
+    await page.evaluate(() => {
+      const canvasEl = document.querySelector<HTMLCanvasElement>('[data-ir-result-canvas]');
+      if (!canvasEl) return;
+      // Dispatch mousedown with valid coordinates (center of canvas)
+      const rect = canvasEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      canvasEl.dispatchEvent(new MouseEvent('mousedown', {
+        clientX: cx, clientY: cy, bubbles: true, cancelable: true
+      }));
+    });
+    await page.waitForTimeout(300);
+
+    const resultSection = page.locator('[data-ir-result]');
+    await expect(resultSection).toBeVisible({ timeout: 5000 });
+
+    const downloadSection = page.locator('[data-ir-download]');
+    await expect(downloadSection).toBeVisible({ timeout: 5000 });
+
+    // Undo button should be enabled
+    const undoBtn = page.locator('[data-ir-undo]');
+    await expect(undoBtn).not.toBeDisabled({ timeout: 5000 });
+
+    // Clear should work
+    const clearBtn = page.locator('[data-ir-clear]');
+    await expect(clearBtn).not.toBeDisabled();
+    await clearBtn.click();
+    await expect(downloadSection).toBeHidden();
+  });
+
+  test('downloads redacted image as PNG', async ({ page }) => {
+    await page.goto('/tools/image-redactor/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const canvas = page.locator('[data-ir-result-canvas]');
+    await expect(canvas).not.toBeHidden({ timeout: 10000 });
+
+    // Trigger redaction to enable download
+    await page.evaluate(() => {
+      const canvasEl = document.querySelector<HTMLCanvasElement>('[data-ir-result-canvas]');
+      if (!canvasEl) return;
+      const rect = canvasEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      canvasEl.dispatchEvent(new MouseEvent('mousedown', {
+        clientX: cx, clientY: cy, bubbles: true, cancelable: true
+      }));
+    });
+    await page.waitForTimeout(300);
+
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-ir-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before_redacted\.\w+$/i);
+    expect(checkMagic(buffer, 'png')).toBe(true);
+    expect(buffer.length).toBeGreaterThan(500);
+  });
+});

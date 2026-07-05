@@ -45,7 +45,7 @@ const { items, tone = 'light', class: className = '' } = Astro.props;
           </span>
         </summary>
         <div class="faq-answer text-body-md">
-          <p>{item.a}</p>
+          <p set:html={item.a}></p>
         </div>
       </details>
     </li>

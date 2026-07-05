@@ -69,6 +69,33 @@ const tools = [
   },
 ];
 
+const redact = [
+  {
+    q: 'What is image redaction and how is it different from just covering something up?',
+    a: 'Image redaction permanently modifies the underlying pixel data to hide sensitive information. Unlike placing a shape, sticker, or overlay on top — which can be removed or bypassed — redaction destroys the original content so it cannot be recovered. ToolBox Image Redactor applies the effect directly to the canvas pixel data for permanent modification.',
+  },
+  {
+    q: 'Which redaction mode should I use — blur, pixelate, or blackout?',
+    a: 'For text and numbers (email addresses, phone numbers, API keys), use pixelate or blackout — they permanently destroy detail. For faces and visual privacy where appearance matters, blur provides a natural look with sufficient protection. Blackout is the most secure option for highly sensitive data like social security numbers and passwords.',
+  },
+  {
+    q: 'Can someone undo the redaction on a downloaded image?',
+    a: 'No. The tool modifies the actual pixel data in the canvas — it doesn\'t place visual overlays. The downloaded image is a flat, rasterized PNG with no recoverable layers or hidden information.',
+  },
+  {
+    q: 'How do I blur or pixelate a face in a photo online?',
+    a: 'Use <a href="/tools/image-redactor/">ToolBox Image Redactor</a>. Upload the photo, select Blur or Pixelate mode, adjust the brush size to match the face, and paint over the face region. All processing is local — no uploads required.',
+  },
+  {
+    q: 'Can I redact multiple areas in the same image?',
+    a: 'Yes. The brush tool lets you paint over multiple areas in a single session. Each stroke applies the redaction effect. Use Undo to revert individual strokes if you make a mistake.',
+  },
+  {
+    q: 'Does ToolBox Image Redactor upload my images to a server?',
+    a: 'No. All redaction happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.',
+  },
+];
+
 const account = [
   {
     q: 'Do I need to create an account?',
@@ -93,7 +120,7 @@ const account = [
   title="FAQ — ToolBox Image"
   description="Answers to the most common questions about ToolBox Image — privacy, file formats, batch processing, and more."
   schemas={[
-    faqSchema([...popular, ...privacy, ...tools, ...account]),
+    faqSchema([...popular, ...privacy, ...tools, ...account, ...redact]),
     breadcrumbSchema([
       { name: 'Home', href: '/' },
       { name: 'FAQ', href: '/faq' },
@@ -159,6 +186,17 @@ const account = [
         </Reveal>
         <Reveal delay={80}>
           <FAQ items={account} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container container-narrow faq-list-wrap">
+        <Reveal>
+          <h2 class="text-display-lg faq-section-title">Image Redaction</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={redact} tone="light" />
         </Reveal>
       </div>
     </section>
