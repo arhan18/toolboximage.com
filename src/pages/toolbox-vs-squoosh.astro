@@ -1,0 +1,336 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'ToolBox Image vs Squoosh', href: '/toolbox-vs-squoosh' },
+];
+
+const faqs = [
+  {
+    q: 'Is Squoosh better than ToolBox Image?',
+    a: 'Squoosh is excellent for single-image compression with advanced codec options and pixel-level comparison. ToolBox Image is better for batch processing (unlimited images at once), offers a broader tool ecosystem (8+ tools beyond compression), supports HEIC input, and has a simpler UX with target-size compression. Choose Squoosh for fine-grained encoding control on single images; choose ToolBox Image for workflow efficiency, batch jobs, and all-in-one image editing.',
+  },
+  {
+    q: 'Does ToolBox Image have batch compression like Squoosh?',
+    a: 'Squoosh processes one image at a time — no built-in batch mode. ToolBox Image handles unlimited batch compression with a single click. Upload hundreds of images, apply consistent compression settings, and download them all as a ZIP. For workflow efficiency, our <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a> is the clear winner.',
+  },
+  {
+    q: 'Which tool supports more image formats?',
+    a: 'Both tools support JPEG, PNG, WebP, and AVIF. The key difference is HEIC input: ToolBox Image converts HEIC/HEIF files from iPhones and newer cameras, while Squoosh does not. ToolBox Image also handles GIF, BMP, TIFF, and SVG as input formats across its broader tool suite.',
+  },
+  {
+    q: 'Is ToolBox Image as private as Squoosh?',
+    a: 'Yes. Both tools process images entirely in your browser — no files are uploaded to any server. ToolBox Image uses Cloudflare Web Analytics (cookieless, no personal data collected). No account, no sign-up, no tracking of your images. Your files never leave your device.',
+  },
+  {
+    q: 'Can I use ToolBox Image on mobile?',
+    a: 'Yes. ToolBox Image is fully responsive and works on iOS and Android browsers. Squoosh also works on mobile, but its advanced encoder controls can be fiddly on small screens. ToolBox Image\'s slider-based quality adjustment is more touch-friendly.',
+  },
+  {
+    q: 'Which tool should I choose?',
+    a: 'If you need advanced codec experimentation, per-pixel comparison views, and fine-grained encoder parameters for a single image, Squoosh is a great choice. If you need batch processing, a full tool ecosystem (resizer, cropper, rotator, converter, HEIC support, and more), target-size compression, or a simpler interface, choose ToolBox Image. Both are free, private, and browser-based — you can use both for different tasks.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Privacy', toolbox: '100% browser — no uploads', squoosh: '100% browser — no uploads' },
+  { feature: 'Batch processing', toolbox: 'Unlimited images in parallel', squoosh: '1 image at a time' },
+  { feature: 'Format support', toolbox: 'JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG', squoosh: 'JPEG, PNG, WebP, AVIF' },
+  { feature: 'HEIC input', toolbox: 'Full HEIC/HEIF support', squoosh: 'Not supported' },
+  { feature: 'Side-by-side preview', toolbox: 'Split before/after view', squoosh: 'Pixel-level side-by-side zoom' },
+  { feature: 'Encoder controls', toolbox: 'Quality slider + target-size mode', squoosh: 'Advanced codec parameters (effort, chroma, denoise, etc.)' },
+  { feature: 'Tool ecosystem', toolbox: '8+ tools (resizer, cropper, rotator, converter, redactor, HEIC, circle crop, image to PDF)', squoosh: 'Compression only' },
+  { feature: 'Mobile UX', toolbox: 'Full responsive, touch-friendly sliders', squoosh: 'Works but UI is dense on small screens' },
+  { feature: 'File size limits', toolbox: 'None', squoosh: 'None' },
+  { feature: 'Account needed', toolbox: 'No account required', squoosh: 'No account required' },
+];
+---
+
+<Layout
+  title="ToolBox Image vs Squoosh — Which Browser-Based Compressor Wins? | ToolBox Image"
+  description="ToolBox Image vs Squoosh comparison. Both process images in your browser with no uploads. Compare batch processing, tools, format support, and UX."
+  canonical="https://toolboximage.com/toolbox-vs-squoosh/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Tool showdown</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">ToolBox Image vs Squoosh.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Squoosh (by Google Chrome Labs) and ToolBox Image are both
+            privacy-first, browser-based image compressors. Both are free,
+            both process images on your device, and both produce excellent
+            results. But they serve different workflows. Here is how they
+            compare.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>ToolBox Image</th>
+                  <th>Squoosh</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-toolbox">{row.toolbox}</td>
+                    <td class="compare-squoosh">{row.squoosh}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">What Squoosh does well</h2>
+          <p class="text-body-md cp-body-text">
+            Squoosh, created by Google Chrome Labs, is a polished single-image
+            compressor with the widest codec selection of any browser-based
+            tool. It ships with MozJPEG, libjpeg-turbo, Oxipng, WebP, AVIF,
+            and even niche codecs like JPEG XL and WP2. Its pixel-level
+            side-by-side comparison view — where you can zoom to 400% and
+            toggle between original and compressed — is genuinely useful for
+            quality-critical work. The advanced encoder parameters (effort
+            level, chroma subsampling, denoise, and more) give power users
+            fine-grained control over the output. For someone who needs to
+            squeeze every last byte out of a single image with maximum control,
+            Squoosh is an excellent choice.
+          </p>
+
+          <h2 class="text-display-md">Where Squoosh falls short</h2>
+          <p class="text-body-md cp-body-text">
+            Squoosh processes one image at a time. There is no batch mode, so
+            compressing a folder of 50 images means 50 separate uploads, 50
+            separate settings adjustments, and 50 separate downloads. It also
+            does not support HEIC/HEIF input — a significant gap for iPhone
+            users. The interface, while powerful, can be overwhelming for
+            casual users who just want to "make this image smaller" without
+            learning what "chroma subsampling" means. And Squoosh is only a
+            compressor — there is no resizer, cropper, rotator, converter, or
+            any other image tool built in.
+          </p>
+
+          <h2 class="text-display-md">What ToolBox Image offers</h2>
+          <p class="text-body-md cp-body-text">
+            ToolBox Image is built for workflow efficiency. The flagship
+            <a href="/image-compressor/" class="cp-inline-link">image compressor</a>
+            and <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            handle unlimited images in parallel — upload a folder of 200 photos,
+            set a quality level (or a target file size), and download them all
+            as a ZIP. Our target-size compression mode lets you specify an exact
+            file size (100 KB, 200 KB, 500 KB) and the algorithm adjusts quality
+            automatically to hit that target — something Squoosh cannot do.
+          </p>
+          <p class="text-body-md cp-body-text">
+            Beyond compression, ToolBox Image provides a complete image editing
+            ecosystem: a <a href="/tools/resizer/" class="cp-inline-link">resizer</a>,
+            <a href="/tools/cropper/" class="cp-inline-link">cropper</a>,
+            <a href="/tools/converter/" class="cp-inline-link">format converter</a>,
+            <a href="/tools/heic-converter/" class="cp-inline-link">HEIC converter</a>,
+            <a href="/tools/circle-crop/" class="cp-inline-link">circle crop tool</a>,
+            <a href="/tools/image-redactor/" class="cp-inline-link">image redactor</a>,
+            <a href="/tools/image-to-pdf/" class="cp-inline-link">image to PDF converter</a>,
+            and more. All of these run entirely in your browser with no uploads.
+            For users who regularly work with images — preparing assets for
+            ecommerce, social media, or web publishing — the ability to compress,
+            resize, crop, convert, and redact in one place is a significant
+            productivity gain.
+          </p>
+
+          <h2 class="text-display-md">Feature comparison deep-dive</h2>
+          <p class="text-body-md cp-body-text">
+            The single biggest practical difference is batch processing. If you
+            need to compress one image at a time with full encoder control, both
+            tools work well — Squoosh gives you more knobs, ToolBox Image gives
+            you a simpler slider. But if you ever need to process more than one
+            image, Squoosh quickly becomes tedious. ToolBox Image's bulk mode
+            processes unlimited images simultaneously, applies consistent
+            settings across all files, and delivers a single ZIP download. For
+            photographers, ecommerce managers, and web developers handling image
+            sets, this is a workflow game-changer.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The second difference is the tool ecosystem. Squoosh is a dedicated
+            compressor — and it does that one thing well. ToolBox Image is a
+            full image workspace. After compressing your images, you can resize
+            them for social media, crop them to a specific aspect ratio, convert
+            them to a different format, or even redact sensitive information —
+            all in the same tool suite. There is no need to switch between
+            different websites or apps. For understanding which format suits
+            your project, see our
+            <a href="/best-image-format-websites/" class="cp-inline-link">best image format guide</a>
+            and <a href="/lossy-vs-lossless-compression/" class="cp-inline-link">lossy vs lossless comparison</a>.
+            For web-specific optimisation, the
+            <a href="/compress-for-web/" class="cp-inline-link">compress for web guide</a>
+            covers encoding strategies for fast page loads.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 24ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

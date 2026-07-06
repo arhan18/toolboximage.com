@@ -1,0 +1,340 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'PNG vs WebP Comparison', href: '/png-vs-webp-compression' },
+];
+
+const faqs = [
+  {
+    q: 'Is WebP better than PNG?',
+    a: 'WebP is generally better for the web because it produces smaller files — 25-35% smaller than PNG at equivalent quality. However, PNG has universal browser support and simpler encoding. WebP is better for bandwidth-sensitive sites; PNG is better when legacy browser compatibility matters.',
+  },
+  {
+    q: 'Does WebP support transparency like PNG?',
+    a: 'Yes — WebP supports full alpha channel transparency, identical to PNG-32. A logo with a transparent background saved as WebP retains perfect transparency while often being 30-50% smaller than the equivalent PNG. Both lossless and lossy WebP modes support alpha channels.',
+  },
+  {
+    q: 'Which format produces smaller files — PNG or WebP?',
+    a: 'WebP consistently produces smaller files. Lossless WebP is typically 25-35% smaller than PNG for the same image. Lossy WebP achieves even greater savings — 50-70% smaller than PNG with minimal visible quality loss. For photographs, the difference is most dramatic; for flat-colour graphics, the gap narrows.',
+  },
+  {
+    q: 'Is WebP supported in all browsers?',
+    a: 'WebP is supported in approximately 97% of browsers worldwide — including Chrome, Firefox, Safari 14+, Edge, Opera, and Samsung Internet. The main gap is older Safari versions (pre-14) and some legacy browsers. For production use, serve WebP with a PNG fallback via the &lt;picture&gt; element.',
+  },
+  {
+    q: 'Will I lose quality converting PNG to WebP?',
+    a: 'Lossless WebP preserves every pixel exactly, just like PNG — zero quality loss. Lossy WebP discards some visual data but achieves much smaller files. Our WebP compressor lets you choose between lossless mode (pixel-perfect output) and lossy mode (adjustable quality slider) so you control the trade-off.',
+  },
+  {
+    q: 'When should I stick with PNG instead of WebP?',
+    a: 'Stick with PNG when you need guaranteed compatibility with all browsers, including older Safari versions (pre-14), legacy enterprise browsers, and users who disable modern features. PNG is also preferred when your workflow demands simple PNG encoding without extra conversion steps, or when your CDN or CMS does not support automatic WebP delivery.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Compression type', png: 'Lossless (deflate)', webp: 'Lossless + lossy (VP8L / VP8)' },
+  { feature: 'File size', png: 'Larger baseline', webp: '25-35% smaller (lossless), 50-70% smaller (lossy)' },
+  { feature: 'Transparency', png: 'Full alpha channel', webp: 'Full alpha channel (lossless + lossy)' },
+  { feature: 'Colour depth', png: '24-bit + 8-bit alpha, indexed 8-bit', webp: '24-bit + 8-bit alpha' },
+  { feature: 'Animation', png: 'APNG format (limited support)', webp: 'Animated WebP (single file)' },
+  { feature: 'Browser support', png: '100% universal', webp: '~97% (Chrome, Firefox, Safari 14+, Edge)' },
+  { feature: 'Encoding speed', png: 'Fast', webp: 'Moderate (slower for lossless)' },
+  { feature: 'Metadata support', png: 'EXIF, ICC, text chunks', webp: 'EXIF, ICC, XMP' },
+  { feature: 'Best for', png: 'Legacy compatibility, indexed colour, icons', webp: 'Modern web, bandwidth-sensitive sites, photos' },
+];
+---
+
+<Layout
+  title="PNG vs WebP — Lossless Comparison for Web Images | ToolBox Image"
+  description="PNG vs WebP comparison — compare lossless compression, transparency support, file sizes, and browser compatibility. Find out which format saves more bandwidth."
+  canonical="https://toolboximage.com/png-vs-webp-compression/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Format guide</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">PNG vs WebP compression.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            PNG and WebP are both excellent for web images, but they take
+            different approaches to compression. PNG is universally compatible
+            and lossless by nature. WebP delivers smaller files with optional
+            lossy encoding. Here is how they compare.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>PNG</th>
+                  <th>WebP</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-png">{row.png}</td>
+                    <td class="compare-webp">{row.webp}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">When to use PNG</h2>
+          <p class="text-body-md cp-body-text">
+            PNG is the safest choice when image compatibility must be guaranteed
+            across every browser, device, and operating system. Its lossless
+            deflate compression preserves every pixel exactly — making it
+            indispensable for screenshots with text, UI mockups, wireframes,
+            and any image where sharp edges or fine typography matter. PNG also
+            supports indexed colour palettes (PNG-8), which produce remarkably
+            small files for simple graphics like icons, logos, and charts.
+          </p>
+          <p class="text-body-md cp-body-text">
+            PNG's universal support means you never need fallback strategies,
+            &lt;picture&gt; element gymnastics, or server-side content negotiation.
+            It works in email clients, PDF generators, legacy CMS platforms,
+            and every browser since the late 1990s. Use our
+            <a href="/compress-png/" class="cp-inline-link">PNG compressor</a>
+            to optimise your PNG files — it applies advanced filtering strategies
+            and reduces palette size without visible quality loss for indexed
+            images. For bulk optimisation, the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            handles thousands of PNGs in one batch.
+          </p>
+
+          <h2 class="text-display-md">When to use WebP</h2>
+          <p class="text-body-md cp-body-text">
+            WebP is the modern choice for bandwidth-conscious websites. Developed
+            by Google, it provides both lossless compression (via the VP8L codec)
+            and lossy compression (via VP8, the same codec used in WebM video).
+            Lossless WebP files are typically 25-35% smaller than equivalent
+            PNGs, while lossy WebP can achieve 50-70% file size reduction with
+            little perceptible quality loss. WebP also supports animation in a
+            single file — a feat that requires clunky APNG or GIF-PNG workarounds
+            with traditional formats.
+          </p>
+          <p class="text-body-md cp-body-text">
+            WebP is supported by approximately 97% of browsers, including
+            Chrome, Firefox, Safari 14 and above, Edge, and Opera. For production
+            deployment, serve WebP with a PNG fallback using the &lt;picture&gt;
+            element — browsers that understand WebP receive the smaller file,
+            while others get the PNG. Our
+            <a href="/compress-webp/" class="cp-inline-link">WebP compressor</a>
+            supports both lossless and lossy modes with adjustable quality and
+            transparency preservation. For large-scale workflows, the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            converts and optimises entire directories at once.
+          </p>
+
+          <h2 class="text-display-md">PNG vs WebP: file size comparison</h2>
+          <p class="text-body-md cp-body-text">
+            A 512×512 brand logo with transparency:
+            <strong>PNG-32 lossless:</strong> 12-25 KB.
+            <strong>WebP lossless:</strong> 8-16 KB.
+            <strong>WebP lossy (q90):</strong> 5-10 KB.
+            <strong>Difference:</strong> Lossless WebP saves 30-35% over PNG
+            with identical pixel-perfect quality.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 1920×1080 screenshot of a dashboard with text and charts:
+            <strong>PNG lossless:</strong> 800 KB - 1.5 MB.
+            <strong>WebP lossless:</strong> 500 KB - 1 MB.
+            <strong>WebP lossy (q90):</strong> 250-500 KB.
+            <strong>Difference:</strong> Lossless WebP is 30-40% smaller; lossy
+            WebP saves 60-70% with minimal text softening.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 4000×3000 photograph of a landscape:
+            <strong>PNG lossless:</strong> 12-20 MB (impractical for web use).
+            <strong>WebP lossy (q80):</strong> 400-800 KB.
+            <strong>Difference:</strong> WebP makes photographs viable where
+            PNG would be too large. For photos, always use lossy WebP (or
+            <a href="/compress-jpeg/" class="cp-inline-link">JPEG</a>)
+            rather than PNG.
+          </p>
+
+          <h2 class="text-display-md">The Verdict</h2>
+          <p class="text-body-md cp-body-text">
+            For new web projects, WebP is the better format — it produces
+            smaller files, supports transparency and animation, and works in
+            97% of browsers. The bandwidth savings are significant, especially
+            for image-heavy pages like ecommerce product listings, photography
+            portfolios, and news articles. PNG remains the right choice when
+            universal compatibility is non-negotiable — email campaigns,
+            intranet applications, enterprise CMS platforms, and any scenario
+            where you cannot control the user's browser version. In practice,
+            the best strategy is to serve WebP with a PNG fallback, giving
+            modern browsers the performance benefit while ensuring every user
+            sees your images.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

@@ -1,0 +1,331 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'ToolBox Image vs TinyCompressor', href: '/toolbox-vs-tinycompressor' },
+];
+
+const faqs = [
+  {
+    q: 'Is TinyCompressor better than ToolBox Image?',
+    a: 'TinyCompressor offers video and PDF compression (via FFmpeg.wasm) which ToolBox Image does not. However, ToolBox Image provides more image-specific tools (13 vs ~4), batch processing (up to 200 files), target-size compression, a simpler upload workflow, and open-source transparency. TinyCompressor had reliability concerns reported on launch. Choose TinyCompressor if you need video or PDF compression in the same tool; choose ToolBox Image for a more mature, focused image editing workflow.',
+  },
+  {
+    q: 'Does TinyCompressor support batch compression?',
+    a: 'TinyCompressor compresses one file at a time per session. ToolBox Image handles batch compression (up to 200 files) with consistent settings across all files and a single ZIP download. Our <a href="/bulk-image-compressor/" class="cp-inline-link">bulk image compressor</a> is designed for processing multiple images at once.',
+  },
+  {
+    q: 'Which tool has more features?',
+    a: 'TinyCompressor has ~4-5 features: image compression, format conversion, video compression, and PDF compression. ToolBox Image has 13 tools including compression, bulk compression, rotator, format converter, resizer, cropper, watermark, passport photo maker, HEIC converter, signature maker, image-to-PDF, circle crop, image redactor, and metadata editor — all focused on image editing and conversion.',
+  },
+  {
+    q: 'Is TinyCompressor as private as ToolBox Image?',
+    a: 'Yes. Both tools process everything client-side using WebAssembly — no files are uploaded to any server. TinyCompressor uses Squoosh for images and FFmpeg.wasm for video, both running locally. ToolBox Image also uses browser-native APIs and WebAssembly. Both are privacy-first by design.',
+  },
+  {
+    q: 'Does TinyCompressor support HEIC like ToolBox Image?',
+    a: 'TinyCompressor supports HEIC-to-JPG conversion in its format converter. ToolBox Image has a dedicated <a href="/tools/heic-converter/" class="cp-inline-link">HEIC converter</a> for converting HEIC files from iPhones.',
+  },
+  {
+    q: 'Which tool should I choose?',
+    a: 'If you need a single tool that handles images, video, and PDFs, TinyCompressor covers more file types. If you need a deep, focused image editing workflow with batch processing, target-size compression, 13 specialized tools, and a proven track record, choose ToolBox Image. Both are free, private, and browser-based.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Privacy', toolbox: '100% browser — no uploads', competitor: '100% browser — no uploads' },
+  { feature: 'Batch processing', toolbox: 'Up to 200 files (4 at a time)', competitor: 'Single file at a time' },
+  { feature: 'Image compression', toolbox: 'JPEG, PNG, WebP, AVIF, GIF', competitor: 'JPEG, PNG, WebP, AVIF, GIF, BMP' },
+  { feature: 'Video compression', toolbox: 'Not available', competitor: 'MP4, AVI, MOV, WebM (FFmpeg.wasm)' },
+  { feature: 'PDF compression', toolbox: 'Not available', competitor: 'Up to 60% reduction' },
+  { feature: 'Tool ecosystem', toolbox: '13 image tools (compressor, resizer, cropper, rotator, converter, HEIC, redactor, circle crop, image-to-PDF, and more)', competitor: '~4-5 (image compression, converter, video, PDF)' },
+  { feature: 'HEIC input', toolbox: 'Dedicated HEIC converter', competitor: 'HEIC→JPG in converter' },
+  { feature: 'Target-size compression', toolbox: 'Yes — exact KB targets', competitor: 'No' },
+  { feature: 'Languages', toolbox: '13 languages', competitor: '11 languages' },
+  { feature: 'Open source', toolbox: 'Yes — GitHub', competitor: 'No (proprietary)' },
+  { feature: 'Format auto-detect', toolbox: 'Yes — single upload zone', competitor: 'Must select format first' },
+  { feature: 'Reliability', toolbox: 'Proven — no reported bugs', competitor: 'Reported compression bug (Nov 2025)' },
+  { feature: 'Account needed', toolbox: 'No account required', competitor: 'No account required' },
+];
+---
+
+<Layout
+  title="ToolBox Image vs TinyCompressor — Privacy-First Image Tools Compared | ToolBox Image"
+  description="Compare ToolBox Image and TinyCompressor, two browser-based privacy-first image tools. Batch processing, tool ecosystem, image-only focus vs video/PDF support."
+  canonical="https://toolboximage.com/toolbox-vs-tinycompressor/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Tool showdown</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">ToolBox Image vs TinyCompressor.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            TinyCompressor and ToolBox Image are both privacy-first, browser-based
+            image tools that process files entirely on your device. TinyCompressor
+            branched into video and PDF compression; ToolBox Image doubled down on
+            image editing depth with 14+ specialized tools. Here is how they compare.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>ToolBox Image</th>
+                  <th>TinyCompressor</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-toolbox">{row.toolbox}</td>
+                    <td class="compare-competitor">{row.competitor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">What TinyCompressor does well</h2>
+          <p class="text-body-md cp-body-text">
+            TinyCompressor launched on Hacker News in November 2025 with an ambitious
+            scope — image compression, format conversion, video compression (via
+            FFmpeg.wasm), and PDF compression all in one tool. Its use of Squoosh's
+            WebAssembly codec library for images means solid compression quality, and
+            FFmpeg.wasm brings respectable video compression to the browser. The
+            responsive design and 11-language support show real effort in accessibility
+            and reach. For users who need occasional video or PDF compression alongside
+            basic image tasks, having everything in one tab is convenient.
+          </p>
+
+          <h2 class="text-display-md">Where TinyCompressor falls short</h2>
+          <p class="text-body-md cp-body-text">
+            TinyCompressor's breadth comes at the cost of depth and polish. The
+            most visible issue is the upload workflow — users must select a format
+            (JPEG, PNG, WebP, etc.) <em>before</em> uploading, adding an unnecessary
+            step that most modern tools auto-detect. A flagged Show HN comment
+            confirmed the compression output was incorrect (claimed 28.75 KB, delivered
+            the original 49 KB), raising questions about reliability in early releases.
+            There is no batch processing — every file is handled individually — and the
+            tool ecosystem is limited to ~4-5 features. The video and PDF compression,
+            while notable, competes with dedicated tools that do those jobs better. And
+            unlike ToolBox Image, TinyCompressor is closed source with no public
+            repository, making it harder to verify its privacy claims or contribute
+            improvements.
+          </p>
+
+          <h2 class="text-display-md">What ToolBox Image offers</h2>
+          <p class="text-body-md cp-body-text">
+            ToolBox Image is built around a single principle: become the best
+            browser-based image workspace on the web. Rather than stretching across
+            file types (images, video, PDF), we focused on image depth — 13 tools
+            that cover the full image editing lifecycle. Start with the
+            <a href="/image-compressor/" class="cp-inline-link">image compressor</a>
+            to reduce file sizes, then switch to the
+            <a href="/tools/resizer/" class="cp-inline-link">resizer</a> for
+            platform-specific dimensions, the
+            <a href="/tools/cropper/" class="cp-inline-link">cropper</a> for
+            composition, the
+            <a href="/tools/converter/" class="cp-inline-link">format converter</a>
+            for output flexibility, and the
+            <a href="/tools/rotator/" class="cp-inline-link">rotator</a> for
+            orientation fixes — all without leaving the browser or uploading a
+            single file to a server.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            processes up to 200 images with one click — upload photos,
+            apply consistent quality settings, download a single ZIP. Our
+            <a href="/tools/heic-converter/" class="cp-inline-link">HEIC converter</a>
+            handles iPhone photos directly in your browser. Target-size compression lets you specify "exactly
+            100 KB" and the algorithm adjusts quality to hit that number — a feature
+            TinyCompressor lacks entirely. For choosing the right format for your
+            project, see our
+            <a href="/best-image-format-websites/" class="cp-inline-link">best image format guide</a>
+            and <a href="/lossy-vs-lossless-compression/" class="cp-inline-link">lossy vs lossless comparison</a>.
+          </p>
+
+          <h2 class="text-display-md">Breadth vs depth — the real difference</h2>
+          <p class="text-body-md cp-body-text">
+            The fundamental distinction between these two tools comes down to
+            strategy. TinyCompressor tries to be a Swiss Army knife for files —
+            images, video, and PDFs — with a few features in each category. ToolBox
+            Image is a dedicated image workshop with deep tooling across every common
+            image editing task. If your primary need is video or PDF compression, and
+            you only occasionally edit images, TinyCompressor's all-in-one approach
+            may serve you well. But if you work with images regularly — compressing
+            batches for ecommerce, resizing for social media, converting formats,
+            cropping compositions — ToolBox Image's depth and polish make it the
+            more efficient choice. Our
+            <a href="/compress-for-web/" class="cp-inline-link">compress for web guide</a>
+            explains image optimisation strategies that work seamlessly across
+            our tool suite, keeping your images fast and sharp.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 24ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

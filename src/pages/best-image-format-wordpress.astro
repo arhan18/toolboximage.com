@@ -1,0 +1,342 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'Best Image Format for WordPress', href: '/best-image-format-wordpress' },
+];
+
+const faqs = [
+  {
+    q: 'What is the best image format for WordPress?',
+    a: 'WebP is the best all-round image format for WordPress. It delivers file sizes 25-35% smaller than JPEG with full transparency support, and WordPress has supported WebP natively since version 5.8. For users on older browsers, WordPress automatically falls back to JPEG. AVIF is also excellent for newer sites but has limited browser support. JPEG remains ideal for photographs and product images where transparency is not needed.',
+  },
+  {
+    q: 'Does WordPress support WebP?',
+    a: 'Yes — WordPress has native WebP support since version 5.8 (July 2021). You can upload WebP images directly through the Media Library, and they display correctly on the front end. WordPress does not automatically convert existing JPEGs and PNGs to WebP — you need a plugin or a compressor tool for that.',
+  },
+  {
+    q: 'Does WordPress support AVIF?',
+    a: 'Yes — WordPress added native AVIF support in version 6.5 (April 2024). You can upload AVIF images through the Media Library just like any other format. However, AVIF browser support is still growing — about 90% of browsers support it. For audiences on older devices or browsers, ensure you have a fallback strategy using the picture element or a plugin.',
+  },
+  {
+    q: 'Should I use a WordPress plugin for image optimization?',
+    a: 'Not necessarily. You can achieve excellent results without a plugin by compressing your images before uploading using our free compressor. Plugins add convenience — automatic compression on upload, bulk conversion to WebP, and lazy loading — but they often come with recurring costs and server overhead. For most sites, pre-compressing images with our tools and serving them via a CDN gives you most of the benefit with zero plugin complexity.',
+  },
+  {
+    q: 'How can I compress WordPress images without a plugin?',
+    a: 'Compress every image before uploading it to WordPress. Use our free online compressor to reduce JPEG, PNG, WebP, and AVIF files by 40-80% with no visible quality loss. For bulk workflows, use the bulk compressor to process entire folders at once. Upload the compressed versions to your Media Library. This approach keeps your site lean, avoids plugin conflicts, and costs nothing.',
+  },
+  {
+    q: 'What image size should I use for WordPress?',
+    a: 'For standard blog content, 1200px wide at 72-96 DPI is the sweet spot — large enough for full-width displays but small enough to load fast. Featured images work well at 1200×628px (the standard social share ratio). For thumbnails, 300×300px is sufficient. Always compress images before uploading regardless of dimensions.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Format', jpeg: 'JPEG', webp: 'WebP', avif: 'AVIF', png: 'PNG' },
+  { feature: 'WordPress support', jpeg: 'Native (all versions)', webp: 'Native since 5.8', avif: 'Native since 6.5', png: 'Native (all versions)' },
+  { feature: 'Plugin needed', jpeg: 'No', webp: 'No', avif: 'No', png: 'No' },
+  { feature: 'File size saving', jpeg: '40-80% from original', webp: '25-35% smaller than JPEG', avif: '50% smaller than JPEG', png: 'Lossless (5-15% saved)' },
+  { feature: 'Quality after compression', jpeg: 'Good (lossy)', webp: 'Excellent (lossy/lossless)', avif: 'Excellent (lossy/lossless)', png: 'Perfect (lossless)' },
+  { feature: 'Bulk upload handling', jpeg: 'Fast', webp: 'Fast', avif: 'Moderate', png: 'Moderate' },
+  { feature: 'Best for', jpeg: 'Photos, product images', webp: 'General web use, all images', avif: 'New sites, modern browsers', png: 'Logos, icons, screenshots' },
+  { feature: 'Recommendation', jpeg: 'Default for photos', webp: 'Best all-round choice', avif: 'Future-proof, limited support', png: 'Only where transparency needed' },
+];
+---
+
+<Layout
+  title="Best Image Format for WordPress — Optimize Your Media Library | ToolBox Image"
+  description="Choose the best image format for WordPress. Learn how to optimize JPEG, WebP, AVIF, and PNG images to speed up your WordPress site."
+  canonical="https://toolboximage.com/best-image-format-wordpress/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Guide" tone="info">WordPress optimization</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">Best image format for WordPress.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Choosing the right image format is one of the simplest ways to speed up
+            your WordPress site. JPEG, WebP, AVIF, and PNG each have different
+            strengths — here is exactly which format to use and how to optimise
+            your media library.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>JPEG</th>
+                  <th>WebP</th>
+                  <th>AVIF</th>
+                  <th>PNG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td>{row.jpeg}</td>
+                    <td>{row.webp}</td>
+                    <td>{row.avif}</td>
+                    <td>{row.png}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">JPEG for WordPress</h2>
+          <p class="text-body-md cp-body-text">
+            JPEG has been the default for WordPress photographs and product images
+            since the platform's earliest days. Its lossy compression produces
+            small file sizes — typically 200-600 KB for a web-ready photo — with
+            excellent visual quality at medium-to-high settings. Every WordPress
+            version handles JPEG natively, no plugin required. Use our
+            <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a>
+            to shrink your JPEGs further without visible quality loss.
+          </p>
+
+          <h2 class="text-display-md">WebP — the WordPress standard</h2>
+          <p class="text-body-md cp-body-text">
+            WebP is the best all-round image format for WordPress. It delivers
+            25-35% smaller files than JPEG at the same visual quality, supports
+            both lossy and lossless compression, and includes full alpha
+            transparency — combining the best of JPEG and PNG in one format.
+            WordPress has supported WebP natively since version 5.8, so you can
+            upload WebP files directly through the Media Library without any
+            plugin.
+          </p>
+          <p class="text-body-md cp-body-text">
+            For existing sites with thousands of JPEG images, consider batch
+            converting to WebP for immediate storage and bandwidth savings. Our
+            <a href="/compress-webp/" class="cp-inline-link">WebP compressor</a>
+            lets you convert and optimise WebP files individually or in bulk.
+            WordPress automatically serves the correct format for each browser,
+            falling back to JPEG for older clients.
+          </p>
+
+          <h2 class="text-display-md">AVIF for WordPress</h2>
+          <p class="text-body-md cp-body-text">
+            AVIF is the newest format to gain native WordPress support (version
+            6.5, April 2024). It offers compression that is 50% better than JPEG
+            with support for HDR, wide colour gamut, and full transparency. For
+            sites targeting modern browsers — Chrome, Firefox, Safari (since iOS
+            16), and Edge — AVIF can dramatically reduce page weight. Use our
+            <a href="/compress-avif/" class="cp-inline-link">AVIF compressor</a>
+            to optimise your AVIF files before uploading.
+          </p>
+
+          <h2 class="text-display-md">PNG for logos and UI</h2>
+          <p class="text-body-md cp-body-text">
+            PNG is overkill for WordPress photographs but essential for logos,
+            icons, screenshots, and any image that needs crisp text or
+            transparency. It uses lossless compression, so quality is always
+            perfect. However, PNG files are significantly larger than JPEG or
+            WebP — a typical logo is fine at 5-20 KB, but a full-width
+            photographic PNG can be 10-20 MB. Our
+            <a href="/compress-png/" class="cp-inline-link">PNG compressor</a>
+            can reduce PNG file sizes by 10-40% with lossless mode or more
+            aggressively with lossy colour quantization.
+          </p>
+
+          <h2 class="text-display-md">How to optimize WordPress images</h2>
+          <p class="text-body-md cp-body-text">
+            The most effective optimisation workflow happens before images ever
+            reach your WordPress Media Library. Compress every image using our
+            free tools: choose the right format (WebP or JPEG for photos, PNG
+            for graphics), then reduce file size to the minimum needed for your
+            layout. For product images and blog photos, 1200px wide at quality
+            80 is a safe starting point. For bulk migrations or site overhauls,
+            use the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            to process hundreds of images at once.
+          </p>
+          <p class="text-body-md cp-body-text">
+            After uploading compressed originals, consider serving images through
+            a CDN with automatic WebP conversion — most CDNs handle this at the
+            edge. Avoid installing heavy optimisation plugins that compress images
+            on every upload; pre-compression gives you the same result with zero
+            server overhead. Compare format performance across your site with
+            our <a href="/best-image-format-websites/" class="cp-inline-link">best image format for websites</a>
+            guide.
+          </p>
+
+          <h2 class="text-display-md">The verdict</h2>
+          <p class="text-body-md cp-body-text">
+            Use WebP as your primary format for all WordPress images — it
+            combines small file sizes, broad browser support, and native
+            WordPress compatibility. Keep JPEG for existing photo archives and
+            product images. Reserve PNG for graphics and transparency. Start
+            experimenting with AVIF for modern, performance-critical pages. The
+            common thread across all formats: always compress before uploading.
+            Your WordPress site will load faster, rank higher, and use less
+            bandwidth.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

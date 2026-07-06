@@ -1,0 +1,323 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'AVIF vs JPEG Comparison', href: '/avif-vs-jpeg-compression' },
+];
+
+const faqs = [
+  {
+    q: 'How much smaller is AVIF compared to JPEG?',
+    a: 'AVIF typically produces files 50% smaller than JPEG at the same visual quality. For a 500 KB JPEG photograph, the equivalent AVIF is often 200-250 KB. At higher quality levels, the savings can be even more dramatic — AVIF preserves fine detail better than JPEG while using significantly less data.',
+  },
+  {
+    q: 'Does AVIF support transparency?',
+    a: 'Yes — AVIF fully supports alpha channel transparency, just like PNG. JPEG has no transparency support at all. This makes AVIF a strong alternative for logos, icons, and UI elements that need transparent backgrounds, while still offering much smaller file sizes than PNG.',
+  },
+  {
+    q: 'Which browsers support AVIF?',
+    a: 'AVIF is supported in Chrome, Firefox, Opera, and Safari (16.0+). As of 2025, roughly 93% of global browser users can view AVIF images. Internet Explorer does not support it. For production websites, a fallback to JPEG via the picture element is recommended for complete coverage.',
+  },
+  {
+    q: 'Can I convert JPEG to AVIF without losing quality?',
+    a: 'You can convert JPEG to AVIF, but any quality loss already present in the source JPEG cannot be recovered. AVIF recompresses the already-lossy JPEG data, which may introduce additional artefacts. For best results, convert from the original uncompressed source (raw, TIFF, or PNG) to AVIF directly.',
+  },
+  {
+    q: 'Is AVIF slower to encode than JPEG?',
+    a: 'Yes — AVIF encoding is significantly slower than JPEG, typically 5-10x slower depending on the encoder settings and hardware. This is because AVIF uses the more computationally complex AV1 codec. Decoding is also somewhat slower but far less noticeable. For static site generation or build-time processing, the encoding trade-off is usually acceptable.',
+  },
+  {
+    q: 'Should I replace all my JPEGs with AVIF?',
+    a: 'Not necessarily. AVIF is ideal for new content where you control the encoding pipeline and can serve JPEG fallbacks. For existing JPEG libraries, bulk replacement is rarely worth the effort — the quality difference is marginal on content already compressed as JPEG. Focus on converting your best-performing or largest images first, using our bulk image compressor for efficient batch processing.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Compression type', jpeg: 'Lossy (DCT-based)', avif: 'Lossy or lossless (AV1 intra-frame)' },
+  { feature: 'File size saving vs JPEG', jpeg: 'Baseline (100%)', avif: '~50% smaller at same quality' },
+  { feature: 'Transparency', jpeg: 'Not supported', avif: 'Full alpha channel' },
+  { feature: 'Colour depth (HDR)', jpeg: '8-bit (SDR only)', avif: 'Up to 12-bit (HDR support)' },
+  { feature: 'Animation', jpeg: 'Not supported', avif: 'Animated AVIF' },
+  { feature: 'Browser support', jpeg: '100% universal', avif: '~93% (Chrome, Firefox, Safari 16+)' },
+  { feature: 'Encoding speed', jpeg: 'Very fast', avif: '5-10x slower than JPEG' },
+  { feature: 'Decoding speed', jpeg: 'Fast', avif: 'Slightly slower than JPEG' },
+  { feature: 'Best for', jpeg: 'Universal compatibility, photography', avif: 'Modern web, bandwidth-sensitive, HDR content' },
+];
+---
+
+<Layout
+  title="AVIF vs JPEG — Is It Time to Switch? | ToolBox Image"
+  description="AVIF vs JPEG comparison — how AVIF's 50% smaller files stack up against JPEG's universal compatibility. See real file size comparisons and when to upgrade."
+  canonical="https://toolboximage.com/avif-vs-jpeg-compression/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Format guide</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">AVIF vs JPEG compression.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            JPEG has dominated the web for over three decades, but AVIF — powered by the AV1 codec —
+            promises dramatically smaller files with modern features like HDR and transparency.
+            Here is how they really compare and when you should make the switch.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>JPEG</th>
+                  <th>AVIF</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-jpeg">{row.jpeg}</td>
+                    <td class="compare-avif">{row.avif}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">Why JPEG is still everywhere</h2>
+          <p class="text-body-md cp-body-text">
+            JPEG was introduced in 1992 and became the universal standard for photographic images
+            on the web. Its DCT-based lossy compression achieves excellent file size reduction by
+            discarding high-frequency colour information that human vision is less sensitive to.
+            A 10 MB camera RAW file becomes a 400-800 KB JPEG at quality 85 with no visible
+            degradation on screens. Every digital camera, smartphone, and web platform supports
+            JPEG natively — it is the closest thing to a universal image format ever created.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The format's age shows in key limitations: no transparency, no HDR support, visible
+            artefacts at low bitrates, and blocky 8×8 compression grids at high compression levels.
+            Despite these drawbacks, JPEG remains deeply embedded in workflows, CMS platforms, and
+            social media pipelines. Use our <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a>
+            to squeeze every possible byte from your JPEGs with optimised encoding. For managing
+            large image libraries, the <a href="/bulk-image-compressor/" class="cp-inline-link">bulk image compressor</a>
+            processes entire folders at once.
+          </p>
+
+          <h2 class="text-display-md">What AVIF brings to the table</h2>
+          <p class="text-body-md cp-body-text">
+            AVIF is a modern image format built on the AV1 video codec's intra-frame encoding.
+            It delivers lossy compression that consistently outperforms JPEG by 50% at equivalent
+            quality — meaning a 400 KB JPEG can be replaced by a 200 KB AVIF with the same or
+            better visual fidelity. AVIF also supports 12-bit colour depth for HDR images,
+            full alpha channel transparency, animation, and both lossy and lossless modes.
+            For high-resolution photography and HDR content, AVIF is a generational leap forward.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The catch is encoding speed: AVIF is 5-10x slower to encode than JPEG because the
+            AV1 codec is significantly more computationally demanding. This makes it less suitable
+            for real-time or server-side on-the-fly encoding but perfectly viable for build-time
+            static asset pipelines. Try our <a href="/compress-avif/" class="cp-inline-link">AVIF compressor</a>
+            to see the file size savings firsthand. For a lighter modern alternative with faster
+            encoding, <a href="/compress-webp/" class="cp-inline-link">WebP</a> offers 25-35% savings
+            over JPEG and broader browser support.
+          </p>
+
+          <h2 class="text-display-md">AVIF vs JPEG: file size comparison</h2>
+          <p class="text-body-md cp-body-text">
+            A 24-megapixel photograph (6000×4000px) from a DSLR:
+            <strong>JPEG at quality 90:</strong> 3-5 MB.
+            <strong>AVIF at quality 70:</strong> 1.2-2.5 MB (visually near-indistinguishable).
+            <strong>AVIF at quality 50:</strong> 600 KB-1.2 MB (minor detail loss in shadows).
+            <strong>Savings:</strong> AVIF cuts file size by 50-70% with acceptable quality loss.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 1920×1080 hero image for a landing page:
+            <strong>JPEG at quality 80:</strong> 180-350 KB.
+            <strong>AVIF at quality 60:</strong> 80-180 KB (slightly sharper edges, no blocking).
+            <strong>AVIF at quality 40:</strong> 40-100 KB (some texture softening, no blocking).
+            <strong>Difference:</strong> Even aggressive AVIF compression avoids the
+            8×8 blocking artefacts that plague low-quality JPEGs.
+          </p>
+          <p class="text-body-md cp-body-text">
+            An e-commerce product photo with a plain background:
+            <strong>JPEG at quality 85:</strong> 120-200 KB (some colour banding in gradients).
+            <strong>AVIF at quality 65:</strong> 60-100 KB (smooth gradients, no banding).
+            <strong>Winner:</strong> AVIF handles smooth colour transitions better than JPEG,
+            producing smaller files with fewer artefacts.
+          </p>
+
+          <h2 class="text-display-md">The Verdict</h2>
+          <p class="text-body-md cp-body-text">
+            AVIF is the superior format for new web content where you control the encoding pipeline
+            and can serve JPEG fallbacks through the picture element. Use it for hero images,
+            product photography, and any visual where bandwidth or page speed matters. Stick with
+            JPEG for existing content libraries, real-time encoding, or when 100% universal browser
+            compatibility is non-negotiable. The ideal strategy: encode your important images as
+            AVIF with a JPEG fallback — your users on modern browsers get faster load times and
+            better quality, while everyone else still sees a crisp JPEG.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

@@ -1,0 +1,342 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'Lossy vs Lossless Compression', href: '/lossy-vs-lossless-compression' },
+];
+
+const faqs = [
+  {
+    q: 'What is the difference between lossy and lossless compression?',
+    a: 'Lossy compression reduces file size by permanently discarding some image data that the human eye is unlikely to notice, while lossless compression reduces file size by reorganising data more efficiently without discarding any pixels. Lossy achieves much smaller files but the original cannot be perfectly reconstructed. Lossless preserves every pixel exactly — the decompressed image is identical to the original.',
+  },
+  {
+    q: 'Which compression type produces smaller files?',
+    a: 'Lossy compression produces significantly smaller files — typically 80-90% smaller than the original. Lossless compression achieves more modest savings, usually 10-40% depending on image complexity. For a 5 MB photo, lossy JPEG might produce a 300 KB file, while lossless PNG might produce a 15 MB file. The trade-off is quality vs size.',
+  },
+  {
+    q: 'Is lossy compression bad for image quality?',
+    a: 'Not necessarily. At moderate quality settings (quality 75-85), the visual difference between a lossy and lossless image is imperceptible at normal viewing sizes. Lossy artefacts only become visible at very low quality settings or when images are heavily enlarged. Modern encoders like mozJPEG and WebP are extremely efficient at preserving perceived quality while discarding redundant data.',
+  },
+  {
+    q: 'When should I use lossless compression?',
+    a: 'Use lossless compression for images where pixel-perfect accuracy matters — logos, screenshots, line art, medical images, technical diagrams, and text-heavy graphics. Any image that will undergo further editing should also stay lossless to avoid quality degradation from re-compression. Lossless is also preferred for archival and printing where every pixel counts.',
+  },
+  {
+    q: 'Can I convert a lossy image back to lossless?',
+    a: 'No — once data is discarded by lossy compression, it is permanently gone. Saving a lossy JPEG as a lossless PNG preserves the degraded pixels but cannot restore the original quality. Always keep an original lossless master copy if you plan to edit or re-export images later. This is why professional workflows use lossless formats like TIFF or PNG for source files.',
+  },
+  {
+    q: 'Which image formats use lossy vs lossless compression?',
+    a: 'Lossy formats include JPEG, WebP (lossy mode), AVIF (lossy mode), and HEIF. Lossless formats include PNG, GIF, BMP, WebP (lossless mode), and AVIF (lossless mode). Some formats like WebP and AVIF support both modes — you choose lossy or lossless at encoding time. Use our <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a> for lossy and <a href="/compress-png/" class="cp-inline-link">PNG compressor</a> for lossless.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Definition', lossy: 'Discards data permanently to reduce file size', lossless: 'Reorganises data efficiently, no data lost' },
+  { feature: 'File size', lossy: 'Very small (80-90% reduction)', lossless: 'Moderate (10-40% reduction)' },
+  { feature: 'Quality preservation', lossy: 'Perceptually similar, theoretically lower', lossless: 'Identical to original, pixel-perfect' },
+  { feature: 'Reversible', lossy: 'No — discarded data is gone forever', lossless: 'Yes — original can be perfectly restored' },
+  { feature: 'Best for', lossy: 'Photos, web images, social media', lossless: 'Logos, screenshots, text, archival' },
+  { feature: 'Common formats', lossy: 'JPEG, WebP (lossy), AVIF (lossy)', lossless: 'PNG, GIF, WebP (lossless), AVIF (lossless)' },
+  { feature: 'Use case examples', lossy: 'Product photos, blog images, thumbnails', lossless: 'Icons, diagrams, medical images, printing' },
+  { feature: 'Encoding speed', lossy: 'Slower (complex analysis required)', lossless: 'Faster (simpler algorithm)' },
+  { feature: 'Typical size savings', lossy: '500 KB → 50 KB (90% smaller)', lossless: '500 KB → 400 KB (20% smaller)' },
+];
+---
+
+<Layout
+  title="Lossy vs Lossless Compression — Which Should You Use? | ToolBox Image"
+  description="Lossy vs lossless image compression explained. Compare file sizes, quality retention, and best use cases for each method. Free compression guide."
+  canonical="https://toolboximage.com/lossy-vs-lossless-compression/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Format guide</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">Lossy vs lossless compression.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Every image compression method falls into one of two categories:
+            lossy or lossless. Choosing the right one determines your file size,
+            image quality, and whether you can edit the image later. Here is
+            everything you need to know.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Lossy</th>
+                  <th>Lossless</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-lossy">{row.lossy}</td>
+                    <td class="compare-lossless">{row.lossless}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">What is lossy compression?</h2>
+          <p class="text-body-md cp-body-text">
+            Lossy compression reduces file size by analysing the image and
+            permanently discarding information that the human eye is less
+            sensitive to — fine colour variations, high-frequency detail in
+            shadows, and subtle texture gradients. The algorithm prioritises
+            preserving the overall visual impression while eliminating
+            redundant or imperceptible data. This is why a 5 MB raw photo can
+            become a 300 KB JPEG with no visible difference at normal viewing
+            size.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The most common lossy format is JPEG, which uses block-based DCT
+            (Discrete Cosine Transform) compression. Modern alternatives like
+            <a href="/compress-webp/" class="cp-inline-link">WebP</a> and
+            <a href="/compress-avif/" class="cp-inline-link">AVIF</a> achieve
+            even better compression ratios using more advanced prediction and
+            transform techniques. Use our
+            <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a>
+            to apply lossy compression with precise quality control, or the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            for batch processing.
+          </p>
+
+          <h2 class="text-display-md">What is lossless compression?</h2>
+          <p class="text-body-md cp-body-text">
+            Lossless compression reduces file size by finding and eliminating
+            redundancy in the data without discarding any pixels. Instead of
+            throwing away information, it stores the same data more efficiently
+            — similar to how ZIP compresses a text file. Every pixel is
+            preserved exactly, so the decompressed image is byte-for-byte
+            identical to the original. This makes lossless compression ideal
+            for images that will be edited, archived, or printed.
+          </p>
+          <p class="text-body-md cp-body-text">
+            PNG is the most widely used lossless format, combining deflate
+            compression with per-row pixel filtering. <a href="/compress-gif/" class="cp-inline-link">GIF</a>
+            is another lossless format limited to 256 colours. WebP and AVIF
+            also offer lossless modes that often outperform PNG. Our
+            <a href="/compress-png/" class="cp-inline-link">PNG compressor</a>
+            optimises lossless PNGs by selecting the best filter strategy for
+            each row, typically saving 10-40% with no quality loss whatsoever.
+          </p>
+
+          <h2 class="text-display-md">Lossy vs Lossless: file size comparison</h2>
+          <p class="text-body-md cp-body-text">
+            A 12-megapixel photograph (4000×3000px):
+            <strong> Lossy JPEG at quality 80:</strong> 300-600 KB.
+            <strong> Lossless PNG:</strong> 10-20 MB.
+            <strong> Lossy WebP at quality 80:</strong> 200-450 KB.
+            <strong> Difference:</strong> Lossy is 20-50× smaller with no
+            perceptible quality difference at screen resolution.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 1920×1080 screenshot of a text-heavy page:
+            <strong> Lossy JPEG at quality 80:</strong> 150-400 KB
+            (visible artefacts around text characters).
+            <strong> Lossless PNG:</strong> 400-1200 KB (crisp text edges).
+            <strong> Lossless WebP:</strong> 300-900 KB.
+            <strong> Verdict:</strong> Lossy saves space but damages text;
+            lossless preserves clarity at a moderate size cost.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 1024×1024 flat-design logo with transparency:
+            <strong> Lossless PNG-32:</strong> 8-30 KB (perfect quality,
+            transparent background).
+            <strong> Lossy JPEG:</strong> Not suitable (no transparency,
+            blurry edges).
+            <strong> Lossy WebP:</strong> 5-20 KB (supports transparency
+            but quality loss may show on sharp edges).
+            <strong> Winner:</strong> Lossless PNG remains the gold standard
+            for logos, icons, and UI assets with transparency.
+          </p>
+
+          <h2 class="text-display-md">Which should you choose?</h2>
+          <p class="text-body-md cp-body-text">
+            Use <strong>lossy compression</strong> for photographs, product
+            images, social media graphics, and any visual content where small
+            file size matters more than pixel-perfect accuracy. Use
+            <strong>lossless compression</strong> for logos, screenshots,
+            illustrations, medical images, diagrams, and any file that will
+            be further edited or printed. When in doubt, check whether your
+            image format supports both modes —
+            <a href="/compress-webp/" class="cp-inline-link">WebP</a> and
+            <a href="/compress-avif/" class="cp-inline-link">AVIF</a> let you
+            switch between lossy and lossless in the same encoder. For batch
+            workflows, the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk image compressor</a>
+            handles both types automatically.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

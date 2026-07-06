@@ -1,0 +1,367 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'Best Image Format for Websites', href: '/best-image-format-websites' },
+];
+
+const faqs = [
+  {
+    q: 'What is the best image format for websites?',
+    a: 'There is no single best format — it depends on your image type and priorities. For photos, WebP and AVIF offer the best compression. For logos and graphics with transparency, PNG is ideal. JPEG remains a strong universal choice for backward compatibility. Most modern websites use a mix: WebP for photos, PNG for transparency, and JPEG as a fallback.',
+  },
+  {
+    q: 'Should I use WebP or AVIF for my website?',
+    a: 'WebP is the safer choice today — it has 97% browser support and typically reduces file size by 25-35% compared to JPEG. AVIF achieves 50% smaller files than JPEG with superior quality, but browser support is around 93% and encoding is slower. For production sites, use WebP as the primary format with AVIF as an enhancement for supported browsers via the <picture> element.',
+  },
+  {
+    q: 'Is JPEG still good enough for websites?',
+    a: 'Yes — JPEG remains perfectly good for websites, especially photographs and complex images where small file size matters more than absolute quality. It has universal browser support and fast decoding. However, WebP and AVIF can deliver 25-50% smaller files at the same visual quality. For new projects, serve JPEG as a fallback and use WebP or AVIF for browsers that support them.',
+  },
+  {
+    q: 'When should I use PNG on a website?',
+    a: 'Use PNG when you need transparency (alpha channel), crisp text edges, or lossless quality. Logos, icons, screenshots with text, UI elements, and images that undergo multiple edit cycles are ideal for PNG. For photographs, avoid PNG — a photo that is 400 KB as JPEG can be 10-20 MB as PNG with no visible quality benefit.',
+  },
+  {
+    q: 'Can I use multiple image formats on the same website?',
+    a: 'Absolutely — and it is best practice. Use the HTML <picture> element to serve AVIF or WebP to modern browsers while falling back to JPEG or PNG for older ones. This gives you the smallest possible files without sacrificing compatibility. Our bulk image compressor supports batch conversion between all major formats.',
+  },
+  {
+    q: 'How do image formats affect page load speed?',
+    a: 'Image formats directly impact page weight — the largest contributor to page load time. Switching from JPEG to WebP reduces image payload by 25-35%, and AVIF cuts it by up to 50%. For a typical page with 1 MB of images, that is 250-500 KB saved. Faster load speeds improve Core Web Vitals, SEO rankings, and user experience, especially on mobile connections.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Compression type', jpeg: 'Lossy', webp: 'Lossy & lossless', avif: 'Lossy & lossless', png: 'Lossless' },
+  { feature: 'File size vs JPEG', jpeg: 'Baseline', webp: '25-35% smaller', avif: '50% smaller', png: '200-500% larger' },
+  { feature: 'Quality', jpeg: 'Good at high bitrates', webp: 'Better than JPEG at same size', avif: 'Best — superior to WebP', png: 'Perfect (lossless)' },
+  { feature: 'Transparency', jpeg: 'Not supported', webp: 'Full alpha channel', avif: 'Full alpha channel', png: 'Full alpha channel' },
+  { feature: 'Browser support', jpeg: '100%', webp: '~97%', avif: '~93%', png: '100%' },
+  { feature: 'Encoding speed', jpeg: 'Fast', webp: 'Moderate', avif: 'Slow', png: 'Fast' },
+  { feature: 'Animation', jpeg: 'Not supported', webp: 'Supported', avif: 'Supported', png: 'Limited (APNG)' },
+  { feature: 'Best for', jpeg: 'Photos, universal fallback', webp: 'Web photos, everyday use', avif: 'Next-gen compression', png: 'Logos, transparency, text' },
+];
+---
+
+<Layout
+  title="Best Image Format for Websites — JPEG, WebP, AVIF, or PNG? | ToolBox Image"
+  description="Choose the best image format for websites. Compare JPEG, WebP, AVIF, and PNG for web performance, quality, and browser support."
+  canonical="https://toolboximage.com/best-image-format-websites/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Guide" tone="info">Image formats</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">Best image format for websites.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            JPEG, WebP, AVIF, or PNG — which image format should you use on
+            your website? The answer depends on your images, your audience, and
+            your performance goals. Here is everything you need to know.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>JPEG</th>
+                  <th>WebP</th>
+                  <th>AVIF</th>
+                  <th>PNG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-jpeg">{row.jpeg}</td>
+                    <td class="compare-webp">{row.webp}</td>
+                    <td class="compare-avif">{row.avif}</td>
+                    <td class="compare-png">{row.png}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">JPEG — the universal standard</h2>
+          <p class="text-body-md cp-body-text">
+            JPEG has been the backbone of web imagery since the 1990s. It uses
+            lossy compression that dramatically reduces file size by discarding
+            colour information the human eye barely notices. A 10 MB photo from
+            a modern smartphone compresses to 300-600 KB at quality 80 with no
+            visible difference at screen resolution. JPEG is supported by every
+            browser, every device, and every content delivery network.
+          </p>
+          <p class="text-body-md cp-body-text">
+            For most websites, JPEG remains a perfectly valid choice — especially
+            for photographs, product images, and hero banners. Use our
+            <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a>
+            to optimise your JPEGs with advanced mozJPEG encoding, which squeezes
+            out extra savings without sacrificing quality. For bulk workflows,
+            the <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            handles hundreds of JPEGs in parallel.
+          </p>
+
+          <h2 class="text-display-md">WebP — the modern replacement</h2>
+          <p class="text-body-md cp-body-text">
+            WebP was developed by Google as a direct replacement for JPEG and
+            PNG. It supports both lossy and lossless compression with an alpha
+            channel, meaning a single format can replace two. Lossy WebP files
+            are typically 25-35% smaller than equivalent JPEGs at the same
+            quality. Lossless WebP is 20-25% smaller than PNG while preserving
+            every pixel and all transparency.
+          </p>
+          <p class="text-body-md cp-body-text">
+            With 97% browser support across modern browsers, WebP is the
+            practical choice for production websites today. Safari only added
+            full WebP support in 2020, but the vast majority of users are now
+            covered. Use our <a href="/compress-webp/" class="cp-inline-link">WebP compressor</a>
+            to create optimised WebP files from any source format. For a deeper
+            comparison, see our
+            <a href="/webp-vs-avif-comparison/" class="cp-inline-link">WebP vs AVIF</a> guide.
+          </p>
+
+          <h2 class="text-display-md">AVIF — the future of web images</h2>
+          <p class="text-body-md cp-body-text">
+            AVIF (AV1 Image File Format) brings next-generation compression to
+            the web. Based on the AV1 video codec, it achieves approximately 50%
+            smaller file sizes than JPEG at equivalent quality — and it
+            consistently outperforms WebP in independent tests. AVIF supports
+            lossy and lossless compression, full alpha transparency, HDR colour,
+            and even animated images.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The tradeoff is encoding speed — AVIF compression takes significantly
+            longer than JPEG or WebP, which matters for server-side processing.
+            Browser support is around 93% and growing quickly. For forward-looking
+            sites, serve AVIF via the <code>&lt;picture&gt;</code> element with
+            WebP and JPEG fallbacks. Try our
+            <a href="/compress-avif/" class="cp-inline-link">AVIF compressor</a>
+            to see how much smaller your images can get.
+          </p>
+
+          <h2 class="text-display-md">PNG — when quality matters most</h2>
+          <p class="text-body-md cp-body-text">
+            PNG is the gold standard for lossless image quality. It preserves
+            every pixel exactly and supports full alpha transparency, making it
+            indispensable for logos, icons, screenshots, and UI assets. PNG uses
+            deflate compression with per-row filtering, which works well for
+            images with large uniform areas. However, PNG photographs are
+            unnecessarily large — often 10-30× the size of an equivalent JPEG.
+            Use our <a href="/compress-png/" class="cp-inline-link">PNG compressor</a>
+            to reduce PNG size with lossless optimisation or lossy colour
+            quantization for non-photographic images.
+          </p>
+
+          <h2 class="text-display-md">Format recommendation by use case</h2>
+          <p class="text-body-md cp-body-text">
+            <strong>Photos and gradients:</strong> WebP or AVIF for best
+            compression; JPEG as a universal fallback. Avoid PNG — it is
+            unnecessarily large for photographic content.
+          </p>
+          <p class="text-body-md cp-body-text">
+            <strong>Logos and branding:</strong> PNG for full transparency and
+            pixel-perfect rendering. Serve WebP as an alternative for browsers
+            that support it to reduce page weight.
+          </p>
+          <p class="text-body-md cp-body-text">
+            <strong>Screenshots and UI:</strong> PNG for crisp text and sharp
+            edges. Lossless WebP can reduce file size by 20-25% without quality
+            loss if browser support allows.
+          </p>
+          <p class="text-body-md cp-body-text">
+            <strong>Icons and simple graphics:</strong> SVG for vector icons is
+            ideal. For raster icons, use PNG with indexed colour or WebP. Avoid
+            JPEG — compression artefacts ruin small, detailed graphics.
+          </p>
+          <p class="text-body-md cp-body-text">
+            <strong>Background images and hero banners:</strong> WebP or AVIF
+            for the smallest possible file. JPEG offers excellent quality at low
+            file sizes and is the safest fallback. Compress aggressively —
+            background images can be 2000+ pixels wide and significantly impact
+            page weight.
+          </p>
+
+          <h2 class="text-display-md">The verdict</h2>
+          <p class="text-body-md cp-body-text">
+            There is no single best image format for all websites. The smartest
+            approach is a layered strategy: serve AVIF to cutting-edge browsers,
+            WebP to the vast majority of users, and fall back to JPEG or PNG for
+            older browsers. This gives your site the smallest possible files
+            without sacrificing compatibility. For most websites today, WebP is
+            the practical sweet spot — excellent compression, wide support, and
+            fast encoding. Pair it with a JPEG fallback and you cover over 99%
+            of your audience. To compare specific formats in more detail, read
+            our <a href="/jpeg-vs-png-compression/" class="cp-inline-link">JPEG vs PNG</a>
+            and <a href="/webp-vs-avif-comparison/" class="cp-inline-link">WebP vs AVIF</a>
+            comparison guides.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

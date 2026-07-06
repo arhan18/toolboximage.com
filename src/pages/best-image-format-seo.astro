@@ -1,0 +1,294 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'Best Image Format for SEO', href: '/best-image-format-seo' },
+];
+
+const faqs = [
+  {
+    q: 'Does image format affect SEO?',
+    a: 'Yes, image format directly affects SEO through page speed and Core Web Vitals. Smaller, modern formats like WebP and AVIF load faster, improving Largest Contentful Paint (LCP) — a key Google ranking factor. Choosing the wrong format inflates file size, slows your pages, and hurts your search rankings.',
+  },
+  {
+    q: 'Which image format is best for Google rankings?',
+    a: 'WebP is the best format for Google rankings overall. It is Google\'s own format, supported by Chromium-based browsers (Chrome, Edge, Brave, Opera), and delivers 25-35% smaller files than JPEG with identical visual quality. Paired with Cloudflare or CDN-level WebP negotiation, it is the safest high-impact SEO choice.',
+  },
+  {
+    q: 'Do WebP images rank better than JPEG?',
+    a: 'WebP does not inherently rank better — Google does not favour formats by name. However, WebP images load faster because they are smaller, and faster pages rank higher. The ranking benefit comes from the performance improvement, not the format itself. WebP is simply the most practical way to reduce image weight without sacrificing quality.',
+  },
+  {
+    q: 'How does image compression help SEO?',
+    a: 'Image compression reduces file size, which reduces page load time, bandwidth usage, and data transfer. Faster pages improve Core Web Vitals scores — especially LCP and First Contentful Paint (FCP) — which Google uses as ranking signals. Compression also reduces bounce rates, since users are more likely to stay on a fast-loading page.',
+  },
+  {
+    q: 'What is the best image format for Core Web Vitals?',
+    a: 'AVIF delivers the best Core Web Vitals performance. It achieves 50% smaller files than JPEG at the same quality, making it the lightest format for LCP images. However, AVIF has limited browser support (~90% coverage). The practical best choice is WebP (97% coverage, 25-35% savings) with a JPEG fallback for legacy browsers.',
+  },
+  {
+    q: 'Should I use AVIF for better SEO performance?',
+    a: 'Yes, if your audience primarily uses modern browsers. AVIF provides the best compression-to-quality ratio of any image format, directly improving LCP scores more than any other format. Serve AVIF with a WebP or JPEG fallback using <picture> elements. For most sites, a WebP-first strategy with progressive AVIF adoption is the safest SEO path.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Format', jpeg: 'JPEG', webp: 'WebP', avif: 'AVIF', png: 'PNG' },
+  { feature: 'Typical size savings', jpeg: 'Baseline', webp: '25-35% smaller than JPEG', avif: '50% smaller than JPEG', png: 'Larger than JPEG (lossless)' },
+  { feature: 'Core Web Vitals impact', jpeg: 'Good', webp: 'Better', avif: 'Best', png: 'Poor (large files)' },
+  { feature: 'Browser support', jpeg: '100%', webp: '97%', avif: '~90%', png: '100%' },
+  { feature: 'Page speed benefit', jpeg: 'Moderate', webp: 'High', avif: 'Very high', png: 'Low' },
+  { feature: 'SEO advantage', jpeg: 'Universal fallback', webp: 'Best balance for rankings', avif: 'Maximum LCP improvement', png: 'Transparency only' },
+  { feature: 'Ease of implementation', jpeg: 'Plug and play', webp: 'Simple (one extra step)', avif: 'Requires <picture> fallback', png: 'Plug and play' },
+  { feature: 'Overall SEO value', jpeg: 'Good (baseline)', webp: 'Excellent', avif: 'Excellent (with fallback)', png: 'Poor for performance' },
+];
+---
+
+<Layout
+  title="Best Image Format for SEO — Improve Page Speed & Rankings | ToolBox Image"
+  description="Choose the best image format for SEO. Learn how JPEG, WebP, AVIF, and PNG affect page speed, Core Web Vitals, and Google rankings."
+  canonical="https://toolboximage.com/best-image-format-seo/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Guide" tone="info">SEO optimisation</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">Best image format for SEO.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            The image format you choose directly impacts your page speed,
+            Core Web Vitals, and search rankings. Here is how JPEG, WebP,
+            AVIF, and PNG compare — and which one you should use.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Format comparison for SEO</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>JPEG</th>
+                  <th>WebP</th>
+                  <th>AVIF</th>
+                  <th>PNG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-jpeg">{row.jpeg}</td>
+                    <td class="compare-webp">{row.webp}</td>
+                    <td class="compare-avif">{row.avif}</td>
+                    <td class="compare-png">{row.png}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">Why image format matters for SEO</h2>
+          <p class="text-body-md cp-body-text">
+            Google has repeatedly confirmed that page speed is a ranking factor. Images make up the majority of bytes on a typical web page — and the format you choose determines how many of those bytes are actually necessary. A WebP image can be 35% smaller than JPEG at the same visual quality, and an AVIF image can be 50% smaller. That difference translates directly into faster load times, better Largest Contentful Paint (LCP) scores, and higher organic rankings. Choosing the wrong format means you are serving megabytes of unnecessary data to every visitor.
+          </p>
+
+          <h2 class="text-display-md">JPEG and SEO</h2>
+          <p class="text-body-md cp-body-text">
+            JPEG has been the default image format on the web for decades. Its universal browser support (100%) makes it a safe fallback for any SEO strategy. However, JPEG's lossy compression is less efficient than modern alternatives. A high-quality JPEG is typically 25-35% larger than an equivalent WebP. If your site still relies entirely on JPEG, you are leaving significant page speed improvements on the table. Use our <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a> to optimise your existing JPEGs with mozJPEG encoding, but consider serving WebP or AVIF alongside JPEG for modern browsers.
+          </p>
+
+          <h2 class="text-display-md">WebP — Google's recommended format</h2>
+          <p class="text-body-md cp-body-text">
+            WebP was created by Google specifically for the web. It supports both lossy and lossless compression with alpha transparency and animation. Google recommends WebP as the default image format for modern websites, and tools like PageSpeed Insights and Lighthouse explicitly flag JPEGs and PNGs that should be served as WebP. With 97% browser coverage, WebP is safe to use as your primary format with a JPEG fallback.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The SEO benefit is straightforward: WebP images load faster, improving LCP, First Contentful Paint (FCP), and overall page speed — all of which are Google ranking signals. Our <a href="/compress-webp/" class="cp-inline-link">WebP compressor</a> lets you convert and optimise images to WebP with fine-grained quality control. For bulk conversion, the <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a> handles entire folders at once.
+          </p>
+
+          <h2 class="text-display-md">AVIF — the performance leader</h2>
+          <p class="text-body-md cp-body-text">
+            AVIF delivers the best compression efficiency of any widely supported image format. Based on the AV1 video codec, it achieves roughly 50% smaller files than JPEG at the same quality. For SEO, this means dramatically smaller LCP images and faster page loads. AVIF also supports HDR, wide colour gamut, and lossless compression. Browser coverage is around 90% — growing quickly — and it is supported in all major browsers except some older Safari versions. Serve AVIF with a WebP or JPEG fallback using the <code>&lt;picture&gt;</code> element. Our <a href="/compress-avif/" class="cp-inline-link">AVIF compressor</a> supports full-quality control and batch processing.
+          </p>
+
+          <h2 class="text-display-md">PNG for specific use cases</h2>
+          <p class="text-body-md cp-body-text">
+            PNG is lossless and supports full alpha transparency, making it essential for logos, icons, and images with sharp edges or text overlays. However, PNG files are typically 5-10x larger than equivalent JPEGs for photographic content, which makes them a poor choice for SEO-focused image optimisation. Use PNG only when you need transparency or pixel-perfect reproduction. Our <a href="/compress-png/" class="cp-inline-link">PNG compressor</a> reduces PNG size by 10-40% with lossless optimisation or up to 70% with lossy colour quantization.
+          </p>
+
+          <h2 class="text-display-md">How image compression improves Core Web Vitals</h2>
+          <p class="text-body-md cp-body-text">
+            Largest Contentful Paint (LCP) measures how long the largest visible element takes to render. On most pages, that element is an image. Switching from JPEG to WebP can cut your LCP images from 400 KB to 260 KB — a 35% reduction. Switching to AVIF can cut them to 200 KB. Lower LCP scores are directly correlated with higher search rankings, especially for mobile results where connection speeds are variable.
+          </p>
+          <p class="text-body-md cp-body-text">
+            Beyond LCP, smaller images reduce Total Blocking Time (TBT) by freeing up the main thread sooner, and lower Cumulative Layout Shift (CLS) when image dimensions are properly set. The <a href="/bulk-image-compressor/" class="cp-inline-link">bulk image compressor</a> processes hundreds of images in parallel with automatic format conversion, making it easy to optimise your entire media library for Core Web Vitals.
+          </p>
+
+          <h2 class="text-display-md">The verdict</h2>
+          <p class="text-body-md cp-body-text">
+            For the best balance of browser support, file size reduction, and SEO impact, use <strong>WebP</strong> as your primary format with a JPEG fallback. For maximum performance gains, serve <strong>AVIF</strong> with WebP and JPEG fallbacks using the <code>&lt;picture&gt;</code> element. Reserve PNG for images that genuinely need transparency or lossless quality. For a deeper dive into specific format comparisons, read our <a href="/webp-vs-avif-compression/" class="cp-inline-link">WebP vs AVIF comparison</a> and <a href="/best-image-format-websites/" class="cp-inline-link">best image format for websites</a> guides.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to optimise your images for SEO?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

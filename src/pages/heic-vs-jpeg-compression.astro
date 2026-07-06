@@ -1,0 +1,343 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'HEIC vs JPEG Comparison', href: '/heic-vs-jpeg-compression' },
+];
+
+const faqs = [
+  {
+    q: 'What is the difference between HEIC and JPEG?',
+    a: 'HEIC (High Efficiency Image Container) uses HEVC/H.265 encoding to compress images up to 50% smaller than JPEG while maintaining equivalent quality. JPEG uses the older DCT-based compression algorithm from the early 1990s. HEIC supports 16-bit colour depth, transparency, image sequences, and live photos — none of which JPEG supports natively.',
+  },
+  {
+    q: 'Is HEIC better quality than JPEG?',
+    a: 'At the same file size, HEIC delivers noticeably better quality than JPEG — fewer artefacts, smoother gradients, and better detail retention. At equivalent visual quality, HEIC files are typically 40-50% smaller. The HEVC compression is simply more efficient, which is why Apple adopted HEIC as the default capture format starting with iOS 11.',
+  },
+  {
+    q: 'Are HEIC files smaller than JPEG?',
+    a: 'Yes, significantly. A 12-megapixel iPhone photo saved as HEIC is typically 1.5-2.5 MB, while the same photo as JPEG is 3-5 MB. That is roughly 50% savings. For burst photos and Live Photos, the savings compound because HEIC stores multiple images in a single container file rather than separate JPEG frames.',
+  },
+  {
+    q: 'Which devices and apps support HEIC?',
+    a: 'HEIC is natively supported on Apple devices (iPhone, iPad, Mac running iOS 11+ / macOS High Sierra+). On Windows, the HEIF Image Extension from the Microsoft Store enables viewing and editing. Android supports HEIC from Android 10 onward. Most modern photo apps (Photos, Lightroom, Affinity, GIMP) handle HEIC with the right plugins. Older software and many web platforms still require conversion to JPEG.',
+  },
+  {
+    q: 'How do I convert HEIC to JPEG?',
+    a: 'You can convert HEIC to JPEG using our free online HEIC converter — it runs entirely in your browser, so your photos never leave your device. For bulk conversion, our bulk image compressor supports batch HEIC-to-JPEG conversion. On iPhone, you can also change the camera format back to "Most Compatible" (JPEG) in Settings > Camera > Formats.',
+  },
+  {
+    q: 'Should I use HEIC or JPEG for my photos?',
+    a: 'Use HEIC if you shoot primarily on iPhone, share within the Apple ecosystem, and want to save storage space and iCloud bandwidth. Use JPEG for universal compatibility — when sharing with Android users, uploading to websites, sending via email, or posting to social media platforms that do not support HEIC. Many photographers use HEIC for archival storage and convert to JPEG only when sharing externally.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Compression type', heic: 'HEVC/H.265 (high efficiency)', jpeg: 'DCT-based lossy' },
+  { feature: 'File size saving', heic: '40-50% smaller than JPEG', jpeg: 'Baseline (reference)' },
+  { feature: 'Image quality', heic: 'Better at equivalent bitrate', jpeg: 'Good, more artefacts at low bitrate' },
+  { feature: 'Transparency', heic: 'Alpha channel supported', jpeg: 'Not supported' },
+  { feature: 'Colour depth (HDR/10-bit)', heic: 'Up to 16-bit with HDR support', jpeg: '8-bit, no HDR' },
+  { feature: 'Animation', heic: 'Image sequences and Live Photos', jpeg: 'Not supported (MJPEG impractical)' },
+  { feature: 'Device support', heic: 'Apple native, Android 10+, Windows (with HEIF extension)', jpeg: 'Every device, camera, and platform' },
+  { feature: 'Browser support', heic: 'Safari only (limited)', jpeg: '100% across all browsers' },
+  { feature: 'Best for', heic: 'Apple ecosystem, archival, HDR photos', jpeg: 'Universal sharing, web, cross-platform' },
+];
+---
+
+<Layout
+  title="HEIC vs JPEG — Apple's Format vs the Standard | ToolBox Image"
+  description="HEIC vs JPEG comparison — compare Apple's HEIC format against standard JPEG for file size, quality, and compatibility. Learn how to convert HEIC to JPEG online."
+  canonical="https://toolboximage.com/heic-vs-jpeg-compression/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Format guide</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">HEIC vs JPEG compression.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Apple's HEIC format promises half the file size of JPEG with better
+            quality. But compatibility matters. Here is how the two formats
+            compare for storage, quality, and everyday sharing.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>HEIC</th>
+                  <th>JPEG</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-heic">{row.heic}</td>
+                    <td class="compare-jpeg">{row.jpeg}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">What is HEIC?</h2>
+          <p class="text-body-md cp-body-text">
+            HEIC (High Efficiency Image Container) is Apple's implementation of
+            the HEIF (High Efficiency Image File Format) standard, using HEVC
+            (H.265) video compression internally to encode still images. Apple
+            introduced HEIC as the default camera format with iOS 11 in 2017,
+            replacing JPEG for photos taken on iPhone and iPad. The format
+            delivers roughly 50% file size reduction compared to JPEG at the
+            same visual quality, thanks to the more advanced block-partitioning
+            and motion-compensation techniques inherited from video encoding.
+          </p>
+          <p class="text-body-md cp-body-text">
+            Beyond compression efficiency, HEIC supports features that JPEG
+            simply cannot match: 16-bit colour depth for HDR captures, an alpha
+            channel for transparency, image sequences for Live Photos, multiple
+            images in a single container file, and lossless rotation without
+            re-encoding. These capabilities make HEIC technically superior as a
+            capture format, which is why the MPEG group designed HEIF as the
+            natural successor to the decades-old JPEG standard.
+          </p>
+
+          <h2 class="text-display-md">The JPEG standard</h2>
+          <p class="text-body-md cp-body-text">
+            JPEG (Joint Photographic Experts Group) has been the universal image
+            format since its standardization in 1992. It uses a lossy compression
+            pipeline — colour space conversion, chroma subsampling, DCT block
+            transform, quantization, and Huffman/arithmetic encoding — that
+            discards visually less important information to achieve compact file
+            sizes. Despite its age, JPEG remains the most widely supported image
+            format on earth. Every browser, camera, phone, printer, and social
+            media platform handles JPEG without any plugins or configuration.
+            Use our <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a>
+            to optimise your JPEG images with the latest encoder improvements.
+          </p>
+
+          <h2 class="text-display-md">HEIC vs JPEG: file size comparison</h2>
+          <p class="text-body-md cp-body-text">
+            A 12-megapixel photo from an iPhone 15 Pro:
+            <strong>HEIC at standard quality:</strong> 1.8-2.5 MB.
+            <strong>JPEG at equivalent quality:</strong> 3.5-5 MB.
+            <strong>Saving:</strong> 45-50% storage reduction with
+            indistinguishable visual quality in normal viewing conditions.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 48-megapixel ProRAW photo from an iPhone 15 Pro Max:
+            <strong>HEIC (High Efficiency):</strong> 3-5 MB (computational
+            compression from the A17 Pro chip).
+            <strong>JPEG (from camera output):</strong> 8-12 MB.
+            <strong>Saving:</strong> 55-60% — the gap widens at higher
+            resolutions because HEVC's motion-compensated encoding handles
+            fine detail more efficiently than DCT blocks.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A Live Photo burst (1.5 seconds of frames):
+            <strong>HEIC:</strong> 2-3 MB (key frame + delta frames stored in a
+            single container).
+            <strong>JPEG (separate frames):</strong> 8-12 MB for the same
+            sequence.
+            <strong>Saving:</strong> Up to 75% — HEIC's video-derived encoding
+            handles temporal redundancy natively, whereas JPEG wastes space
+            storing every frame independently.
+          </p>
+
+          <h2 class="text-display-md">Compatibility and conversion</h2>
+          <p class="text-body-md cp-body-text">
+            The biggest practical disadvantage of HEIC is compatibility.
+            While Apple devices handle HEIC seamlessly — Photos, Finder,
+            Mail, and AirDrop all work with the format — the rest of the
+            world is slower to adopt it. Many web platforms, CMS systems,
+            social media uploaders, and enterprise software still expect
+            JPEG. If you share HEIC files with Android users, they may see a
+            blank placeholder or receive an unopenable attachment. Our
+            <a href="/tools/heic-converter/" class="cp-inline-link">HEIC to JPEG converter</a>
+            solves this instantly — upload your HEIC photos and download
+            standard JPEG versions, all processed in your browser with zero
+            uploads to any server. For batch workflows, the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk image compressor</a>
+            handles thousands of HEIC files at once.
+          </p>
+
+          <h2 class="text-display-md">The Verdict</h2>
+          <p class="text-body-md cp-body-text">
+            HEIC is objectively the better format for capture and storage within
+            the Apple ecosystem — it saves disk space, preserves more quality,
+            supports modern features like HDR and transparency, and handles Live
+            Photos efficiently. JPEG remains the king of universal compatibility:
+            every device, browser, and platform can open and display it without
+            plugins or conversion. The practical strategy is to shoot in HEIC
+            for everyday use and convert to JPEG — or better yet,
+            <a href="/compress-webp/" class="cp-inline-link">WebP</a> — whenever
+            you share outside the Apple ecosystem or upload to the web.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

@@ -1,0 +1,344 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'WebP vs AVIF Comparison', href: '/webp-vs-avif-compression' },
+];
+
+const faqs = [
+  {
+    q: 'Which has better compression — WebP or AVIF?',
+    a: 'AVIF offers significantly better compression than WebP — typically 20-30% smaller files at equivalent visual quality. AVIF is based on the AV1 video codec and uses advanced intra-frame compression techniques that outperform WebP\'s VP8-based compression. For the same 100 KB WebP image, an AVIF version might be 70-80 KB with identical perceptual quality.',
+  },
+  {
+    q: 'Which format has better browser support?',
+    a: 'WebP has better browser support, working in approximately 97% of browsers globally including all major browsers. AVIF is supported in about 80% of browsers — Chrome, Firefox, and Safari (since iOS 16 and macOS Ventura) support it, but some older browsers and legacy systems do not. For maximum compatibility, serve WebP as a fallback alongside AVIF using the picture element.',
+  },
+  {
+    q: 'Does WebP or AVIF support transparency?',
+    a: 'Both WebP and AVIF support transparency (alpha channel). WebP supports lossless and lossy transparency, though lossy WebP with alpha is less efficient than AVIF. AVIF handles transparency particularly well, combining alpha channels with its superior compression algorithm to produce smaller transparent images than WebP in most cases.',
+  },
+  {
+    q: 'Which format should I use for my website?',
+    a: 'Use both — serve AVIF as the primary format with WebP as a fallback using the picture element. This gives you the smallest possible file sizes for modern browsers while ensuring compatibility everywhere. For images where encoding speed matters (user-generated content that is compressed on the fly), WebP may be preferable as it encodes 5-10x faster than AVIF.',
+  },
+  {
+    q: 'Can I convert between WebP and AVIF?',
+    a: 'Yes — our compressor supports converting between WebP and AVIF. Converting WebP to AVIF can reduce file size by an additional 20-30% while maintaining quality. Converting AVIF to WebP may be necessary for broader compatibility. Use our image converter for single files or the bulk image compressor for batch format conversion across your entire image library.',
+  },
+  {
+    q: 'Is AVIF significantly better than WebP?',
+    a: 'Yes, AVIF delivers 20-30% better compression than WebP at equivalent quality, along with support for HDR (10-bit and 12-bit colour depth) and wider colour gamuts like BT.2020. However, WebP encodes 5-10x faster and has broader browser support. For archival or one-time compression of static assets, AVIF is superior. For real-time compression of user uploads, WebP is often more practical.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Compression type', webp: 'Lossy (VP8) and lossless', avif: 'Lossy (AV1) and lossless' },
+  { feature: 'File size vs JPEG', webp: '25-35% smaller than JPEG', avif: '50-60% smaller than JPEG' },
+  { feature: 'Browser support', webp: '~97% (Chrome, Firefox, Safari, Edge)', avif: '~80% (Chrome, Firefox, Safari 16+)' },
+  { feature: 'Transparency', webp: 'Lossy and lossless alpha', avif: 'Full alpha with better compression' },
+  { feature: 'Animation', webp: 'Animated WebP supported', avif: 'Animated AVIF supported' },
+  { feature: 'Colour depth (HDR)', webp: '8-bit only (no HDR)', avif: 'Up to 12-bit, HDR, BT.2020' },
+  { feature: 'Encoding speed', webp: 'Fast (5-10x faster than AVIF)', avif: 'Slow (computationally expensive)' },
+  { feature: 'Decoding speed', webp: 'Very fast (hardware decoders)', avif: 'Fast (growing hardware support)' },
+  { feature: 'Best for', webp: 'Web use, real-time encoding, broad compat', avif: 'Maximum compression, HDR images, archival' },
+];
+---
+
+<Layout
+  title="WebP vs AVIF — Which Next-Gen Format is Better? | ToolBox Image"
+  description="WebP vs AVIF comparison — compare compression efficiency, browser support, quality, and features. Learn which modern format is best for your images."
+  canonical="https://toolboximage.com/webp-vs-avif-compression/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Format guide</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">WebP vs AVIF compression.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            WebP and AVIF are the two leading next-generation image formats
+            designed to replace JPEG and PNG. Both offer dramatic file size
+            savings over legacy formats — but they excel in different scenarios.
+            Here is how they compare.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>WebP</th>
+                  <th>AVIF</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-webp">{row.webp}</td>
+                    <td class="compare-avif">{row.avif}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">When to use WebP</h2>
+          <p class="text-body-md cp-body-text">
+            WebP is the practical choice for most websites today. Developed by
+            Google, it uses the VP8 video codec's intra-frame compression to
+            deliver files 25-35% smaller than JPEG at the same visual quality
+            while supporting transparency and animation. With 97% browser
+            support, WebP is a drop-in replacement for JPEG and PNG on the
+            modern web — no fallback required. Its fast encoding speed makes it
+            ideal for real-time compression of user-uploaded images, where
+            waiting even a few extra seconds per image would harm the user
+            experience.
+          </p>
+          <p class="text-body-md cp-body-text">
+            WebP offers both lossy and lossless modes. Lossy WebP excels at
+            photographs, compressing smooth gradients and textures almost as
+            efficiently as JPEG but with noticeably less banding at low bit
+            rates. Lossless WebP is ideal for screenshots and UI elements,
+            producing files that are 20-40% smaller than PNG with identical
+            pixel data. Use our <a href="/compress-webp/" class="cp-inline-link">WebP compressor</a>
+            to optimise your WebP images with custom quality settings and
+            metadata stripping. For processing entire image libraries, the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            handles hundreds of WebP conversions simultaneously.
+          </p>
+
+          <h2 class="text-display-md">When to use AVIF</h2>
+          <p class="text-body-md cp-body-text">
+            AVIF is the choice when maximum compression is the priority. Based
+            on the AV1 video codec, it achieves 50-60% smaller files than JPEG
+            and 20-30% smaller than WebP at equivalent perceptual quality. AVIF
+            also supports HDR imagery with 10-bit and 12-bit colour depth,
+            wide colour gamuts like BT.2020, and the PQ and HLG transfer
+            functions — features no other web image format offers. For high-end
+            photography portfolios, e-commerce product shots, and any scenario
+            where bandwidth is constrained, AVIF delivers the smallest possible
+            file sizes.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The trade-off is encoding speed — AVIF compression is
+            computationally expensive, taking 5-10x longer than WebP for
+            equivalent results. This makes AVIF best suited for pre-encoded
+            assets processed during build time, not for on-the-fly compression
+            of user uploads. Use our <a href="/compress-avif/" class="cp-inline-link">AVIF compressor</a>
+            to generate optimised AVIF images from any source format. For batch
+            conversion of your entire media library, the
+            <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>
+            supports AVIF output alongside WebP and legacy formats.
+          </p>
+
+          <h2 class="text-display-md">WebP vs AVIF: file size comparison</h2>
+          <p class="text-body-md cp-body-text">
+            A 12-megapixel photo (4000×3000px) from a modern smartphone:
+            <strong>JPEG at quality 85:</strong> 500-900 KB.
+            <strong>WebP lossy at quality 85:</strong> 350-600 KB.
+            <strong>AVIF lossy at quality 60:</strong> 200-400 KB.
+            <strong>Difference:</strong> AVIF is 40-50% smaller than WebP and
+            55-70% smaller than JPEG while maintaining equivalent perceptual
+            quality.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 1920×1080 screenshot with text and UI elements:
+            <strong>PNG lossless:</strong> 400-1200 KB.
+            <strong>WebP lossless:</strong> 300-800 KB.
+            <strong>AVIF lossless:</strong> 200-600 KB.
+            <strong>Difference:</strong> Both formats beat PNG significantly,
+            with AVIF offering 25-35% additional savings over lossless WebP
+            for screenshots with complex UI elements.
+          </p>
+          <p class="text-body-md cp-body-text">
+            A 1024×1024 product image with transparency:
+            <strong>PNG-32:</strong> 150-400 KB.
+            <strong>WebP lossy with alpha:</strong> 60-150 KB.
+            <strong>AVIF lossy with alpha:</strong> 40-100 KB.
+            <strong>Winner:</strong> AVIF with transparency produces the
+            smallest files of any web format, though WebP with alpha is a
+            close second and encodes much faster — a practical trade-off
+            depending on your workflow.
+          </p>
+
+          <h2 class="text-display-md">The Verdict</h2>
+          <p class="text-body-md cp-body-text">
+            Neither format is universally better. WebP wins on browser support
+            (97% vs 80%), encoding speed (5-10x faster), and simplicity — it
+            is a drop-in replacement for JPEG and PNG on virtually every modern
+            browser. AVIF wins on compression efficiency (20-30% better than
+            WebP), HDR support, and future-proofing. The recommended approach
+            is to serve AVIF as the primary format with a WebP fallback using
+            the picture element, and a <a href="/compress-jpeg/" class="cp-inline-link">JPEG</a>
+            fallback for legacy browsers. This gives you the best of all worlds:
+            maximum space savings for modern browsers, broad compatibility for
+            the rest, and no compromise on quality.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to compress your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 20ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>
