@@ -111,7 +111,8 @@ export type ToolId =
   | 'circle-crop'
   | 'image-redactor'
   | 'sharpen'
-  | 'color-picker';
+  | 'color-picker'
+  | 'dominant-color-extractor';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

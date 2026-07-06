@@ -1,0 +1,454 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('dominant-color-extractor')!;
+---
+
+<section class="dce-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-dce-file-input hidden aria-hidden="true" />
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-dce-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <fieldset class="dce-fieldset">
+        <legend class="text-caption-mono dce-label">{_('dominantColorExtractor.colorCount')}</legend>
+        <div class="dce-slider-row">
+          <input type="range" data-dce-count min="3" max="12" value="8" class="dce-slider" />
+          <span class="text-body-sm-strong" data-dce-count-label>8</span>
+        </div>
+      </fieldset>
+      <fieldset class="dce-fieldset">
+        <legend class="text-caption-mono dce-label">{_('dominantColorExtractor.excludeWhite')}</legend>
+        <label class="dce-switch">
+          <input type="checkbox" data-dce-exclude-white checked />
+          <span class="dce-switch-track"></span>
+        </label>
+      </fieldset>
+      <fieldset class="dce-fieldset">
+        <legend class="text-caption-mono dce-label">{_('dominantColorExtractor.excludeBlack')}</legend>
+        <label class="dce-switch">
+          <input type="checkbox" data-dce-exclude-black />
+          <span class="dce-switch-track"></span>
+        </label>
+      </fieldset>
+      <button type="button" class="dce-extract-btn" data-dce-extract disabled>
+        {_('dominantColorExtractor.extract')}
+      </button>
+    </div>
+  </ToolSettingsPanel>
+
+  <canvas data-dce-canvas hidden aria-hidden="true"></canvas>
+
+  <div class="dce-preview" data-dce-preview hidden>
+    <p class="text-caption-mono dce-label">{_('dominantColorExtractor.preview')}</p>
+    <div class="dce-preview-frame">
+      <img class="dce-preview-img" data-dce-preview-img alt="" />
+    </div>
+  </div>
+
+  <div class="dce-palette" data-dce-palette hidden>
+    <p class="text-caption-mono dce-label">{_('dominantColorExtractor.palette')}</p>
+    <div class="dce-colors" data-dce-colors></div>
+    <p class="text-caption dce-hint" data-dce-hint>{_('dominantColorExtractor.clickToCopy')}</p>
+  </div>
+
+  <span hidden data-i18n="dominantColorExtractor.noImage">{_('dominantColorExtractor.noImage')}</span>
+  <span hidden data-i18n="dominantColorExtractor.copied">{_('dominantColorExtractor.copied')}</span>
+</section>
+
+<style is:global>
+  .dce-workflow > * { min-width: 0; }
+
+  .dce-fieldset { border: none; margin: 0; padding: 0; }
+  .dce-label { color: var(--color-mute); display: block; margin-bottom: var(--space-sm); text-transform: uppercase; letter-spacing: 0.06em; }
+  .dce-slider-row { display: flex; align-items: center; gap: var(--space-sm); }
+  .dce-slider { flex: 1; accent-color: var(--color-primary); }
+
+  .dce-switch { position: relative; display: inline-block; width: 36px; height: 20px; cursor: pointer; }
+  .dce-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .dce-switch-track {
+    position: absolute; inset: 0;
+    background: var(--color-hairline-strong);
+    border-radius: var(--radius-pill);
+    transition: background 0.15s ease;
+  }
+  .dce-switch-track::after {
+    content: ''; position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: var(--color-canvas);
+    border-radius: var(--radius-full);
+    transition: transform 0.15s ease;
+  }
+  .dce-switch input:checked + .dce-switch-track { background: var(--color-primary); }
+  .dce-switch input:checked + .dce-switch-track::after { transform: translateX(16px); }
+
+  .dce-extract-btn {
+    appearance: none;
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    margin-top: var(--space-sm);
+  }
+  .dce-extract-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+  .dce-extract-btn:disabled { opacity: 0.4; cursor: default; }
+  .dce-extract-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+
+  .dce-preview {
+    display: flex; flex-direction: column; gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+  .dce-preview-frame {
+    display: flex; align-items: center; justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    min-height: 120px;
+  }
+  .dce-preview-img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .dce-palette {
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    display: flex; flex-direction: column; gap: var(--space-md);
+  }
+
+  .dce-colors {
+    display: flex; flex-wrap: wrap; gap: var(--space-sm);
+    justify-content: center;
+  }
+
+  .dce-color-card {
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--space-xs);
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    min-width: 64px;
+  }
+  .dce-color-card:hover { transform: translateY(-2px); }
+  .dce-color-card:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+
+  .dce-card-swatch {
+    width: 56px; height: 56px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-hairline);
+    flex-shrink: 0;
+  }
+
+  .dce-card-hex {
+    font-family: var(--font-mono);
+    font-size: var(--text-body-xs);
+    color: var(--color-ink);
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .dce-hint { color: var(--color-mute); text-align: center; margin: 0; }
+
+  @media (max-width: 600px) {
+    .dce-color-card { min-width: 48px; }
+    .dce-card-swatch { width: 44px; height: 44px; }
+  }
+</style>
+
+<script>
+  const i18n = (key: string): string =>
+    document.querySelector<HTMLElement>(`[data-i18n="${key}"]`)?.textContent ?? key;
+
+  const toolFileInput = document.querySelector<HTMLInputElement>('[data-dce-file-input]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-dce-canvas]');
+  const ctx = canvas?.getContext('2d', { willReadFrequently: true });
+  const fileNameEl = document.querySelector<HTMLElement>('[data-dce-file-name]');
+  const extractBtn = document.querySelector<HTMLButtonElement>('[data-dce-extract]');
+  const previewEl = document.querySelector<HTMLElement>('[data-dce-preview]');
+  const previewImg = document.querySelector<HTMLImageElement>('[data-dce-preview-img]');
+  const paletteEl = document.querySelector<HTMLElement>('[data-dce-palette]');
+  const colorsEl = document.querySelector<HTMLElement>('[data-dce-colors]');
+  const hintEl = document.querySelector<HTMLElement>('[data-dce-hint]');
+  const countSlider = document.querySelector<HTMLInputElement>('[data-dce-count]');
+  const countLabel = document.querySelector<HTMLElement>('[data-dce-count-label]');
+  const excludeWhite = document.querySelector<HTMLInputElement>('[data-dce-exclude-white]');
+  const excludeBlack = document.querySelector<HTMLInputElement>('[data-dce-exclude-black]');
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let previewUrl: string | null = null;
+
+  const loadImage = (file: File): Promise<HTMLImageElement> =>
+    new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Failed to load image'));
+      img.src = URL.createObjectURL(file);
+    });
+
+  const loadImageToCanvas = async (file: File) => {
+    if (!canvas || !ctx) return;
+    const img = await loadImage(file);
+    currentImg = img;
+
+    const MAX_DIM = 200;
+    const scale = Math.min(1, MAX_DIM / img.naturalWidth, MAX_DIM / img.naturalHeight);
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    if (extractBtn) extractBtn.disabled = false;
+    if (paletteEl) paletteEl.hidden = true;
+  };
+
+  const rgbToHex = (r: number, g: number, b: number): string =>
+    '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('');
+
+  const colorDistance = (a: number[], b: number[]): number => {
+    const dr = a[0] - b[0];
+    const dg = a[1] - b[1];
+    const db = a[2] - b[2];
+    return Math.sqrt(dr * dr * 2.3 + dg * dg * 4.6 + db * db * 1.6);
+  };
+
+  const isNearWhite = (r: number, g: number, b: number): boolean => {
+    return r > 240 && g > 240 && b > 240;
+  };
+
+  const isNearBlack = (r: number, g: number, b: number): boolean => {
+    return r < 20 && g < 20 && b < 20;
+  };
+
+  const extractDominantColors = (): { hex: string; rgb: number[]; count: number; pct: number }[] => {
+    if (!canvas || !ctx) return [];
+
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const totalPixels = data.length / 4;
+
+    const excludeW = excludeWhite?.checked ?? false;
+    const excludeB = excludeBlack?.checked ?? false;
+    const targetCount = Number(countSlider?.value) || 8;
+
+    const buckets: Map<string, { r: number; g: number; b: number; count: number }> = new Map();
+    const QUANT = 4;
+
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const a = data[i + 3];
+
+      if (a < 128) continue;
+      if (excludeW && isNearWhite(r, g, b)) continue;
+      if (excludeB && isNearBlack(r, g, b)) continue;
+
+      const qr = Math.round(r / QUANT) * QUANT;
+      const qg = Math.round(g / QUANT) * QUANT;
+      const qb = Math.round(b / QUANT) * QUANT;
+      const key = `${qr},${qg},${qb}`;
+
+      const existing = buckets.get(key);
+      if (existing) {
+        existing.count++;
+      } else {
+        buckets.set(key, { r: qr, g: qg, b: qb, count: 1 });
+      }
+    }
+
+    let colors = Array.from(buckets.values());
+    const MERGE_THRESHOLD = 35;
+
+    const merged: typeof colors = [];
+    const used = new Set<number>();
+
+    for (let i = 0; i < colors.length; i++) {
+      if (used.has(i)) continue;
+      used.add(i);
+
+      let rSum = colors[i].r * colors[i].count;
+      let gSum = colors[i].g * colors[i].count;
+      let bSum = colors[i].b * colors[i].count;
+      let totalCount = colors[i].count;
+
+      for (let j = i + 1; j < colors.length; j++) {
+        if (used.has(j)) continue;
+        const dist = colorDistance(
+          [colors[i].r, colors[i].g, colors[i].b],
+          [colors[j].r, colors[j].g, colors[j].b]
+        );
+        if (dist < MERGE_THRESHOLD) {
+          used.add(j);
+          rSum += colors[j].r * colors[j].count;
+          gSum += colors[j].g * colors[j].count;
+          bSum += colors[j].b * colors[j].count;
+          totalCount += colors[j].count;
+        }
+      }
+
+      merged.push({
+        r: Math.round(rSum / totalCount),
+        g: Math.round(gSum / totalCount),
+        b: Math.round(bSum / totalCount),
+        count: totalCount,
+      });
+    }
+
+    merged.sort((a, b) => b.count - a.count);
+    const top = merged.slice(0, targetCount);
+    const topTotal = top.reduce((s, c) => s + c.count, 0);
+
+    return top.map((c) => ({
+      hex: rgbToHex(c.r, c.g, c.b),
+      rgb: [c.r, c.g, c.b],
+      count: c.count,
+      pct: topTotal > 0 ? Math.round((c.count / topTotal) * 100) : 0,
+    }));
+  };
+
+  const renderPalette = () => {
+    if (!colorsEl || !hintEl || !paletteEl) return;
+
+    const colors = extractDominantColors();
+    if (!colors.length) {
+      paletteEl.hidden = true;
+      return;
+    }
+
+    colorsEl.innerHTML = '';
+
+    colors.forEach((c) => {
+      const card = document.createElement('div');
+      card.className = 'dce-color-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', c.hex);
+
+      const swatch = document.createElement('div');
+      swatch.className = 'dce-card-swatch';
+      swatch.style.backgroundColor = c.hex;
+
+      const hexSpan = document.createElement('span');
+      hexSpan.className = 'dce-card-hex';
+      hexSpan.textContent = c.hex;
+
+      card.appendChild(swatch);
+      card.appendChild(hexSpan);
+
+      const handleCopy = async () => {
+        try {
+          await navigator.clipboard.writeText(c.hex);
+          const orig = hexSpan.textContent;
+          hexSpan.textContent = i18n('dominantColorExtractor.copied');
+          hexSpan.style.color = 'var(--color-success)';
+          setTimeout(() => {
+            hexSpan.textContent = orig;
+            hexSpan.style.color = '';
+          }, 1000);
+        } catch { /* clipboard not available */ }
+      };
+
+      card.addEventListener('click', handleCopy);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handleCopy();
+        }
+      });
+
+      colorsEl.appendChild(card);
+    });
+
+    paletteEl.hidden = false;
+  };
+
+  if (countSlider && countLabel) {
+    countSlider.addEventListener('input', () => {
+      countLabel.textContent = countSlider.value;
+    });
+  }
+
+  if (extractBtn) {
+    extractBtn.addEventListener('click', renderPalette);
+  }
+
+  const showPreview = (file: File) => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    if (previewImg) previewImg.src = previewUrl;
+    if (previewEl) previewEl.hidden = false;
+  };
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length || !canvas || !ctx) return;
+    const file = files[0];
+    currentFile = file;
+    if (fileNameEl) fileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+    showPreview(file);
+    try {
+      await loadImageToCanvas(file);
+    } catch { /* ignore */ }
+  };
+
+  if (toolFileInput) {
+    toolFileInput.addEventListener('change', () => {
+      const files = Array.from(toolFileInput.files || []);
+      toolFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) onFilesReceived(files);
+    }
+  })();
+</script>

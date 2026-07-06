@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor';
   lang?: string;
 }
 
@@ -36,9 +36,10 @@ const isCircleCrop = toolId === 'circle-crop';
 const isImageRedactor = toolId === 'image-redactor';
 const isSharpen = toolId === 'sharpen';
 const isColorPicker = toolId === 'color-picker';
+const isDominantColorExtractor = toolId === 'dominant-color-extractor';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : 'tools/color-picker';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : 'tools/dominant-color-extractor';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -75,6 +76,8 @@ const appSchema = softwareAppSchema({
     ? 'Free online image sharpener — sharpen blurry photos and enhance image details with a simple strength slider. No uploads, no sign-up.'
     : isColorPicker
     ? 'Free online color picker from image — pick HEX, RGB, and HSL colors from any image instantly. Magnifier zoom, color history, and one-click copy. No uploads, no sign-up.'
+    : isDominantColorExtractor
+    ? 'Free online dominant color extractor — extract color palettes from any image instantly. HEX codes, RGB values, and percentage coverage. No uploads, no sign-up.'
     : 'Free online passport photo maker — create passport and ID photos with correct dimensions and background color. Print-ready layout. No uploads, no sign-up.',
   url: `${SITE_URL}${toolSlug}`,
 });
@@ -340,6 +343,16 @@ const faqItems = isConverter
           { q: 'Is my image uploaded to a server during color picking?', a: 'No. All color picking happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
           { q: 'What image formats are supported for color picking?', a: 'You can upload JPEG, PNG, WebP, AVIF, and GIF images to the Color Picker. The tool works with any image format that the browser can render on a canvas element.' },
           { q: 'How accurate is the color picker?', a: 'The color picker reads the exact pixel data from the canvas, giving you the precise color value at the clicked pixel. However, note that the displayed image may be downscaled to fit your screen, and browser color management may slightly affect the rendered colors. The magnifier lens shows a zoomed view of the actual pixel data for maximum precision.' },
+        ]
+      : isDominantColorExtractor
+      ? [
+          { q: 'How do I extract dominant colors from an image online?', a: 'Upload your image to ToolBox Image Dominant Color Extractor, click "Extract Palette", and instantly see the dominant colors with HEX codes, RGB values, and percentage coverage. Adjust the color count (3-12), toggle exclude white/black filters, and click any color to copy its HEX code. No sign-up, no uploads — completely free and unlimited.' },
+          { q: 'What is a dominant color extractor used for?', a: 'A dominant color extractor analyzes an image and identifies the most visually prominent colors. Designers use it to create color palettes from reference images, build brand color schemes from logos, analyze images for design consistency, and extract mood colors from photographs. Developers use it for dynamic theming, generating color-based tags, and image analysis.' },
+          { q: 'How does the dominant color extraction algorithm work?', a: 'ToolBox Image\'s algorithm first downsamples the image to improve performance, then quantizes the colors into discrete buckets. Similar colors are merged together using weighted Euclidean distance, and the remaining colors are sorted by pixel frequency. The result is an accurate palette of the most dominant colors with their relative percentages.' },
+          { q: 'Can I customize how many colors are extracted?', a: 'Yes. Use the "Number of Colors" slider to adjust between 3 and 12 colors. The default is 8 colors, which provides a good balance between detail and clarity. More colors capture subtle variations, while fewer colors show only the most dominant tones.' },
+          { q: 'What do Exclude White and Exclude Black do?', a: 'The Exclude White toggle removes near-white colors (brightness > 90%) from the palette, which is useful when analyzing images with white backgrounds. The Exclude Black toggle removes near-black colors (brightness < 10%), helpful when analyzing images with dark backgrounds or shadows.' },
+          { q: 'Is my image uploaded to a server during color extraction?', a: 'No. All color extraction happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
+          { q: 'What image formats are supported for color extraction?', a: 'You can upload JPEG, PNG, WebP, AVIF, and GIF images. The tool works with any image format that the browser can render on a canvas element.' },
         ]
       : isSharpen
       ? [
@@ -1157,6 +1170,51 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>High-quality sources work best:</strong> Sharpening works best on clean, high-resolution images. Heavily compressed JPEGs with visible artifacts may look worse after sharpening as it also amplifies compression artifacts.</li>
         </ul>
       </>}
+      {isDominantColorExtractor && <>
+        <h2>Free Online Dominant Color Extractor — Extract Color Palettes from Any Image</h2>
+        <p>
+          ToolBox Image <strong>Dominant Color Extractor</strong> is a fast, private browser-based tool for <strong>extracting dominant colors from any image</strong>
+          using intelligent color quantization. Whether you need to <strong>find the most prominent colors in a photo</strong>,
+          <strong>generate a color palette from an image</strong>, or <strong>analyze images for design consistency</strong>,
+          this free online tool handles it instantly — with no uploads, no sign-up, and no file size limits.
+        </p>
+        <p>
+          Unlike online palette generators that send your images to a remote server, ToolBox Image Dominant Color Extractor processes everything locally using the
+          <strong>HTML5 Canvas API</strong>. Your images never leave your device, making this one of the most private <strong>color extraction tools</strong>
+          available online. Upload any image, click "Extract Palette", and get instant <strong>HEX codes, RGB values, and percentage coverage</strong>
+          for the most dominant colors. Adjust the color count, exclude white or black backgrounds, and copy any color with one click.
+        </p>
+
+        <h3>Why Use ToolBox Image Dominant Color Extractor?</h3>
+        <ul>
+          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All color extraction happens in your browser using the Canvas API.</li>
+          <li><strong>Smart Algorithm:</strong> Uses color quantization with bucket merging for accurate, fast extraction — optimized for browser performance.</li>
+          <li><strong>Configurable Color Count:</strong> Choose from 3 to 12 colors to get the ideal level of detail. Default 8 provides a balanced palette.</li>
+          <li><strong>Exclude White/Black:</strong> Filter out background colors with one click. Essential for product photos, logos, and images with solid backgrounds.</li>
+          <li><strong>Percentage Coverage:</strong> Each color shows its proportional coverage, helping you understand which colors dominate the image.</li>
+          <li><strong>One-Click Copy:</strong> Click any color swatch to copy its HEX code to your clipboard instantly.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited color extraction.</li>
+        </ul>
+
+        <h3>How to Extract Dominant Colors from an Image</h3>
+        <p>Extracting colors with ToolBox Image is quick and straightforward:</p>
+        <ol>
+          <li><strong>Upload your image</strong> — Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, AVIF, and GIF.</li>
+          <li><strong>Adjust settings</strong> — Use the "Number of Colors" slider to choose how many colors to extract (3-12). Toggle Exclude White or Exclude Black to filter out background colors.</li>
+          <li><strong>Extract the palette</strong> — Click "Extract Palette" to analyze the image. The dominant colors appear instantly with HEX codes, RGB values, and percentage coverage bars.</li>
+          <li><strong>Copy colors</strong> — Click on any color swatch or its HEX code to copy it to your clipboard. Use the colors in your design tools, code editor, or style sheets.</li>
+        </ol>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Brand color analysis:</strong> Upload competitor logos and brand images to extract their color palettes. Understand the color psychology and positioning of competing brands.</li>
+          <li><strong>Design inspiration:</strong> Found an image with beautiful colors? Upload it and extract the palette to use as inspiration for your next design project. Build harmonious color schemes from nature, architecture, or art.</li>
+          <li><strong>Product photography optimization:</strong> Extract dominant colors from product photos to ensure consistent color presentation across your catalog. Identify color trends in your product lineup.</li>
+          <li><strong>Social media content:</strong> Extract color palettes from brand images and create coordinated social media posts. Maintain visual consistency across your feed.</li>
+          <li><strong>Website theming:</strong> Generate dynamic color schemes for websites by extracting the dominant colors from hero images or brand assets.</li>
+          <li><strong>Digital art and illustration:</strong> Extract reference palettes from photographs and use the dominant colors as a limited palette for digital painting or illustration.</li>
+        </ul>
+      </>}
       {isColorPicker && <>
         <h2>Free Online Color Picker from Image — Pick HEX, RGB & HSL Colors Instantly</h2>
         <p>
@@ -1265,7 +1323,7 @@ const howToLd = howToSchema(howTo.steps);
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -1446,6 +1504,23 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
             <strong>Image Cropper</strong>
             <span>Crop images with preset ratios</span>
+          </a>
+        </> : isDominantColorExtractor ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-picker/`} class="seo-related-card">
+            <strong>Color Picker from Image</strong>
+            <span>Pick colors from any image</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
           </a>
         </> : isSharpen ? <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">

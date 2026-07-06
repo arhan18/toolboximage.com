@@ -61,6 +61,10 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
   { url: '/fr/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
   { url: '/de/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
+  /* Dominant Color Extractor translations */
+  { url: '/es/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
+  { url: '/fr/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
+  { url: '/de/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

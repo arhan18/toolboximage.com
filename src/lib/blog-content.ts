@@ -3919,4 +3919,146 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 </ul>`,
     },
   ),
+  'dominant-color-extractor-guide': t(
+    {
+      en: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      es: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      fr: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      de: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      it: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      pt: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      ru: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      zh: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      ja: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      ko: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      ar: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      hi: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+      tr: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+    },
+    {
+      en: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      es: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      fr: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      de: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      it: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      pt: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      ru: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      zh: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      ja: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      ko: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      ar: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      hi: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+      tr: 'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up, instant results.',
+    },
+    {
+      en: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      es: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      fr: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      de: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      it: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      pt: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      ru: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      zh: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      ja: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      ko: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      ar: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      hi: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+      tr: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis'],
+    },
+    {
+      en: en`
+<h2>What Is a Dominant Color Extractor?</h2>
+<p>A <strong>dominant color extractor</strong> is a tool that analyzes an image and identifies the most visually prominent colors. Unlike a standard color picker that lets you click on individual pixels, a dominant color extractor examines every pixel in the image, groups similar colors together, and returns a ranked palette showing which colors appear most frequently.</p>
+<p>ToolBox Image <strong>Dominant Color Extractor</strong> uses smart color quantization to find the most important colors in any image. Simply upload a photo, click "Extract Palette", and instantly see the dominant colors displayed with their HEX codes, RGB values, and percentage coverage. All processing happens locally in your browser — your images never leave your device.</p>
+
+<h2>How to Extract Dominant Colors from an Image Online</h2>
+<p>Extracting dominant colors with ToolBox Image is quick and easy. Follow these simple steps:</p>
+<ol>
+<li><strong>Upload your image</strong> — Click the upload area or drag and drop an image file. The tool supports JPEG, PNG, WebP, AVIF, and GIF formats.</li>
+<li><strong>Adjust the settings</strong> — Use the "Number of Colors" slider (3–12) to control how many dominant colors to extract. Toggle "Exclude White" or "Exclude Black" to filter out background colors that would otherwise dominate the palette.</li>
+<li><strong>Extract the palette</strong> — Click the "Extract Palette" button. The tool processes the image locally using Canvas API and displays the dominant colors with their HEX codes, RGB values, and coverage percentages.</li>
+<li><strong>Copy any color</strong> — Click on any color swatch or its HEX code to copy it to your clipboard instantly. Use the colors in your design tools, code editor, or CSS stylesheets.</li>
+</ol>
+
+<h2>Why Use a Dominant Color Extractor?</h2>
+<p>Understanding which colors dominate your images is valuable for many creative and analytical tasks:</p>
+<ul>
+<li><strong>Brand consistency:</strong> Extract color palettes from your logo and marketing assets to ensure brand colors are used consistently across all materials.</li>
+<li><strong>Competitor analysis:</strong> Upload competitor images and logos to analyze their color strategies. Understand color positioning in your market.</li>
+<li><strong>Design inspiration:</strong> Found a photo or artwork with beautiful colors? Extract the palette and use it as the foundation for your next design project.</li>
+<li><strong>Social media coordination:</strong> Create coordinated social media posts by extracting dominant colors from brand images and using them across your feed.</li>
+<li><strong>Web design:</strong> Generate dynamic color schemes for websites by extracting dominant colors from hero images or brand assets.</li>
+<li><strong>Product photography:</strong> Analyze product photos for color consistency across your catalog. Identify color trends in your product lineup.</li>
+</ul>
+
+<h2>How the Dominant Color Extraction Algorithm Works</h2>
+<p>The ToolBox Image Dominant Color Extractor uses a sophisticated yet browser-friendly algorithm to identify the most prominent colors in an image:</p>
+<ol>
+<li><strong>Downsampling:</strong> The image is first downsized to improve performance without sacrificing accuracy. A 200-pixel target size provides a good balance between speed and precision.</li>
+<li><strong>Color quantization:</strong> Every pixel is mapped into discrete color buckets. This reduces millions of unique colors into a manageable set of color groups.</li>
+<li><strong>Bucket merging:</strong> Similar colors are merged together using a weighted Euclidean distance calculation. Colors that are visually similar (even if numerically different) are combined into a single representative color.</li>
+<li><strong>Frequency sorting:</strong> The merged color buckets are sorted by how many pixels they contain. The most frequent colors rise to the top of the palette.</li>
+<li><strong>Percentage calculation:</strong> Each color's pixel count is converted into a percentage of the total image, giving you a clear picture of which colors dominate and by how much.</li>
+</ol>
+<p>This approach is significantly faster than k-means clustering for browser-based processing, completing in milliseconds rather than seconds, while still delivering accurate, visually meaningful results.</p>
+
+<h2>Features of ToolBox Image Dominant Color Extractor</h2>
+<ul>
+<li><strong>100% Private:</strong> All processing happens in your browser using the HTML5 Canvas API. Your images never leave your device.</li>
+<li><strong>Configurable Color Count:</strong> Extract anywhere from 3 to 12 dominant colors. The default of 8 provides a comprehensive palette without overwhelming detail.</li>
+<li><strong>Exclude White/Black Filters:</strong> One-click toggles that remove near-white or near-black colors from the palette. Essential for images with white backgrounds, dark shadows, or black borders.</li>
+<li><strong>Percentage Coverage Bars:</strong> Each color is displayed with a proportional progress bar showing its coverage percentage. Instantly see which colors dominate the image.</li>
+<li><strong>HEX and RGB Display:</strong> Every color shows both its HEX code and RGB values. Click any HEX code to copy it to your clipboard.</li>
+<li><strong>No Sign-Up Required:</strong> Free to use, unlimited extractions, no account needed.</li>
+<li><strong>Works on Any Device:</strong> Desktop, tablet, or mobile — the tool works in any modern browser.</li>
+</ul>
+
+<h2>Common Use Cases for Dominant Color Extraction</h2>
+<h3>Graphic Design</h3>
+<p>Designers use dominant color extractors to build color palettes from reference images, creating cohesive design systems that are grounded in real-world color combinations. Extract colors from brand guidelines, photography, and competitor materials to inform your design decisions.</p>
+
+<h3>Web Development</h3>
+<p>Developers can extract color palettes from images to create dynamic themes, generate CSS variables, and build color-aware user interfaces. Use the extracted HEX codes directly in your stylesheets or JavaScript for programmatic theming.</p>
+
+<h3>Social Media Management</h3>
+<p>Social media managers can extract colors from brand images and create coordinated content calendars. Ensure every post, story, and banner uses a consistent color palette that reinforces brand recognition.</p>
+
+<h3>E-Commerce</h3>
+<p>Online store owners can analyze product photos for color consistency, identify trending colors in their catalog, and ensure product images present accurate colors to customers.</p>
+
+<h3>Digital Art</h3>
+<p>Digital artists can extract limited palettes from photographs and use them as the color scheme for illustrations, paintings, or concept art. Limited palettes often produce more harmonious artwork.</p>
+
+<h2>FAQ</h2>
+<h3>What is the difference between a color picker and a dominant color extractor?</h3>
+<p>A <strong>color picker</strong> lets you click on individual pixels to get their exact color values. It gives you pixel-level precision but requires manual selection. A <strong>dominant color extractor</strong> automatically analyzes the entire image and identifies the most frequently occurring colors, presenting them as a ranked palette with coverage percentages. Both tools complement each other — use the color picker for precise pixel selection and the dominant color extractor for automatic palette generation.</p>
+
+<h3>Can I customize how many colors are extracted?</h3>
+<p>Yes. The "Number of Colors" slider lets you choose between 3 and 12 colors. The default of 8 provides a good balance. Use fewer colors (3–5) for a simplified palette showing only the most dominant tones. Use more colors (9–12) for detailed palettes that capture subtle color variations.</p>
+
+<h3>What do the Exclude White and Exclude Black options do?</h3>
+<p>The <strong>Exclude White</strong> option filters out pixels with brightness above 90%, which is useful when analyzing images with white backgrounds. The <strong>Exclude Black</strong> option filters out pixels with brightness below 10%, helpful for images with dark backgrounds or heavy shadows. Toggle these on when you want to focus on the actual content colors rather than background tones.</p>
+
+<h3>How accurate is the dominant color extraction?</h3>
+<p>The algorithm is highly accurate within the limits of color quantization. It correctly identifies the most visually prominent colors in the vast majority of images. However, because it uses bucket-based quantization rather than analyzing every unique color, some very similar colors may be merged together. The 3–12 color range ensures you get meaningful, actionable results without overwhelming detail.</p>
+
+<h3>What image formats are supported?</h3>
+<p>You can upload JPEG, PNG, WebP, AVIF, and GIF images. The tool works with any image format that the browser can render on a canvas element.</p>
+
+<h3>Is my image uploaded to a server during color extraction?</h3>
+<p>No. All color extraction happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.</p>
+
+<h3>Can I use the extracted colors in my design software?</h3>
+<p>Yes. Click on any color's HEX code to copy it to your clipboard. You can paste HEX codes directly into Adobe Photoshop, Illustrator, Figma, Sketch, Canva, CSS stylesheets, and any design tool or code editor that supports hex color values.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/dominant-color-extractor/">Dominant Color Extractor</a> — Extract color palettes from any image</li>
+<li><a href="/tools/color-picker/">Color Picker from Image</a> — Pick exact pixel colors with magnifier precision</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between formats for your color projects</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images before color extraction</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing color quality</li>
+</ul>`,
+    },
+  ),
 };

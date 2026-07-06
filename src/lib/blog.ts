@@ -312,6 +312,17 @@ export const posts: BlogPost[] = [
     readMinutes: 5,
   },
   {
+    slug: 'dominant-color-extractor-guide',
+    title: 'How to Extract Dominant Colors from an Image Online Free — Color Palette Guide',
+    description:
+      'Learn how to extract dominant colors from images online for free with our browser-based color palette extractor. Get HEX codes, RGB values, and percentage coverage — no uploads, no sign-up.',
+    date: '2026-07-06',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['dominant-color', 'color-palette', 'extract-colors', 'color-extractor', 'image-analysis', 'photo-editing', 'privacy'],
+    readMinutes: 5,
+  },
+  {
     slug: 'color-picker-from-image-guide',
     title: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
     description:

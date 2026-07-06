@@ -289,6 +289,21 @@ export const tools: ToolConfig[] = [
   },
 
   {
+    id: 'dominant-color-extractor',
+    name: 'Dominant Color Extractor',
+    shortName: 'Color Extractor',
+    description: 'Extract dominant colors and color palettes from any image — get HEX, RGB, and percentages',
+    longDescription: 'Upload any image and instantly extract its dominant color palette. Uses a smart color quantization algorithm to find the most prominent colors, displays them with HEX codes and percentage distribution. Configurable color count (3-12), exclude white/black toggles, and one-click copy. All processing happens in your browser — no uploads.',
+    icon: 'image',
+    path: '/tools/dominant-color-extractor/',
+    category: 'analyze',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'results'],
+  },
+
+  {
     id: 'blur',
     name: 'Blur Tools',
     shortName: 'Blur',

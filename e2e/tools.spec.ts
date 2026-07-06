@@ -931,3 +931,59 @@ test.describe('Image Redactor tool', () => {
     expect(buffer.length).toBeGreaterThan(500);
   });
 });
+
+test.describe('Dominant Color Extractor tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/dominant-color-extractor/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/dominant-color-extractor/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview', async ({ page }) => {
+    await page.goto('/tools/dominant-color-extractor/', { waitUntil: 'load' });
+    await page.locator('[data-dce-file-input]').setInputFiles(TEST_IMAGE);
+
+    const extractBtn = page.locator('[data-dce-extract]');
+    await expect(extractBtn).not.toBeDisabled({ timeout: 10000 });
+
+    const preview = page.locator('[data-dce-preview]');
+    await expect(preview).not.toBeHidden({ timeout: 5000 });
+
+    const previewImg = page.locator('[data-dce-preview-img]');
+    await expect(previewImg).not.toHaveAttribute('src', '', { timeout: 5000 });
+  });
+
+  test('extract palette button works', async ({ page }) => {
+    await page.goto('/tools/dominant-color-extractor/', { waitUntil: 'load' });
+    await page.locator('[data-dce-file-input]').setInputFiles(TEST_IMAGE);
+
+    const extractBtn = page.locator('[data-dce-extract]');
+    await expect(extractBtn).not.toBeDisabled({ timeout: 10000 });
+    await extractBtn.click();
+
+    const palette = page.locator('[data-dce-palette]');
+    await expect(palette).not.toBeHidden({ timeout: 15000 });
+  });
+
+  test('settings controls are visible', async ({ page }) => {
+    await page.goto('/tools/dominant-color-extractor/', { waitUntil: 'load' });
+    await page.locator('[data-dce-file-input]').setInputFiles(TEST_IMAGE);
+
+    const extractBtn = page.locator('[data-dce-extract]');
+    await expect(extractBtn).toBeVisible({ timeout: 10000 });
+
+    const colorCountSlider = page.locator('[data-dce-count]');
+    await expect(colorCountSlider).toBeVisible({ timeout: 5000 });
+
+    const excludeWhite = page.locator('.dce-switch-track').first();
+    await expect(excludeWhite).toBeVisible({ timeout: 5000 });
+
+    const excludeBlack = page.locator('.dce-switch-track').last();
+    await expect(excludeBlack).toBeVisible({ timeout: 5000 });
+  });
+});

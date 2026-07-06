@@ -19,6 +19,7 @@ import CircleCropTool from '../../components/tools/CircleCropTool.astro';
 import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
 import SharpenTool from '../../components/tools/SharpenTool.astro';
 import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
+import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -108,6 +109,8 @@ if (!tool) {
           <><SharpenTool /><ToolSeoContent toolId="sharpen" lang="en" /></>
         ) : tool.id === 'color-picker' ? (
           <><ColorPickerTool /><ToolSeoContent toolId="color-picker" lang="en" /></>
+        ) : tool.id === 'dominant-color-extractor' ? (
+          <><DominantColorExtractorTool /><ToolSeoContent toolId="dominant-color-extractor" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />
