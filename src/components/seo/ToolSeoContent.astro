@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen';
   lang?: string;
 }
 
@@ -34,9 +34,10 @@ const isSignature = toolId === 'signature';
 const isImageToPdf = toolId === 'image-to-pdf';
 const isCircleCrop = toolId === 'circle-crop';
 const isImageRedactor = toolId === 'image-redactor';
+const isSharpen = toolId === 'sharpen';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : 'tools/image-redactor';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : 'tools/sharpen';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -69,6 +70,8 @@ const appSchema = softwareAppSchema({
     ? 'Free online circle crop tool — crop images into perfect circles with drag-and-drop. Circular profile pictures, avatars, thumbnails. Transparent PNG output. No uploads, no sign-up.'
     : isImageRedactor
     ? 'Free online image redactor — redact sensitive information from images by blurring, pixelating, or blacking out text, faces, and regions. No uploads, no sign-up.'
+    : isSharpen
+    ? 'Free online image sharpener — sharpen blurry photos and enhance image details with a simple strength slider. No uploads, no sign-up.'
     : 'Free online passport photo maker — create passport and ID photos with correct dimensions and background color. Print-ready layout. No uploads, no sign-up.',
   url: `${SITE_URL}${toolSlug}`,
 });
@@ -193,6 +196,18 @@ const howTo = isCropper
         { name: 'Undo and refine', text: 'Use the Undo button to revert the last stroke, or Clear to restart. Download when satisfied.' },
       ],
     }
+      : isSharpen
+      ? {
+      name: 'How to Sharpen an Image Online',
+      description: 'A step-by-step guide to sharpening images using ToolBox Image Sharpen.',
+      steps: [
+        { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, and AVIF.' },
+        { name: 'Adjust strength', text: 'Move the strength slider to control how much sharpening is applied. Higher values produce more pronounced edge enhancement.' },
+        { name: 'Preview in real-time', text: 'The sharpened result updates as you adjust the slider. Compare side by side with the original.' },
+        { name: 'Fine-tune', text: 'Adjust the strength up or down until you achieve the desired level of sharpness without introducing artifacts.' },
+        { name: 'Download', text: 'Click the download button to save your sharpened image. All processing stays on your device.' },
+      ],
+    }
       : isSignature
       ? {
       name: 'How to Resize a Signature Image Online',
@@ -313,6 +328,14 @@ const faqItems = isConverter
       { q: 'Can someone undo the redaction on a downloaded image?', a: 'No. Once you download the redacted image, the original pixel data is permanently destroyed. The tool modifies the actual pixel data in the canvas it doesn\'t just place a visual overlay on top. The downloaded image is a flat, rasterized file with no recoverable layers.' },
       { q: 'Are my images uploaded to a server during redaction?', a: 'No. All redaction happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
       { q: 'What file formats are supported for image redaction?', a: 'You can upload JPEG, PNG, WebP, and AVIF images. The redacted result is always downloaded as a high-quality PNG file to preserve the integrity of the redaction.' },
+    ]
+  : isSharpen
+  ? [
+      { q: 'What does image sharpening do?', a: 'Image sharpening enhances the contrast along edges in an image, making it appear clearer and more detailed. ToolBox Image Sharpen uses a convolution filter that increases the contrast between adjacent pixels, bringing out fine details that may appear soft or slightly blurry. It works best on images that are slightly out of focus, soft from camera shake, or softened during resizing.' },
+      { q: 'Can sharpening fix a very blurry photo?', a: 'Sharpening can improve slightly blurry or soft images, but it cannot fully restore severely out-of-focus photos. The tool works best on images that are already close to sharp but lack definition. For heavily blurred images, the improvement may be limited and could introduce visible artifacts if over-sharpened.' },
+      { q: 'Will sharpening increase my image file size?', a: 'Sharpening typically has a minimal impact on file size. The process changes pixel values to enhance edges but does not add new data to the image. The output is a standard PNG file, so the file size may be slightly larger than the original if the original was a highly compressed JPEG.' },
+      { q: 'Is my image uploaded to a server during sharpening?', a: 'No. All sharpening is performed entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
+      { q: 'What image formats are supported for sharpening?', a: 'You can upload JPEG, PNG, WebP, and AVIF images. The sharpened result is downloaded as a PNG file to preserve the visual quality of the sharpening effect.' },
     ]
   : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
@@ -1076,6 +1099,49 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>Email signature photo:</strong> 64×128 pixels. Keep it small for email clients — use the 128×128 preset or choose Original for a smaller custom crop.</li>
         </ul>
       </>}
+      {isSharpen && <>
+        <h2>Free Online Image Sharpener — Enhance Photo Clarity Instantly</h2>
+        <p>
+          ToolBox Image <strong>Sharpen</strong> is a fast, private browser-based tool for <strong>sharpening blurry images</strong>
+          and enhancing photo details using a simple strength slider. Whether you need to <strong>fix soft focus</strong>,
+          <strong>sharpen product photos</strong>, <strong>enhance portrait clarity</strong>, or
+          <strong>improve image definition</strong> for web publishing, this free online image sharpener
+          handles it instantly — with no uploads, no sign-up, and no watermarks.
+        </p>
+        <p>
+          Unlike AI-powered sharpening tools that send your photos to a remote server, ToolBox Image Sharpen
+          uses the <strong>Canvas API</strong> to apply a <strong>3x3 convolution sharpen kernel</strong>
+          directly to every pixel. Your images never leave your device, making this one of the most private
+          <strong>image sharpening tools</strong> available online. The real-time preview updates as you
+          adjust the strength slider, so you see exactly how the final result will look.
+        </p>
+
+        <h3>How Image Sharpening Works</h3>
+        <p>
+          Image sharpening works by increasing the contrast along edges in your photo. The sharpen algorithm
+          examines each pixel and its four immediate neighbors (above, below, left, right). It calculates a
+          weighted sum that emphasizes the center pixel while subtracting a fraction of the surrounding pixels.
+          This creates the visual effect of sharper, more defined edges. The strength slider controls how much
+          the center pixel is emphasized — at 0%, no sharpening is applied; at 100%, the effect is at its maximum.
+        </p>
+
+        <h3>When to Use Image Sharpening</h3>
+        <ul>
+          <li><strong>Soft focus correction:</strong> Fix slightly out-of-focus photos taken with smartphone cameras or kit lenses. A gentle sharpen (20-40%) often brings portraits and landscapes back to crisp clarity.</li>
+          <li><strong>Product photography:</strong> Ecommerce product photos need tack-sharp detail. Sharpen product images before uploading to Amazon, Shopify, or Etsy to highlight textures, stitching, and fine details.</li>
+          <li><strong>Post-resize sharpening:</strong> Images that have been resized down often appear softer than the original. A post-resize sharpen restores edge definition without changing dimensions.</li>
+          <li><strong>Social media prep:</strong> Social platforms recompress uploaded images, which softens details. A mild sharpen before uploading compensates for platform compression.</li>
+          <li><strong>Document and text clarity:</strong> Scanned documents or screenshots with slightly blurred text can be improved with a light sharpen to make text more readable.</li>
+        </ul>
+
+        <h3>Tips for Best Results</h3>
+        <ul>
+          <li><strong>Start low, increase gradually:</strong> Begin with 20-30% strength and slowly increase until edges look crisp. Over-sharpening creates visible white halos around edges and amplifies image noise.</li>
+          <li><strong>Avoid over-sharpening:</strong> Excessive sharpening introduces artifacts — white halos along high-contrast edges, increased grain in smooth areas like sky or skin, and a harsh, artificial look. If you see halos, reduce the strength.</li>
+          <li><strong>Sharpen after resizing:</strong> If you plan to resize and sharpen, always resize first then sharpen. Resizing after sharpening can wash out the effect.</li>
+          <li><strong>High-quality sources work best:</strong> Sharpening works best on clean, high-resolution images. Heavily compressed JPEGs with visible artifacts may look worse after sharpening as it also amplifies compression artifacts.</li>
+        </ul>
+      </>}
       {isImageRedactor && <>
         <h2>Free Online Image Redactor — Blur, Pixelate & Blackout Sensitive Information</h2>
         <p>
@@ -1312,6 +1378,23 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
             <strong>Image Cropper</strong>
             <span>Crop images with preset ratios</span>
+          </a>
+        </> : isSharpen ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
+            <strong>Rotate Image</strong>
+            <span>Rotate and flip images</span>
           </a>
         </> : isImageToPdf ? <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">

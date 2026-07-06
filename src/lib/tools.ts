@@ -259,6 +259,21 @@ export const tools: ToolConfig[] = [
     steps: ['upload', 'results'],
   },
   {
+    id: 'sharpen',
+    name: 'Image Sharpen',
+    shortName: 'Sharpen',
+    description: 'Sharpen blurry images and enhance details with a strength slider',
+    longDescription: 'Enhance image sharpness with a simple strength slider. Uses real-time canvas convolution to bring out edges and fine details. Perfect for fixing soft focus, camera shake, or preparing images for print and web. All processing happens locally — no uploads.',
+    icon: 'image',
+    path: '/tools/sharpen/',
+    category: 'transform',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+
+  {
     id: 'blur',
     name: 'Blur Tools',
     shortName: 'Blur',

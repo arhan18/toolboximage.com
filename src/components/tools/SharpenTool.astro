@@ -1,0 +1,461 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('sharpen')!;
+---
+<section class="sharpen-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-sharpen-file-input hidden aria-hidden="true" />
+
+  <section class="sharpen-preview-area" data-sharpen-preview hidden>
+    <figure class="sharpen-preview-fig">
+      <figcaption class="text-caption-mono sharpen-preview-label">{_('sharpen.original')}</figcaption>
+      <div class="sharpen-preview-frame">
+        <img data-sharpen-original alt={_('sharpen.original')} class="sharpen-preview-img" />
+      </div>
+      <p class="text-caption sharpen-preview-size" data-sharpen-original-size></p>
+    </figure>
+    <div class="sharpen-preview-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <figure class="sharpen-preview-fig">
+      <figcaption class="text-caption-mono sharpen-preview-label" data-sharpen-result-label>{_('sharpen.result')}</figcaption>
+      <div class="sharpen-preview-frame">
+        <img data-sharpen-result alt={_('sharpen.result')} class="sharpen-preview-img" />
+      </div>
+      <p class="text-caption sharpen-preview-size" data-sharpen-result-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-sharpen-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <label class="sharpen-field">
+        <span class="text-caption-mono sharpen-label">{_('sharpen.strength')}</span>
+        <div class="sharpen-slider-row">
+          <input type="range" class="sharpen-slider" data-sharpen-strength min="0" max="100" value="50" />
+          <span class="text-body-sm-strong sharpen-value" data-sharpen-strength-val>50%</span>
+        </div>
+      </label>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="sharpen-download" data-sharpen-download hidden>
+    <div class="sharpen-download-bar">
+      <div class="sharpen-download-info">
+        <p class="text-caption-mono sharpen-download-label">{_('sharpen.result')}</p>
+        <p class="text-body-sm-strong" data-sharpen-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-sharpen-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('sharpen.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const origImg = document.querySelector<HTMLImageElement>('[data-sharpen-original]');
+  const origSize = document.querySelector<HTMLElement>('[data-sharpen-original-size]');
+  const resultImg = document.querySelector<HTMLImageElement>('[data-sharpen-result]');
+  const resultSize = document.querySelector<HTMLElement>('[data-sharpen-result-size]');
+  const resultLabel = document.querySelector<HTMLElement>('[data-sharpen-result-label]');
+  const previewArea = document.querySelector<HTMLElement>('[data-sharpen-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-sharpen-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-sharpen-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-sharpen-download-name]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-sharpen-file-name]');
+  const strengthSlider = document.querySelector<HTMLInputElement>('[data-sharpen-strength]');
+  const strengthVal = document.querySelector<HTMLElement>('[data-sharpen-strength-val]');
+  const sharpenFileInput = document.querySelector<HTMLInputElement>('[data-sharpen-file-input]');
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let currentBlobUrl: string | null = null;
+  let sharpenTimeout: number | null = null;
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const sharpenCanvas = (img: HTMLImageElement, strength: number): Blob => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d')!;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    ctx.drawImage(img, 0, 0);
+
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const w = canvas.width;
+    const h = canvas.height;
+    const s = strength / 100;
+    const center = 1 + 4 * s;
+    const neighbor = -s;
+
+    const output = ctx.createImageData(w, h);
+    const outData = output.data;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const idx = (y * w + x) * 4;
+        let r = 0, g = 0, b = 0;
+        let totalWeight = 0;
+
+        for (let ky = -1; ky <= 1; ky++) {
+          for (let kx = -1; kx <= 1; kx++) {
+            const px = x + kx;
+            const py = y + ky;
+            if (px < 0 || px >= w || py < 0 || py >= h) continue;
+
+            let weight: number;
+            if (kx === 0 && ky === 0) {
+              weight = center;
+            } else {
+              weight = neighbor;
+            }
+
+            const srcIdx = (py * w + px) * 4;
+            r += data[srcIdx] * weight;
+            g += data[srcIdx + 1] * weight;
+            b += data[srcIdx + 2] * weight;
+            totalWeight += Math.abs(weight);
+          }
+        }
+
+        outData[idx] = Math.max(0, Math.min(255, Math.round(r)));
+        outData[idx + 1] = Math.max(0, Math.min(255, Math.round(g)));
+        outData[idx + 2] = Math.max(0, Math.min(255, Math.round(b)));
+        outData[idx + 3] = data[idx + 3];
+      }
+    }
+
+    ctx.putImageData(output, 0, 0);
+    return dataUrlToBlob(canvas.toDataURL('image/png'));
+  };
+
+  const dataUrlToBlob = (dataUrl: string): Blob => {
+    const parts = dataUrl.split(',');
+    const mime = parts[0].match(/:(.*?);/)![1];
+    const bytes = atob(parts[1]);
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  };
+
+  const applySharpen = () => {
+    if (!currentImg || !strengthSlider) return;
+    const strength = Number(strengthSlider.value);
+
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+
+    const blob = sharpenCanvas(currentImg, strength);
+    currentBlobUrl = URL.createObjectURL(blob);
+
+    if (resultImg) resultImg.src = currentBlobUrl;
+    if (resultSize) resultSize.textContent = `${currentImg.naturalWidth} × ${currentImg.naturalHeight} · ${formatBytes(blob.size)}`;
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadNameEl && currentFile) {
+      const ext = currentFile.name.split('.').pop() || 'png';
+      downloadNameEl.textContent = currentFile.name.replace(/\.[^.]+$/, '') + '_sharpened.' + ext;
+    }
+  };
+
+  if (strengthSlider && strengthVal) {
+    strengthSlider.addEventListener('input', () => {
+      strengthVal.textContent = strengthSlider.value + '%';
+      if (sharpenTimeout) clearTimeout(sharpenTimeout);
+      sharpenTimeout = window.setTimeout(applySharpen, 150);
+    });
+  }
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentFile || !currentBlobUrl) return;
+      const ext = currentFile.name.split('.').pop() || 'png';
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_sharpened.' + ext;
+      const a = document.createElement('a');
+      a.href = currentBlobUrl;
+      a.download = name;
+      a.click();
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const origUrl = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = origUrl;
+    });
+
+    currentImg = img;
+
+    if (origImg) origImg.src = origUrl;
+    if (origSize) origSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (previewArea) previewArea.hidden = false;
+    if (resultImg) resultImg.src = origUrl;
+    if (resultSize) resultSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (resultLabel) resultLabel.textContent = 'Original';
+    if (downloadSection) downloadSection.hidden = true;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    applySharpen();
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+
+  if (sharpenFileInput) {
+    sharpenFileInput.addEventListener('change', () => {
+      const files = Array.from(sharpenFileInput.files || []);
+      sharpenFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => sharpenFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => sharpenFileInput?.click());
+  }, { capture: true });
+</script>
+
+<style>
+  .sharpen-preview-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .sharpen-preview-fig {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .sharpen-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sharpen-preview-frame {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .sharpen-preview-img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .sharpen-preview-size {
+    margin: 0;
+    color: var(--color-body);
+  }
+
+  .sharpen-preview-arrow {
+    flex-shrink: 0;
+    color: var(--color-mute);
+  }
+
+  .sharpen-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .sharpen-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sharpen-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .sharpen-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-hairline-strong);
+    appearance: none;
+    outline: none;
+  }
+
+  .sharpen-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+  }
+
+  .sharpen-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .sharpen-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+  }
+
+  .sharpen-value {
+    min-width: 3.5ch;
+    text-align: right;
+    color: var(--color-ink);
+  }
+
+  .sharpen-download {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+
+  .sharpen-download-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .sharpen-download-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .sharpen-download-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sharpen-download-info .text-body-sm-strong {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sharpen-download .results-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sharpen-download .results-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .sharpen-download .results-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .sharpen-download .results-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .sharpen-download .results-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+
+  @media (max-width: 600px) {
+    .sharpen-preview-area {
+      flex-direction: column;
+    }
+    .sharpen-preview-arrow {
+      transform: rotate(90deg);
+    }
+  }
+</style>

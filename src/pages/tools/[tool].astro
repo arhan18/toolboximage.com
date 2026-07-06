@@ -17,6 +17,7 @@ import SignatureTool from '../../components/tools/SignatureTool.astro';
 import ImageToPdfTool from '../../components/tools/ImageToPdfTool.astro';
 import CircleCropTool from '../../components/tools/CircleCropTool.astro';
 import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
+import SharpenTool from '../../components/tools/SharpenTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -102,6 +103,8 @@ if (!tool) {
           <><CircleCropTool /><ToolSeoContent toolId="circle-crop" lang="en" /></>
         ) : tool.id === 'image-redactor' ? (
           <><ImageRedactorTool /><ToolSeoContent toolId="image-redactor" lang="en" /></>
+        ) : tool.id === 'sharpen' ? (
+          <><SharpenTool /><ToolSeoContent toolId="sharpen" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />
