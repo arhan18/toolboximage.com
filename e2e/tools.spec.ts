@@ -759,6 +759,63 @@ test.describe('Passport Photo Maker tool', () => {
   });
 });
 
+test.describe('Color Picker tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/color-picker/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/color-picker/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows canvas area', async ({ page }) => {
+    await page.goto('/tools/color-picker/', { waitUntil: 'load' });
+    await page.locator('[data-cp-file-input]').setInputFiles(TEST_IMAGE);
+
+    const canvasArea = page.locator('[data-cp-canvas-area]');
+    await expect(canvasArea).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('click on canvas shows color values', async ({ page }) => {
+    await page.goto('/tools/color-picker/', { waitUntil: 'load' });
+    await page.locator('[data-cp-file-input]').setInputFiles(TEST_IMAGE);
+
+    const canvas = page.locator('[data-cp-canvas]');
+    await expect(canvas).not.toBeHidden({ timeout: 10000 });
+
+    // Wait for canvas to have content
+    await page.waitForFunction(() => {
+      const c = document.querySelector<HTMLCanvasElement>('[data-cp-canvas]');
+      return c && c.width > 0 && c.height > 0;
+    }, { timeout: 10000 });
+
+    // Click in the center of the canvas
+    await canvas.click({ position: { x: 100, y: 100 } });
+
+    const colorDisplay = page.locator('[data-cp-color]');
+    await expect(colorDisplay).not.toBeHidden({ timeout: 5000 });
+
+    const hexEl = page.locator('[data-cp-hex]').first();
+    await expect(hexEl).not.toBeEmpty({ timeout: 3000 });
+
+    const rgbEl = page.locator('[data-cp-rgb]').first();
+    await expect(rgbEl).not.toBeEmpty({ timeout: 3000 });
+  });
+
+  test('magnifier toggle is visible and checked by default', async ({ page }) => {
+    await page.goto('/tools/color-picker/', { waitUntil: 'load' });
+
+    const magSwitch = page.locator('.cp-switch');
+    await expect(magSwitch).toBeVisible({ timeout: 10000 });
+
+    const magToggle = page.locator('[data-cp-mag-toggle]');
+    await expect(magToggle).toBeChecked();
+  });
+});
+
 test.describe('Image Redactor tool', () => {
   test('upload zone is visible', async ({ page }) => {
     await page.goto('/tools/image-redactor/', { waitUntil: 'load' });

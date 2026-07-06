@@ -3640,4 +3640,283 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 </ul>`,
     },
   ),
+  'how-to-sharpen-images-online': t(
+    {
+      en: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      es: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      fr: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      de: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      it: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      pt: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      ru: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      zh: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      ja: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      ko: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      ar: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      hi: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+      tr: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+    },
+    {
+      en: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      es: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      fr: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      de: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      it: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      pt: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      ru: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      zh: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      ja: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      ko: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      ar: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      hi: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      tr: 'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+    },
+    {
+      en: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      es: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      fr: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      de: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      it: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      pt: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      ru: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      zh: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      ja: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      ko: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      ar: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      hi: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+      tr: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+    },
+    {
+      en: en`<p>Blurry photos happen to everyone. A slightly out-of-focus shot. A soft image straight from the camera. A photo that lost sharpness during resizing. Before you reach for Photoshop or upload your images to an AI service, there's a simpler way — <strong>sharpen images online free</strong> using a browser-based tool that processes everything locally.</p>
+
+<p>In this guide, you'll learn how to <strong>sharpen blurry photos online</strong> with ToolBox Image's free <a href="/tools/sharpen/">Image Sharpener</a>, understand what image sharpening actually does (and doesn't do), and discover the best scenarios for using a <strong>free online image sharpener</strong> that never uploads your files.</p>
+
+<h2>What Is Image Sharpening?</h2>
+<p><strong>Image sharpening</strong> is a digital processing technique that enhances the contrast along edges in an image, making it appear clearer and more detailed. It works by detecting the boundaries between different tones or colors — for example, where a dark object meets a light background — and increasing the contrast at those boundaries. The result is that edges look more defined, textures pop, and the overall image appears crisper.</p>
+<p>Our <a href="/tools/sharpen/">Image Sharpener</a> uses a <strong>3x3 convolution sharpen kernel</strong> applied directly to every pixel using the HTML5 Canvas API. Each pixel is compared against its four immediate neighbors (above, below, left, right), and a weighted calculation emphasizes the center pixel while slightly reducing the influence of surrounding pixels. The <strong>strength slider</strong> controls how much this emphasis is applied — from zero (no change) to 100% (maximum sharpening).</p>
+<p>Unlike AI-powered sharpening tools that send your photos to a remote server for processing, ToolBox Image's <strong>online image sharpener</strong> runs entirely in your browser. Your images never leave your device, making it one of the most private ways to <strong>sharpen a photo online free</strong>.</p>
+
+<h2>When Should You Sharpen an Image?</h2>
+<p>Sharpening isn't a cure-all, but it works exceptionally well in specific situations:</p>
+
+<h3>Soft Focus Correction</h3>
+<p>Many smartphone photos, especially those taken in low light, come out slightly soft. A gentle sharpen (20-40% strength) brings portraits and landscapes back to crisp clarity without introducing artifacts. This is the most common use case for an <strong>online photo sharpener</strong>.</p>
+
+<h3>Product Photography for E-Commerce</h3>
+<p>Product photos need to be tack-sharp to sell effectively. <strong>Sharpening product images</strong> before uploading to Amazon, Shopify, Etsy, or WooCommerce highlights fabric textures, stitching details, and product finishes. Sharper product photos increase customer confidence and reduce return rates.</p>
+
+<h3>Post-Resize Sharpening</h3>
+<p>Images that have been resized down — whether for web use, social media, or thumbnails — often appear softer than the original. A post-resize sharpen restores edge definition without changing dimensions. This is why many professional workflows include sharpening as the final step after resizing.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social platforms like Instagram, Facebook, and Twitter recompress uploaded images, which softens details. A mild sharpen before uploading compensates for platform compression, keeping your photos looking crisp in the feed. An <strong>image sharpener online free</strong> is perfect for this pre-upload workflow.</p>
+
+<h3>Scanned Documents and Screenshots</h3>
+<p>Scanned documents or screenshots with slightly blurred text can be improved with a light sharpen to make text more readable. This is especially useful for OCR (optical character recognition) preprocessing, where sharper text improves recognition accuracy.</p>
+
+<h2>What Image Sharpening Cannot Fix</h2>
+<p>It's important to set realistic expectations. Image sharpening enhances existing edges — it cannot create detail that wasn't captured in the first place. A severely out-of-focus photo, extreme motion blur, or heavy compression artifacts cannot be fully corrected by sharpening alone. In these cases, the sharpening will also amplify the blur or artifacts, potentially making the image look worse. Start with a low strength setting and increase gradually. If you see white halos around edges or increased grain in smooth areas like sky or skin, you've gone too far.</p>
+
+<h2>How to Sharpen an Image Online Free — Step by Step</h2>
+<p>Using ToolBox Image's <a href="/tools/sharpen/">free online image sharpener</a> is straightforward:</p>
+<ol>
+<li><strong>Open the Image Sharpen tool.</strong> Navigate to the <a href="/tools/sharpen/">Image Sharpen</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, and AVIF.</li>
+<li><strong>Adjust the strength slider.</strong> The slider controls how much sharpening is applied. Start at 30-40% and increase until edges look crisp. The preview updates in real time as you adjust.</li>
+<li><strong>Compare before and after.</strong> The original image is displayed alongside the sharpened result, with file sizes shown for both.</li>
+<li><strong>Download your sharpened image.</strong> Click the download button to save the result as a PNG file. All processing stays on your device — nothing is uploaded to any server.</li>
+</ol>
+
+<h2>Sharpening Tips for Best Results</h2>
+<ul>
+<li><strong>Start low, increase gradually.</strong> Begin with 20-30% strength and slowly increase until edges look crisp. Over-sharpening creates visible white halos around high-contrast edges and amplifies image noise.</li>
+<li><strong>Avoid over-sharpening.</strong> Watch for warning signs: white halos along edges, increased grain in smooth areas (sky, skin, walls), and a harsh, artificial look. If you see halos, reduce the strength.</li>
+<li><strong>Sharpen after resizing, not before.</strong> If you plan to resize and sharpen, always resize first then sharpen. Resizing after sharpening can wash out the effect.</li>
+<li><strong>Use high-quality sources.</strong> Sharpening works best on clean, high-resolution images. Heavily compressed JPEGs with visible artifacts may look worse after sharpening, as it also amplifies compression artifacts.</li>
+<li><strong>Different images need different strengths.</strong> Portraits typically need less sharpening (20-40%) to keep skin looking natural. Product photos and landscapes can handle more (40-70%). Screenshots and text benefit from moderate sharpening (30-50%).</li>
+</ul>
+
+<h2>Browser-Based Sharpening vs AI Sharpening</h2>
+<p>The image sharpening landscape is divided between two approaches:</p>
+<table>
+<thead>
+<tr><th>Feature</th><th>Browser-Based (ToolBox Image)</th><th>AI-Powered Sharpening</th></tr>
+</thead>
+<tbody>
+<tr><td>Processing location</td><td>Your device (local browser)</td><td>Remote server</td></tr>
+<tr><td>Privacy</td><td>Complete — no data leaves your device</td><td>Images uploaded to third-party servers</td></tr>
+<tr><td>File size limits</td><td>None (browser handles large images)</td><td>Often limited (5-25MB typical)</td></tr>
+<tr><td>Cost</td><td>Free, unlimited</td><td>Free tier with limits, paid plans required for volume</td></tr>
+<tr><td>Sign-up required</td><td>No</td><td>Often yes</td></tr>
+<tr><td>Recovery of extreme blur</td><td>Limited</td><td>Better (but can introduce AI artifacts)</td></tr>
+<tr><td>Watermarks on free tier</td><td>No</td><td>Often yes</td></tr>
+</tbody>
+</table>
+<p>Browser-based sharpening is ideal for privacy-conscious users, anyone working with sensitive images, and those who need unlimited free processing. AI sharpening offers better recovery of severely blurry images but at the cost of privacy, limits, or money.</p>
+
+<h2>Why Privacy Matters When Sharpening Images Online</h2>
+<p>When you upload a photo to an online <strong>image sharpener</strong>, you're trusting that service with your data. Many free online tools store uploaded images on their servers, use them for training AI models, or share them with third parties. For personal photos, this may not matter — but for business documents, product images before launch, or sensitive photographs, it's a real concern.</p>
+<p>ToolBox Image's <strong>free image sharpener</strong> processes everything locally using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and watching the Network tab while using the tool — you'll see zero outbound requests. This is the gold standard for image processing privacy.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>How do I sharpen an image online for free?</strong> Upload your image to <a href="/tools/sharpen/">ToolBox Image Sharpen</a>, adjust the strength slider, and download. No sign-up, no uploads, no watermarks. It's completely free and unlimited.</p>
+<p><strong>Can sharpening fix a blurry photo?</strong> Sharpening can improve slightly blurry or soft images by enhancing edge contrast. It works best on images that are close to sharp but lack definition. It cannot fix severely out-of-focus photos or extreme motion blur.</p>
+<p><strong>Does sharpening increase image file size?</strong> Sharpening has minimal impact on file size. The process changes pixel values but doesn't add new data. The output PNG file may be slightly larger than a highly compressed JPEG original, but the dimension and pixel count remain unchanged.</p>
+<p><strong>Is the image sharpener tool really private?</strong> Yes. All processing happens in your browser using the Canvas API. Your images never leave your device. There are no server uploads, no data storage, and no third-party processing.</p>
+<p><strong>What image formats can I sharpen?</strong> You can upload JPEG, PNG, WebP, and AVIF images. The sharpened result is downloaded as a PNG file to preserve visual quality.</p>
+<p><strong>Can I sharpen images on my phone?</strong> Yes. The tool works in any modern mobile browser. Upload from your camera roll, adjust the slider, and download directly to your phone.</p>
+<p><strong>What strength should I use?</strong> Start at 30-40% for most images. Portraits need less (20-40%). Product photos and landscapes can handle more (40-70%). Watch for halos and grain — if you see them, reduce the strength.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Sharpen blurry images online free</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images before sharpening for best results</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between formats</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom aspect ratios</li>
+      </ul>`,
+    },
+  ),
+  'color-picker-from-image-guide': t(
+    {
+      en: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      es: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      fr: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      de: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      it: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      pt: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      ru: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      zh: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      ja: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      ko: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      ar: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      hi: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+      tr: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+    },
+    {
+      en: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      es: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      fr: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      de: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      it: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      pt: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      ru: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      zh: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      ja: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      ko: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      ar: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      hi: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+      tr: 'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+    },
+    {
+      en: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      es: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      fr: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      de: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      it: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      pt: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      ru: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      zh: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      ja: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      ko: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      ar: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      hi: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+      tr: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+    },
+    {
+      en: en`<p>Every designer, developer, and digital creator has been there — you see the perfect color in a photograph, a logo, or a screenshot, and you need to use it in your project. But how do you get the exact <strong>HEX code</strong> or <strong>RGB value</strong> from that image? That's where a <strong>color picker from image</strong> tool comes in.</p>
+
+<p>In this guide, we'll show you how to <strong>pick colors from images online for free</strong> using ToolBox Image's browser-based <a href="/tools/color-picker/">Color Picker from Image</a>. No software installation, no uploads to a server, no sign-up — just instant, precise color extraction right in your browser.</p>
+
+<h2>What Is a Color Picker from Image?</h2>
+<p>A <strong>color picker from image</strong> is a tool that lets you extract the exact color value of any pixel in an image. When you click on a pixel, the tool reads its Red, Green, and Blue (RGB) components and displays them in multiple color formats — typically <strong>HEX</strong>, <strong>RGB</strong>, and <strong>HSL</strong>. This is essential for designers, developers, and artists who need to match colors precisely from reference images.</p>
+<p>Our <a href="/tools/color-picker/">Color Picker from Image</a> uses the HTML5 Canvas API to render images locally and read pixel data directly from the canvas. All processing happens in your browser — your images never leave your device, making it one of the most private <strong>image color picker</strong> tools available online.</p>
+
+<h2>Why You Need a Color Picker from Image</h2>
+<p>Color plays a fundamental role in design and branding. Here are the most common scenarios where an <strong>online color picker from image</strong> saves you time and effort:</p>
+
+<h3>Brand Color Extraction</h3>
+<p>When working with a company's brand guidelines, you often need to extract the exact colors from their logo or marketing materials. Instead of guessing or using eyedropper tools in expensive software, upload the logo image to a <strong>color picker from image</strong> and click on each color to get the precise HEX codes. This ensures your designs match the brand's official colors perfectly.</p>
+
+<h3>Creating Color Palettes from Photography</h3>
+<p>Photographs are rich sources of color inspiration. A landscape photo might contain the perfect blues and greens for a website redesign. A fashion photograph might inspire the color scheme for a new collection. Upload any photo to an <strong>image color picker</strong> and click on the colors you love to build a harmonious palette for your next project.</p>
+
+<h3>Web Design and Development</h3>
+<p>When you see a beautiful website and want to use its color scheme, take a screenshot and upload it to an <strong>online color picker</strong>. Click on the different colored elements — headers, buttons, backgrounds, text — and get the exact HEX codes for your CSS. No more using browser extensions or inspecting source code.</p>
+
+<h3>Digital Art and Illustration</h3>
+<p>Digital artists working in Procreate, Photoshop, Illustrator, or Krita often use reference images. An <strong>image color picker</strong> helps you extract specific colors from your references so you can use them in your artwork with precision. The magnifier lens feature lets you zoom in on detailed areas for pixel-perfect color selection.</p>
+
+<h2>How to Use a Color Picker from Image Online Free</h2>
+<p>ToolBox Image's <a href="/tools/color-picker/">free online color picker from image</a> is designed to be simple and intuitive. Here's how to use it:</p>
+<ol>
+<li><strong>Open the Color Picker tool.</strong> Navigate to the <a href="/tools/color-picker/">Color Picker from Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop any image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Enable the magnifier (optional).</strong> The 3× magnifier lens is on by default. It creates a zoomed preview of the pixels under your cursor, making it easy to target specific pixels with precision.</li>
+<li><strong>Click on a pixel.</strong> Click anywhere on the image to select the color at that pixel. The HEX, RGB, and HSL values appear instantly on the right side, alongside a color swatch showing the selected color.</li>
+<li><strong>Copy the color value.</strong> Click the copy button next to any format — HEX, RGB, or HSL — to copy it to your clipboard. The button briefly shows a checkmark to confirm the copy.</li>
+<li><strong>Build your palette.</strong> Continue clicking different pixels to pick more colors. Each picked color is saved in the History section below. Click any history entry to re-select that color.</li>
+</ol>
+
+<h2>Color Formats Explained</h2>
+<p>When you pick a color from an image using an <strong>online color picker</strong>, the tool displays the color in three standard formats. Understanding these formats helps you use the picked colors correctly in your projects:</p>
+
+<h3>HEX (Hexadecimal)</h3>
+<p>HEX codes are six-digit hexadecimal values prefixed with a hash (#). Each pair of digits represents the Red, Green, and Blue components, ranging from 00 (no color) to FF (full color). For example, <code>#FF6B35</code> represents a vibrant orange with full red (FF), medium green (6B), and low blue (35). HEX is the most common format in web development — used in CSS, HTML, and design tools like Figma and Sketch.</p>
+
+<h3>RGB (Red, Green, Blue)</h3>
+<p>RGB values represent each color component as a number from 0 to 255. For example, <code>rgb(255, 107, 53)</code> is the same orange as the HEX example above. RGB is used in CSS, image processing libraries (like Canvas API and PIL/Pillow), and many design applications. It's intuitive to understand because higher numbers mean more of that color component.</p>
+
+<h3>HSL (Hue, Saturation, Lightness)</h3>
+<p>HSL is a cylindrical representation of color that's often more intuitive for creating color schemes. Hue is the angle on the color wheel (0-360°), Saturation is the color intensity (0-100%), and Lightness is the brightness (0-100%). For example, <code>hsl(22°, 100%, 60%)</code> represents the same orange. HSL makes it easy to create lighter or darker variations of a color by adjusting the Lightness value, or to find complementary colors by adjusting the Hue.</p>
+
+<h2>Tips for Accurate Color Picking</h2>
+<ul>
+<li><strong>Use the magnifier for precision.</strong> The 3× magnifier lens shows a zoomed view of the pixels under your cursor. This is essential for picking colors from small details, thin lines, or gradient transitions.</li>
+<li><strong>Consider screen calibration.</strong> The colors you see on your screen are affected by your monitor's calibration, brightness, and color profile. The exact pixel values are correct, but how they appear may differ slightly between devices.</li>
+<li><strong>Check image compression artifacts.</strong> Heavily compressed JPEG images may have slightly altered pixel values in areas of fine detail. For the most accurate color picking, use uncompressed or high-quality source images when possible.</li>
+<li><strong>Pick from the original area.</strong> If you need a specific color from a specific region, try to click in the center of that region rather than on the edges, where anti-aliasing or compression artifacts may have blended adjacent colors.</li>
+</ul>
+
+<h2>Browser-Based Color Picker vs Desktop Software</h2>
+<table>
+<thead>
+<tr><th>Feature</th><th>ToolBox Image Color Picker</th><th>Desktop Software (Photoshop, etc.)</th></tr>
+</thead>
+<tbody>
+<tr><td>Platform</td><td>Any browser (Windows, Mac, Linux, Chromebook)</td><td>Specific OS (requires installation)</td></tr>
+<tr><td>Cost</td><td>Free, unlimited</td><td>Expensive subscription or one-time purchase</td></tr>
+<tr><td>Privacy</td><td>Complete — no files uploaded</td><td>Local processing (very private)</td></tr>
+<tr><td>Sign-up required</td><td>No</td><td>Yes (account/activation required)</td></tr>
+<tr><td>Color formats</td><td>HEX, RGB, HSL (all three displayed simultaneously)</td><td>HEX, RGB, HSL, CMYK, Lab, and more</td></tr>
+<tr><td>Magnifier</td><td>Built-in 3× magnifier lens</td><td>Eyedropper tool with customizable sample size</td></tr>
+<tr><td>Color history</td><td>Built-in color history panel</td><td>Color swatches panel</td></tr>
+<tr><td>Learning curve</td><td>Zero — click to pick</td><td>Steep — requires software knowledge</td></tr>
+</tbody>
+</table>
+<p>Browser-based color pickers are ideal for quick color extraction tasks, casual design work, and anyone who doesn't want to install or pay for professional software. Desktop software is better for professional workflows that require CMYK support, color management, or integration with other design tools.</p>
+
+<h2>Why Privacy Matters When Picking Colors from Images</h2>
+<p>When you use an <strong>online color picker</strong>, you're typically uploading images to a remote server. This exposes your images — which might contain confidential design work, personal photos, or proprietary brand assets — to third-party servers. Many free online tools store uploaded images, use them for training, or share them with partners.</p>
+<p>ToolBox Image's <strong>color picker from image</strong> processes everything locally using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and checking the Network tab while using the tool — you'll see zero outbound requests. This is the gold standard for privacy in online image tools.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>How do I pick a color from an image online for free?</strong> Upload your image to <a href="/tools/color-picker/">ToolBox Image Color Picker from Image</a>, click on any pixel, and instantly get its HEX, RGB, and HSL values. Use the 3× magnifier for precision and copy colors with one click. No sign-up required, completely free.</p>
+<p><strong>What is a color picker from image tool?</strong> A color picker from image tool lets you extract exact color values (HEX, RGB, HSL) from any pixel in an image. It's used by designers, developers, and artists to identify and use colors from reference images, logos, photographs, and screenshots.</p>
+<p><strong>What color formats does the tool support?</strong> The tool simultaneously displays HEX, RGB, and HSL values for every picked color. You can copy any format to your clipboard with a single click.</p>
+<p><strong>Is the color picker really private?</strong> Yes. All processing happens in your browser using the Canvas API. Your images never leave your device. There are no server uploads, no data storage, and no third-party processing.</p>
+<p><strong>What image formats can I use?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The tool works with any image format that the browser can render on a canvas element.</p>
+<p><strong>Can I use the color picker on my phone?</strong> Yes. The tool works in any modern mobile browser. Upload from your camera roll, tap on any pixel, and copy the color value directly to your clipboard.</p>
+<p><strong>How accurate is the color picker?</strong> The color picker reads the exact pixel data from the canvas, giving you the precise color value at the clicked pixel. The 3× magnifier helps you target specific pixels with precision.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-picker/">Color Picker from Image</a> — Pick colors from any image online free</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between formats for your color projects</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images before color picking</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing color quality</li>
+<li><a href="/tools/circle-crop/">Circle Crop</a> — Create circular profile pictures with your picked colors</li>
+</ul>`,
+    },
+  ),
 };

@@ -274,6 +274,21 @@ export const tools: ToolConfig[] = [
   },
 
   {
+    id: 'color-picker',
+    name: 'Color Picker',
+    shortName: 'Color Picker',
+    description: 'Pick colors from any image — get HEX, RGB, and HSL values with a magnifier',
+    longDescription: 'Click on any pixel in your image to instantly get its HEX, RGB, and HSL color values. Features a 3× magnifier lens for precise pixel selection, color history, and one-click copy. All processing happens in your browser — no uploads.',
+    icon: 'image',
+    path: '/tools/color-picker/',
+    category: 'analyze',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'results'],
+  },
+
+  {
     id: 'blur',
     name: 'Blur Tools',
     shortName: 'Blur',

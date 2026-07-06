@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker';
   lang?: string;
 }
 
@@ -35,9 +35,10 @@ const isImageToPdf = toolId === 'image-to-pdf';
 const isCircleCrop = toolId === 'circle-crop';
 const isImageRedactor = toolId === 'image-redactor';
 const isSharpen = toolId === 'sharpen';
+const isColorPicker = toolId === 'color-picker';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : 'tools/sharpen';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : 'tools/color-picker';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -72,6 +73,8 @@ const appSchema = softwareAppSchema({
     ? 'Free online image redactor — redact sensitive information from images by blurring, pixelating, or blacking out text, faces, and regions. No uploads, no sign-up.'
     : isSharpen
     ? 'Free online image sharpener — sharpen blurry photos and enhance image details with a simple strength slider. No uploads, no sign-up.'
+    : isColorPicker
+    ? 'Free online color picker from image — pick HEX, RGB, and HSL colors from any image instantly. Magnifier zoom, color history, and one-click copy. No uploads, no sign-up.'
     : 'Free online passport photo maker — create passport and ID photos with correct dimensions and background color. Print-ready layout. No uploads, no sign-up.',
   url: `${SITE_URL}${toolSlug}`,
 });
@@ -329,13 +332,25 @@ const faqItems = isConverter
       { q: 'Are my images uploaded to a server during redaction?', a: 'No. All redaction happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
       { q: 'What file formats are supported for image redaction?', a: 'You can upload JPEG, PNG, WebP, and AVIF images. The redacted result is always downloaded as a high-quality PNG file to preserve the integrity of the redaction.' },
     ]
-  : isSharpen
-  ? [
+      : isColorPicker
+      ? [
+          { q: 'How do I pick a color from an image online for free?', a: 'Upload your image to ToolBox Image Color Picker from Image, click on any pixel, and instantly get its HEX, RGB, and HSL values. Use the 3× magnifier lens for precise pixel targeting. Copy any color value to your clipboard with one click. No sign-up, no uploads, no watermarks — completely free and unlimited.' },
+          { q: 'What is a color picker from image tool used for?', a: 'A color picker from image tool lets you extract colors from any image by clicking on individual pixels. Designers use it to extract brand colors from logos, create color palettes from photographs, match colors for web design, and identify specific colors in reference images. Developers use it to get exact HEX codes for CSS styling.' },
+          { q: 'What color formats does the color picker support?', a: 'ToolBox Image Color Picker supports three color formats simultaneously: HEX (#RRGGBB), RGB (red, green, blue values from 0-255), and HSL (hue, saturation, lightness). All three formats update instantly when you click a pixel, so you can copy whichever format you need.' },
+          { q: 'Is my image uploaded to a server during color picking?', a: 'No. All color picking happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
+          { q: 'What image formats are supported for color picking?', a: 'You can upload JPEG, PNG, WebP, AVIF, and GIF images to the Color Picker. The tool works with any image format that the browser can render on a canvas element.' },
+          { q: 'How accurate is the color picker?', a: 'The color picker reads the exact pixel data from the canvas, giving you the precise color value at the clicked pixel. However, note that the displayed image may be downscaled to fit your screen, and browser color management may slightly affect the rendered colors. The magnifier lens shows a zoomed view of the actual pixel data for maximum precision.' },
+        ]
+      : isSharpen
+      ? [
       { q: 'What does image sharpening do?', a: 'Image sharpening enhances the contrast along edges in an image, making it appear clearer and more detailed. ToolBox Image Sharpen uses a convolution filter that increases the contrast between adjacent pixels, bringing out fine details that may appear soft or slightly blurry. It works best on images that are slightly out of focus, soft from camera shake, or softened during resizing.' },
       { q: 'Can sharpening fix a very blurry photo?', a: 'Sharpening can improve slightly blurry or soft images, but it cannot fully restore severely out-of-focus photos. The tool works best on images that are already close to sharp but lack definition. For heavily blurred images, the improvement may be limited and could introduce visible artifacts if over-sharpened.' },
       { q: 'Will sharpening increase my image file size?', a: 'Sharpening typically has a minimal impact on file size. The process changes pixel values to enhance edges but does not add new data to the image. The output is a standard PNG file, so the file size may be slightly larger than the original if the original was a highly compressed JPEG.' },
       { q: 'Is my image uploaded to a server during sharpening?', a: 'No. All sharpening is performed entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
       { q: 'What image formats are supported for sharpening?', a: 'You can upload JPEG, PNG, WebP, and AVIF images. The sharpened result is downloaded as a PNG file to preserve the visual quality of the sharpening effect.' },
+      { q: 'How do I sharpen an image online for free?', a: 'Upload your image to the ToolBox Image Sharpen tool, adjust the strength slider to your preference (start at 30-40%), preview the result in real time, and download the sharpened image. No sign-up, no watermarks, and no uploads to any server.' },
+      { q: 'What strength setting should I use for sharpening?', a: 'Start at 30-40% for most images. Portraits typically need less (20-40%) to keep skin looking natural. Product photos and landscapes can handle more (40-70%). If you see white halos around edges or increased grain, reduce the strength.' },
+      { q: 'Can I sharpen images on my phone or tablet?', a: 'Yes. The tool works in any modern mobile browser. Upload from your camera roll, adjust the slider with touch input, and download directly to your device.' },
     ]
   : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
@@ -1140,6 +1155,59 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>Avoid over-sharpening:</strong> Excessive sharpening introduces artifacts — white halos along high-contrast edges, increased grain in smooth areas like sky or skin, and a harsh, artificial look. If you see halos, reduce the strength.</li>
           <li><strong>Sharpen after resizing:</strong> If you plan to resize and sharpen, always resize first then sharpen. Resizing after sharpening can wash out the effect.</li>
           <li><strong>High-quality sources work best:</strong> Sharpening works best on clean, high-resolution images. Heavily compressed JPEGs with visible artifacts may look worse after sharpening as it also amplifies compression artifacts.</li>
+        </ul>
+      </>}
+      {isColorPicker && <>
+        <h2>Free Online Color Picker from Image — Pick HEX, RGB & HSL Colors Instantly</h2>
+        <p>
+          ToolBox Image <strong>Color Picker from Image</strong> is a fast, private browser-based tool for <strong>picking colors from any image</strong>
+          with pixel-perfect precision. Whether you need to <strong>extract colors from a photo</strong>, <strong>find the HEX code of a specific pixel</strong>,
+          or <strong>identify colors in an image for design work</strong>, this free online color picker handles it instantly — with no uploads,
+          no sign-up, and no file size limits.
+        </p>
+        <p>
+          Unlike online color pickers that send your images to a remote server, ToolBox Image Color Picker processes everything locally using the
+          <strong>HTML5 Canvas API</strong>. Your images never leave your device, making this one of the most private <strong>color picking tools</strong>
+          available online. Upload any image, click on any pixel, and get instant <strong>HEX, RGB, and HSL values</strong> displayed alongside a
+          color swatch. A <strong>3× magnifier lens</strong> helps you pick the exact pixel you need with precision.
+        </p>
+
+        <h3>Why Use ToolBox Image Color Picker?</h3>
+        <ul>
+          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All color picking happens in your browser using the Canvas API.</li>
+          <li><strong>Pixel-Perfect Precision:</strong> Click on any pixel in your image to instantly get its exact color values. The 3× magnifier lens helps you target the exact pixel you want, even in small or detailed areas.</li>
+          <li><strong>Multiple Color Formats:</strong> See HEX, RGB, and HSL values simultaneously. No need to convert between formats — all three are displayed the moment you click.</li>
+          <li><strong>One-Click Copy:</strong> Copy any color value to your clipboard with a single click. The copy buttons next to each format make it effortless to paste colors into your design tools.</li>
+          <li><strong>Color History:</strong> Every color you pick is saved to your history panel. Click on any previous color in the history to re-select it. Clear the history when you start a new project.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited color picking.</li>
+        </ul>
+
+        <h3>How to Pick Colors from an Image Online</h3>
+        <p>Picking colors from images with ToolBox Image is quick and straightforward:</p>
+        <ol>
+          <li><strong>Upload your image</strong> — Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, AVIF, and GIF.</li>
+          <li><strong>Toggle the magnifier</strong> — The 3× magnifier lens is enabled by default. Move your cursor over the image to see a zoomed view of the pixels under your cursor for precise targeting.</li>
+          <li><strong>Click a pixel</strong> — Click anywhere on the image to pick the color at that exact pixel. The HEX, RGB, and HSL values appear instantly along with a color swatch.</li>
+          <li><strong>Copy the color value</strong> — Click the copy button next to any format (HEX, RGB, or HSL) to copy it to your clipboard. Paste it directly into your design tool, code editor, or style sheet.</li>
+          <li><strong>Pick more colors</strong> — Continue clicking on different pixels to build your color palette. Each picked color is saved to the history panel for easy reference.</li>
+        </ol>
+
+        <h3>Color Values Explained</h3>
+        <p>When you pick a color from an image, ToolBox Image Color Picker displays it in three standard color formats:</p>
+        <ul>
+          <li><strong>HEX (#RRGGBB):</strong> A hexadecimal color code that represents the Red, Green, and Blue components as two-digit hex values. This is the most common format for web design, CSS, and HTML. For example, <code>#FF6B35</code> represents a vibrant orange.</li>
+          <li><strong>RGB (Red, Green, Blue):</strong> Each color component is represented as a value from 0 to 255. For example, <code>rgb(255, 107, 53)</code> is the same orange in RGB notation. This format is used in CSS, image processing libraries, and design software.</li>
+          <li><strong>HSL (Hue, Saturation, Lightness):</strong> A cylindrical-coordinate representation of color. Hue is the angle on the color wheel (0-360°), Saturation is the intensity (0-100%), and Lightness is the brightness (0-100%). HSL is often more intuitive for creating color palettes and gradients because you can adjust hue and saturation independently.</li>
+        </ul>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Extract brand colors from a logo:</strong> Upload a company logo image and pick the exact brand colors for use in websites, marketing materials, and design projects. Ensure brand consistency by using the precise HEX or RGB values.</li>
+          <li><strong>Create color palettes from photographs:</strong> Upload a photo with beautiful colors — a sunset, a landscape, or a product shot — and pick individual colors to build a harmonious color palette for your next design project.</li>
+          <li><strong>Match colors for web design:</strong> When you see a color on any website or image that you want to use, take a screenshot, upload it to the color picker, and get the exact HEX code. No more guessing or using color matching tools.</li>
+          <li><strong>Identify colors for digital art:</strong> Digital artists can upload reference images and pick specific colors to use in their artwork. The magnifier lens ensures pixel-perfect color selection even from detailed areas.</li>
+          <li><strong>Accessibility color checking:</strong> Pick foreground and background colors from an image to check their contrast ratio. Use the HEX or RGB values with contrast checkers to ensure your color combinations meet WCAG accessibility standards.</li>
+          <li><strong>Interior design and decorating:</strong> Upload a photo of a room, fabric, or paint swatch and pick colors that match. Use the picked HEX codes to find matching paint colors or coordinate decorating schemes.</li>
         </ul>
       </>}
       {isImageRedactor && <>

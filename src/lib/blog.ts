@@ -300,6 +300,28 @@ export const posts: BlogPost[] = [
     readMinutes: 6,
     featured: true,
   },
+  {
+    slug: 'how-to-sharpen-images-online',
+    title: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+    description:
+      'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+    date: '2026-07-06',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+    readMinutes: 5,
+  },
+  {
+    slug: 'color-picker-from-image-guide',
+    title: 'How to Pick Colors from an Image Online Free — Color Picker Guide 2026',
+    description:
+      'Learn how to pick colors from images online for free with our browser-based color picker. Extract HEX, RGB, and HSL values from any image — no uploads, no sign-up, instant results.',
+    date: '2026-07-06',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
+    readMinutes: 5,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

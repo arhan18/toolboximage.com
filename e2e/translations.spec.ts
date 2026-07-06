@@ -57,6 +57,10 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
   { url: '/fr/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
   { url: '/de/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
+  /* Color Picker translations */
+  { url: '/es/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
+  { url: '/fr/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
+  { url: '/de/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

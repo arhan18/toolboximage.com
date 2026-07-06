@@ -1,0 +1,441 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('color-picker')!;
+---
+
+<section class="cp-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-cp-file-input hidden aria-hidden="true" />
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-cp-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <fieldset class="cp-fieldset">
+        <legend class="text-caption-mono cp-label">{_('colorPicker.magnifier')}</legend>
+        <div class="cp-mag-row">
+          <label class="cp-switch">
+            <input type="checkbox" data-cp-mag-toggle checked />
+            <span class="cp-switch-track"></span>
+          </label>
+          <span class="text-body-sm" style="color:var(--color-body);">Zoom 3×</span>
+        </div>
+      </fieldset>
+    </div>
+  </ToolSettingsPanel>
+
+  <div class="cp-canvas-area" data-cp-canvas-area hidden>
+    <div class="cp-canvas-wrap">
+      <canvas data-cp-canvas class="cp-canvas"></canvas>
+    </div>
+    <p class="text-caption" style="color:var(--color-mute);text-align:center;margin-top:var(--space-sm);" data-cp-hint>
+      {_('colorPicker.clickHint')}
+    </p>
+  </div>
+
+  <div class="cp-color-display" data-cp-color hidden>
+    <div class="cp-color-swatch" data-cp-swatch></div>
+    <div class="cp-color-values">
+      <div class="cp-color-row">
+        <span class="text-caption-mono cp-color-label">HEX</span>
+        <code class="text-body-sm-strong cp-color-value" data-cp-hex>#000000</code>
+        <button type="button" class="cp-copy-btn" data-cp-copy="hex" aria-label="Copy HEX">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="cp-color-row">
+        <span class="text-caption-mono cp-color-label">RGB</span>
+        <span class="text-body-sm-strong cp-color-value" data-cp-rgb>rgb(0, 0, 0)</span>
+        <button type="button" class="cp-copy-btn" data-cp-copy="rgb" aria-label="Copy RGB">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+      <div class="cp-color-row">
+        <span class="text-caption-mono cp-color-label">HSL</span>
+        <span class="text-body-sm-strong cp-color-value" data-cp-hsl>hsl(0, 0%, 0%)</span>
+        <button type="button" class="cp-copy-btn" data-cp-copy="hsl" aria-label="Copy HSL">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="cp-history" data-cp-history hidden>
+      <div class="cp-history-head">
+        <span class="text-caption-mono cp-label">{_('colorPicker.history')}</span>
+        <button type="button" class="cp-clear-history" data-cp-clear-history>{_('colorPicker.clearHistory')}</button>
+      </div>
+      <div class="cp-history-grid" data-cp-history-grid></div>
+    </div>
+  </div>
+
+  <div class="cp-magnifier" data-cp-mag hidden aria-hidden="true">
+    <canvas data-cp-mag-canvas width="120" height="120" class="cp-mag-canvas"></canvas>
+    <div class="cp-mag-crosshair"></div>
+  </div>
+</section>
+
+<style>
+  .cp-workflow > * { min-width: 0; }
+
+  .cp-fieldset { border: none; margin: 0; padding: 0; }
+  .cp-label { color: var(--color-mute); display: block; margin-bottom: var(--space-sm); text-transform: uppercase; letter-spacing: 0.06em; }
+  .cp-mag-row { display: flex; align-items: center; gap: var(--space-sm); }
+
+  .cp-switch { position: relative; display: inline-block; width: 36px; height: 20px; cursor: pointer; }
+  .cp-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .cp-switch-track {
+    position: absolute; inset: 0;
+    background: var(--color-hairline-strong);
+    border-radius: var(--radius-pill);
+    transition: background 0.15s ease;
+  }
+  .cp-switch-track::after {
+    content: ''; position: absolute;
+    top: 2px; left: 2px;
+    width: 16px; height: 16px;
+    background: var(--color-canvas);
+    border-radius: var(--radius-full);
+    transition: transform 0.15s ease;
+  }
+  .cp-switch input:checked + .cp-switch-track { background: var(--color-primary); }
+  .cp-switch input:checked + .cp-switch-track::after { transform: translateX(16px); }
+
+  .cp-canvas-area { position: relative; }
+  .cp-canvas-wrap {
+    position: relative;
+    display: flex; justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .cp-canvas { max-width: 100%; max-height: 70vh; display: block; }
+
+  .cp-color-display {
+    display: flex; flex-direction: column; gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+  .cp-color-swatch {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-hairline-strong);
+    flex-shrink: 0;
+  }
+  .cp-color-values { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .cp-color-row {
+    display: flex; align-items: center; gap: var(--space-sm);
+  }
+  .cp-color-label { min-width: 32px; color: var(--color-mute); }
+  .cp-color-value { font-family: var(--font-mono); min-width: 160px; }
+  .cp-copy-btn {
+    appearance: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--color-canvas-soft);
+    color: var(--color-mute);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .cp-copy-btn:hover { color: var(--color-ink); border-color: var(--color-hairline-strong); background: var(--color-canvas); }
+  .cp-copy-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .cp-copy-btn[data-copied="true"] { color: var(--color-success); border-color: var(--color-success); }
+
+  .cp-history { border-top: 1px solid var(--color-hairline); padding-top: var(--space-md); }
+  .cp-history-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-sm); }
+  .cp-clear-history {
+    appearance: none; border: none; background: none;
+    color: var(--color-mute); cursor: pointer; font: inherit;
+    font-size: var(--text-body-sm);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+  }
+  .cp-clear-history:hover { color: var(--color-error); background: var(--color-error-soft); }
+  .cp-history-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cp-history-chip {
+    width: 28px; height: 28px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-hairline);
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .cp-history-chip:hover { transform: scale(1.15); border-color: var(--color-ink); }
+  .cp-history-chip:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+
+  .cp-magnifier {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    width: 120px; height: 120px;
+    border-radius: var(--radius-full);
+    border: 3px solid var(--color-ink);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+    transform: translate(-50%, -50%);
+  }
+  .cp-mag-canvas { display: block; width: 120px; height: 120px; }
+  .cp-mag-crosshair {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 2px; height: 2px;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid rgba(0,0,0,0.5);
+    border-radius: var(--radius-full);
+    transform: translate(-50%, -50%);
+  }
+
+  @media (max-width: 600px) {
+    .cp-color-values { gap: var(--space-xs); }
+    .cp-color-row { flex-wrap: wrap; }
+    .cp-color-value { min-width: 120px; }
+  }
+</style>
+
+<script>
+  const toolFileInput = document.querySelector<HTMLInputElement>('[data-cp-file-input]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-cp-canvas]');
+  const ctx = canvas?.getContext('2d', { willReadFrequently: true });
+  const magCanvas = document.querySelector<HTMLCanvasElement>('[data-cp-mag-canvas]');
+  const magCtx = magCanvas?.getContext('2d', { willReadFrequently: true });
+  const magEl = document.querySelector<HTMLElement>('[data-cp-mag]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-cp-file-name]');
+  const canvasArea = document.querySelector<HTMLElement>('[data-cp-canvas-area]');
+  const hintEl = document.querySelector<HTMLElement>('[data-cp-hint]');
+  const colorDisplay = document.querySelector<HTMLElement>('[data-cp-color]');
+  const swatchEl = document.querySelector<HTMLElement>('[data-cp-swatch]');
+  const hexEl = document.querySelector<HTMLElement>('[data-cp-hex]');
+  const rgbEl = document.querySelector<HTMLElement>('[data-cp-rgb]');
+  const hslEl = document.querySelector<HTMLElement>('[data-cp-hsl]');
+  const historyEl = document.querySelector<HTMLElement>('[data-cp-history]');
+  const historyGrid = document.querySelector<HTMLElement>('[data-cp-history-grid]');
+  const clearHistoryBtn = document.querySelector<HTMLElement>('[data-cp-clear-history]');
+  const magToggle = document.querySelector<HTMLInputElement>('[data-cp-mag-toggle]');
+  const copyBtns = document.querySelectorAll<HTMLButtonElement>('[data-cp-copy]');
+
+  let currentImg: HTMLImageElement | null = null;
+  let displayScale = 1;
+
+  const MAX_HISTORY = 20;
+
+  const rgbToHex = (r: number, g: number, b: number): string =>
+    '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('');
+
+  const rgbToHsl = (r: number, g: number, b: number): string => {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+        case g: h = ((b - r) / d + 2) / 6; break;
+        case b: h = ((r - g) / d + 4) / 6; break;
+      }
+    }
+    return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+  };
+
+  const loadImage = (file: File): Promise<HTMLImageElement> =>
+    new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Failed to load image'));
+      img.src = URL.createObjectURL(file);
+    });
+
+  const renderImage = (img: HTMLImageElement) => {
+    if (!canvas || !ctx) return;
+    const maxW = canvas.parentElement?.clientWidth || 800;
+    const maxH = window.innerHeight * 0.7;
+    const scale = Math.min(1, maxW / img.naturalWidth, maxH / img.naturalHeight);
+    displayScale = scale;
+    canvas.width = Math.round(img.naturalWidth * scale);
+    canvas.height = Math.round(img.naturalHeight * scale);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  };
+
+  const pickColor = (clientX: number, clientY: number) => {
+    if (!canvas || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.round((clientX - rect.left) * (canvas.width / rect.width));
+    const y = Math.round((clientY - rect.top) * (canvas.height / rect.height));
+    if (x < 0 || x >= canvas.width || y < 0 || y >= canvas.height) return;
+
+    const pixel = ctx.getImageData(x, y, 1, 1).data;
+    const r = pixel[0], g = pixel[1], b = pixel[2];
+    const hex = rgbToHex(r, g, b);
+    const rgb = `rgb(${r}, ${g}, ${b})`;
+    const hsl = rgbToHsl(r, g, b);
+
+    if (hexEl) hexEl.textContent = hex;
+    if (rgbEl) rgbEl.textContent = rgb;
+    if (hslEl) hslEl.textContent = hsl;
+    if (swatchEl) swatchEl.style.background = hex;
+    if (colorDisplay) colorDisplay.hidden = false;
+
+    addToHistory(hex, r, g, b);
+  };
+
+  const addToHistory = (hex: string, r: number, g: number, b: number) => {
+    if (!historyGrid || !historyEl) return;
+
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'cp-history-chip';
+    chip.style.background = hex;
+    chip.dataset.cpHex = hex;
+    chip.dataset.cpR = String(r);
+    chip.dataset.cpG = String(g);
+    chip.dataset.cpB = String(b);
+    chip.title = hex;
+    chip.addEventListener('click', () => {
+      if (hexEl) hexEl.textContent = hex;
+      if (rgbEl) rgbEl.textContent = `rgb(${r}, ${g}, ${b})`;
+      if (hslEl) hslEl.textContent = rgbToHsl(r, g, b);
+      if (swatchEl) swatchEl.style.background = hex;
+    });
+
+    if (historyGrid.children.length >= MAX_HISTORY) {
+      historyGrid.removeChild(historyGrid.lastElementChild!);
+    }
+    historyGrid.insertBefore(chip, historyGrid.firstChild);
+    historyEl.hidden = false;
+  };
+
+  const updateMagnifier = (clientX: number, clientY: number) => {
+    if (!canvas || !ctx || !magCanvas || !magCtx || !magEl) return;
+    if (magToggle && !magToggle.checked) { magEl.hidden = true; return; }
+    const rect = canvas.getBoundingClientRect();
+    const x = (clientX - rect.left) * (canvas.width / rect.width);
+    const y = (clientY - rect.top) * (canvas.height / rect.height);
+    if (x < 0 || x >= canvas.width || y < 0 || y >= canvas.height) { magEl.hidden = true; return; }
+
+    magEl.hidden = false;
+    magEl.style.left = `${clientX}px`;
+    magEl.style.top = `${clientY}px`;
+
+    const magSize = 40;
+    const srcX = Math.max(0, Math.min(x - magSize / 2, canvas.width - magSize));
+    const srcY = Math.max(0, Math.min(y - magSize / 2, canvas.height - magSize));
+    magCtx.clearRect(0, 0, 120, 120);
+    magCtx.imageSmoothingEnabled = false;
+    magCtx.drawImage(
+      canvas,
+      srcX, srcY, magSize, magSize,
+      0, 0, 120, 120
+    );
+  };
+
+  const hideMagnifier = () => {
+    if (magEl) magEl.hidden = true;
+  };
+
+  if (canvas) {
+    canvas.addEventListener('click', (e) => pickColor(e.clientX, e.clientY));
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (magToggle && magToggle.checked) updateMagnifier(e.clientX, e.clientY);
+    });
+    canvas.addEventListener('mouseleave', hideMagnifier);
+  }
+
+  if (magToggle) {
+    magToggle.addEventListener('change', () => {
+      if (!magToggle.checked) hideMagnifier();
+    });
+  }
+
+  copyBtns.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const type = btn.dataset.cpCopy;
+      let text = '';
+      if (type === 'hex' && hexEl) text = hexEl.textContent || '';
+      else if (type === 'rgb' && rgbEl) text = rgbEl.textContent || '';
+      else if (type === 'hsl' && hslEl) text = hslEl.textContent || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.dataset.copied = 'true';
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<span style="color:var(--color-success);">✓</span>';
+        setTimeout(() => {
+          btn.dataset.copied = 'false';
+          btn.innerHTML = orig;
+        }, 1200);
+      } catch { /* clipboard not available */ }
+    });
+  });
+
+  if (clearHistoryBtn && historyGrid) {
+    clearHistoryBtn.addEventListener('click', () => {
+      historyGrid.innerHTML = '';
+      if (historyEl) historyEl.hidden = true;
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length || !canvas || !ctx) return;
+    const file = files[0];
+    if (fileNameEl) fileNameEl.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+    try {
+      const img = await loadImage(file);
+      currentImg = img;
+      renderImage(img);
+      if (canvasArea) canvasArea.hidden = false;
+      hideMagnifier();
+      if (colorDisplay) colorDisplay.hidden = true;
+    } catch {
+      if (canvasArea) canvasArea.hidden = true;
+    }
+  };
+
+  if (toolFileInput) {
+    toolFileInput.addEventListener('change', () => {
+      const files = Array.from(toolFileInput.files || []);
+      toolFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) onFilesReceived(files);
+    }
+  })();
+</script>

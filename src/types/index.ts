@@ -110,7 +110,8 @@ export type ToolId =
   | 'image-to-pdf'
   | 'circle-crop'
   | 'image-redactor'
-  | 'sharpen';
+  | 'sharpen'
+  | 'color-picker';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

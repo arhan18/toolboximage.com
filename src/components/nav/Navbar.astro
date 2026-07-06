@@ -33,6 +33,11 @@ const comingSoonLinks = tools
 const plannedLinks = tools
   .filter((t) => t.status === 'planned')
   .map((t) => ({ href: t.path, label: t.shortName ?? t.name }));
+
+const compressToolIds = new Set(['compressor', 'jpeg', 'png', 'webp', 'avif', 'bulk', 'target', 'discord', 'email', 'whatsapp', 'instagram']);
+const liveToolLinks = tools
+  .filter((t) => t.status === 'live' && !compressToolIds.has(t.id))
+  .map((t) => ({ href: t.path, label: t.shortName ?? t.name }));
 ---
 
 <header class="nav-bar">
@@ -162,6 +167,22 @@ const plannedLinks = tools
                 >
                   {_('nav.instagramCompressor')}
                 </a>
+              </div>
+            </div>
+
+            <div class="dropdown-group">
+              <span class="dropdown-group-label text-caption-mono">{_('nav.moreTools')}</span>
+              <div class="dropdown-links">
+                {liveToolLinks.map((l) => (
+                  <a
+                    href={l.href}
+                    class:list={['dropdown-link text-body-sm', { active: isActive(l.href) }]}
+                    aria-current={isActive(l.href) ? 'page' : undefined}
+                    data-astro-prefetch="hover"
+                  >
+                    {l.label}
+                  </a>
+                ))}
               </div>
             </div>
 

@@ -8,6 +8,38 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## MANDATORY: New Tool Workflow
+
+Every new tool MUST follow ALL steps below. Skipping any step is a bug.
+
+### Phase 1: Research (MANDATORY — do this first)
+1. **Read the Bible** — Read `bible/README.md` + all handbook docs relevant to the tool category
+2. **GitHub research** — Search for 5-10 high-quality open-source implementations of the tool. Study their architecture, algorithms, browser APIs, performance, UX, error handling, edge cases, memory management, file handling, security. Do NOT copy code — learn from the best and build original.
+3. **Ahrefs keyword research** — Use Ahrefs Free Keyword Generator (or equivalent) to identify: primary keyword, secondary keywords, long-tail keywords, question keywords, related searches, low-competition keywords, high-traffic keywords. Record the findings.
+
+### Phase 2: SEO Ecosystem (MANDATORY — before or alongside tool build)
+4. **Tool page SEO** — Title tag, meta description, H1, H2/H3 headings, 600-1000+ words unique content, FAQ + JSON-LD FAQ Schema, Breadcrumb Schema + SoftwareApplication Schema, Open Graph tags + Twitter Cards
+5. **Blog post** — Create an SEO-optimized blog post targeting the primary keyword (1500+ words). Include FAQ, internal links to the tool and related tools, structured data.
+6. **Supporting pages** — When keyword research shows meaningful search demand, create format-specific, size-specific, use-case, or comparison landing pages.
+7. **Internal linking** — Link related tools together, link blog post to the tool, link tool to blog post, update related tools sections in existing pages.
+
+### Phase 3: Implementation
+8. **Build the tool** — Follow the existing component patterns (ToolUpload + hidden file input interceptor, ToolSettingsPanel, etc.). Register in types, tools.ts, catch-all route, tools/[tool].astro, HomeContent.astro, translations (13 languages), ToolSeoContent.astro.
+9. **E2E tests** — Add to helpers.ts, tools.spec.ts (upload + interaction + download), translations.spec.ts (3-4 languages).
+
+### Phase 4: Validation (MANDATORY — never skip)
+10. **Tool-specific validation** — Read the relevant Bible handbook. Test like a real user: upload, process, preview, download, verify output correctness, edge cases, mobile/desktop layout, dark mode.
+11. **Preview matches export** — Verify that what the user sees in preview exactly matches the downloaded file (dimensions, quality, pixel content).
+12. **Calculations are correct** — Verify all numeric outputs (dimensions, file sizes, quality percentages, etc.).
+13. **Build** — `npm run build` must pass with zero errors.
+
+### Rules
+- NEVER skip Phase 1-2. Research and SEO are not optional extras — they are part of the tool.
+- NEVER assume a blog post, FAQ, or keyword research is "done later." It must be done before the tool is considered complete.
+- Read the Bible `bible/TOOL_PRIORITY.md` to pick the next tool.
+- Read the Bible handbook for the specific tool category before implementing.
+- If a bug is discovered post-implementation, add a handbook rule to prevent it recurring.
+
 ## Session Memory
 
 Key facts about this project (read before starting new tasks):
@@ -30,7 +62,7 @@ Key facts about this project (read before starting new tasks):
 - **i18n system (current session):** Full multi-language support for 13 languages (EN, ES, FR, DE, IT, PT, RU, ZH, JA, KO, AR, HI, TR). Homepage content extracted into `src/components/home/HomeContent.astro` shared component used by both `index.astro` and `[lang].astro`. Catch-all route `[lang]/[...slug].astro` serves translated pages for all tools, blog, FAQ, about, contact, legal pages (678 total pages). Hindi translations rewritten to use conversational/natural Hindi. Language-prefixed links throughout (e.g., `/hi/compressor/` instead of `/compressor/`).
 - **Page count:** 992 pages (across 13 languages)
 - **Live tools (14):** Image Compressor, Bulk Compressor, Compress JPEG/PNG/WebP/AVIF/GIF/for-Web/for-Ecommerce, 100KB/Email/Discord/WhatsApp/Instagram targets, Rotator, Format Converter, Image Resizer, Cropper, Image Sharpen
-- **Image Sharpen tool (new):** Canvas convolution sharpen with 0-100% strength slider, 150ms debounce, before/after preview, download as PNG. Added to ToolSeoContent.astro with full SEO content (how-to, FAQs, related tools). Registered in types, tools.ts, catch-all route, tools/[tool].astro, HomeContent.astro, translations (13 languages).
+- **Image Sharpen tool (new):** Canvas convolution sharpen with 0-100% strength slider, 150ms debounce, before/after preview, download as PNG. Added to ToolSeoContent.astro with full SEO content (how-to, FAQs, related tools). Blog post created: "How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser" (slug: how-to-sharpen-images-online). Registered in types, tools.ts, catch-all route, tools/[tool].astro, HomeContent.astro, translations (13 languages).
 - **Tool i18n pattern:** Tool components are extracted into `src/components/tools/` (e.g., `CompressorTool.astro`, `RotatorTool.astro`) so they can be reused in both English pages and language routes. When adding a new live tool:
   1. Create a `{ToolName}Tool.astro` component in `src/components/tools/` with the tool's HTML/JS (no Layout/AppShell wrapper)
   2. Reference it in `src/pages/tools/[tool].astro` if appropriate

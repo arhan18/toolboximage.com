@@ -1,0 +1,226 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tools.spec.ts >> Circle Crop tool >> can apply circle crop and download result
+- Location: e2e/tools.spec.ts:620:3
+
+# Error details
+
+```
+Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4321/tools/circle-crop/
+Call log:
+  - navigating to "http://localhost:4321/tools/circle-crop/", waiting until "load"
+
+```
+
+# Test source
+
+```ts
+  521 |     await expect(formatBtns).toHaveCount(3);
+  522 |   });
+  523 | 
+  524 |   test('quality slider is visible', async ({ page }) => {
+  525 |     await page.goto('/tools/heic-converter/', { waitUntil: 'load' });
+  526 |     await expect(page.locator('[data-heic-quality]')).toBeVisible({ timeout: 5000 });
+  527 |   });
+  528 | });
+  529 | 
+  530 | test.describe('Image to PDF tool', () => {
+  531 |   test('upload zone is visible', async ({ page }) => {
+  532 |     await page.goto('/tools/image-to-pdf/', { waitUntil: 'load' });
+  533 |     await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  534 |   });
+  535 | 
+  536 |   test('no console errors on load', async ({ page }) => {
+  537 |     const errors = await collectErrors(page);
+  538 |     await page.goto('/tools/image-to-pdf/', { waitUntil: 'load' });
+  539 |     expect(errors).toEqual([]);
+  540 |   });
+  541 | 
+  542 |   test('page size options are visible', async ({ page }) => {
+  543 |     await page.goto('/tools/image-to-pdf/', { waitUntil: 'load' });
+  544 |     const opts = page.locator('[data-pdf-page-size] [data-pdf-opt]');
+  545 |     await expect(opts).toHaveCount(3);
+  546 |   });
+  547 | 
+  548 |   test('uploads image and shows thumbnail', async ({ page }) => {
+  549 |     await page.goto('/tools/image-to-pdf/', { waitUntil: 'load' });
+  550 |     await uploadViaInput(page, TEST_IMAGE);
+  551 | 
+  552 |     const thumbGrid = page.locator('[data-pdf-thumb-grid]');
+  553 |     await expect(thumbGrid).not.toBeHidden({ timeout: 10000 });
+  554 | 
+  555 |     const thumbImg = thumbGrid.locator('img');
+  556 |     await expect(thumbImg).toHaveCount(1);
+  557 | 
+  558 |     const downloadSection = page.locator('[data-pdf-download]');
+  559 |     await expect(downloadSection).not.toBeHidden({ timeout: 10000 });
+  560 |   });
+  561 | 
+  562 |   test('uploads image, generates PDF, and downloads', async ({ page }) => {
+  563 |     await page.goto('/tools/image-to-pdf/', { waitUntil: 'load' });
+  564 |     await uploadViaInput(page, TEST_IMAGE);
+  565 | 
+  566 |     await page.locator('[data-pdf-thumb-grid]').waitFor({ state: 'visible', timeout: 10000 });
+  567 |     await page.locator('[data-pdf-download]').waitFor({ state: 'visible', timeout: 15000 });
+  568 | 
+  569 |     const { suggestedName, buffer } = await captureDownload(
+  570 |       page,
+  571 |       page.locator('[data-pdf-download-btn]')
+  572 |     );
+  573 |     expect(suggestedName).toMatch(/\.pdf$/i);
+  574 |     // PDF magic bytes: %PDF
+  575 |     expect(buffer[0]).toBe(0x25);
+  576 |     expect(buffer[1]).toBe(0x50);
+  577 |     expect(buffer[2]).toBe(0x44);
+  578 |     expect(buffer[3]).toBe(0x46);
+  579 |     expect(buffer.length).toBeGreaterThan(500);
+  580 |   });
+  581 | });
+  582 | 
+  583 | test.describe('Circle Crop tool', () => {
+  584 |   test('upload zone is visible', async ({ page }) => {
+  585 |     await page.goto('/tools/circle-crop/', { waitUntil: 'load' });
+  586 |     await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  587 |   });
+  588 | 
+  589 |   test('no console errors on load', async ({ page }) => {
+  590 |     const errors = await collectErrors(page);
+  591 |     await page.goto('/tools/circle-crop/', { waitUntil: 'load' });
+  592 |     expect(errors).toEqual([]);
+  593 |   });
+  594 | 
+  595 |   test('uploads image and shows preview area', async ({ page }) => {
+  596 |     await page.goto('/tools/circle-crop/', { waitUntil: 'load' });
+  597 |     await uploadViaInput(page, TEST_IMAGE);
+  598 | 
+  599 |     const previewArea = page.locator('section[data-cc-preview]');
+  600 |     await expect(previewArea).not.toBeHidden({ timeout: 10000 });
+  601 | 
+  602 |     const fileName = page.locator('[data-cc-file-name]');
+  603 |     await expect(fileName).not.toBeEmpty({ timeout: 5000 });
+  604 |   });
+  605 | 
+  606 |   test('uploads image and shows file info', async ({ page }) => {
+  607 |     await page.goto('/tools/circle-crop/', { waitUntil: 'load' });
+  608 |     await uploadViaInput(page, TEST_IMAGE);
+  609 | 
+  610 |     const fileName = page.locator('[data-cc-file-name]');
+  611 |     await expect(fileName).not.toBeEmpty({ timeout: 10000 });
+  612 | 
+  613 |     const formatBtns = page.locator('[data-cc-format] [data-cc-opt]');
+  614 |     await expect(formatBtns).toHaveCount(2);
+  615 | 
+  616 |     const applyBtn = page.locator('[data-cc-apply]');
+  617 |     await expect(applyBtn).toBeVisible({ timeout: 5000 });
+  618 |   });
+  619 | 
+  620 |   test('can apply circle crop and download result', async ({ page }) => {
+> 621 |     await page.goto('/tools/circle-crop/', { waitUntil: 'load' });
+      |                ^ Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:4321/tools/circle-crop/
+  622 |     await uploadViaInput(page, TEST_IMAGE);
+  623 | 
+  624 |     const applyBtn = page.locator('[data-cc-apply]');
+  625 |     await expect(applyBtn).toBeVisible({ timeout: 10000 });
+  626 | 
+  627 |     await applyBtn.click();
+  628 | 
+  629 |     const resultArea = page.locator('section[data-cc-result]');
+  630 |     await expect(resultArea).not.toBeHidden({ timeout: 10000 });
+  631 | 
+  632 |     await page.waitForFunction(
+  633 |       () => {
+  634 |         const img = document.querySelector('img[data-cc-result]') as HTMLImageElement | null;
+  635 |         return img && img.naturalWidth > 0 && img.naturalHeight > 0;
+  636 |       },
+  637 |       { timeout: 15000 }
+  638 |     );
+  639 | 
+  640 |     const resultSection = page.locator('section[data-cc-result]');
+  641 |     await expect(resultSection).not.toBeHidden({ timeout: 5000 });
+  642 | 
+  643 |     // Verify result has actual content (not blank)
+  644 |     const hasContent = await page.evaluate(() => {
+  645 |       const img = document.querySelector('img[data-cc-result]') as HTMLImageElement;
+  646 |       if (!img || !img.naturalWidth) return false;
+  647 |       const c = document.createElement('canvas');
+  648 |       c.width = img.naturalWidth;
+  649 |       c.height = img.naturalHeight;
+  650 |       const ctx = c.getContext('2d')!;
+  651 |       ctx.drawImage(img, 0, 0);
+  652 |       const data = ctx.getImageData(0, 0, c.width, c.height).data;
+  653 |       let nonTransparent = 0;
+  654 |       const total = data.length / 4;
+  655 |       for (let i = 3; i < data.length; i += 4) {
+  656 |         if (data[i] > 10) nonTransparent++;
+  657 |       }
+  658 |       return nonTransparent / total > 0.1;
+  659 |     });
+  660 |     expect(hasContent).toBe(true);
+  661 | 
+  662 |     const downloadSection = page.locator('[data-cc-download]');
+  663 |     await expect(downloadSection).not.toBeHidden({ timeout: 10000 });
+  664 | 
+  665 |     const { suggestedName, buffer } = await captureDownload(
+  666 |       page,
+  667 |       page.locator('[data-cc-download-btn]')
+  668 |     );
+  669 |     expect(suggestedName).toMatch(/demo-before_circle\.(png|jpe?g)$/i);
+  670 |     expect(checkMagic(buffer, 'png')).toBe(true);
+  671 |     expect(buffer.length).toBeGreaterThan(500);
+  672 |   });
+  673 | 
+  674 |   test('border toggle controls options visibility', async ({ page }) => {
+  675 |     await page.goto('/tools/circle-crop/', { waitUntil: 'load' });
+  676 | 
+  677 |     const switchLabel = page.locator('.cc-switch');
+  678 |     await expect(switchLabel).toBeVisible({ timeout: 10000 });
+  679 | 
+  680 |     const borderOptions = page.locator('[data-cc-border-options]');
+  681 |     await expect(borderOptions).toBeHidden();
+  682 | 
+  683 |     await switchLabel.click();
+  684 |     await expect(borderOptions).toBeVisible({ timeout: 5000 });
+  685 | 
+  686 |     await switchLabel.click();
+  687 |     await expect(borderOptions).toBeHidden();
+  688 |   });
+  689 | });
+  690 | 
+  691 | test.describe('Passport Photo Maker tool', () => {
+  692 |   test('upload zone visible on load', async ({ page }) => {
+  693 |     await page.goto('/tools/passport/', { waitUntil: 'load' });
+  694 |     await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  695 |   });
+  696 | 
+  697 |   test('no console errors on load', async ({ page }) => {
+  698 |     const errors = await collectErrors(page);
+  699 |     await page.goto('/tools/passport/', { waitUntil: 'load' });
+  700 |     expect(errors).toEqual([]);
+  701 |   });
+  702 | 
+  703 |   test('uploads image and shows crop area', async ({ page }) => {
+  704 |     await page.goto('/tools/passport/', { waitUntil: 'load' });
+  705 |     await uploadViaInput(page, TEST_IMAGE);
+  706 | 
+  707 |     const cropArea = page.locator('[data-passport-preview]');
+  708 |     await expect(cropArea).not.toBeHidden({ timeout: 15000 });
+  709 | 
+  710 |     const cropWindow = page.locator('[data-passport-window]');
+  711 |     await expect(cropWindow).toBeVisible({ timeout: 5000 });
+  712 |   });
+  713 | 
+  714 |   test('generates passport photo and shows result', async ({ page }) => {
+  715 |     await page.goto('/tools/passport/', { waitUntil: 'load' });
+  716 |     await uploadViaInput(page, TEST_IMAGE);
+  717 | 
+  718 |     const generateBtn = page.locator('[data-passport-generate]');
+  719 |     await expect(generateBtn).toBeVisible({ timeout: 10000 });
+  720 |     await generateBtn.click();
+  721 | 
+```
