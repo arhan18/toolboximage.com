@@ -48,6 +48,7 @@ export async function getStaticPaths() {
     'blog/introducing-toolboximage', 'blog/choose-image-format',
     'blog/batch-compression-guide', 'blog/image-size-limits-social-email',
     'blog/compress-to-exact-file-size', 'blog/png-vs-webp-vs-avif',     'blog/image-to-pdf-guide', 'blog/crop-image-online',
+    'browser-vs-server-image-compression',
     'faq', 'about', 'contact', 'support', 'troubleshooting',
     'legal/privacy', 'legal/terms',
     'tools/rotator', 'tools/converter', 'tools/resizer',
@@ -92,6 +93,7 @@ function pageTitle(slug: string): string {
     'compress-for-ecommerce': _('tools.compressForEcommerce'),
     'image-compressor': _('tools.imageCompressor'),
     'jpeg-vs-png-compression': _('tools.jpegVsPng'),
+    'browser-vs-server-image-compression': 'Browser vs Server Compression',
     'image-tools': _('nav.allTools'),
     blog: _('nav.blog'),
     faq: _('nav.faq'),
@@ -283,7 +285,7 @@ const faqItems = [
 
 <Layout
   title={blogTitle ? `${blogTitle} | ToolBox Image` : `${pageTitle(slug || '')} | ToolBox Image`}
-  description={blogDesc ?? pageDesc(slug || '')}
+  description={blogDesc ? (langCode !== 'en' ? `ToolBox Image — ${blogDesc}` : blogDesc) : pageDesc(slug || '')}
   lang={langCode}
   dir={dirFromLang(langCode)}
   ogImage={pageOgImage}
@@ -307,7 +309,7 @@ const faqItems = [
     ) : slug === 'about' ? (
       <section class="band band-canvas">
         <div class="container" style="padding-top: var(--space-5xl); max-width: 720px; margin: 0 auto;">
-          <h1 class="text-display-lg" style="margin-bottom: var(--space-lg);">{_('nav.about')}</h1>
+          <h1 class="text-display-lg" style="margin-bottom: var(--space-lg);">{_('nav.about')} ToolBox Image</h1>
           <p class="text-body-lg" style="color: var(--color-body); line-height: 1.7;">
             {_('page.about.text')}
           </p>

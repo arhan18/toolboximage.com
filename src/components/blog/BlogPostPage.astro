@@ -61,7 +61,7 @@ const translatedTags = getTranslatedTags(post.slug, lang);
       </div>
     </Reveal>
     <Reveal delay={140}>
-      <h1 class="text-display-xl post-title">{translatedTitle}</h1>
+      <h1 class="text-display-xl post-title">{lang !== 'en' ? `ToolBox Image — ${translatedTitle}` : translatedTitle}</h1>
     </Reveal>
     <Reveal delay={200}>
       <p class="text-body-lg post-lead">{translatedDesc}</p>

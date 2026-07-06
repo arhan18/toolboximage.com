@@ -1,0 +1,434 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { faqSchema, breadcrumbSchema } from '../lib/seo';
+
+const faqs = [
+  {
+    q: 'What is the difference between browser-based and server-based image compression?',
+    a: 'Browser-based compression processes images entirely on your device using the browser\'s native capabilities and WebAssembly. No data is uploaded anywhere. Server-based compression sends your images to a remote server for processing, which introduces upload times, privacy risks, and often file size limits or usage caps.',
+  },
+  {
+    q: 'Is browser-based image compression slower than server-based?',
+    a: 'For most real-world scenarios, browser-based compression is faster. Server-based tools require uploading each image (which can take minutes for large files), waiting for server-side processing, then downloading the result. Browser-based tools skip the upload entirely — processing starts immediately and runs in parallel using all your CPU cores. The only scenario where servers win is underpowered devices (old phones, low-RAM laptops).',
+  },
+  {
+    q: 'Can browser-based compression handle large batches of images?',
+    a: 'Yes. ToolBox Image processes unlimited images in parallel using all available CPU cores. A folder of 200 photos compresses in roughly the same wall-clock time as a single image. Server-based tools are often limited by upload speed and server capacity. An "unlimited" server-based batch of 200 images could take hours to upload over a typical broadband connection.',
+  },
+  {
+    q: 'Are there any file size limits for browser-based compression?',
+    a: 'ToolBox Image supports files up to 100 MB each, with no limit on the number of files. The only constraints are your device\'s available memory and processing power. Server-based tools typically cap files at 5-20 MB and limit daily usage to 50-100 images unless you pay for a premium plan.',
+  },
+  {
+    q: 'Do browser-based image tools work offline?',
+    a: 'Once the page has loaded, ToolBox Image tools require no internet connection for processing. All codecs and logic are downloaded on the initial page load and run client-side. This means you can process images even on a plane, in a coffee shop with spotty WiFi, or in areas with unreliable internet.',
+  },
+  {
+    q: 'Which is more private — browser-based or server-based compression?',
+    a: 'Browser-based compression is fundamentally more private because your images never leave your device. There are no servers to upload to, no databases to store files, and no third-party processors to trust. Server-based tools require transferring your images over the internet to infrastructure you don\'t control. Even tools with "privacy promises" still handle your data on their servers.',
+  },
+  {
+    q: 'What about image quality — does browser-based compression match server-based?',
+    a: 'Yes. ToolBox Image uses the same industry-standard codecs as server-based tools — mozJPEG for JPEG, libwebp for WebP, libaom-avif for AVIF — compiled to WebAssembly for native-level performance. The quality difference between browser and server compression is zero because they use the same encoder libraries.',
+  },
+];
+
+const howToSteps = [
+  { name: 'Choose a tool', text: 'Pick browser-based for privacy and speed (your files stay local), or server-based if you need to process on an underpowered device.' },
+  { name: 'Upload or drop', text: 'Browser tools let you drag and drop folders of any size. Server tools require uploading each file individually.' },
+  { name: 'Configure settings', text: 'Both approaches offer quality sliders, format selection, and resize options.' },
+  { name: 'Download results', text: 'Browser tools deliver files instantly since they never left your device. Server tools require re-downloading processed files.' },
+];
+---
+
+<Layout
+  title="Browser vs Server Image Compression — Complete Comparison | ToolBox Image"
+  description="Compare browser-based vs server-based image compression: privacy, speed, batch processing, file size limits, cost, and quality. Find out which approach is right for your workflow."
+  canonical="https://toolboximage.com/browser-vs-server-image-compression/"
+  schemas={[
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', href: '/' },
+      { name: 'Comparison', href: '/browser-vs-server-image-compression' },
+    ]),
+  ]}
+>
+  <AppShell>
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="band band-hero">
+      <div class="container cmp-hero-inner">
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">2026</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl cmp-title">
+            Browser vs Server Image Compression.
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg cmp-lead">
+            Not all online image compressors work the same way. Some process
+            images right in your browser. Others upload them to a remote server.
+            The difference affects your privacy, speed, file limits, and
+            workflow. Here is the full comparison.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COMPARISON TABLE
+         ============================================================ -->
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-2xl">
+        <Reveal>
+          <h2 class="text-display-md">Side-by-Side Comparison</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <div class="cmp-table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th><strong class="cmp-win">Browser-Based</strong><br /><span class="text-caption">(ToolBox Image)</span></th>
+                  <th><strong>Server-Based</strong><br /><span class="text-caption">(Typical Competitor)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Privacy</td>
+                  <td class="cmp-win">Files never leave your device</td>
+                  <td class="cmp-loss">Images uploaded to remote servers</td>
+                </tr>
+                <tr>
+                  <td>Batch Processing</td>
+                  <td class="cmp-win">Unlimited images, parallel via Web Workers</td>
+                  <td class="cmp-loss">Often limited to 1 at a time or capped daily</td>
+                </tr>
+                <tr>
+                  <td>Speed</td>
+                  <td class="cmp-win">Instant — no upload step</td>
+                  <td class="cmp-loss">Upload + process + download cycle</td>
+                </tr>
+                <tr>
+                  <td>File Size Limit</td>
+                  <td class="cmp-win">100 MB per file, no quantity limit</td>
+                  <td class="cmp-loss">5–20 MB typical; caps on daily usage</td>
+                </tr>
+                <tr>
+                  <td>Offline Use</td>
+                  <td class="cmp-win">Works without internet (after load)</td>
+                  <td class="cmp-loss">Requires constant internet connection</td>
+                </tr>
+                <tr>
+                  <td>Cost</td>
+                  <td class="cmp-win">Free forever, no sign-up</td>
+                  <td class="cmp-loss">Free tier limited; premium for batch/bulk</td>
+                </tr>
+                <tr>
+                  <td>Image Quality</td>
+                  <td class="cmp-win">Same industry codecs (mozJPEG, libwebp, libaom)</td>
+                  <td>Same industry codecs</td>
+                </tr>
+                <tr>
+                  <td>Device Requirements</td>
+                  <td>Modern browser with WebAssembly support</td>
+                  <td class="cmp-win">Works on any device with internet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DEEP DIVE
+         ============================================================ -->
+    <section class="band band-soft">
+      <div class="container-narrow stack stack-2xl">
+        <Reveal>
+          <h2 class="text-display-md">Why browser-based compression wins for most users.</h2>
+        </Reveal>
+
+        <div class="cmp-section stack stack-lg">
+          <Reveal delay={60}>
+            <h3 class="text-display-sm">1. Privacy — no comparison</h3>
+            <p class="text-body-md cmp-body">
+              Every upload to a server-based compressor is a privacy gamble. Even if
+              a tool promises to "delete your files after processing," your images
+              travel over the network, land on someone else's infrastructure, and
+              pass through third-party CDNs. Browser-based compression eliminates
+              this entirely — your images are decoded, processed, and re-encoded
+              inside your browser's sandbox. The network tab shows zero outbound
+              requests during processing. For sensitive work — legal documents,
+              medical images, unreleased product photos — this distinction is
+              non-negotiable.
+            </p>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <h3 class="text-display-sm">2. Speed — upload is the bottleneck</h3>
+            <p class="text-body-md cmp-body">
+              A server-based tool requires three steps: upload the file to the
+              server (limited by your upload speed), process on the server
+              (limited by their CPU allocation), then download the result (limited
+              by your download speed). For a 20 MB photo on a typical 10 Mbps
+              upload connection, the upload alone takes 16 seconds. Browser-based
+              compression skips the upload entirely — processing starts the moment
+              you drop the file. With parallel Web Workers, a batch of 200 images
+              completes in roughly the same time a server tool takes to upload a
+              handful.
+            </p>
+          </Reveal>
+
+          <Reveal delay={180}>
+            <h3 class="text-display-sm">3. Batch processing — unlimited, not capped</h3>
+            <p class="text-body-md cmp-body">
+              Server-based compressors cap batches because each uploaded file
+              consumes server resources (bandwidth, CPU, storage). A "free" plan
+              might limit you to 5-10 images per batch. Even paid plans cap at
+              100-200 files. Since ToolBox Image runs on your hardware, there are
+              no server-side limits. You can drop a folder of 500+ photos and
+              every single one gets compressed in parallel using all your CPU
+              cores. The only limit is your device's available memory — which for
+              most modern laptops and desktops means hundreds of photos without
+              breaking a sweat.
+            </p>
+          </Reveal>
+
+          <Reveal delay={240}>
+            <h3 class="text-display-sm">4. File size — no arbitrary caps</h3>
+            <p class="text-body-md cmp-body">
+              Server-based tools cap file sizes because large files consume storage
+              and bandwidth. A typical limit is 5-20 MB per file, and exceeding it
+              triggers a paywall. ToolBox Image supports files up to 100 MB by
+              default — limited only by browser memory constraints. There are no
+              daily upload quotas, no premium tiers to unlock larger files, and no
+              "pro" mode. The 100 MB ceiling is a practical browser limit, not a
+              business decision.
+            </p>
+          </Reveal>
+
+          <Reveal delay={300}>
+            <h3 class="text-display-sm">5. Cost — free is free</h3>
+            <p class="text-body-md cmp-body">
+              Server-based tools have real infrastructure costs — servers,
+              bandwidth, storage, CDN. These costs are recovered through ads,
+              limited free tiers, premium subscriptions, or data monetization.
+              Browser-based tools have no server costs (there is no server), so
+              there is nothing to charge for. ToolBox Image is free, unlimited,
+              and supported by optional donations. There is no premium tier that
+              unlocks batch processing or larger files — those features work for
+              everyone, no sign-up required.
+            </p>
+          </Reveal>
+
+          <Reveal delay={360}>
+            <h3 class="text-display-sm">6. Quality — identical codecs</h3>
+            <p class="text-body-md cmp-body">
+              Both approaches use the same encoder libraries. ToolBox Image
+              compiles mozJPEG (the gold standard for JPEG), libwebp (Google's
+              WebP encoder), and libaom-avif (the reference AVIF encoder) to
+              WebAssembly — giving you identical output quality to server-based
+              tools. There is no quality downside to browser-based processing.
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHEN SERVERS WIN
+         ============================================================ -->
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">When server-based compression makes sense.</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <p class="text-body-md cmp-body">
+            Browser-based compression is not perfect for every scenario. Server-based
+            tools have genuine advantages in a few situations:
+          </p>
+          <ul class="cmp-body">
+            <li><strong>Underpowered devices.</strong> Very old laptops, budget phones, or devices with limited RAM may struggle with large images. Server-based tools offload the processing to powerful hardware.</li>
+            <li><strong>Extremely large files.</strong> Images over 100 MB (e.g., uncompressed TIFFs from professional cameras) exceed browser memory limits. Server tools with dedicated processing pipelines can handle these.</li>
+            <li><strong>Specialized processing.</strong> AI-powered background removal, face detection, or advanced upscaling models may require GPU infrastructure not available in browsers.</li>
+            <li><strong>Team workflows.</strong> Server-based platforms often provide shared libraries, version histories, and team management features that browser tools cannot match.</li>
+          </ul>
+          <p class="text-body-md cmp-body">
+            For the vast majority of everyday image compression — preparing photos
+            for the web, optimizing ecommerce catalogues, compressing screenshots
+            for documentation, or resizing images for social media — browser-based
+            processing is faster, more private, and more convenient.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ
+         ============================================================ -->
+    <section class="band band-soft">
+      <div class="container-narrow stack stack-2xl">
+        <Reveal>
+          <h2 class="text-display-md">Frequently Asked Questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} />
+        </Reveal>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA
+         ============================================================ -->
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Try browser-based compression</p>
+          <h2 class="text-display-xl cta-title">
+            Unlimited, private, instant.
+          </h2>
+          <p class="text-body-lg cta-sub">
+            Free. No sign-up. Your files stay on your device.
+          </p>
+          <div class="cta-actions">
+            <Button label="Try Image Compressor" href="/image-compressor/" variant="secondary" size="lg" class="btn-on-dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </Button>
+            <Button label="Try Bulk Compressor" href="/bulk-image-compressor/" variant="ghost" size="lg" class="cta-ghost" />
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+  .band-soft { background-color: var(--color-canvas-soft); }
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-hero {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-6xl);
+    background-color: var(--color-canvas);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cmp-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+  .cmp-title { margin: 0; max-width: 18ch; }
+  .cmp-lead { margin: 0; color: var(--color-body); max-width: 64ch; }
+
+  /* Comparison table */
+  .cmp-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+  .cmp-table th,
+  .cmp-table td {
+    padding: var(--space-md);
+    text-align: left;
+    border-bottom: 1px solid var(--color-hairline);
+    vertical-align: top;
+  }
+  .cmp-table th {
+    font-weight: var(--weight-semibold);
+    background: var(--color-canvas-soft);
+    white-space: nowrap;
+  }
+  .cmp-table th span { font-weight: var(--weight-normal); color: var(--color-mute); }
+  .cmp-table td:first-child {
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    color: var(--color-mute);
+  }
+  .cmp-win { color: var(--color-success, #15803d); }
+  .cmp-loss { color: var(--color-danger, #b91c1c); opacity: 0.8; }
+
+  /* Deep dive */
+  .cmp-section { max-width: 72ch; }
+  .cmp-body { color: var(--color-body); line-height: 1.7; }
+  .cmp-body li { margin-bottom: var(--space-sm); }
+
+  /* CTA */
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+  .cta-title { margin: 0; color: var(--color-on-primary); max-width: 18ch; }
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+    max-width: 48ch;
+  }
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cta-ghost {
+    color: var(--color-on-primary) !important;
+  }
+  .cta-ghost:hover {
+    background-color: color-mix(in srgb, var(--color-on-primary) 10%, transparent) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .band { transition: none; }
+  }
+  @media (max-width: 600px) {
+    .band { padding: var(--space-4xl) 0; }
+    .band-hero { padding: var(--space-4xl) 0 var(--space-3xl); }
+    .cmp-table th,
+    .cmp-table td { padding: var(--space-sm); font-size: var(--text-body-sm); }
+  }
+</style>

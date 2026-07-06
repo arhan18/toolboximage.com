@@ -8,7 +8,7 @@ import { faqSchema, howToSchema } from '../lib/seo';
 const faqs = [
   {
     q: 'How many images can I compress at once?',
-    a: 'You can compress up to 200 images in a single batch, each up to 100 MB. The queue processes every file in parallel using all available CPU cores — 200 images do not take 200× longer than 1.',
+    a: 'No hard limit — compress as many images as your device can handle. Each file up to 100 MB. The queue processes every file in parallel using all available CPU cores — 200 images do not take 200× longer than 1.',
   },
   {
     q: 'Does bulk compression keep folder structure?',
@@ -37,8 +37,8 @@ const howToSteps = [
 ---
 
 <CompressorPageLayout
-  title="Bulk Image Compressor — Free Batch Image Compression | ToolBox Image"
-  description="Compress hundreds of images at once with our free bulk image compressor. Batch compress JPEG, PNG, WebP, AVIF images in parallel — no uploads, no limits."
+  title="Bulk Image Compressor — Unlimited Batch Image Compression | ToolBox Image"
+  description="Compress unlimited images at once with our free bulk image compressor. Batch compress JPEG, PNG, WebP, AVIF images in parallel — no uploads, no limits."
   canonical="https://toolboximage.com/bulk-image-compressor/"
   ogImage="/og-bulk-compressor.png"
   breadcrumbs={[
@@ -53,13 +53,13 @@ const howToSteps = [
       <Badge eyebrow="Bulk Compressor" tone="info">Free</Badge>
     </Reveal>
     <Reveal delay={80}>
-      <h1 class="text-display-xl cp-title">Bulk image compressor.</h1>
+      <h1 class="text-display-xl cp-title">Unlimited bulk image compression.</h1>
     </Reveal>
     <Reveal delay={160}>
       <p class="text-body-lg cp-lead">
-        Compress hundreds of images at once. Drop an entire folder — JPEG,
-        PNG, WebP, AVIF, GIF, HEIC — and the parallel queue processes them
-        all simultaneously using every core on your device.
+        Compress unlimited images at once — drop an entire folder and the
+        parallel queue processes every file simultaneously using every core
+        on your device. No server-side limits, no caps, no uploads.
       </p>
     </Reveal>
   </section>

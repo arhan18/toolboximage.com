@@ -57,7 +57,7 @@ export const t: Record<LangCode, Record<string, string>> = {
     'footer.status': 'All systems operational',
     /* Hero */
     'hero.badge': 'Image Tools',
-    'hero.title': 'Fast, private image tools. All in your browser.',
+    'hero.title': 'ToolBox Image — fast, private image tools. All in your browser.',
     'hero.lead': 'Compress, resize, and convert images instantly — entirely on your device. No uploads. No limits. No sign-up.',
     'hero.cta': 'Start Compressing',
     'hero.how': 'How it works',
@@ -619,7 +619,7 @@ export const t: Record<LangCode, Record<string, string>> = {
     'page.support.text': 'Support ToolBox Image via:',
     /* Meta */
     'meta.title': 'ToolBox Image — Free Image Tools',
-    'meta.desc': 'Free online image tools — compress, resize, convert, crop, and edit images instantly in your browser. No uploads. No limits. No sign-up. Privacy-first.',
+    'meta.desc': 'ToolBox Image — free online image tools. Compress, resize, convert, crop, and edit images instantly in your browser. No uploads. No limits. No sign-up. Privacy-first.',
   },
 
   es: {
@@ -4229,7 +4229,7 @@ export const t: Record<LangCode, Record<string, string>> = {
     'footer.copyright': 'جميع الحقوق محفوظة.',
     'footer.status': 'جميع الأنظمة تعمل',
     'hero.badge': 'أدوات الصور',
-    'hero.title': 'أدوات صور سريعة وخاصة. كل ذلك في متصفحك.',
+    'hero.title': 'ToolBox Image — أدوات صور سريعة وخاصة. كل ذلك في متصفحك.',
     'hero.lead': 'اضغط، غيّر الحجم، وحوّل الصور فوراً — بالكامل على جهازك. بدون رفع. بدون حدود. بدون تسجيل.',
     'hero.cta': 'ابدأ الضغط',
     'hero.how': 'كيف يعمل',
@@ -4595,7 +4595,7 @@ export const t: Record<LangCode, Record<string, string>> = {
     'upload.selectFolder': 'حدد مجلداً',
     'upload.skipped': 'تم تجاوزه',
     'meta.title': 'ToolBox Image — أدوات صور مجانية',
-    'meta.desc': 'اضغط، غيّر الحجم، حوّل، قصّ وحرّر الصور فوراً في متصفحك. بدون رفع. بدون حدود. بدون تسجيل. الخصوصية أولاً.',
+    'meta.desc': 'ToolBox Image — اضغط، غيّر الحجم، حوّل، قصّ وحرّر الصور فوراً في متصفحك. بدون رفع. بدون حدود. بدون تسجيل. الخصوصية أولاً.',
   },
 
   hi: {
