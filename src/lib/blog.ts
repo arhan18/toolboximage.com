@@ -344,6 +344,17 @@ export const posts: BlogPost[] = [
     tags: ['image-denoise', 'remove-noise-from-image', 'fix-grainy-photos', 'photo-noise-reduction', 'median-filter', 'privacy'],
     readMinutes: 5,
   },
+  {
+    slug: 'how-to-create-favicon-online',
+    title: 'How to Create a Favicon: Free Online PNG to ICO Converter Guide',
+    description:
+      'Learn how to create a favicon for your website using a free online ICO converter. Convert PNG, JPG, and WebP images to favicon.ico with multiple sizes — no uploads, no sign-up, no software needed.',
+    date: '2026-07-07',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['favicon-generator', 'png-to-ico', 'ico-converter', 'create-favicon-online', 'website-icon', 'favicon-ico'],
+    readMinutes: 6,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

@@ -22,6 +22,7 @@ import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
 import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
 import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
 import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
+import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -115,6 +116,8 @@ if (!tool) {
           <><DominantColorExtractorTool /><ToolSeoContent toolId="dominant-color-extractor" lang="en" /></>
         ) : tool.id === 'svg-optimizer' ? (
           <><SVGOptimizerTool /><ToolSeoContent toolId="svg-optimizer" lang="en" /></>
+        ) : tool.id === 'ico-converter' ? (
+          <><IcoConverterTool /><ToolSeoContent toolId="ico-converter" lang="en" /></>
         ) : tool.id === 'denoiser' ? (
           <><DenoiseImageTool /><ToolSeoContent toolId="denoiser" lang="en" /></>
         ) : (

@@ -1129,3 +1129,56 @@ test.describe('Image Denoiser tool', () => {
     expect(buffer.length).toBeGreaterThan(500);
   });
 });
+
+test.describe('ICO Converter tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/ico-converter/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    await page.goto('/tools/ico-converter/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview area', async ({ page }) => {
+    await page.goto('/tools/ico-converter/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+    const previewArea = page.locator('[data-ico-preview]');
+    await expect(previewArea).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('size selector checkboxes are present and toggle', async ({ page }) => {
+    await page.goto('/tools/ico-converter/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+    const checkboxes = page.locator('[data-ico-size]');
+    const count = await checkboxes.count();
+    expect(count).toBe(7);
+    const firstCb = checkboxes.first();
+    await expect(firstCb).toBeChecked();
+    await firstCb.uncheck();
+    await expect(firstCb).not.toBeChecked();
+  });
+
+  test('downloads ICO file', async ({ page }) => {
+    await page.goto('/tools/ico-converter/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const downloadSection = page.locator('[data-ico-download]');
+    await expect(downloadSection).not.toBeHidden({ timeout: 10000 });
+
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-ico-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before\.ico$/i);
+    expect(buffer.length).toBeGreaterThan(100);
+    // ICO header starts with 00 00 01 00 (reserved=0, type=1)
+    expect(buffer[0]).toBe(0);
+    expect(buffer[1]).toBe(0);
+    expect(buffer[2]).toBe(1);
+    expect(buffer[3]).toBe(0);
+  });
+});

@@ -1,0 +1,602 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('ico-converter')!;
+
+const SIZES = [16, 24, 32, 48, 64, 128, 256];
+---
+
+<section class="ico-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-ico-file-input hidden aria-hidden="true" />
+
+  <section class="ico-preview-area" data-ico-preview hidden>
+    <figure class="ico-preview-fig">
+      <figcaption class="text-caption-mono ico-preview-label">{_('icoConverter.original')}</figcaption>
+      <div class="ico-preview-frame">
+        <img data-ico-original alt={_('icoConverter.original')} class="ico-preview-img" />
+      </div>
+      <p class="text-caption ico-preview-size" data-ico-original-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-ico-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <fieldset class="ico-size-group">
+        <legend class="text-caption-mono ico-label">{_('icoConverter.selectSizes')}</legend>
+        <div class="ico-size-actions">
+          <button type="button" class="ico-size-action-btn" data-ico-select-all>{_('icoConverter.selectAll')}</button>
+          <button type="button" class="ico-size-action-btn" data-ico-clear-all>{_('icoConverter.clearAll')}</button>
+        </div>
+        <div class="ico-size-grid">
+          {SIZES.map((s) => (
+            <label class="ico-size-chip" data-checked="true">
+              <input type="checkbox" class="ico-size-checkbox" data-ico-size={s} checked />
+              <span class="ico-size-label">{s}×{s}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="ico-size-group">
+        <legend class="text-caption-mono ico-label">{_('icoConverter.faviconPreview')}</legend>
+        <div class="ico-thumb-grid" data-ico-thumbs>
+          {SIZES.map((s) => (
+            <div class="ico-thumb-cell" data-ico-thumb-cell={s} hidden>
+              <div class="ico-thumb-frame" data-ico-thumb-frame={s}>
+                <img data-ico-thumb-img={s} alt="" class="ico-thumb-img" />
+              </div>
+              <span class="text-caption ico-thumb-label">{s}×{s}</span>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="ico-download" data-ico-download hidden>
+    <div class="ico-download-bar">
+      <div class="ico-download-info">
+        <p class="text-caption-mono ico-download-label">{_('icoConverter.result')}</p>
+        <p class="text-body-sm-strong" data-ico-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-ico-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('icoConverter.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const SIZES = [16, 24, 32, 48, 64, 128, 256];
+
+  const origImg = document.querySelector<HTMLImageElement>('[data-ico-original]');
+  const origSize = document.querySelector<HTMLElement>('[data-ico-original-size]');
+  const previewArea = document.querySelector<HTMLElement>('[data-ico-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-ico-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-ico-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-ico-download-name]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-ico-file-name]');
+  const icoFileInput = document.querySelector<HTMLInputElement>('[data-ico-file-input]');
+  const selectAllBtn = document.querySelector<HTMLButtonElement>('[data-ico-select-all]');
+  const clearAllBtn = document.querySelector<HTMLButtonElement>('[data-ico-clear-all]');
+  const sizeLabels = document.querySelectorAll<HTMLElement>('[data-ico-size]');
+  const thumbCells = document.querySelectorAll<HTMLElement>('[data-ico-thumb-cell]');
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let currentIcoBlobUrl: string | null = null;
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const getSelectedSizes = (): number[] => {
+    const selected: number[] = [];
+    sizeLabels.forEach((cb) => {
+      if ((cb as HTMLInputElement).checked) {
+        selected.push(Number((cb as HTMLInputElement).dataset.icoSize));
+      }
+    });
+    return selected.sort((a, b) => a - b);
+  };
+
+  const updateThumbVis = () => {
+    const selected = getSelectedSizes();
+    thumbCells.forEach((cell) => {
+      const size = Number((cell as HTMLElement).dataset.icoThumbCell);
+      cell.hidden = !selected.includes(size);
+    });
+  };
+
+  if (selectAllBtn) {
+    selectAllBtn.addEventListener('click', () => {
+      sizeLabels.forEach((cb) => { (cb as HTMLInputElement).checked = true; });
+      sizeLabels.forEach((cb) => {
+        const label = (cb as HTMLInputElement).closest('[data-checked]') as HTMLElement;
+        if (label) label.dataset.checked = 'true';
+      });
+      updateThumbVis();
+      if (currentImg) generateIco();
+    });
+  }
+
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', () => {
+      sizeLabels.forEach((cb) => { (cb as HTMLInputElement).checked = false; });
+      sizeLabels.forEach((cb) => {
+        const label = (cb as HTMLInputElement).closest('[data-checked]') as HTMLElement;
+        if (label) label.dataset.checked = 'false';
+      });
+      updateThumbVis();
+      if (currentImg) generateIco();
+    });
+  }
+
+  sizeLabels.forEach((cb) => {
+    cb.addEventListener('change', () => {
+      const label = (cb as HTMLInputElement).closest('[data-checked]') as HTMLElement;
+      if (label) label.dataset.checked = String((cb as HTMLInputElement).checked);
+      updateThumbVis();
+      if (currentImg) generateIco();
+    });
+  });
+
+  const dataUrlToBlob = (dataUrl: string): Blob => {
+    const parts = dataUrl.split(',');
+    const mime = parts[0].match(/:(.*?);/)![1];
+    const bytes = atob(parts[1]);
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  };
+
+  const dataUrlToArrayBuffer = async (dataUrl: string): Promise<ArrayBuffer> => {
+    const blob = dataUrlToBlob(dataUrl);
+    return await blob.arrayBuffer();
+  };
+
+  const createIcoBlob = async (img: HTMLImageElement, sizes: number[]): Promise<Blob> => {
+    const entries: { width: number; height: number; pngData: ArrayBuffer }[] = [];
+
+    for (const size of sizes) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d')!;
+      ctx.drawImage(img, 0, 0, size, size);
+      const pngDataUrl = canvas.toDataURL('image/png');
+      const pngData = await dataUrlToArrayBuffer(pngDataUrl);
+      entries.push({ width: size, height: size, pngData });
+    }
+
+    const count = entries.length;
+    const headerSize = 6 + count * 16;
+    let dataOffset = headerSize;
+
+    const header = new Uint8Array(headerSize);
+    const dv = new DataView(header.buffer);
+
+    dv.setUint16(0, 0, true);
+    dv.setUint16(2, 1, true);
+    dv.setUint16(4, count, true);
+
+    for (let i = 0; i < count; i++) {
+      const e = entries[i];
+      const offset = 6 + i * 16;
+      dv.setUint8(offset, e.width === 256 ? 0 : e.width);
+      dv.setUint8(offset + 1, e.height === 256 ? 0 : e.height);
+      dv.setUint8(offset + 2, 0);
+      dv.setUint8(offset + 3, 0);
+      dv.setUint16(offset + 4, 1, true);
+      dv.setUint16(offset + 6, 32, true);
+      dv.setUint32(offset + 8, e.pngData.byteLength, true);
+      dv.setUint32(offset + 12, dataOffset, true);
+      dataOffset += e.pngData.byteLength;
+    }
+
+    const parts: Uint8Array[] = [header];
+    for (const e of entries) {
+      parts.push(new Uint8Array(e.pngData));
+    }
+
+    const totalLength = parts.reduce((s, p) => s + p.length, 0);
+    const result = new Uint8Array(totalLength);
+    let pos = 0;
+    for (const p of parts) {
+      result.set(p, pos);
+      pos += p.length;
+    }
+
+    return new Blob([result], { type: 'image/x-icon' });
+  };
+
+  const generateIco = async () => {
+    if (!currentImg) return;
+    const selected = getSelectedSizes();
+    if (selected.length === 0) {
+      if (downloadSection) downloadSection.hidden = true;
+      if (currentIcoBlobUrl) URL.revokeObjectURL(currentIcoBlobUrl);
+      currentIcoBlobUrl = null;
+      return;
+    }
+
+    const blob = await createIcoBlob(currentImg, selected);
+
+    if (currentIcoBlobUrl) URL.revokeObjectURL(currentIcoBlobUrl);
+    currentIcoBlobUrl = URL.createObjectURL(blob);
+
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadNameEl && currentFile) {
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '.ico';
+      downloadNameEl.textContent = name;
+    }
+
+    const selectedSet = new Set(selected);
+    const thumbImgs = document.querySelectorAll<HTMLImageElement>('[data-ico-thumb-img]');
+    thumbImgs.forEach((img) => {
+      const size = Number(img.dataset.icoThumbImg);
+      if (selectedSet.has(size)) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(currentImg!, 0, 0, size, size);
+        img.src = canvas.toDataURL('image/png');
+      }
+    });
+  };
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentFile || !currentIcoBlobUrl) return;
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '.ico';
+      const a = document.createElement('a');
+      a.href = currentIcoBlobUrl;
+      a.download = name;
+      a.click();
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const origUrl = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = origUrl;
+    });
+
+    currentImg = img;
+
+    if (origImg) origImg.src = origUrl;
+    if (origSize) origSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (previewArea) previewArea.hidden = false;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    updateThumbVis();
+    generateIco();
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+
+  if (icoFileInput) {
+    icoFileInput.addEventListener('change', () => {
+      const files = Array.from(icoFileInput.files || []);
+      icoFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => icoFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => icoFileInput?.click());
+  }, { capture: true });
+</script>
+
+<style>
+  .ico-preview-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .ico-preview-fig {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .ico-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ico-preview-frame {
+    position: relative;
+    width: 100%;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .ico-preview-img {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .ico-preview-size {
+    margin: 0;
+    color: var(--color-body);
+  }
+
+  .ico-size-group {
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .ico-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ico-size-actions {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .ico-size-action-btn {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .ico-size-action-btn:hover {
+    background: var(--color-canvas-soft);
+    border-color: var(--color-hairline-strong);
+  }
+
+  .ico-size-action-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .ico-size-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .ico-size-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .ico-size-chip:hover {
+    background: var(--color-canvas-soft);
+    border-color: var(--color-hairline-strong);
+  }
+
+  .ico-size-chip[data-checked="true"] {
+    border-color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 10%, transparent);
+  }
+
+  .ico-size-checkbox {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--color-hairline-strong);
+    border-radius: 3px;
+    background: var(--color-canvas);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .ico-size-checkbox:checked {
+    background: var(--color-link);
+    border-color: var(--color-link);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+    background-size: 10px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .ico-size-label {
+    font-size: var(--text-body-sm);
+    color: var(--color-ink);
+  }
+
+  .ico-thumb-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .ico-thumb-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .ico-thumb-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 12px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-hairline);
+    overflow: hidden;
+  }
+
+  .ico-thumb-img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    image-rendering: auto;
+  }
+
+  .ico-thumb-label {
+    color: var(--color-mute);
+    white-space: nowrap;
+  }
+
+  .ico-download {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+
+  .ico-download-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .ico-download-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ico-download-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .ico-download-info .text-body-sm-strong {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ico-download .results-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ico-download .results-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .ico-download .results-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .ico-download .results-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .ico-download .results-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+</style>

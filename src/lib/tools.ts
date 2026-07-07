@@ -289,6 +289,22 @@ export const tools: ToolConfig[] = [
   },
 
   {
+    id: 'ico-converter',
+    name: 'ICO Converter',
+    shortName: 'ICO',
+    description: 'Convert images to ICO favicon format — create favicon.ico from PNG, JPG, and WebP',
+    longDescription: 'Convert any image to ICO format for website favicons, Windows icons, and app icons. Select from 7 sizes (16×16 to 256×256), preview each size before downloading, and get a multi-resolution ICO file. Perfect for favicon.ico generation. All processing happens in your browser — no uploads.',
+    icon: 'image',
+    path: '/tools/ico-converter/',
+    category: 'convert',
+    status: 'live',
+    inputFormats: ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'],
+    outputFormats: ['ICO'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+
+  {
     id: 'color-picker',
     name: 'Color Picker',
     shortName: 'Color Picker',

@@ -75,6 +75,11 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/fr/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
   { url: '/de/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
   { url: '/ja/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  /* ICO Converter translations */
+  { url: '/es/tools/ico-converter/', present: ['Seleccionar Tamaños de Icono', 'Descargar ICO'] },
+  { url: '/fr/tools/ico-converter/', present: ['Sélectionner les Tailles', 'Télécharger ICO'] },
+  { url: '/de/tools/ico-converter/', present: ['Icon-Größen wählen', 'ICO herunterladen'] },
+  { url: '/ja/tools/ico-converter/', present: ['サイズを選択', 'ICOをDL'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

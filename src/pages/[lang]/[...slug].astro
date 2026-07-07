@@ -26,6 +26,7 @@ import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
 import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
 import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
 import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
+import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import CompressorSeoContent from '../../components/seo/CompressorSeoContent.astro';
 import { tools } from '../../lib/tools';
@@ -68,7 +69,7 @@ export async function getStaticPaths() {
     'legal/privacy', 'legal/terms',
     'tools/rotator', 'tools/converter', 'tools/resizer',
     'tools/cropper', 'tools/watermark', 'tools/passport', 'tools/flipper', 'tools/heic-converter', 'tools/signature',
-    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer', 'tools/denoiser',
+    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer', 'tools/ico-converter', 'tools/denoiser',
   ];
   const paths: { params: { lang: string; slug: string } }[] = [];
   for (const lang of langs) {
@@ -224,6 +225,7 @@ const toolKeyFromId: Record<string, string> = {
   svgOptimizer: 'tools.svgOptimizer',
   'svg-optimizer': 'tools.svgOptimizer',
   'denoiser': 'tools.denoiser',
+  'ico-converter': 'tools.icoConverter',
 };
 const toolDescFromId: Record<string, string> = {
   converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
@@ -239,6 +241,7 @@ const toolDescFromId: Record<string, string> = {
   'dominant-color-extractor': 'tools.dominantColorExtractorDesc',
   'svg-optimizer': 'tools.svgOptimizerDesc',
   'denoiser': 'tools.denoiserDesc',
+  'ico-converter': 'tools.icoConverterDesc',
 };
 const getName = (id: string) => _(toolKeyFromId[id] || `tools.${id}`);
 const getDesc = (id: string) => _(toolDescFromId[id] || `${toolKeyFromId[id] || `tools.${id}`}Desc`);
@@ -261,7 +264,8 @@ const isColorPickerPage = slug === 'tools/color-picker';
 const isDominantColorExtractorPage = slug === 'tools/dominant-color-extractor';
 const isSvgOptimizerPage = slug === 'tools/svg-optimizer';
 const isDenoiserPage = slug === 'tools/denoiser';
-const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isResizerPage || isCropperPage || isWatermarkPage || isMetadataPage || isPassportPage || isHeicConverterPage || isSignaturePage || isImageToPdfPage || isCircleCropPage || isImageRedactorPage || isSharpenPage || isColorPickerPage || isDominantColorExtractorPage || isSvgOptimizerPage || isDenoiserPage;
+const isIcoConverterPage = slug === 'tools/ico-converter';
+const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isResizerPage || isCropperPage || isWatermarkPage || isMetadataPage || isPassportPage || isHeicConverterPage || isSignaturePage || isImageToPdfPage || isCircleCropPage || isImageRedactorPage || isSharpenPage || isColorPickerPage || isDominantColorExtractorPage || isSvgOptimizerPage || isDenoiserPage || isIcoConverterPage;
 const isBlogSlug = slug?.startsWith('blog/');
 const isBlogIndex = slug === 'blog';
 const isFaq = slug === 'faq';
@@ -310,6 +314,7 @@ const ogImageMap: Record<string, string> = {
   'tools/dominant-color-extractor': '/og-image.png',
   'tools/svg-optimizer': '/og-image.png',
   'tools/denoiser': '/og-image.png',
+  'tools/ico-converter': '/og-image.png',
 };
 const pageOgImage = ogImageMap[slug] || '/og-image.png';
 
@@ -508,7 +513,7 @@ const faqItems = [
         </div>
       </section>
     ) : isLiveTool ? (
-      isCompressorPage ? <><CompressorTool lang={langCode} /><CompressorSeoContent variant={slug} lang={langCode} /></> : isRotatorPage ? <><RotatorTool lang={langCode} /><ToolSeoContent toolId="rotator" lang={langCode} /></> : isConverterPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="converter" lang={langCode} /></> : isResizerPage ? <><ResizerTool lang={langCode} /><ToolSeoContent toolId="resizer" lang={langCode} /></> : isCropperPage ? <><CropperTool lang={langCode} /><ToolSeoContent toolId="cropper" lang={langCode} /></> : isWatermarkPage ? <><WatermarkTool lang={langCode} /><ToolSeoContent toolId="watermark" lang={langCode} /></> : isMetadataPage ? <><MetadataTool lang={langCode} /><ToolSeoContent toolId="metadata" lang={langCode} /></> : isPassportPage ? <><PassportTool lang={langCode} /><ToolSeoContent toolId="passport" lang={langCode} /></> : isHeicConverterPage ? <><HeicConverterTool lang={langCode} /><ToolSeoContent toolId="heic-converter" lang={langCode} /></> :   isSignaturePage ? <><SignatureTool lang={langCode} /><ToolSeoContent toolId="signature" lang={langCode} /></> : isImageToPdfPage ? <><ImageToPdfTool lang={langCode} /><ToolSeoContent toolId="image-to-pdf" lang={langCode} /></> : isCircleCropPage ? <><CircleCropTool lang={langCode} /><ToolSeoContent toolId="circle-crop" lang={langCode} /></> : isImageRedactorPage ? <><ImageRedactorTool lang={langCode} /><ToolSeoContent toolId="image-redactor" lang={langCode} /></> : isSharpenPage ? <><SharpenTool lang={langCode} /><ToolSeoContent toolId="sharpen" lang={langCode} /></> : isColorPickerPage ? <><ColorPickerTool lang={langCode} /><ToolSeoContent toolId="color-picker" lang={langCode} /></> : isDominantColorExtractorPage ? <><DominantColorExtractorTool lang={langCode} /><ToolSeoContent toolId="dominant-color-extractor" lang={langCode} /></> : isSvgOptimizerPage ? <><SVGOptimizerTool lang={langCode} /><ToolSeoContent toolId="svg-optimizer" lang={langCode} /></> : isDenoiserPage ? <><DenoiseImageTool lang={langCode} /><ToolSeoContent toolId="denoiser" lang={langCode} /></> : null
+      isCompressorPage ? <><CompressorTool lang={langCode} /><CompressorSeoContent variant={slug} lang={langCode} /></> : isRotatorPage ? <><RotatorTool lang={langCode} /><ToolSeoContent toolId="rotator" lang={langCode} /></> : isConverterPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="converter" lang={langCode} /></> : isResizerPage ? <><ResizerTool lang={langCode} /><ToolSeoContent toolId="resizer" lang={langCode} /></> : isCropperPage ? <><CropperTool lang={langCode} /><ToolSeoContent toolId="cropper" lang={langCode} /></> : isWatermarkPage ? <><WatermarkTool lang={langCode} /><ToolSeoContent toolId="watermark" lang={langCode} /></> : isMetadataPage ? <><MetadataTool lang={langCode} /><ToolSeoContent toolId="metadata" lang={langCode} /></> : isPassportPage ? <><PassportTool lang={langCode} /><ToolSeoContent toolId="passport" lang={langCode} /></> : isHeicConverterPage ? <><HeicConverterTool lang={langCode} /><ToolSeoContent toolId="heic-converter" lang={langCode} /></> :   isSignaturePage ? <><SignatureTool lang={langCode} /><ToolSeoContent toolId="signature" lang={langCode} /></> : isImageToPdfPage ? <><ImageToPdfTool lang={langCode} /><ToolSeoContent toolId="image-to-pdf" lang={langCode} /></> : isCircleCropPage ? <><CircleCropTool lang={langCode} /><ToolSeoContent toolId="circle-crop" lang={langCode} /></> : isImageRedactorPage ? <><ImageRedactorTool lang={langCode} /><ToolSeoContent toolId="image-redactor" lang={langCode} /></> : isSharpenPage ? <><SharpenTool lang={langCode} /><ToolSeoContent toolId="sharpen" lang={langCode} /></> : isColorPickerPage ? <><ColorPickerTool lang={langCode} /><ToolSeoContent toolId="color-picker" lang={langCode} /></> : isDominantColorExtractorPage ? <><DominantColorExtractorTool lang={langCode} /><ToolSeoContent toolId="dominant-color-extractor" lang={langCode} /></> : isSvgOptimizerPage ? <><SVGOptimizerTool lang={langCode} /><ToolSeoContent toolId="svg-optimizer" lang={langCode} /></> : isIcoConverterPage ? <><IcoConverterTool lang={langCode} /><ToolSeoContent toolId="ico-converter" lang={langCode} /></> : isDenoiserPage ? <><DenoiseImageTool lang={langCode} /><ToolSeoContent toolId="denoiser" lang={langCode} /></> : null
     ) : isNonLiveTool ? (
       <section class="band band-canvas">
         <div class="container" style="padding-top: var(--space-5xl); max-width: 640px; text-align: center;">

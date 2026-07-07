@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'denoiser';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser';
   lang?: string;
 }
 
@@ -38,10 +38,11 @@ const isSharpen = toolId === 'sharpen';
 const isColorPicker = toolId === 'color-picker';
 const isDominantColorExtractor = toolId === 'dominant-color-extractor';
 const isSvgOptimizer = toolId === 'svg-optimizer';
+const isIcoConverter = toolId === 'ico-converter';
 const isDenoiser = toolId === 'denoiser';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isDenoiser ? 'Image Denoiser' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : 'tools/denoiser';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : 'tools/denoiser';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -82,6 +83,8 @@ const appSchema = softwareAppSchema({
     ? 'Free online color palette generator from image — extract dominant colors and HEX codes instantly. Perfect for designers, brand color matching, and web design. Browser-based, no uploads.'
     : isSvgOptimizer
     ? 'Free online SVG optimizer — minify SVG files using SVGO. Reduce file size 40-80%, remove metadata and editor cruft. Perfect for web performance. Browser-based, no uploads, no sign-up.'
+    : isIcoConverter
+    ? 'Free online ICO converter and favicon generator — convert PNG, JPG, and WebP to favicon.ico with multiple sizes (16×16 to 256×256). Browser-based, no uploads, no sign-up. The fastest way to create favicons for your website.'
     : isDenoiser
     ? 'Median filter image denoiser — remove salt-and-pepper noise, scanned document grain, and photo noise in your browser. Private, no uploads. Alternative to AI denoisers that keeps edges sharp.'
     : 'Free online passport photo maker — create US passport, UK, India, and EU ID photos with correct dimensions and background color. Print-ready layout with multiple copies. Browser-based, no uploads.',
@@ -230,6 +233,18 @@ const howTo = isCropper
         { name: 'Optimize', text: 'Click the Optimize button to process with SVGO. The library is loaded from CDN on first use (~500 KB, cached thereafter).' },
         { name: 'Compare results', text: 'View original and optimized SVGs side by side with raw file size, gzip size, and savings percentage.' },
         { name: 'Download or copy', text: 'Download the optimized SVG file or copy the minified code to your clipboard. All processing stays on your device.' },
+      ],
+    }
+      : isIcoConverter
+      ? {
+      name: 'How to Convert an Image to ICO Online',
+      description: 'A step-by-step guide to creating favicon.ico files from images using ToolBox Image ICO Converter — free, private, browser-based.',
+      steps: [
+        { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, AVIF, and GIF. Square images with transparent backgrounds work best for favicons.' },
+        { name: 'Select icon sizes', text: 'Choose which sizes to include in the ICO file — 16×16 (favicon), 24×24, 32×32, 48×48, 64×64, 128×128, and 256×256. All sizes are pre-selected for maximum compatibility.' },
+        { name: 'Preview each size', text: 'See a live preview of how your icon will look at each selected size. The preview updates automatically as you toggle sizes on and off.' },
+        { name: 'Review the ICO file', text: 'The tool generates a multi-resolution ICO file. Check the file name and ICO size in the download bar.' },
+        { name: 'Download your favicon', text: 'Click Download ICO to save your favicon.ico file. Place it in your website root and add the HTML link tag. All processing stays on your device — zero uploads.' },
       ],
     }
       : isDenoiser
@@ -1447,6 +1462,83 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}blog/svg-optimizer-guide/`}>SVG Optimization Guide</a>
         </nav>
       </>}
+      {isIcoConverter && <>
+        <h2>ICO Converter & Favicon Generator — Create favicon.ico from Any Image</h2>
+        <p>
+          ToolBox Image <strong>ICO Converter</strong> is a free online <strong>favicon generator</strong> that lets you convert any image to
+          <strong>ICO format</strong> — the standard format for website favicons, Windows desktop icons, and application icons.
+          Whether you need a <strong>favicon.ico for your website</strong>, a <strong>Windows application icon</strong>, or simply want to
+          <strong>convert PNG to ICO</strong>, this tool handles it instantly in your browser.
+        </p>
+        <p>
+          Unlike most online ICO converters (ConvertICO, Favicon.io, FreeConvert) that upload your images to remote servers,
+          ToolBox Image <strong>ICO Converter</strong> processes everything locally using the Canvas API. Your image never leaves
+          your device. Select from <strong>7 icon sizes</strong> (16×16 to 256×256), preview each size before downloading, and get a
+          <strong>multi-resolution ICO file</strong> ready for your website, app, or desktop.
+        </p>
+
+        <h3>Why Use This Browser-Based ICO Converter?</h3>
+        <ul>
+          <li><strong>100% Private — No Upload:</strong> All processing happens in your browser using the Canvas API. Your image stays on your device. Check the Network tab — zero outbound requests for image processing.</li>
+          <li><strong>Multi-Resolution ICO Output:</strong> Generate a single ICO file containing up to 7 icon sizes (16×16, 24×24, 32×32, 48×48, 64×64, 128×128, 256×256). Browsers and Windows automatically pick the best size for each context.</li>
+          <li><strong>Live Size Preview:</strong> See exactly how your icon looks at each selected size before downloading. Toggle sizes on and off to fine-tune which resolutions are embedded in the ICO file.</li>
+          <li><strong>Transparency Preserved:</strong> PNG images with transparent backgrounds are converted correctly — alpha channel transparency is fully preserved in the ICO output, essential for favicons on colored browser tabs.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited favicon generation.</li>
+        </ul>
+
+        <h3>How to Convert an Image to ICO (favicon.ico) Online</h3>
+        <p>Creating a favicon for your website takes just a few clicks:</p>
+        <ol>
+          <li><strong>Upload</strong> — Click the upload area or drag and drop your image. For best results, use a square PNG with a transparent background at least 256×256 pixels.</li>
+          <li><strong>Choose Sizes</strong> — Select which icon sizes to include. 16×16 and 32×32 are essential for browser favicons. 48×48 and 256×256 are needed for Windows icons. All sizes are pre-selected by default.</li>
+          <li><strong>Preview</strong> — Check each size preview to ensure your icon looks crisp and recognizable at small sizes. Simple logos and bold shapes work best at 16×16.</li>
+          <li><strong>Download</strong> — Click Download ICO to save your multi-resolution favicon.ico file. Place it in your website root directory.</li>
+        </ol>
+
+        <h3>Standard ICO Icon Sizes Explained</h3>
+        <ul>
+          <li><strong>16×16:</strong> Browser tab favicon — the most common favicon size. Displayed in the address bar, tab, bookmarks, and browser history. Every favicon.ico should include this size.</li>
+          <li><strong>24×24:</strong> Windows toolbar icon — used in Windows taskbar and toolbar buttons at default DPI settings.</li>
+          <li><strong>32×32:</strong> Standard Windows icon and common favicon size — used for desktop shortcuts, taskbar, and file explorer. Most commonly associated with favicon.ico.</li>
+          <li><strong>48×48:</strong> Windows desktop icon — used for desktop shortcuts and folder icons in Windows at default DPI.</li>
+          <li><strong>64×64:</strong> High-DPI taskbar icon — used in Windows at higher DPI settings for sharper taskbar and shortcut icons.</li>
+          <li><strong>128×128:</strong> High-resolution application icon — used for Windows Store apps, folder thumbnails, and high-DPI displays.</li>
+          <li><strong>256×256:</strong> Maximum standard ICO size — used for extreme high-DPI displays, Windows 8+ Start screen tiles, and modern application icons.</li>
+        </ul>
+
+        <h3>When Do You Need an ICO File?</h3>
+        <ul>
+          <li><strong>Website favicon:</strong> Every website needs a favicon.ico file. Place it in your site root and browsers display it in tabs, bookmarks, and address bars. A recognizable favicon improves brand recall and helps users find your tab among many open tabs.</li>
+          <li><strong>Windows application icons:</strong> Windows desktop applications use ICO files for their executable icons, displayed in the taskbar, file explorer, and desktop shortcuts. ICO files can include multiple sizes so Windows picks the right one for each context.</li>
+          <li><strong>Web application manifests:</strong> Progressive Web Apps (PWAs) and modern websites use favicon.ico alongside PNG icons in various sizes for different device contexts — browser tabs, home screen shortcuts, and app switchers.</li>
+          <li><strong>Email and document branding:</strong> Some email clients and document formats support favicon.ico for branded bookmarks and saved links. A custom favicon makes your links stand out in a recipient&rsquo;s bookmarks.</li>
+        </ul>
+
+        <h3>ICO Converter vs Other Favicon Tools</h3>
+        <p>Most online favicon generators and ICO converters (ConvertICO, Favicon.io, EZGIF, FreeConvert) upload your images to remote servers for processing. ToolBox Image ICO Converter is different — it uses the <strong>Canvas API</strong> to generate ICO files entirely in your browser. This means your images stay private, you don't need an account, and there are no file size limits imposed by server upload constraints. The ICO file is constructed with properly formatted ICONDIR headers and PNG-encoded image data for maximum browser and OS compatibility.</p>
+
+        <h3>Tips for Creating the Best Favicon</h3>
+        <ul>
+          <li><strong>Start with a square image:</strong> ICO format requires square images. If your source is not square, it will be stretched. Use a square PNG at least 256×256 pixels for best results.</li>
+          <li><strong>Use simple, bold designs:</strong> Favicons display at 16×16 pixels — tiny. Complex logos with fine details become unrecognizable at this size. Bold shapes, single letters, or simplified logos work best.</li>
+          <li><strong>Preserve transparency:</strong> A transparent favicon background lets the browser tab color show through. PNG images with alpha channel transparency convert correctly.</li>
+          <li><strong>Include multiple sizes:</strong> Always include 16×16 and 32×32 at minimum for browser compatibility. Adding 48×48, 64×64, 128×128, and 256×256 ensures crisp icons across all Windows display settings.</li>
+          <li><strong>Test before deploying:</strong> After uploading your favicon.ico to your site root, open your site in multiple browsers to verify the icon displays correctly in tabs, bookmarks, and shortcuts.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+        <FAQ items={faqItems} />
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`}>Rotate Image</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}blog/how-to-create-favicon-online/`}>How to Create a Favicon — Full Guide</a>
+        </nav>
+      </>}
+
       {isDenoiser && <>
         <h2>Median Filter Image Denoiser — Remove Salt-and-Pepper Noise & Grain from Photos</h2>
         <p>
@@ -1524,7 +1616,7 @@ const howToLd = howToSchema(howTo.steps);
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
