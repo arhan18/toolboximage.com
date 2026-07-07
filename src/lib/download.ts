@@ -50,8 +50,9 @@ export function downloadBlob(blob: Blob, filename: string): void {
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  // Defer revoke so the click handler can read the URL in some browsers.
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Keep the URL alive long enough for the browser to buffer the download
+  // (especially for large files). The browser will GC it on page unload.
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
 /**
@@ -123,7 +124,7 @@ function buildLocalHeader(entry: ZipEntry, nameBytes: Uint8Array, dt: number): U
   const dv = new DataView(buf.buffer);
   dv.setUint32(0, 0x04034b50, true); // local file header signature
   dv.setUint16(4, 20, true);          // version needed (2.0)
-  dv.setUint16(6, 0, true);           // flags
+  dv.setUint16(6, 0x0800, true);      // flags (UTF-8)
   dv.setUint16(8, 0, true);           // compression: STORE
   dv.setUint16(10, dt.time, true);
   dv.setUint16(12, dt.date, true);
@@ -147,7 +148,7 @@ function buildCentralHeader(
   dv.setUint32(0, 0x02014b50, true); // central directory header signature
   dv.setUint16(4, 20, true);          // version made by
   dv.setUint16(6, 20, true);          // version needed
-  dv.setUint16(8, 0, true);           // flags
+  dv.setUint16(8, 0x0800, true);      // flags (UTF-8)
   dv.setUint16(10, 0, true);          // compression: STORE
   dv.setUint16(12, dt.time, true);
   dv.setUint16(14, dt.date, true);

@@ -4573,4 +4573,884 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/tools/rotator/">Rotate Image</a> — Rotate and flip images online</li>
 </ul>`,
   ),
+  'how-to-rename-multiple-images-at-once': t(
+    {
+      en: 'How to Rename Multiple Images at Once: Free Online Batch Image Renamer Guide',
+      es: 'Cómo Renombrar Varias Imágenes a la Vez: Guía Gratuita de Renombrado por Lotes',
+      fr: 'Comment Renommer Plusieurs Images à la Fois : Guide du Renommage par Lots Gratuit',
+      de: 'Mehrere Bilder auf einmal umbenennen: Kostenloser Online-Batch-Renamer-Leitfaden',
+      it: 'Come Rinominare Più Immagini Contemporaneamente: Guida Gratuita al Rinomina in Lotto',
+      pt: 'Como Renomear Várias Imagens de Uma Só Vez: Guia Gratuito de Renomeação em Lote',
+      ru: 'Как переименовать несколько изображений одновременно: бесплатное руководство по пакетному переименованию',
+      zh: '如何一次重命名多张图片：免费在线批量重命名指南',
+      ja: '複数の画像を一度にリネームする方法：無料オンラインバッチリネームガイド',
+      ko: '한 번에 여러 이미지 이름 바꾸기: 무료 온라인 일괄 이름 변경 가이드',
+      ar: 'كيفية إعادة تسمية عدة صور دفعة واحدة: دليل مجاني لإعادة التسمية الجماعية',
+      hi: 'एक साथ कई इमेज का नाम बदलें: मुफ़्त ऑनलाइन बैच रीनेमर गाइड',
+      tr: 'Birden Çok Görseli Aynı Anda Yeniden Adlandırma: Ücretsiz Çevrimiçi Toplu Yeniden Adlandırma Rehberi',
+    },
+    {
+      en: 'Learn how to rename multiple images at once using a free online batch image renamer. Add prefixes, suffixes, sequential numbering, find & replace — no software install, no uploads, no sign-up.',
+      es: 'Aprende a renombrar varias imágenes a la vez con un renombrador por lotes gratuito en línea. Añade prefijos, sufijos, numeración secuencial, buscar y reemplazar — sin instalar software, sin subidas, sin registro.',
+      fr: 'Apprenez à renommer plusieurs images à la fois avec un renommeur par lots gratuit en ligne. Ajoutez des préfixes, suffixes, numérotation séquentielle, rechercher et remplacer — sans installation, sans téléchargement, sans inscription.',
+      de: 'Erfahren Sie, wie Sie mit einem kostenlosen Online-Batch-Renamer mehrere Bilder auf einmal umbenennen. Fügen Sie Präfixe, Suffixe, fortlaufende Nummerierung, Suchen & Ersetzen hinzu — ohne Software-Installation, ohne Upload, ohne Anmeldung.',
+      it: 'Impara a rinominare più immagini contemporaneamente con un rinominatore in lotto gratuito online. Aggiungi prefissi, suffissi, numerazione sequenziale, trova e sostituisci — senza installazione software, senza upload, senza registrazione.',
+      pt: 'Aprenda a renomear várias imagens de uma só vez com um renomeador em lote gratuito online. Adicione prefixos, sufixos, numeração sequencial, localizar e substituir — sem instalar software, sem uploads, sem cadastro.',
+      ru: 'Узнайте, как переименовать несколько изображений одновременно с помощью бесплатного онлайн-пакетного переименования. Добавляйте префиксы, суффиксы, порядковую нумерацию, поиск и замену — без установки программ, без загрузки, без регистрации.',
+      zh: '了解如何使用免费的在线批量重命名工具一次重命名多张图片。添加前缀、后缀、序列编号、查找与替换 — 无需安装软件，无需上传，无需注册。',
+      ja: '無料のオンラインバッチリネームツールを使って複数の画像を一度にリネームする方法を学びます。接頭辞、接尾辞、連番、検索と置換を追加 — ソフトウェアインストール不要、アップロード不要、登録不要。',
+      ko: '무료 온라인 일괄 이름 변경 도구를 사용하여 한 번에 여러 이미지의 이름을 바꾸는 방법을 알아보세요. 접두사, 접미사, 순차 번호 매기기, 찾기 및 바꾸기 추가 — 소프트웨어 설치 불필요, 업로드 불필요, 가입 불필요.',
+      ar: 'تعلم كيفية إعادة تسمية عدة صور دفعة واحدة باستخدام أداة إعادة تسمية جماعية مجانية عبر الإنترنت. أضف بادئات، لواحق، ترقيم تسلسلي، بحث واستبدال — بدون تثبيت برامج، بدون رفع، بدون تسجيل.',
+      hi: 'मुफ़्त ऑनलाइन बैच रीनेमर का उपयोग करके एक साथ कई इमेज का नाम बदलना सीखें। प्रीफ़िक्स, सफ़िक्स, क्रमांकन, खोजें और बदलें जोड़ें — कोई सॉफ़्टवेयर इंस्टॉल नहीं, कोई अपलोड नहीं, कोई साइन-अप नहीं।',
+      tr: 'Ücretsiz çevrimiçi toplu yeniden adlandırıcı kullanarak birden çok görseli aynı anda nasıl yeniden adlandıracağınızı öğrenin. Önekler, sonekler, sıralı numaralandırma, bul ve değiştir ekleyin — yazılım kurulumu yok, yükleme yok, kayıt yok.',
+    },
+    {
+      en: ['rename-multiple-images-at-once', 'batch-image-renamer-online', 'bulk-image-renamer', 'batch-rename-photos', 'seo', 'wordpress', 'image-seo', 'renombrar-varias-imagenes', 'renommer-plusieurs-images', 'mehrere-bilder-umbenennen'],
+      es: ['renombrar-varias-imagenes', 'renombrador-por-lotes', 'cambiar-nombre-varias-imagenes', 'renombrar-fotos-en-lote'],
+      fr: ['renommer-plusieurs-images', 'renommeur-par-lots', 'renommer-images-en-masse', 'renommer-fichiers-images'],
+      de: ['mehrere-bilder-umbenennen', 'batch-renamer-online', 'bilder-umbenennen-tool', 'dateinamen-stapelweise-aendern'],
+      it: ['rinominare-piu-immagini', 'rinominatore-in-lotto', 'rinomina-foto-in-lotto', 'rinominare-file-immagine'],
+      pt: ['renomear-varias-imagens', 'renomeador-em-lote', 'renomear-fotos-em-lote', 'renomear-arquivos-de-imagem'],
+      ru: ['peremenovat-neskolko-izobrazheniy', 'paketnoe-pereimenovanie', 'pereimenovat-foto-paketno', 'pereimenovanie-faylov-izobrazheniy'],
+      zh: ['一次重命名多张图片', '批量重命名图片', '批量重命名照片', '图片批量重命名'],
+      ja: ['複数画像のリネーム', '一括リネーム', '写真の一括リネーム', '画像ファイルのリネーム'],
+      ko: ['여러-이미지-이름-바꾸기', '일괄-이름-변경', '사진-일괄-이름-바꾸기', '이미지-파일-이름-바꾸기'],
+      ar: ['اعادة-تسمية-عدة-صور', 'اعادة-تسمية-جماعية', 'تغيير-اسم-عدة-صور', 'اعادة-تسمية-ملفات-الصور'],
+      hi: ['एक-साथ-कई-इमेज-का-नाम-बदलें', 'बैच-रीनेमर', 'फ़ोटो-का-नाम-बदलें', 'इमेज-फ़ाइल-नाम-बदलें'],
+      tr: ['birden-cok-gorseli-yeniden-adlandirma', 'toplu-yeniden-adlandirici', 'fotograflari-toplu-yeniden-adlandirma', 'dosya-adlarini-toplu-degistirme'],
+    },
+    en`
+<h2>Why Batch Rename Images?</h2>
+<p><strong>Batch renaming images</strong> — also called <strong>bulk image renaming</strong> or <strong>mass file renaming</strong> — is the process of renaming multiple image files at once using a consistent naming pattern. Instead of renaming each file one by one (which is tedious and error-prone when dealing with dozens or hundreds of images), a <strong>batch image renamer</strong> applies your chosen pattern to every file in a single operation.</p>
+
+<p>If you've ever stared at a folder full of <strong>IMG_4927.jpg, IMG_4928.jpg, IMG_4929.jpg</strong> — the default names your camera or phone assigns — you know the pain. Those names mean nothing. They don't tell you what the photo is about, where it was taken, or which project it belongs to. A <strong>bulk image renamer</strong> transforms <strong>IMG_4927.jpg</strong> into something meaningful like <strong>hawaii-vacation-001.jpg</strong> in seconds.</p>
+
+<p>Our <strong>free online batch image renamer</strong> at ToolBox Image lets you <strong>rename multiple images at once</strong> directly in your browser. No software to install, no files to upload to a server, no account to create. All processing happens locally — your images never leave your device.</p>
+
+<h2>When Do You Need to Rename Multiple Images at Once?</h2>
+<p><strong>Renaming multiple images at once</strong> is useful in many everyday situations:</p>
+<ul>
+<li><strong>Organizing vacation photos:</strong> Turn DSC_0001.jpg, DSC_0002.jpg into <strong>paris-trip-001.jpg, paris-trip-002.jpg</strong> for a clean, searchable photo album.</li>
+<li><strong>E-commerce product images:</strong> Standardize product photos with SKU-based naming like <strong>product-red-01.jpg, product-blue-01.jpg</strong> for your online store.</li>
+<li><strong>SEO optimization:</strong> Search engines use filenames as a ranking signal. <strong>Batch rename images</strong> with descriptive, keyword-rich filenames before uploading to your website. A file named <strong>red-leather-wallet.jpg</strong> ranks better than <strong>IMG_4927.jpg</strong>.</li>
+<li><strong>Digital asset management:</strong> Apply consistent naming conventions across your entire image library for easier searching and retrieval.</li>
+<li><strong>Preparing images for clients:</strong> Rename deliverables with the client name, project ID, and sequence number before sending.</li>
+<li><strong>Fixing camera exports:</strong> Camera-generated names like DSC_0001.CR2 become <strong>wedding-photo-001.jpg</strong> during export.</li>
+<li><strong>Website migrations:</strong> When moving a site to a new CMS or platform, you often need to <strong>rename multiple image files at once</strong> to match the new system's naming conventions.</li>
+</ul>
+
+<h2>Online Batch Renamer vs Desktop Tools</h2>
+<p>Desktop tools like <strong>Bulk Rename Utility</strong> (Windows), <strong>Advanced Renamer</strong>, and <strong>Ant Renamer</strong> offer powerful capabilities but have significant drawbacks:</p>
+<ul>
+<li><strong>Installation required:</strong> You need to download and install software on every computer you use.</li>
+<li><strong>OS-specific:</strong> Windows tools don't work on Mac or Linux, and vice versa.</li>
+<li><strong>Learning curve:</strong> Desktop renamers often have complex interfaces with dozens of options that overwhelm new users.</li>
+<li><strong>No portability:</strong> You can't use them on a shared computer, a friend's laptop, or a public library PC.</li>
+</ul>
+<p>An <strong>online batch image renamer</strong> solves all these problems. It works in any modern browser (Chrome, Firefox, Safari, Edge) on any operating system (Windows, macOS, Linux, ChromeOS). No installation, no OS restrictions, no learning curve. Just upload your files, choose your pattern, preview the results, and download.</p>
+
+<h2>Batch Renamer Naming Patterns Explained</h2>
+<p>A good <strong>batch image renamer</strong> offers multiple naming patterns to handle different scenarios. Here are the most common ones and when to use each:</p>
+
+<h3>Prefix + Number + Suffix</h3>
+<p>This pattern adds text before the number (<strong>prefix</strong>), text after the number (<strong>suffix</strong>), or both. The sequential number is inserted between the prefix and suffix. For example, with prefix <strong>"wedding-"</strong>, suffix <strong>"-final"</strong>, starting at number 1 with 3-digit padding, your files become: <strong>wedding-001-final.jpg, wedding-002-final.jpg, wedding-003-final.jpg</strong>.</p>
+<p><strong>Best for:</strong> Adding context while keeping a clean, predictable naming structure. The prefix describes the content, the number ensures unique names, and the suffix can indicate version or status.</p>
+
+<h3>Base Name + Number</h3>
+<p>This pattern completely replaces the original filename with a custom <strong>base name</strong> followed by a sequential number. For example, with base name <strong>"product"</strong> and 3-digit padding: <strong>product-001.jpg, product-002.jpg, product-003.jpg</strong>.</p>
+<p><strong>Best for:</strong> Standardizing filenames when the original names are meaningless (like camera exports) and you want full control over the naming.</p>
+
+<h3>Find & Replace</h3>
+<p>This pattern searches for specific text in each filename and replaces it with new text. For example, find <strong>"IMG_"</strong> and replace with <strong>"vacation_"</strong>: <strong>IMG_4927.jpg</strong> becomes <strong>vacation_4927.jpg</strong>. Only the matched portion changes — the rest of the name stays intact.</p>
+<p><strong>Best for:</strong> Fixing typos in batch, updating brand names across files, removing unwanted characters, or replacing underscores with hyphens for better SEO.</p>
+
+<h3>Case Conversion</h3>
+<p>This pattern changes the letter case of all filenames without changing the content. Options include:</p>
+<ul>
+<li><strong>Keep Original:</strong> Preserve the existing case of each filename.</li>
+<li><strong>Lowercase:</strong> Convert all filenames to lowercase — <strong>VACATION_PHOTO.JPG</strong> becomes <strong>vacation_photo.jpg</strong>.</li>
+<li><strong>UPPERCASE:</strong> Convert all filenames to uppercase — <strong>vacation_photo.jpg</strong> becomes <strong>VACATION_PHOTO.JPG</strong>.</li>
+</ul>
+<p><strong>Best for:</strong> Standardizing filenames from different sources that use inconsistent casing, or preparing files for case-sensitive systems.</p>
+
+<h2>How to Batch Rename Images Online: Step-by-Step Guide</h2>
+<p>Using a <strong>free online batch image renamer</strong> takes just five steps. Here's exactly how to <strong>rename multiple images at once</strong> using ToolBox Image Batch Renamer:</p>
+
+<ol>
+<li><strong>Upload your images:</strong> Click the upload area or drag and drop multiple images onto the page. You can select up to 200 files at once. Supported formats include JPEG, PNG, WebP, AVIF, GIF, and BMP.</li>
+<li><strong>Choose a naming pattern:</strong> Select from Prefix + Number + Suffix, Base Name + Number, Find & Replace, or Case Conversion. Each pattern shows the relevant input fields so you can configure it immediately.</li>
+<li><strong>Configure your settings:</strong> Enter your prefix, suffix, base name, find/replace text, starting number, and padding digits. Choose a sort order (Original, Name A→Z, Name Z→A, Size ↑, Size ↓) and case preference (Keep Original, Lowercase, UPPERCASE).</li>
+<li><strong>Preview the results:</strong> The live preview table shows every original filename next to its new name. If any two files would end up with the same name, a conflict warning appears so you can adjust your settings before downloading.</li>
+<li><strong>Download your ZIP:</strong> Click "Download All as ZIP" to save all renamed images in a single archive. The ZIP contains only the renamed files — your original files remain untouched on your device.</li>
+</ol>
+
+<h2>Tips for Effective Batch Image Renaming</h2>
+<p>Follow these best practices to get the most out of your <strong>batch image renamer</strong>:</p>
+
+<h3>Use Zero-Padding for Correct Sorting</h3>
+<p>When using sequential numbering, always use zero-padding (<strong>001, 002, 003</strong> instead of 1, 2, 3). Without padding, file 10 comes right after file 1 in alphabetical sorting (1, 10, 11, 2, 20, 21). With 3-digit padding, the sort order is correct: <strong>001, 002, 003, ... 010, 011, 012</strong>. Most <strong>batch image renamers</strong> offer padding options — set it to at least 2 or 3 digits.</p>
+
+<h3>Keep Filenames Under 60 Characters</h3>
+<p>Long filenames can cause issues on some operating systems and cloud storage platforms. Some systems truncate filenames, and very long names may be rejected by certain applications. Aim for filenames under 60 characters including the extension.</p>
+
+<h3>Use Hyphens, Not Underscores, for SEO</h3>
+<p>Google treats hyphens as word separators but ignores underscores in filenames. For better SEO, use hyphens between words: <strong>red-leather-wallet.jpg</strong> is better than <strong>red_leather_wallet.jpg</strong>. This is one of the most important tips when you <strong>rename multiple images for SEO</strong>.</p>
+
+<h3>Preview Before Downloading</h3>
+<p>Always check the preview table before downloading. Look for:</p>
+<ul>
+<li><strong>Duplicate names:</strong> Ensure no two files have the same new name (the conflict warning badge helps with this).</li>
+<li><strong>Correct extension preservation:</strong> Make sure the original file extensions (.jpg, .png, .webp) are preserved.</li>
+<li><strong>Proper numbering sequence:</strong> Verify the numbering starts where you want and follows the expected sort order.</li>
+</ul>
+
+<h3>Sort Files First</h3>
+<p>The numbering sequence follows the sort order. If you want file DSC_0001 to become photo-001, DSC_0002 to become photo-002, and so on, make sure the sort order matches your intent. Sort by <strong>Name A→Z</strong> for alphabetical order or <strong>Size ↑</strong> for smallest-first numbering.</p>
+
+<h2>Batch Renaming for SEO: How Filenames Affect Rankings</h2>
+<p>Many website owners don't realize that <strong>image filenames are a ranking signal</strong> for search engines. When you upload images to your website, the filename provides context to Google about what the image (and the surrounding content) depicts. A descriptive filename like <strong>vintage-leather-backpack-brown.jpg</strong> tells Google much more than <strong>IMG_4927.jpg</strong>.</p>
+<p>Using a <strong>batch image renamer</strong> to bulk-rename your product images, blog post images, and portfolio photos before uploading to your site is a simple SEO win that takes minutes but pays dividends in search visibility. Google's own guidelines recommend descriptive filenames as a best practice, and pages that pair keyword-rich filenames with matching alt text tend to perform significantly better in Google Image Search.</p>
+<p>For <strong>ecommerce SEO</strong>, renaming product images in bulk is especially important. Product photos with generic camera names miss the opportunity to rank for product-specific searches. Rename them with your product name, variant, and angle — for example, <strong>nike-air-max-white-side-01.jpg</strong> — to give each product image a chance to rank for relevant queries in Google Images.</p>
+
+<h3>SEO Image Naming Best Practices</h3>
+<p>When you <strong>rename images for SEO</strong>, follow these proven conventions:</p>
+<ul>
+<li><strong>Match keywords to page content:</strong> Your image filename should include keywords that are also present in the page title, headings, and body text. This creates a consistent topical signal for search engines.</li>
+<li><strong>Keep it natural:</strong> Don't keyword-stuff. A filename like <strong>winter-wedding-photography-001.jpg</strong> is natural; <strong>winter-wedding-photography-best-wedding-photos-winter.jpg</strong> is spammy.</li>
+<li><strong>Use hyphens as separators:</strong> Google treats hyphens as word separators but ignores underscores. Write <strong>blue-running-shoes.jpg</strong> not <strong>blue_running_shoes.jpg</strong>.</li>
+<li><strong>Separate by category or project:</strong> Use prefixes to group related images. <strong>product-widget-blue-001.jpg, product-widget-red-001.jpg</strong> clearly distinguish variations while maintaining SEO-friendly structure.</li>
+<li><strong>Lowercase only:</strong> Mixed-case filenames can cause duplicate content issues on case-sensitive servers. Use all lowercase for consistency.</li>
+<li><strong>Keep it short but descriptive:</strong> Aim for 3-5 keyword-rich words separated by hyphens, under 60 characters total. Short enough to be readable, long enough to be descriptive.</li>
+</ul>
+<p>If you manage a WordPress site, batch rename images before uploading to your media library. WordPress does not let you change the filename of existing uploads without a plugin, so renaming before upload is the cleanest approach for better image SEO.</p>
+
+<h2>Batch Image Renamer vs Other Online Tools</h2>
+<p>Most online <strong>batch rename tools</strong> require you to upload your images to a server for processing. This raises privacy concerns, especially for sensitive images like client deliverables, personal photos, or proprietary product shots. ToolBox Image <strong>Batch Image Renamer</strong> is different — it processes everything locally in your browser using the File API and canvas:</p>
+<ul>
+<li><strong>100% private:</strong> Your images never leave your device. No uploads, no servers, no data collection.</li>
+<li><strong>No file size limits:</strong> Only your browser's memory constraints apply.</li>
+<li><strong>No account required:</strong> Start renaming immediately with zero sign-up friction.</li>
+<li><strong>Works offline:</strong> After the page loads, you can disconnect from the internet and the tool still works.</li>
+<li><strong>Free forever:</strong> No paywalls, no usage limits, no watermarks.</li>
+</ul>
+
+<h2>Frequently Asked Questions About Batch Image Renaming</h2>
+
+<h3>Can I undo a batch rename?</h3>
+<p>With ToolBox Image Batch Renamer, the original files are never modified. The tool creates a ZIP archive with the renamed copies, so your original files remain untouched. If you don't like the result, simply delete the ZIP and try again with different settings.</p>
+
+<h3>What image formats are supported for batch renaming?</h3>
+<p>The tool supports all common image formats: JPEG, PNG, WebP, AVIF, GIF, and BMP. You can mix different formats in the same batch. The output ZIP preserves the original files with no quality loss since renaming only changes the filename, not the file contents.</p>
+
+<h3>How many images can I rename at once?</h3>
+<p>You can rename up to 200 images in a single batch. The preview table updates in real time as you add or remove files, so you can see all filenames before downloading. For larger batches, process them in groups of 200.</p>
+
+<h3>Does renaming images really improve SEO?</h3>
+<p>Yes. Google and Bing read image filenames as a signal to understand what an image is about. A descriptive filename like <strong>vintage-leather-backpack.jpg</strong> provides search engines with context that a generic name like IMG_4927.jpg does not. While filename alone won't make a page rank, it is one of several signals — alongside alt text, page content, and structured data — that influence image search visibility. For best results, rename multiple images for SEO before uploading them to your website using a consistent naming pattern with hyphens and relevant keywords.</p>
+
+<h3>Can I rename images before uploading to WordPress?</h3>
+<p>Yes, and this is highly recommended. WordPress does not allow you to rename uploaded images without using a plugin. By batch renaming your images with descriptive, SEO-friendly filenames before uploading, you avoid needing additional plugins and ensure cleaner URLs from the start. This is especially useful for bloggers who upload multiple images per post — batch rename them all at once in ToolBox Image, then drag them into your WordPress media library.</p>
+
+<h3>Will batch renaming detect duplicate filenames?</h3>
+<p>Yes. The virtual preview table shows a warning for any duplicate filenames before you download. You can adjust the numbering start number or padding to avoid conflicts. The tool will not generate a ZIP with duplicate filenames.</p>
+
+<h3>Do I need to install software to batch rename images?</h3>
+<p>No. ToolBox Image Batch Renamer runs entirely in your browser. There is nothing to download or install. It works on any device with a modern browser — Windows, Mac, Linux, Chromebook, iPad, or Android tablet.</p>
+
+<h2>Summary: Why Use an Online Batch Image Renamer</h2>
+<p><strong>Batch renaming images</strong> is one of those tasks that seems simple until you need to rename 100+ files. Doing it manually is slow, error-prone, and frustrating. A <strong>free online batch image renamer</strong> gives you the power of advanced renaming tools without the complexity of desktop software.</p>
+<p>Whether you're a photographer organizing a shoot, an e-commerce manager preparing product images, a web developer optimizing for SEO, or just someone who wants meaningful filenames for their photo collection, ToolBox Image <strong>Batch Image Renamer</strong> handles it all — privately, instantly, and for free.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/batch-renamer/">Batch Image Renamer</a> — Rename multiple images at once online</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between PNG, JPG, WebP, and AVIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/rotator/">Rotate Image</a> — Rotate and flip images online</li>
+</ul>`,
+  ),
+  'how-to-rotate-images-online': t(
+    {
+      en: 'How to Rotate Images Online: Free Photo Rotator & Flipper Guide',
+      es: 'Cómo Rotar Imágenes en Línea: Guía Gratuita de Rotador de Fotos',
+      fr: 'Comment Faire Pivoter des Images en Ligne : Guide Gratuit du Rotateur de Photos',
+      de: 'Bilder online drehen: Kostenloser Foto-Rotator-Leitfaden',
+      it: 'Come Ruotare le Immagini Online: Guida Gratuita al Ruota Foto',
+      pt: 'Como Girar Imagens Online: Guia Gratuito de Rotação de Fotos',
+      ru: 'Как повернуть изображение онлайн: бесплатное руководство по повороту фото',
+      zh: '如何在线旋转图片：免费照片旋转器指南',
+      ja: '画像をオンラインで回転する方法：無料フォトローテーターガイド',
+      ko: '온라인에서 이미지 회전하기: 무료 사진 회전 가이드',
+      ar: 'كيفية تدوير الصور عبر الإنترنت: دليل مجاني لمدور الصور',
+      hi: 'ऑनलाइन इमेज घुमाएं: मुफ़्त फ़ोटो रोटेटर गाइड',
+      tr: 'Çevrimiçi Görsel Döndürme: Ücretsiz Fotoğraf Döndürücü Rehberi',
+    },
+    {
+      en: 'Learn how to rotate images online for free. Flip photos horizontally or vertically, rotate by 90°/180°/custom angle — no uploads, no sign-up, no software needed.',
+      es: 'Aprende a rotar imágenes en línea gratis. Voltea fotos horizontal o verticalmente, gira 90°/180°/ángulo personalizado — sin subidas, sin registro, sin software.',
+      fr: 'Apprenez à faire pivoter des images en ligne gratuitement. Retournez les photos horizontalement ou verticalement, faites pivoter de 90°/180°/ angle personnalisé — sans téléchargement, sans inscription, sans logiciel.',
+      de: 'Erfahren Sie, wie Sie Bilder kostenlos online drehen. Fotos horizontal oder vertikal spiegeln, um 90°/180°/benutzerdefinierten Winkel drehen — ohne Upload, ohne Anmeldung, ohne Software.',
+      it: 'Impara a ruotare le immagini online gratuitamente. Capovolgi le foto orizzontalmente o verticalmente, ruota di 90°/180°/angolo personalizzato — senza upload, senza registrazione, senza software.',
+      pt: 'Aprenda a girar imagens online gratuitamente. Inverta fotos horizontal ou verticalmente, gire 90°/180°/ângulo personalizado — sem uploads, sem cadastro, sem software.',
+      ru: 'Узнайте, как бесплатно поворачивать изображения онлайн. Отражайте фото по горизонтали или вертикали, поворачивайте на 90°/180°/произвольный угол — без загрузки, без регистрации, без программ.',
+      zh: '了解如何免费在线旋转图片。水平或垂直翻转照片，旋转90°/180°/自定义角度 — 无需上传，无需注册，无需软件。',
+      ja: '画像をオンラインで無料で回転する方法を学びます。写真を水平または垂直に反転、90°/180°/カスタム角度で回転 — アップロード不要、登録不要、ソフト不要。',
+      ko: '온라인에서 무료로 이미지를 회전하는 방법을 알아보세요. 사진을 가로 또는 세로로 뒤집기, 90°/180°/사용자 지정 각도로 회전 — 업로드 불필요, 가입 불필요, 소프트웨어 불필요.',
+      ar: 'تعلم كيفية تدوير الصور عبر الإنترنت مجانًا. اقلب الصور أفقيًا أو عموديًا، وقم بالتدوير بزاوية 90°/180°/زاوية مخصصة — بدون رفع، بدون تسجيل، بدون برامج.',
+      hi: 'मुफ़्त में ऑनलाइन इमेज घुमाना सीखें। फ़ोटो को क्षैतिज या लंबवत फ़्लिप करें, 90°/180°/कस्टम कोण पर घुमाएं — कोई अपलोड नहीं, कोई साइन-अप नहीं, कोई सॉफ़्टवेयर नहीं।',
+      tr: 'Görselleri çevrimiçi ücretsiz olarak nasıl döndüreceğinizi öğrenin. Fotoğrafları yatay veya dikey çevirin, 90°/180°/özel açıyla döndürün — yükleme yok, kayıt yok, yazılım yok.',
+    },
+    {
+      en: ['rotate-image-online', 'flip-image-online', 'photo-rotator', 'how-to-rotate-an-image', 'rotate-jpg-online', 'flip-photo-horizontally'],
+      es: ['rotar-imagen-online', 'voltear-foto-online', 'rotador-de-fotos', 'como-rotar-una-imagen', 'girar-jpg'],
+      fr: ['pivoter-image-en-ligne', 'retourner-photo-en-ligne', 'rotateur-de-photos', 'comment-pivoter-une-image', 'faire-pivoter-jpg'],
+      de: ['bild-online-drehen', 'foto-spiegeln-online', 'foto-rotator', 'wie-drehe-ich-ein-bild', 'jpg-drehen'],
+      it: ['ruotare-immagine-online', 'capovolgere-foto-online', 'ruota-foto', 'come-ruotare-un-immagine', 'ruotare-jpg'],
+      pt: ['girar-imagem-online', 'inverter-foto-online', 'rotacionar-fotos', 'como-girar-uma-imagem', 'girar-jpg'],
+      ru: ['povermut-izobrazhenie-online', 'otrazit-foto-online', 'fotorotator', 'kak-povermut-izobrazhenie', 'povermut-jpg'],
+      zh: ['在线旋转图片', '在线翻转照片', '照片旋转器', '如何旋转图片', '旋转jpg'],
+      ja: ['画像をオンラインで回転', '写真を反転', 'フォトローテーター', '画像の回転方法', 'JPGを回転'],
+      ko: ['온라인-이미지-회전', '사진-뒤집기', '사진-회전기', '이미지-회전-방법', 'JPG-회전'],
+      ar: ['تدوير-الصورة-عبر-الإنترنت', 'قلب-الصورة-عبر-الإنترنت', 'مدور-الصور', 'كيفية-تدوير-صورة', 'تدوير-jpg'],
+      hi: ['ऑनलाइन-इमेज-घुमाएं', 'फ़ोटो-फ़्लिप-करें', 'फ़ोटो-रोटेटर', 'इमेज-कैसे-घुमाएं', 'JPG-घुमाएं'],
+      tr: ['cevrimici-gorsel-dondurme', 'fotograf-cevirme', 'fotograf-dondurucu', 'goruntu-nasil-dondurulur', 'jpg-dondurme'],
+    },
+    en`
+<h2>Why Would You Need to Rotate or Flip an Image?</h2>
+<p><strong>Rotating images online</strong> is one of the most common image editing tasks. Whether you need to <strong>fix a sideways photo</strong> from your phone, <strong>flip a selfie</strong> to correct the mirror effect, or <strong>rotate a scanned document</strong> to the proper orientation, a <strong>free online photo rotator</strong> handles it in seconds.</p>
+<p>Camera sensors can sometimes save images in the wrong orientation — a portrait photo stored as landscape, or a photo rotated 90 degrees from what you expected. While many apps read the EXIF orientation tag, some platforms ignore it, leaving you with sideways images. A <strong>photo rotator</strong> physically rotates the pixel data so the image displays correctly everywhere.</p>
+<p>Our <strong>free online image rotator</strong> at ToolBox Image lets you rotate and flip images directly in your browser. No software to install, no files to upload to a server, no account to create. All processing happens locally — your images never leave your device.</p>
+
+<h2>Common Use Cases for Image Rotation</h2>
+<ul>
+<li><strong>Fixing sideways phone photos:</strong> Smartphone cameras sometimes save images with incorrect orientation. Rotate 90° clockwise or counter-clockwise to fix.</li>
+<li><strong>Correcting scanned documents:</strong> Scanners often produce upside-down or sideways pages. A quick 180° or 90° rotation fixes them.</li>
+<li><strong>Flipping selfies:</strong> Front-facing cameras create mirror images. Flip horizontally to get the true image.</li>
+<li><strong>Preparing images for print:</strong> Print layouts may require specific orientation. Rotate to match before sending to print.</li>
+<li><strong>Bulk rotating product photos:</strong> E-commerce listings need consistent orientation. Rotate all product images to the same angle at once.</li>
+<li><strong>Creative effects:</strong> Rotating an image at a custom angle can create dynamic, artistic compositions.</li>
+</ul>
+
+<h2>Rotating vs Flipping: What's the Difference?</h2>
+<p>Many people use these terms interchangeably, but they are different operations:</p>
+<ul>
+<li><strong>Rotating</strong> turns the entire image around a center point by a specified number of degrees. Common rotations are 90° clockwise, 90° counter-clockwise, and 180° (upside down). You can also rotate by custom angles like 45° or 15°.</li>
+<li><strong>Flipping</strong> (also called mirroring) reflects the image along an axis. <strong>Flipping horizontally</strong> swaps left and right — like looking in a mirror. <strong>Flipping vertically</strong> swaps top and bottom — like turning the image upside down.</li>
+</ul>
+<p>Use <strong>rotation</strong> when the image is sideways or upside down. Use <strong>flipping</strong> when the image looks like it was reflected in a mirror (common with selfie cameras).</p>
+
+<h2>How to Rotate an Image Online: Step-by-Step</h2>
+<ol>
+<li><strong>Upload your image:</strong> Click the upload area or drag and drop an image onto the page. Supports JPEG, PNG, WebP, AVIF, and GIF formats.</li>
+<li><strong>Choose rotation or flip:</strong> Click the rotate buttons (90° CW, 90° CCW, 180°) to turn the image, or use flip controls to mirror horizontally or vertically.</li>
+<li><strong>Preview in real time:</strong> The preview updates instantly so you can see the result before downloading.</li>
+<li><strong>Download:</strong> Save your rotated or flipped image. The original file remains untouched on your device.</li>
+</ol>
+
+<h2>Tips for Perfect Image Rotation</h2>
+<ul>
+<li><strong>Use 90° for sideways photos:</strong> If your photo is on its side, one or two 90° rotations will fix it.</li>
+<li><strong>Use 180° for upside-down images:</strong> A single 180° rotation flips the image completely.</li>
+<li><strong>Check orientation before sharing:</strong> Rotated images display correctly everywhere once the pixel data is changed.</li>
+<li><strong>Flip selfies for true image:</strong> Front cameras mirror your face. Flip horizontally to see yourself as others see you.</li>
+<li><strong>Process in bulk:</strong> If multiple photos have the same orientation issue, use a <strong>bulk image rotator</strong> to fix them all at once.</li>
+</ul>
+
+<h2>Online Image Rotator vs Desktop Software</h2>
+<p>Desktop photo editors like Photoshop, GIMP, and Preview can rotate images, but they require installation, have steep learning curves, and take time to launch. An <strong>online image rotator</strong> is faster and more convenient for quick fixes. Just open your browser, upload, rotate, and download — no software needed.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Does rotating an image reduce quality?</h3>
+<p>Rotating by 90°, 180°, or 270° is lossless — no pixels are changed or interpolated. Custom angle rotation may require interpolation, which can slightly soften edges, but our tool uses high-quality canvas rendering for the best results.</p>
+<h3>Can I rotate multiple images at once?</h3>
+<p>Yes, our tool supports bulk rotation. Upload multiple images, apply the same rotation or flip to all of them, and download them individually or as a ZIP file.</p>
+<h3>Is it safe to rotate images online?</h3>
+<p>Yes. ToolBox Image processes everything locally in your browser. Your images never leave your device — no uploads, no servers, no data collection.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/rotator/">Rotate Image</a> — Rotate and flip images online</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between image formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with preset ratios</li>
+</ul>`,
+  ),
+  'how-to-watermark-images-online': t(
+    {
+      en: 'How to Watermark Images Online: Free Photo Watermark Guide',
+      es: 'Cómo Poner Marca de Agua a Imágenes en Línea: Guía Gratuita',
+      fr: 'Comment Filigraner des Images en Ligne : Guide Gratuit du Filigrane',
+      de: 'Bilder online mit Wasserzeichen versehen: Kostenloser Leitfaden',
+      it: 'Come Aggiungere Watermark alle Immagini Online: Guida Gratuita',
+      pt: 'Como Adicionar Marca D\'Água a Imagens Online: Guia Gratuito',
+      ru: 'Как добавить водяной знак на изображение онлайн: бесплатное руководство',
+      zh: '如何在线给图片添加水印：免费水印指南',
+      ja: '画像にオンラインで透かしを入れる方法：無料ウォーターマークガイド',
+      ko: '온라인에서 이미지에 워터마크 추가하기: 무료 워터마크 가이드',
+      ar: 'كيفية إضافة علامة مائية للصور عبر الإنترنت: دليل مجاني',
+      hi: 'ऑनलाइन इमेज पर वॉटरमार्क कैसे लगाएं: मुफ़्त वॉटरमार्क गाइड',
+      tr: 'Çevrimiçi Görsellere Filigran Ekleme: Ücretsiz Filigran Rehberi',
+    },
+    {
+      en: 'Learn how to add a watermark to images online for free. Protect your photos with text or image watermarks — no uploads, no sign-up, no software needed.',
+      es: 'Aprende a añadir marcas de agua a imágenes en línea gratis. Protege tus fotos con marcas de agua de texto o imagen — sin subidas, sin registro, sin software.',
+      fr: 'Apprenez à ajouter un filigrane aux images en ligne gratuitement. Protégez vos photos avec des filigranes texte ou image — sans téléchargement, sans inscription, sans logiciel.',
+      de: 'Erfahren Sie, wie Sie kostenlos online ein Wasserzeichen zu Bildern hinzufügen. Schützen Sie Ihre Fotos mit Text- oder Bildwasserzeichen — ohne Upload, ohne Anmeldung, ohne Software.',
+      it: 'Impara ad aggiungere un watermark alle immagini online gratuitamente. Proteggi le tue foto con watermark di testo o immagine — senza upload, senza registrazione, senza software.',
+      pt: 'Aprenda a adicionar marca d\'água a imagens online gratuitamente. Proteja suas fotos com marcas d\'água de texto ou imagem — sem uploads, sem cadastro, sem software.',
+      ru: 'Узнайте, как бесплатно добавить водяной знак на изображения онлайн. Защитите свои фотографии текстовыми или графическими водяными знаками — без загрузки, без регистрации, без программ.',
+      zh: '了解如何免费在线给图片添加水印。使用文字或图片水印保护您的照片 — 无需上传，无需注册，无需软件。',
+      ja: '無料で画像にオンライン透かしを追加する方法を学びます。テキストまたは画像のウォーターマークで写真を保護 — アップロード不要、登録不要、ソフト不要。',
+      ko: '온라인에서 무료로 이미지에 워터마크를 추가하는 방법을 알아보세요. 텍스트 또는 이미지 워터마크로 사진 보호 — 업로드 불필요, 가입 불필요, 소프트웨어 불필요.',
+      ar: 'تعلم كيفية إضافة علامة مائية للصور عبر الإنترنت مجانًا. احم صورك بعلامات مائية نصية أو صورية — بدون رفع، بدون تسجيل، بدون برامج.',
+      hi: 'मुफ़्त में ऑनलाइन इमेज पर वॉटरमार्क लगाना सीखें। टेक्स्ट या इमेज वॉटरमार्क से अपनी फ़ोटो सुरक्षित करें — कोई अपलोड नहीं, कोई साइन-अप नहीं, कोई सॉफ़्टवेयर नहीं।',
+      tr: 'Görsellere çevrimiçi ücretsiz filigran eklemeyi öğrenin. Fotoğraflarınızı metin veya görsel filigranlarla koruyun — yükleme yok, kayıt yok, yazılım yok.',
+    },
+    {
+      en: ['add-watermark-to-image', 'image-watermark-free', 'watermark-photos-online', 'how-to-watermark-images', 'photo-watermark-tool', 'protect-images-online'],
+      es: ['poner-marca-de-agua', 'marca-de-agua-gratis', 'proteger-fotos-con-marca', 'como-poner-marca-de-agua', 'herramienta-marca-de-agua'],
+      fr: ['ajouter-filigrane-image', 'filigrane-gratuit', 'proteger-photos-filigrane', 'comment-filigraner', 'outil-filigrane'],
+      de: ['wasserzeichen-hinzufuegen', 'wasserzeichen-kostenlos', 'fotos-mit-wasserzeichen-schuetzen', 'wie-wasserzeichen-erstellen', 'wasserzeichen-tool'],
+      it: ['aggiungere-watermark', 'watermark-gratuito', 'proteggere-foto-watermark', 'come-aggiungere-watermark', 'strumento-watermark'],
+      pt: ['adicionar-marca-dagua', 'marca-dagua-gratis', 'proteger-fotos-marca-dagua', 'como-adicionar-marca-dagua', 'ferramenta-marca-dagua'],
+      ru: ['dobavit-vodyanoy-znak', 'vodyanoy-znak-besplatno', 'zashchitit-foto-vodyanym-znakom', 'kak-dobavit-vodyanoy-znak', 'instrument-vodyanogo-znaka'],
+      zh: ['添加水印', '免费水印', '保护照片水印', '如何添加水印', '水印工具'],
+      ja: ['透かしを追加', '無料透かし', '写真を透かしで保護', '透かしの入れ方', '透かしツール'],
+      ko: ['워터마크-추가', '무료-워터마크', '사진-워터마크-보호', '워터마크-추가-방법', '워터마크-도구'],
+      ar: ['اضافة-علامة-مائية', 'علامة-مائية-مجانية', 'حماية-الصور-بعلامة-مائية', 'كيفية-اضافة-علامة-مائية', 'أداة-العلامة-المائية'],
+      hi: ['वॉटरमार्क-जोड़ें', 'मुफ़्त-वॉटरमार्क', 'फ़ोटो-वॉटरमार्क-सुरक्षा', 'वॉटरमार्क-कैसे-लगाएं', 'वॉटरमार्क-टूल'],
+      tr: ['filigran-ekle', 'ucretsiz-filigran', 'fotograflari-filigranla-koruma', 'filigran-nasil-eklenir', 'filigran-araci'],
+    },
+    en`
+<h2>Why Watermark Your Images?</h2>
+<p><strong>Adding a watermark to images online</strong> is the most effective way to protect your visual content from unauthorized use. Whether you're a photographer, artist, e-commerce seller, or content creator, a <strong>photo watermark</strong> ensures your work is always attributed to you — even when shared across social media, blogs, or other websites.</p>
+<p>A <strong>watermark</strong> is a visible overlay — typically text (your name, brand, or website URL) or a logo — placed on top of an image. It discourages theft, prevents others from claiming your work as their own, and serves as free marketing every time someone views or shares your image.</p>
+<p>Our <strong>free online image watermark tool</strong> at ToolBox Image lets you add watermarks to images directly in your browser. No software to install, no files to upload to a server, no account to create. All processing happens locally — your images never leave your device.</p>
+
+<h2>Common Use Cases for Image Watermarking</h2>
+<ul>
+<li><strong>Photographers:</strong> Protect portfolio images shared on social media, blogs, and client galleries from unauthorized use.</li>
+<li><strong>Artists and designers:</strong> Ensure your artwork is always attributed to you when shared online or on print-on-demand platforms.</li>
+<li><strong>E-commerce sellers:</strong> Prevent competitors from stealing product photos and using them in their own listings.</li>
+<li><strong>Content creators:</strong> Add your brand or URL to images before sharing on Instagram, Pinterest, Facebook, and Twitter.</li>
+<li><strong>Real estate agents:</strong> Protect property photos shared on listing sites and social media from being used by other agents.</li>
+<li><strong>Bloggers:</strong> Ensure your featured images and infographics always link back to your site.</li>
+</ul>
+
+<h2>Text Watermark vs Image Watermark</h2>
+<p>Most <strong>online watermark tools</strong> offer two types of watermarks:</p>
+<ul>
+<li><strong>Text watermark:</strong> Custom text overlaid on your image. You can choose the text content, font size, color, opacity, and position. Best for adding your name, brand name, or website URL.</li>
+<li><strong>Image watermark:</strong> A logo or graphic overlaid on your image. Best for adding a brand logo, signature, or icon. Supports PNG with transparency for clean overlays.</li>
+</ul>
+
+<h2>How to Add a Watermark to an Image Online</h2>
+<ol>
+<li><strong>Upload your image:</strong> Click the upload area or drag and drop an image. Supports JPEG, PNG, WebP, and AVIF formats.</li>
+<li><strong>Choose watermark type:</strong> Select text or image watermark mode.</li>
+<li><strong>Customize your watermark:</strong> Enter text, adjust font size, opacity, color, and position. For image watermarks, upload your logo and adjust size and position.</li>
+<li><strong>Preview the result:</strong> See exactly how your watermark looks on the image before downloading.</li>
+<li><strong>Download:</strong> Save your watermarked image. The original file remains untouched on your device.</li>
+</ol>
+
+<h2>Best Practices for Effective Watermarks</h2>
+<ul>
+<li><strong>Keep it visible but subtle:</strong> A watermark should be noticeable enough to deter theft but not so prominent that it ruins the image. 30-50% opacity is a good starting point.</li>
+<li><strong>Position strategically:</strong> Place watermarks in a corner or across the center where they're hard to crop out without damaging the image.</li>
+<li><strong>Use your brand name or URL:</strong> This ensures attribution and serves as free promotion whenever the image is shared.</li>
+<li><strong>Be consistent:</strong> Use the same watermark style across all your images for brand recognition.</li>
+</ul>
+
+<h2>Online Watermark vs Desktop Software</h2>
+<p>Desktop tools like Photoshop and Lightroom offer watermarking, but they're expensive, complex, and slow to launch. An <strong>online image watermark tool</strong> is faster and more convenient — just open your browser, upload, add your watermark, and download. No installation, no learning curve.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Can I remove a watermark from an image?</h3>
+<p>Once a watermark is applied and the image is downloaded, removing it requires editing software and will leave visible artifacts. This is the purpose of watermarking — to make unauthorized use difficult.</p>
+<h3>Is it safe to watermark images online?</h3>
+<p>Yes. ToolBox Image processes everything locally in your browser. Your images never leave your device — no uploads, no servers, no data collection.</p>
+<h3>What image formats are supported for watermarking?</h3>
+<p>You can upload JPEG, PNG, WebP, and AVIF images. The watermarked result is downloaded as PNG to preserve quality and transparency.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/watermark/">Image Watermark</a> — Add watermark to images online</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between image formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/rotator/">Rotate Image</a> — Rotate and flip images online</li>
+</ul>`,
+  ),
+  'how-to-create-passport-photos-online': t(
+    {
+      en: 'How to Create Passport Photos Online: Free ID Photo Maker Guide',
+      es: 'Cómo Crear Fotos de Pasaporte en Línea: Guía Gratuita de Fotos de ID',
+      fr: 'Comment Créer des Photos d\'Identité en Ligne : Guide Gratuit du Photo ID',
+      de: 'Passfotos online erstellen: Kostenloser ID-Foto-Maker-Leitfaden',
+      it: 'Come Creare Foto per Passaporto Online: Guida Gratuita per Foto ID',
+      pt: 'Como Criar Fotos de Passaporte Online: Guia Gratuito de Foto ID',
+      ru: 'Как создать фото на паспорт онлайн: бесплатное руководство по ID-фото',
+      zh: '如何在线制作护照照片：免费证件照制作指南',
+      ja: 'オンラインでパスポート写真を作成する方法：無料ID写真メーカーガイド',
+      ko: '온라인에서 여권 사진 만들기: 무료 ID 사진 메이커 가이드',
+      ar: 'كيفية إنشاء صور جواز السفر عبر الإنترنت: دليل مجاني لصور الهوية',
+      hi: 'ऑनलाइन पासपोर्ट फ़ोटो बनाएं: मुफ़्त ID फ़ोटो मेकर गाइड',
+      tr: 'Çevrimiçi Pasaport Fotoğrafı Oluşturma: Ücretsiz Kimlik Fotoğrafı Rehberi',
+    },
+    {
+      en: 'Learn how to create passport photos online for free. Generate ID photos in correct sizes for US, UK, India, and more — no uploads, no sign-up, no software needed.',
+      es: 'Aprende a crear fotos de pasaporte en línea gratis. Genera fotos de ID en tamaños correctos para EE.UU., Reino Unido, India y más — sin subidas, sin registro, sin software.',
+      fr: 'Apprenez à créer des photos d\'identité en ligne gratuitement. Générez des photos ID aux bonnes tailles pour les États-Unis, le Royaume-Uni, l\'Inde et plus — sans téléchargement, sans inscription, sans logiciel.',
+      de: 'Erfahren Sie, wie Sie kostenlos online Passfotos erstellen. Generieren Sie ID-Fotos in korrekten Größen für USA, Großbritannien, Indien und mehr — ohne Upload, ohne Anmeldung, ohne Software.',
+      it: 'Impara a creare foto per passaporto online gratuitamente. Genera foto ID nelle dimensioni corrette per Stati Uniti, Regno Unito, India e altri — senza upload, senza registrazione, senza software.',
+      pt: 'Aprenda a criar fotos de passaporte online gratuitamente. Gere fotos ID nos tamanhos corretos para EUA, Reino Unido, Índia e mais — sem uploads, sem cadastro, sem software.',
+      ru: 'Узнайте, как бесплатно создать фото на паспорт онлайн. Создавайте ID-фотографии правильных размеров для США, Великобритании, Индии и других стран — без загрузки, без регистрации, без программ.',
+      zh: '了解如何免费在线制作护照照片。生成美、英、印等国家正确尺寸的证件照 — 无需上传，无需注册，无需软件。',
+      ja: '無料でオンラインにパスポート写真を作成する方法を学びます。米国、英国、インドなど正しいサイズのID写真を生成 — アップロード不要、登録不要、ソフト不要。',
+      ko: '온라인에서 무료로 여권 사진을 만드는 방법을 알아보세요. 미국, 영국, 인도 등 올바른 크기의 ID 사진 생성 — 업로드 불필요, 가입 불필요, 소프트웨어 불필요.',
+      ar: 'تعلم كيفية إنشاء صور جواز السفر عبر الإنترنت مجانًا. قم بإنشاء صور هوية بالأحجام الصحيحة للولايات المتحدة والمملكة المتحدة والهند والمزيد — بدون رفع، بدون تسجيل، بدون برامج.',
+      hi: 'मुफ़्त में ऑनलाइन पासपोर्ट फ़ोटो बनाना सीखें। अमेरिका, ब्रिटेन, भारत और अन्य के लिए सही आकार में ID फ़ोटो जनरेट करें — कोई अपलोड नहीं, कोई साइन-अप नहीं, कोई सॉफ़्टवेयर नहीं।',
+      tr: 'Çevrimiçi ücretsiz pasaport fotoğrafı oluşturmayı öğrenin. ABD, İngiltere, Hindistan ve daha fazlası için doğru boyutlarda kimlik fotoğrafları oluşturun — yükleme yok, kayıt yok, yazılım yok.',
+    },
+    {
+      en: ['passport-photo-maker', 'create-passport-photo-online', 'id-photo-maker', 'passport-photo-size', 'visa-photo-online', 'passport-photo-generator'],
+      es: ['crear-foto-pasaporte', 'hacer-foto-carnet-online', 'foto-id-online', 'tamano-foto-pasaporte', 'foto-visa-online'],
+      fr: ['créer-photo-passeport', 'faire-photo-identite-en-ligne', 'photo-id-en-ligne', 'taille-photo-passeport', 'photo-visa-en-ligne'],
+      de: ['passfoto-erstellen', 'id-foto-online', 'passfoto-groesse', 'visum-foto-online', 'passfoto-generator'],
+      it: ['creare-foto-passaporto', 'foto-id-online', 'dimensioni-foto-passaporto', 'foto-visto-online', 'generatore-foto-passaporto'],
+      pt: ['criar-foto-passaporte', 'foto-id-online', 'tamanho-foto-passaporte', 'foto-visto-online', 'gerador-foto-passaporte'],
+      ru: ['sozdat-foto-pasport', 'id-foto-online', 'razmer-foto-pasport', 'foto-viza-online', 'generator-foto-pasport'],
+      zh: ['制作护照照片', '证件照制作', '证件照尺寸', '签证照片在线', '护照照片生成器'],
+      ja: ['パスポート写真作成', 'ID写真メーカー', 'パスポート写真サイズ', 'ビザ写真オンライン', 'パスポート写真ジェネレーター'],
+      ko: ['여권-사진-만들기', 'ID-사진-메이커', '여권-사진-크기', '비자-사진-온라인', '여권-사진-생성기'],
+      ar: ['انشاء-صورة-جواز-سفر', 'صورة-هوية-اونلاين', 'حجم-صورة-جواز-السفر', 'صورة-تأشيرة-اونلاين', 'مولد-صورة-جواز-سفر'],
+      hi: ['पासपोर्ट-फ़ोटो-बनाएं', 'ID-फ़ोटो-मेकर', 'पासपोर्ट-फ़ोटो-साइज़', 'वीज़ा-फ़ोटो-ऑनलाइन', 'पासपोर्ट-फ़ोटो-जनरेटर'],
+      tr: ['pasaport-fotografı-olusturma', 'kimlik-fotografı-yapma', 'pasaport-fotografı-boyutu', 'vize-fotografı-cevrimici', 'pasaport-fotografı-olusturucu'],
+    },
+    en`
+<h2>Why Use an Online Passport Photo Maker?</h2>
+<p><strong>Creating passport photos online</strong> saves you time, money, and the hassle of visiting a photo studio. With a <strong>free online ID photo maker</strong>, you can generate compliant passport, visa, and ID photos from the comfort of your home — in minutes, not hours.</p>
+<p>Traditional passport photo services charge $10-20 per set, require appointments, and often produce photos that get rejected due to incorrect sizing or background color. An <strong>online passport photo maker</strong> lets you control every aspect: crop to the exact size, adjust the background to the required color (white, blue, or gray), and ensure your photo meets all government specifications.</p>
+<p>Our <strong>free passport photo generator</strong> at ToolBox Image processes everything locally in your browser. No software to install, no files to upload to a server, no account to create. All processing happens locally — your photos never leave your device.</p>
+
+<h2>Passport Photo Sizes by Country</h2>
+<p>Different countries have different <strong>passport photo size</strong> requirements. Here are the most common ones:</p>
+<ul>
+<li><strong>United States:</strong> 2×2 inches (51×51 mm) — white background</li>
+<li><strong>United Kingdom:</strong> 35×45 mm — light gray or cream background</li>
+<li><strong>India:</strong> 2×2 inches (51×51 mm) — white background</li>
+<li><strong>Canada:</strong> 50×70 mm — white background</li>
+<li><strong>Schengen (EU):</strong> 35×45 mm — light gray or blue background</li>
+<li><strong>Australia:</strong> 35×45 mm — white background</li>
+<li><strong>Japan:</strong> 35×45 mm — white background</li>
+<li><strong>Brazil:</strong> 35×45 mm — white background</li>
+</ul>
+<p>Our <strong>passport photo maker</strong> includes presets for all major countries, so you don't need to look up the dimensions yourself.</p>
+
+<h2>How to Create a Passport Photo Online</h2>
+<ol>
+<li><strong>Upload your photo:</strong> Take a photo against a plain wall with good lighting. Upload it to the tool. Supports JPEG and PNG formats.</li>
+<li><strong>Select your country:</strong> Choose from preset sizes for US, UK, India, Canada, Schengen, and more.</li>
+<li><strong>Adjust the crop:</strong> Position the crop area to center your face correctly. The tool shows guidelines for proper placement.</li>
+<li><strong>Choose background color:</strong> Select white, blue, gray, or red background as required by your country's specifications.</li>
+<li><strong>Preview and download:</strong> Review your photo against the official requirements and download the ready-to-print image.</li>
+</ol>
+
+<h2>Passport Photo Requirements: What You Need to Know</h2>
+<ul>
+<li><strong>Background:</strong> Must be plain white, light gray, or light blue — no patterns, shadows, or objects.</li>
+<li><strong>Expression:</strong> Neutral expression with both eyes open and mouth closed.</li>
+<li><strong>Head position:</strong> Centered, facing forward, with the full face visible.</li>
+<li><strong>Lighting:</strong> Even lighting with no shadows on the face or background.</li>
+<li><strong>Clothing:</strong> Regular everyday clothing — no uniforms, hats, or head coverings (except religious).</li>
+<li><strong>Glasses:</strong> Most countries now require no glasses in passport photos, or only thin-rimmed glasses with no glare.</li>
+</ul>
+
+<h2>Online Passport Photo Maker vs Photo Studio</h2>
+<p>Photo studios charge $10-20 and require you to travel, wait in line, and hope the photo meets requirements. An <strong>online passport photo maker</strong> costs nothing, takes 2 minutes, and lets you retake as many times as needed. You control the quality, background, and sizing — and if it's rejected, you can adjust and retry instantly.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Can I create a passport photo at home?</h3>
+<p>Yes. With a smartphone or camera, a plain wall, and good lighting, you can take your own photo and use our online passport photo maker to crop it to the correct size and adjust the background.</p>
+<h3>What size is a US passport photo?</h3>
+<p>US passport photos must be 2×2 inches (51×51 mm) with a white background. The head must be between 1 and 1-3/8 inches (25-35 mm) from the bottom of the chin to the top of the head.</p>
+<h3>Is it safe to create passport photos online?</h3>
+<p>Yes. ToolBox Image processes everything locally in your browser. Your photos never leave your device — no uploads, no servers, no data collection.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/passport/">Passport Photo Maker</a> — Create passport and ID photos</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with preset ratios</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between image formats</li>
+</ul>`,
+  ),
+  'how-to-resize-signature-for-email': t(
+    {
+      en: 'How to Resize a Signature for Email: Free Email Signature Resizer Guide',
+      es: 'Cómo Redimensionar una Firma para Correo Electrónico: Guía Gratuita',
+      fr: 'Comment Redimensionner une Signature pour Email : Guide Gratuit',
+      de: 'E-Mail-Signatur größen: Kostenloser Leitfaden zur Signaturgröße',
+      it: 'Come Ridimensionare una Firma per Email: Guida Gratuita',
+      pt: 'Como Redimensionar uma Assinatura para E-mail: Guia Gratuito',
+      ru: 'Как изменить размер подписи для email: бесплатное руководство',
+      zh: '如何调整邮件签名大小：免费邮件签名调整指南',
+      ja: 'メール署名のサイズを変更する方法：無料メール署名リサイザーガイド',
+      ko: '이메일 서명 크기 조정 방법: 무료 이메일 서명 리사이저 가이드',
+      ar: 'كيفية تغيير حجم التوقيع للبريد الإلكتروني: دليل مجاني',
+      hi: 'ईमेल हस्ताक्षर का आकार बदलें: मुफ़्त ईमेल सिग्नेचर रिसाइज़र गाइड',
+      tr: 'E-posta İmzası Nasıl Yeniden Boyutlandırılır: Ücretsiz E-posta İmza Boyutlandırma Rehberi',
+    },
+    {
+      en: 'Learn how to resize a signature image for email. Create perfectly sized email signatures for Gmail, Outlook, and more — no uploads, no sign-up, no software.',
+      es: 'Aprende a redimensionar una imagen de firma para correo electrónico. Crea firmas de correo del tamaño perfecto para Gmail, Outlook y más — sin subidas, sin registro, sin software.',
+      fr: 'Apprenez à redimensionner une image de signature pour email. Créez des signatures email parfaitement dimensionnées pour Gmail, Outlook et plus — sans téléchargement, sans inscription, sans logiciel.',
+      de: 'Erfahren Sie, wie Sie ein Signaturbild für E-Mails größen. Erstellen Sie perfekt dimensionierte E-Mail-Signaturen für Gmail, Outlook und mehr — ohne Upload, ohne Anmeldung, ohne Software.',
+      it: 'Impara a ridimensionare un\'immagine di firma per email. Crea firme email perfettamente dimensionate per Gmail, Outlook e altri — senza upload, senza registrazione, senza software.',
+      pt: 'Aprenda a redimensionar uma imagem de assinatura para e-mail. Crie assinaturas de e-mail perfeitamente dimensionadas para Gmail, Outlook e mais — sem uploads, sem cadastro, sem software.',
+      ru: 'Узнайте, как изменить размер изображения подписи для email. Создавайте идеально подогнанные подписи для Gmail, Outlook и других — без загрузки, без регистрации, без программ.',
+      zh: '了解如何为电子邮件调整签名图片大小。为Gmail、Outlook等创建完美尺寸的电子邮件签名 — 无需上传，无需注册，无需软件。',
+      ja: 'メール用に署名画像のサイズを変更する方法を学びます。Gmail、Outlookなどに最適なサイズのメール署名を作成 — アップロード不要、登録不要、ソフト不要。',
+      ko: '이메일용 서명 이미지 크기를 조정하는 방법을 알아보세요. Gmail, Outlook 등에 완벽한 크기의 이메일 서명 만들기 — 업로드 불필요, 가입 불필요, 소프트웨어 불필요.',
+      ar: 'تعلم كيفية تغيير حجم صورة التوقيع للبريد الإلكتروني. أنشئ توقيعات بريد إلكتروني بأحجام مثالية لـ Gmail وOutlook والمزيد — بدون رفع، بدون تسجيل، بدون برامج.',
+      hi: 'ईमेल के लिए हस्ताक्षर इमेज का आकार बदलना सीखें। Gmail, Outlook और अन्य के लिए सही आकार के ईमेल हस्ताक्षर बनाएं — कोई अपलोड नहीं, कोई साइन-अप नहीं, कोई सॉफ़्टवेयर नहीं।',
+      tr: 'E-posta için imza görselini yeniden boyutlandırmayı öğrenin. Gmail, Outlook ve daha fazlası için mükemmel boyutta e-posta imzaları oluşturun — yükleme yok, kayıt yok, yazılım yok.',
+    },
+    {
+      en: ['email-signature-resizer', 'resize-signature-for-email', 'signature-size-email', 'create-email-signature-online', 'gmail-signature-size', 'outlook-signature-size'],
+      es: ['redimensionar-firma-email', 'tamano-firma-correo', 'crear-firma-email-online', 'tamano-firma-gmail'],
+      fr: ['redimensionner-signature-email', 'taille-signature-email', 'creer-signature-email-en-ligne', 'taille-signature-gmail'],
+      de: ['signatur-groesse-email', 'email-signatur-groesse', 'email-signatur-erstellen-online', 'gmail-signatur-groesse'],
+      it: ['ridimensionare-firma-email', 'dimensione-firma-email', 'creare-firma-email-online', 'dimensione-firma-gmail'],
+      pt: ['redimensionar-assinatura-email', 'tamanho-assinatura-email', 'criar-assinatura-email-online', 'tamanho-assinatura-gmail'],
+      ru: ['izmenit-razmer-podpisi-email', 'razmer-podpisi-email', 'sozdat-podpis-email-online', 'razmer-podpisi-gmail'],
+      zh: ['调整邮件签名大小', '邮件签名尺寸', '创建邮件签名在线', 'Gmail签名大小'],
+      ja: ['メール署名サイズ変更', 'メール署名のサイズ', 'メール署名をオンライン作成', 'Gmail署名サイズ'],
+      ko: ['이메일-서명-크기-조정', '이메일-서명-크기', '온라인-이메일-서명-만들기', 'Gmail-서명-크기'],
+      ar: ['تغيير-حجم-توقيع-البريد', 'حجم-توقيع-البريد', 'انشاء-توقيع-بريد-اونلاين', 'حجم-توقيع-gmail'],
+      hi: ['ईमेल-हस्ताक्षर-आकार-बदलें', 'ईमेल-हस्ताक्षर-साइज़', 'ऑनलाइन-ईमेल-हस्ताक्षर-बनाएं', 'Gmail-हस्ताक्षर-साइज़'],
+      tr: ['e-posta-imza-boyutlandirma', 'e-posta-imza-boyutu', 'cevrimici-e-posta-imza-olusturma', 'gmail-imza-boyutu'],
+    },
+    en`
+<h2>Why Your Email Signature Size Matters</h2>
+<p><strong>Resizing your signature for email</strong> is a small detail that makes a big difference in how professional your emails look. An <strong>email signature image</strong> that is too large looks unprofessional, may be clipped by email clients, and increases email load time. A signature that is too small may be unreadable or look insignificant.</p>
+<p>The <strong>standard email signature size</strong> is typically 300-400 pixels wide by 80-150 pixels tall. This fits comfortably in most email layouts without taking up too much space. Gmail, Outlook, Apple Mail, and Yahoo Mail all display signatures within this range well.</p>
+<p>Our <strong>free email signature resizer</strong> at ToolBox Image lets you resize your signature image to the perfect dimensions directly in your browser. No software to install, no files to upload to a server, no account to create. All processing happens locally — your signature image never leaves your device.</p>
+
+<h2>Email Signature Size Guidelines by Platform</h2>
+<ul>
+<li><strong>Gmail:</strong> Recommended size is 300-400px wide × 80-120px tall. Gmail clips images wider than 400px in the compose window.</li>
+<li><strong>Outlook:</strong> Recommended size is 300-350px wide × 80-150px tall. Outlook for Windows has specific rendering quirks with signature images.</li>
+<li><strong>Apple Mail:</strong> Recommended size is 320-400px wide × 80-150px tall. Works well with standard signature dimensions.</li>
+<li><strong>Yahoo Mail:</strong> Recommended size is 300-350px wide × 80-120px tall. Similar to Gmail in behavior.</li>
+</ul>
+
+<h2>How to Resize a Signature Image for Email</h2>
+<ol>
+<li><strong>Upload your signature:</strong> Upload a scan or photo of your handwritten signature, or upload your logo/brand signature. Supports JPEG and PNG formats.</li>
+<li><strong>Choose a preset:</strong> Select from Email Signature (300×80), Standard (350×110), or enter custom dimensions.</li>
+<li><strong>Maintain aspect ratio:</strong> The tool preserves the original proportions to avoid stretching or distortion.</li>
+<li><strong>Preview:</strong> See exactly how your signature will look at the chosen dimensions.</li>
+<li><strong>Download:</strong> Save your resized signature as PNG for use in your email client.</li>
+</ol>
+
+<h2>Best Practices for Email Signatures</h2>
+<ul>
+<li><strong>Keep it simple:</strong> Include your name, title, company, phone, and email — that's usually enough.</li>
+<li><strong>Use PNG format:</strong> PNG supports transparency and crisp edges, making it the best format for signature images.</li>
+<li><strong>Test in multiple clients:</strong> Check how your signature looks in Gmail, Outlook, and Apple Mail before finalizing.</li>
+<li><strong>Stick to standard sizes:</strong> 300-400px wide ensures compatibility across all major email platforms.</li>
+<li><strong>Optimize file size:</strong> Keep your signature image under 50KB to avoid slow email loading.</li>
+</ul>
+
+<h2>Online Signature Resizer vs Desktop Software</h2>
+<p>Desktop tools like Photoshop can resize signatures, but they require installation and a learning curve. An <strong>online email signature resizer</strong> is faster and more convenient — just open your browser, upload, choose your size, and download. No installation, no cost, no hassle.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is the best size for an email signature image?</h3>
+<p>The standard email signature image size is 300-400 pixels wide by 80-150 pixels tall. Our Signature Resizer includes dedicated presets for Email Signature (300×80) and Standard (350×110) formats.</p>
+<h3>Can I resize a signature image without losing quality?</h3>
+<p>Yes. Resizing a signature image maintains clarity when you scale down from a higher-resolution original. The tool uses the Canvas API for precise pixel-based resizing.</p>
+<h3>What file format should I use for my signature?</h3>
+<p>PNG is recommended because it supports transparency and preserves crisp edges. The Signature Resizer outputs PNG files by default.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/signature/">Signature Resizer</a> — Resize signature images for email</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between image formats</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with preset ratios</li>
+</ul>`,
+  ),
+  'how-to-optimize-svg-files-online': t(
+    {
+      en: 'How to Optimize SVG Files Online: Free SVG Compressor & Minifier Guide',
+      es: 'Cómo Optimizar Archivos SVG en Línea: Guía Gratuita de Compresor SVG',
+      fr: 'Comment Optimiser les Fichiers SVG en Ligne : Guide Gratuit du Compresseur SVG',
+      de: 'SVG-Dateien online optimieren: Kostenloser SVG-Kompressor-Leitfaden',
+      it: 'Come Ottimizzare File SVG Online: Guida Gratuita al Compressore SVG',
+      pt: 'Como Otimizar Arquivos SVG Online: Guia Gratuito de Compressor SVG',
+      ru: 'Как оптимизировать SVG-файлы онлайн: бесплатное руководство по сжатию SVG',
+      zh: '如何在线优化SVG文件：免费SVG压缩器指南',
+      ja: 'SVGファイルをオンラインで最適化する方法：無料SVG圧縮ガイド',
+      ko: '온라인에서 SVG 파일 최적화 방법: 무료 SVG 압축기 가이드',
+      ar: 'كيفية تحسين ملفات SVG عبر الإنترنت: دليل مجاني لضاغط SVG',
+      hi: 'ऑनलाइन SVG फ़ाइलों को ऑप्टिमाइज़ करें: मुफ़्त SVG कंप्रेसर गाइड',
+      tr: 'Çevrimiçi SVG Dosyalarını Optimize Etme: Ücretsiz SVG Sıkıştırıcı Rehberi',
+    },
+    {
+      en: 'Learn how to optimize SVG files online for free. Compress and minify SVG files for faster website loading — no uploads, no sign-up, no software needed.',
+      es: 'Aprende a optimizar archivos SVG en línea gratis. Comprime y minimiza archivos SVG para una carga más rápida del sitio web — sin subidas, sin registro, sin software.',
+      fr: 'Apprenez à optimiser les fichiers SVG en ligne gratuitement. Compressez et minimisez les fichiers SVG pour un chargement plus rapide du site — sans téléchargement, sans inscription, sans logiciel.',
+      de: 'Erfahren Sie, wie Sie SVG-Dateien kostenlos online optimieren. Komprimieren und minimieren Sie SVG-Dateien für schnellere Website-Ladezeiten — ohne Upload, ohne Anmeldung, ohne Software.',
+      it: 'Impara a ottimizzare file SVG online gratuitamente. Comprimi e minimizza i file SVG per un caricamento più veloce del sito — senza upload, senza registrazione, senza software.',
+      pt: 'Aprenda a otimizar arquivos SVG online gratuitamente. Comprima e minimize arquivos SVG para carregamento mais rápido do site — sem uploads, sem cadastro, sem software.',
+      ru: 'Узнайте, как бесплатно оптимизировать SVG-файлы онлайн. Сжимайте и минифицируйте SVG-файлы для более быстрой загрузки сайта — без загрузки, без регистрации, без программ.',
+      zh: '了解如何免费在线优化SVG文件。压缩和缩小SVG文件以加快网站加载速度 — 无需上传，无需注册，无需软件。',
+      ja: '無料でSVGファイルをオンライン最適化する方法を学びます。SVGファイルを圧縮・ミニファイしてウェブサイトの読み込みを高速化 — アップロード不要、登録不要、ソフト不要。',
+      ko: '온라인에서 무료로 SVG 파일을 최적화하는 방법을 알아보세요. 웹사이트 로딩 속도 향상을 위해 SVG 파일 압축 및 축소 — 업로드 불필요, 가입 불필요, 소프트웨어 불필요.',
+      ar: 'تعلم كيفية تحسين ملفات SVG عبر الإنترنت مجانًا. اضغط وصغر ملفات SVG لتسريع تحميل موقع الويب — بدون رفع، بدون تسجيل، بدون برامج.',
+      hi: 'मुफ़्त में ऑनलाइन SVG फ़ाइलों को ऑप्टिमाइज़ करना सीखें। वेबसाइट लोडिंग तेज़ करने के लिए SVG फ़ाइलों को कंप्रेस और मिनिफ़ाई करें — कोई अपलोड नहीं, कोई साइन-अप नहीं, कोई सॉफ़्टवेयर नहीं।',
+      tr: 'SVG dosyalarını çevrimiçi ücretsiz olarak nasıl optimize edeceğinizi öğrenin. Daha hızlı web sitesi yüklemesi için SVG dosyalarını sıkıştırın ve küçültün — yükleme yok, kayıt yok, yazılım yok.',
+    },
+    {
+      en: ['svg-optimizer-online', 'compress-svg-online', 'minify-svg-online', 'optimize-svg-file', 'svg-compression-tool', 'reduce-svg-file-size'],
+      es: ['optimizar-svg-online', 'comprimir-svg-online', 'minificar-svg-online', 'reducir-tamano-svg', 'herramienta-compresion-svg'],
+      fr: ['optimiser-svg-en-ligne', 'compresser-svg-en-ligne', 'minifier-svg-en-ligne', 'reduire-taille-fichier-svg', 'outil-compression-svg'],
+      de: ['svg-optimieren-online', 'svg-komprimieren-online', 'svg-minimieren-online', 'svg-dateigroesse-reduzieren', 'svg-komprimierungstool'],
+      it: ['ottimizzare-svg-online', 'comprimere-svg-online', 'minimizzare-svg-online', 'ridurre-dimensioni-file-svg', 'strumento-compressione-svg'],
+      pt: ['otimizar-svg-online', 'comprimir-svg-online', 'minificar-svg-online', 'reduzir-tamanho-arquivo-svg', 'ferramenta-compressao-svg'],
+      ru: ['optimizirovat-svg-online', 'szhat-svg-online', 'minifitsirovat-svg-online', 'umenshit-razmer-svg-fayla', 'instrument-szhatiya-svg'],
+      zh: ['在线优化SVG', '压缩SVG在线', '缩小SVG在线', '减少SVG文件大小', 'SVG压缩工具'],
+      ja: ['SVG最適化オンライン', 'SVG圧縮オンライン', 'SVGミニファイ', 'SVGファイルサイズ削減', 'SVG圧縮ツール'],
+      ko: ['SVG-최적화-온라인', 'SVG-압축-온라인', 'SVG-축소-온라인', 'SVG-파일-크기-줄이기', 'SVG-압축-도구'],
+      ar: ['تحسين-svg-عبر-الإنترنت', 'ضغط-svg-عبر-الإنترنت', 'تصغير-svg-عبر-الإنترنت', 'تقليل-حجم-ملف-svg', 'أداة-ضغط-svg'],
+      hi: ['SVG-ऑप्टिमाइज़-ऑनलाइन', 'SVG-कंप्रेस-ऑनलाइन', 'SVG-मिनिफ़ाई-ऑनलाइन', 'SVG-फ़ाइल-आकार-कम-करें', 'SVG-कंप्रेस-टूल'],
+      tr: ['svg-optimize-etme', 'svg-sikistirma-online', 'svg-kucultme-online', 'svg-dosya-boyutunu-azaltma', 'svg-sikistirma-araci'],
+    },
+    en`
+<h2>Why Optimize SVG Files?</h2>
+<p><strong>SVG optimization</strong> — also called <strong>SVG compression</strong> or <strong>SVG minification</strong> — is the process of removing unnecessary data from SVG files without changing how they look. When designers export SVGs from tools like Adobe Illustrator, Figma, Sketch, or Inkscape, the files are often bloated with metadata, comments, empty groups, editor-specific data, and redundant attributes. An <strong>SVG optimizer</strong> strips away this bloat, often reducing file size by 30-80%.</p>
+<p>Smaller SVG files mean faster website loading, better Core Web Vitals scores, lower bandwidth costs, and improved user experience — especially on mobile devices with slow connections. A good <strong>SVG compression tool</strong> is essential for any modern web development workflow.</p>
+<p>Our <strong>free online SVG optimizer</strong> at ToolBox Image uses SVGO (SVG Optimizer) — the industry-standard SVG optimization library — running entirely in your browser. No software to install, no files to upload to a server, no account to create. All processing happens locally — your SVGs never leave your device.</p>
+
+<h2>What SVGO Removes from SVG Files</h2>
+<p>SVGO (SVG Optimizer) applies a series of plugins that safely remove unnecessary data. Here's what gets cleaned up:</p>
+<ul>
+<li><strong>Metadata:</strong> Creator info, software versions, timestamps, and other editor-specific data.</li>
+<li><strong>Comments:</strong> Developer notes and annotations that don't affect rendering.</li>
+<li><strong>Empty elements:</strong> Empty groups (&lt;g&gt;), defs, and other containers with no content.</li>
+<li><strong>Unused definitions:</strong> Gradients, patterns, and filters defined but never used in the SVG.</li>
+<li><strong>Redundant attributes:</strong> Default values, duplicate attributes, and unnecessary inline styles.</li>
+<li><strong>Unoptimized paths:</strong> Convert curves to shorter path data, merge overlapping paths, remove unnecessary precision.</li>
+<li><strong>Invisible elements:</strong> Elements with zero opacity, hidden display, or zero dimensions.</li>
+<li><strong>Editor namespaces:</strong> Inkscape, Adobe, Sketch, and Figma-specific namespace declarations.</li>
+</ul>
+<p>All these removals are <strong>lossless</strong> — the optimized SVG looks exactly the same as the original but loads faster.</p>
+
+<h2>How Much Can SVGO Reduce File Size?</h2>
+<p>The amount of <strong>SVG file size reduction</strong> depends on the source file:</p>
+<ul>
+<li><strong>Illustrator exports:</strong> 40-60% reduction. Adobe Illustrator adds substantial metadata and editor-specific data.</li>
+<li><strong>Figma exports:</strong> 50-70% reduction. Figma SVGs contain extensive metadata and redundant styling.</li>
+<li><strong>Inkscape exports:</strong> 50-80% reduction. Inkscape adds the most bloat including editor-specific namespaces.</li>
+<li><strong>Hand-written SVGs:</strong> 10-30% reduction. Manually written SVGs already tend to be cleaner.</li>
+<li><strong>Complex icon sets:</strong> 30-50% reduction. Multi-path icons benefit from path optimization and merging.</li>
+</ul>
+
+<h2>How to Optimize SVG Files Online</h2>
+<ol>
+<li><strong>Upload your SVG:</strong> Click the upload area or drag and drop an SVG file onto the page.</li>
+<li><strong>Review the comparison:</strong> The tool shows original vs optimized file sizes side by side, including gzip-compressed sizes for real-world web performance context.</li>
+<li><strong>Preview the result:</strong> The optimized SVG renders in a preview so you can visually confirm nothing changed.</li>
+<li><strong>Download:</strong> Save your optimized SVG file. The original file remains untouched on your device.</li>
+</ol>
+
+<h2>SVG Optimization for Web Performance</h2>
+<p>SVG files are often used for icons, logos, illustrations, and animations on websites. Optimizing them is one of the easiest performance wins:</p>
+<ul>
+<li><strong>Faster page loads:</strong> Smaller SVG files download faster, especially on slow connections.</li>
+<li><strong>Better Core Web Vitals:</strong> Smaller files contribute to better Largest Contentful Paint (LCP) scores.</li>
+<li><strong>Lower bandwidth:</strong> Saved bandwidth adds up quickly when SVGs are used across many pages.</li>
+<li><strong>Improved caching:</strong> Smaller files use less cache space, allowing browsers to cache more assets.</li>
+</ul>
+
+<h2>Online SVG Optimizer vs Desktop Tools</h2>
+<p>Desktop SVGO requires Node.js installation and command-line usage. GUI tools exist but need installation. An <strong>online SVG optimizer</strong> is simpler — just open your browser, upload, and download. No setup, no configuration, no CLI commands.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is SVG optimization lossless?</h3>
+<p>Yes, SVG optimization using SVGO's default plugins is completely lossless. It only removes data that doesn't affect visual rendering. The optimized SVG looks exactly like the original.</p>
+<h3>Will optimization break my SVG?</h3>
+<p>No — the default plugins are designed to never break rendering. Some advanced options like removeViewBox can affect responsiveness, but our tool uses safe defaults. Always check the preview before downloading.</p>
+<h3>Can I optimize SVGs from Figma?</h3>
+<p>Yes, Figma exports SVGs with significant editor metadata and redundant code. Our SVG optimizer often reduces Figma-exported SVGs by 50% or more.</p>
+<h3>Is my SVG data private?</h3>
+<p>Absolutely. All processing happens in your browser using SVGO loaded locally. Your SVG files are never uploaded to any server.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/svg-optimizer/">SVG Optimizer</a> — Optimize and minify SVG files online</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between image formats</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/tools/rotator/">Rotate Image</a> — Rotate and flip images online</li>
+</ul>`,
+  ),
+  'how-to-flip-images-online': t(
+    {
+      en: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      es: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      fr: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      de: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      it: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      pt: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      ru: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      zh: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      ja: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      ko: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      ar: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      hi: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+      tr: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+    },
+    {
+      en: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      es: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      fr: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      de: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      it: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      pt: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      ru: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      zh: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      ja: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      ko: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      ar: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      hi: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      tr: 'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+    },
+    {
+      en: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      es: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      fr: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      de: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      it: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      pt: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      ru: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      zh: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      ja: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      ko: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      ar: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      hi: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+      tr: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+    },
+    {
+      en: en`<p>Flipping an image is one of the simplest yet most useful photo edits you can make. Whether you need to <strong>mirror a selfie online</strong>, create a water reflection effect, prepare a design for iron-on transfer, or simply <strong>flip a photo horizontally online</strong> to fix a reversed scan, a dedicated <strong>free online image flipper</strong> does the job in one click.</p>
+
+<p>In this guide, you'll learn how to <strong>flip images online</strong> with ToolBox Image's free <a href="/tools/flipper/">Image Flipper</a>, understand the difference between horizontal and vertical flipping, and discover creative use cases for flipping photos in your workflow.</p>
+
+<h2>What Does It Mean to Flip an Image?</h2>
+<p><strong>Flipping an image</strong> (also called mirroring) reverses the pixel order along an axis. A <strong>horizontal flip</strong> swaps left and right — like looking at yourself in a mirror. Text becomes reversed, and the left side of the image appears on the right. A <strong>vertical flip</strong> turns the image upside down, swapping top and bottom. You can also apply both flips simultaneously to rotate the image 180 degrees without losing orientation information.</p>
+<p>Flipping is different from rotating. Rotation spins the image around a center point (90°, 180°, 270°). Flipping reverses the pixel order along a specific axis. A horizontal flip is not the same as a 180° rotation — a 180° rotation turns the image upside down and reverses left-right simultaneously, which produces a different visual result.</p>
+
+<h2>When Should You Flip an Image?</h2>
+<p>Flipping serves distinct practical and creative purposes:</p>
+
+<h3>Fix Mirrored Selfies</h3>
+<p>Front-facing smartphone cameras often save a mirrored preview — the image you see when taking the selfie is reversed compared to how others see you. A quick horizontal flip corrects this: text on your shirt reads correctly, your part is on the right side, and the photo looks natural to everyone else.</p>
+
+<h3>Create Water Reflections</h3>
+<p>One of the most popular creative uses of flipping is creating realistic water reflection effects. Flip the original image vertically, place it below the original with a slight overlap, and apply a gradient fade at the join. The result mimics a calm water surface reflecting the scene above. This technique is widely used in landscape photography, architectural visualization, and social media graphics.</p>
+
+<h3>Prepare Iron-On Transfers</h3>
+<p>Heat transfer designs — whether for T-shirts, mugs, or tote bags — need to be horizontally flipped before application. When the transfer is pressed onto the fabric, the design reverses again, so the pre-flipped version produces a correctly oriented final result. Forgetting this step is the most common mistake in DIY transfer projects.</p>
+
+<h3>Correct Upside-Down Scans</h3>
+<p>Scanned documents and photos sometimes load in the wrong orientation — especially when using automatic document feeders or batch scanners. A vertical flip instantly corrects upside-down pages without re-scanning, saving time on document processing workflows.</p>
+
+<h3>Create Symmetrical Compositions</h3>
+<p>Graphic designers often use flipping to create symmetrical layouts. Mirror a photo horizontally, place the two versions side by side with the inner edges meeting, and you get a perfectly symmetrical composition. This is popular in abstract art, album covers, and banner designs where symmetry creates visual impact.</p>
+
+<h3>Adjust Photo Direction for Layouts</h3>
+<p>In page layouts and web design, you may need a person or object to face a specific direction for better visual flow. A horizontal flip changes the direction without requiring a new photo — useful when the subject is looking "out" of the page rather than "in" toward the content.</p>
+
+<h2>How to Flip an Image Online Free — Step by Step</h2>
+<p>Using ToolBox Image's <a href="/tools/flipper/">free image flipper</a> is fast and straightforward:</p>
+<ol>
+<li><strong>Open the Image Flipper tool.</strong> Go to the <a href="/tools/flipper/">Image Flipper</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, and BMP.</li>
+<li><strong>Click Flip Horizontal</strong> to mirror the image left-to-right. The preview updates instantly so you can see the effect immediately.</li>
+<li><strong>Click Flip Vertical</strong> to turn the image upside down. You can combine both flips by activating both buttons — the result applies both transformations.</li>
+<li><strong>Download your flipped image.</strong> Click the download button to save the result as a PNG file. All processing stays on your device — nothing is uploaded to any server.</li>
+</ol>
+
+<h2>Horizontal vs Vertical Flip: What's the Difference?</h2>
+<p>Understanding the two flip directions helps you choose the right one for your needs:</p>
+<table>
+<thead>
+<tr><th>Flip Type</th><th>What It Does</th><th>Common Use Cases</th></tr>
+</thead>
+<tbody>
+<tr><td>Horizontal Flip</td><td>Mirrors left-to-right — the left edge and right edge swap positions</td><td>Fix mirrored selfies, correct text reversal, prepare iron-on transfers, adjust photo direction for layouts</td></tr>
+<tr><td>Vertical Flip</td><td>Mirrors top-to-bottom — the top edge and bottom edge swap positions</td><td>Create water reflection effects, correct upside-down scans, create symmetrical designs</td></tr>
+<tr><td>Both Flips</td><td>Applies horizontal and vertical simultaneously — equivalent to a 180° rotation</td><td>Any situation where both corrections are needed at once</td></tr>
+</tbody>
+</table>
+
+<h2>Flipping vs Rotating: Key Differences</h2>
+<p>Many people confuse flipping with rotating, but they produce different results:</p>
+<ul>
+<li><strong>Rotating 180°:</strong> Turns the image upside down AND swaps left-right. The top becomes the bottom, and the left becomes the right. Text appears upside down but still reads left-to-right (just inverted).</li>
+<li><strong>Vertical Flip:</strong> Only swaps top and bottom. Left and right stay in their original positions. Text reads left-to-right but upside down.</li>
+<li><strong>Horizontal Flip:</strong> Only swaps left and right. Top and bottom stay in their original positions. Text becomes reversed (mirrored).</li>
+</ul>
+<p>ToolBox Image provides both a dedicated <a href="/tools/flipper/">Image Flipper</a> for mirror effects and a <a href="/tools/rotator/">Rotate Image</a> tool for precise rotation control, so you always have the right tool for the job.</p>
+
+<h2>Browser-Based Flipping vs Desktop Software</h2>
+<p>Before browser-based tools like ToolBox Image, flipping an image required desktop software such as Photoshop, GIMP, or Preview. Here's how they compare:</p>
+<table>
+<thead>
+<tr><th>Feature</th><th>ToolBox Image Flipper</th><th>Desktop Software (Photoshop/GIMP)</th></tr>
+</thead>
+<tbody>
+<tr><td>Installation</td><td>None — works in any browser</td><td>Requires download and installation</td></tr>
+<tr><td>Cost</td><td>Free, unlimited</td><td>Expensive (Photoshop) or free (GIMP)</td></tr>
+<tr><td>Processing location</td><td>Your browser (local)</td><td>Your computer</td></tr>
+<tr><td>Time to flip</td><td>Under 5 seconds</td><td>30+ seconds (open app, open file, flip, export)</td></tr>
+<tr><td>Learning curve</td><td>Zero — two buttons</td><td>Steep — menus, layers, export settings</td></tr>
+<tr><td>File size limits</td><td>None (browser handles large images)</td><td>Varies by software and system memory</td></tr>
+<tr><td>Sign-up required</td><td>No</td><td>Yes (Adobe account for Photoshop)</td></tr>
+</tbody>
+</table>
+<p>For quick one-off flips, a browser-based tool is dramatically faster and simpler. For batch processing hundreds of images, desktop software may still be more efficient — though many users find that most of their flipping needs are handled by a single click in a browser.</p>
+
+<h2>Privacy and Security When Flipping Images Online</h2>
+<p>When you use an online image tool, your images should stay private. Many free online photo editors upload your files to remote servers for processing. ToolBox Image's <strong>free image flipper</strong> processes everything locally using the HTML5 Canvas API. Your images never leave your device — you can verify this by opening your browser's DevTools (F12) and checking the Network tab while using the tool. There will be zero outbound requests during processing.</p>
+<p>This is especially important for business documents, product images before public launch, personal photographs, and any image containing sensitive information. With browser-based processing, you maintain complete control over your data at all times.</p>
+
+<h2>Supported Formats for Flipping</h2>
+<p>ToolBox Image Flipper supports JPEG, PNG, WebP, AVIF, GIF, and BMP input formats. The flipped result is downloadable as a PNG file to preserve full visual quality including transparency support for images with alpha channels. All source formats — including transparent PNG and WebP images — retain their transparency in the flipped output.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>How do I flip an image online for free?</strong> Upload your image to <a href="/tools/flipper/">ToolBox Image Flipper</a>, click "Flip Horizontal" or "Flip Vertical," and download. No sign-up, no uploads, no watermarks. It's completely free and unlimited.</p>
+<p><strong>What's the difference between flipping horizontally and vertically?</strong> Flipping horizontally mirrors the image left-to-right (reversing text and swapping left/right sides). Flipping vertically mirrors the image top-to-bottom (turning it upside down). Both flips can be applied simultaneously for a combined effect.</p>
+<p><strong>Does flipping reduce image quality?</strong> No. Flipping is a completely lossless pixel operation. It simply reorders pixels along an axis without any interpolation, resampling, or compression. The flipped image retains 100% original sharpness, color accuracy, and detail.</p>
+<p><strong>Why would I need to flip a photo?</strong> Common reasons include correcting mirrored front-camera selfies, creating water reflection effects, preparing designs for iron-on transfers, correcting upside-down scanned documents, creating symmetrical compositions, and adjusting photo direction for layouts.</p>
+<p><strong>Is the image flipper free and unlimited?</strong> Yes. ToolBox Image Flipper is completely free with no usage limits, no file size caps, no sign-up requirements, and no watermarks. Process as many images as you need.</p>
+<p><strong>Can I flip images on my phone?</strong> Yes. The tool works in any modern mobile browser (Chrome, Safari, Firefox). Upload from your camera roll, tap the flip buttons, and download directly to your phone.</p>
+<p><strong>What's the difference between flipping and rotating 180°?</strong> Rotating 180° turns the image upside down AND swaps left-right simultaneously (top becomes bottom, left becomes right). A vertical flip only swaps top and bottom (keeping left/right in place), while a horizontal flip only swaps left and right (keeping top/bottom in place).</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/flipper/">Image Flipper</a> — Mirror images horizontally or vertically online free</li>
+<li><a href="/tools/rotator/">Rotate Image</a> — Rotate images by custom angles</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with preset aspect ratios</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+</ul>`,
+    },
+  ),
 };

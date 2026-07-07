@@ -1128,6 +1128,47 @@ test.describe('Image Denoiser tool', () => {
     expect(suggestedName).toMatch(/demo-before_denoised\..+$/i);
     expect(buffer.length).toBeGreaterThan(500);
   });
+
+  test('denoising actually changes pixel data', async ({ page }) => {
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    // Wait for both images to load
+    await waitForImgLoaded(page, '[data-denoiser-original]');
+    await waitForImgLoaded(page, '[data-denoiser-result]');
+
+    const pixelsChanged = await page.evaluate(() => {
+      const orig = document.querySelector<HTMLImageElement>('[data-denoiser-original]');
+      const result = document.querySelector<HTMLImageElement>('[data-denoiser-result]');
+      if (!orig || !result) return -1;
+
+      const c1 = document.createElement('canvas');
+      c1.width = orig.naturalWidth;
+      c1.height = orig.naturalHeight;
+      const ctx1 = c1.getContext('2d')!;
+      ctx1.drawImage(orig, 0, 0);
+      const d1 = ctx1.getImageData(0, 0, c1.width, c1.height);
+
+      const c2 = document.createElement('canvas');
+      c2.width = result.naturalWidth;
+      c2.height = result.naturalHeight;
+      const ctx2 = c2.getContext('2d')!;
+      ctx2.drawImage(result, 0, 0);
+      const d2 = ctx2.getImageData(0, 0, c2.width, c2.height);
+
+      let changed = 0;
+      const len = d1.data.length;
+      for (let i = 0; i < len; i += 4) {
+        if (d1.data[i] !== d2.data[i] || d1.data[i+1] !== d2.data[i+1] || d1.data[i+2] !== d2.data[i+2]) {
+          changed++;
+        }
+      }
+      return changed;
+    });
+
+    // At least some pixels should be different after denoising
+    expect(pixelsChanged).toBeGreaterThan(0);
+  });
 });
 
 test.describe('ICO Converter tool', () => {
@@ -1180,5 +1221,226 @@ test.describe('ICO Converter tool', () => {
     expect(buffer[1]).toBe(0);
     expect(buffer[2]).toBe(1);
     expect(buffer[3]).toBe(0);
+  });
+});
+
+test.describe('Batch Image Renamer tool', () => {
+  const SECOND_IMAGE = path.resolve('e2e/fixtures/demo-after.jpg');
+
+  test.beforeAll(() => {
+    if (!fs.existsSync(SECOND_IMAGE)) {
+      fs.cpSync(TEST_IMAGE, SECOND_IMAGE);
+    }
+  });
+
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/batch-renamer/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    await page.goto('/tools/batch-renamer/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads images and shows preview table', async ({ page }) => {
+    await page.goto('/tools/batch-renamer/', { waitUntil: 'load' });
+    await page.locator('[data-br-file-input]').setInputFiles([TEST_IMAGE, SECOND_IMAGE]);
+    const previewSection = page.locator('[data-br-preview]');
+    await expect(previewSection).not.toBeHidden({ timeout: 10000 });
+    const rows = page.locator('[data-br-table-body] tr');
+    await expect(rows).toHaveCount(2);
+  });
+
+  test('pattern chips switch active pattern', async ({ page }) => {
+    await page.goto('/tools/batch-renamer/', { waitUntil: 'load' });
+    await page.locator('[data-br-file-input]').setInputFiles([TEST_IMAGE]);
+
+    const baseNameChip = page.locator('[data-br-pattern="base-name-number"]');
+    await baseNameChip.click();
+    const baseNameInput = page.locator('[data-br-base-name]');
+    await expect(baseNameInput).not.toBeHidden();
+
+    const findReplaceChip = page.locator('[data-br-pattern="find-replace"]');
+    await findReplaceChip.click();
+    const findInput = page.locator('[data-br-find]');
+    await expect(findInput).not.toBeHidden();
+    const baseNameFields = page.locator('[data-br-base-name-field]');
+    await expect(baseNameFields).toBeHidden();
+  });
+
+  function readU16(buf: Buffer, off: number): number { return buf.readUInt16LE(off); }
+  function readU32(buf: Buffer, off: number): number { return buf.readUInt32LE(off); }
+
+  function parseZipEntries(buf: Buffer): string[] {
+    const names: string[] = [];
+    // Find EOCD by searching backwards for PK\x05\x06
+    const eocdSig = 0x06054b50;
+    let eocdOff = -1;
+    for (let i = buf.length - 22; i >= 0; i--) {
+      if (readU32(buf, i) === eocdSig) { eocdOff = i; break; }
+    }
+    if (eocdOff < 0) throw new Error('No EOCD found');
+    const cdOff = readU32(buf, eocdOff + 16);
+    const cdCount = readU16(buf, eocdOff + 10);
+
+    let off = cdOff;
+    for (let i = 0; i < cdCount; i++) {
+      const sig = readU32(buf, off);
+      if (sig !== 0x02014b50) throw new Error(`Bad central dir sig at ${off}`);
+      const nameLen = readU16(buf, off + 28);
+      const name = buf.toString('utf-8', off + 46, off + 46 + nameLen);
+      names.push(name);
+      const extraLen = readU16(buf, off + 30);
+      const commentLen = readU16(buf, off + 32);
+      off += 46 + nameLen + extraLen + commentLen;
+    }
+    return names;
+  }
+
+  test('downloads ZIP with renamed images', async ({ page }) => {
+    await page.goto('/tools/batch-renamer/', { waitUntil: 'load' });
+    await page.locator('[data-br-file-input]').setInputFiles([TEST_IMAGE, SECOND_IMAGE]);
+
+    const downloadSection = page.locator('[data-br-download]');
+    await expect(downloadSection).not.toBeHidden({ timeout: 10000 });
+
+    const downloadBtn = page.locator('[data-br-download-all]');
+    const { suggestedName, buffer } = await captureDownload(page, downloadBtn);
+    expect(suggestedName).toMatch(/renamed-images\.zip$/i);
+    expect(buffer.length).toBeGreaterThan(200);
+
+    // Validate ZIP structure
+    expect(readU32(buffer, 0)).toBe(0x04034b50); // local file header sig
+    expect(readU32(buffer, buffer.length - 22)).toBe(0x06054b50); // EOCD sig
+
+    const names = parseZipEntries(buffer);
+    expect(names).toHaveLength(2);
+    expect(names[0]).toMatch(/\.jpg$/i);
+    expect(names[1]).toMatch(/\.jpg$/i);
+    expect(names[0]).not.toBe(names[1]); // different names (sequential numbering)
+  });
+
+  test('clear button resets tool state', async ({ page }) => {
+    await page.goto('/tools/batch-renamer/', { waitUntil: 'load' });
+    await page.locator('[data-br-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-br-preview]')).not.toBeHidden({ timeout: 10000 });
+
+    await page.locator('[data-br-clear]').click();
+    const uploadInfo = page.locator('[data-br-upload-info]');
+    await expect(uploadInfo).toBeHidden({ timeout: 5000 });
+  });
+});
+
+test.describe('Image Sharpen tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/sharpen/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/sharpen/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview', async ({ page }) => {
+    await page.goto('/tools/sharpen/', { waitUntil: 'load' });
+    await page.locator('[data-sharpen-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-sharpen-preview]')).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('strength slider is functional', async ({ page }) => {
+    await page.goto('/tools/sharpen/', { waitUntil: 'load' });
+    await page.locator('[data-sharpen-file-input]').setInputFiles([TEST_IMAGE]);
+    const slider = page.locator('[data-sharpen-strength]');
+    await expect(slider).toBeVisible({ timeout: 10000 });
+    await expect(slider).toHaveValue('50');
+    const valDisplay = page.locator('[data-sharpen-strength-val]');
+    await expect(valDisplay).toHaveText('50%');
+    await slider.fill('75');
+    await expect(valDisplay).toHaveText('75%');
+  });
+
+  test('downloads sharpened image', async ({ page }) => {
+    await page.goto('/tools/sharpen/', { waitUntil: 'load' });
+    await page.locator('[data-sharpen-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-sharpen-download]')).not.toBeHidden({ timeout: 10000 });
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-sharpen-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before_sharpened\..+$/i);
+    expect(buffer.length).toBeGreaterThan(500);
+  });
+});
+
+test.describe('Image Flipper tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview', async ({ page }) => {
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    await page.locator('[data-flip-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-flip-preview]')).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('Flip Horizontal button toggles active state', async ({ page }) => {
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    await page.locator('[data-flip-file-input]').setInputFiles([TEST_IMAGE]);
+    const flipHBtn = page.locator('[data-flip-h]');
+    await expect(flipHBtn).toBeVisible({ timeout: 10000 });
+    await expect(flipHBtn).toHaveAttribute('data-active', 'false');
+    await flipHBtn.click();
+    await expect(flipHBtn).toHaveAttribute('data-active', 'true');
+    await flipHBtn.click();
+    await expect(flipHBtn).toHaveAttribute('data-active', 'false');
+  });
+
+  test('Flip Vertical button toggles active state', async ({ page }) => {
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    await page.locator('[data-flip-file-input]').setInputFiles([TEST_IMAGE]);
+    const flipVBtn = page.locator('[data-flip-v]');
+    await expect(flipVBtn).toBeVisible({ timeout: 10000 });
+    await expect(flipVBtn).toHaveAttribute('data-active', 'false');
+    await flipVBtn.click();
+    await expect(flipVBtn).toHaveAttribute('data-active', 'true');
+    await flipVBtn.click();
+    await expect(flipVBtn).toHaveAttribute('data-active', 'false');
+  });
+
+  test('both flip buttons work independently', async ({ page }) => {
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    await page.locator('[data-flip-file-input]').setInputFiles([TEST_IMAGE]);
+    const flipHBtn = page.locator('[data-flip-h]');
+    const flipVBtn = page.locator('[data-flip-v]');
+    await flipHBtn.click();
+    await expect(flipHBtn).toHaveAttribute('data-active', 'true');
+    await expect(flipVBtn).toHaveAttribute('data-active', 'false');
+    await flipVBtn.click();
+    await expect(flipHBtn).toHaveAttribute('data-active', 'true');
+    await expect(flipVBtn).toHaveAttribute('data-active', 'true');
+  });
+
+  test('downloads flipped image', async ({ page }) => {
+    await page.goto('/tools/flipper/', { waitUntil: 'load' });
+    await page.locator('[data-flip-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-flip-download]')).not.toBeHidden({ timeout: 10000 });
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-flip-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before_flipped\..+$/i);
+    expect(buffer.length).toBeGreaterThan(500);
   });
 });

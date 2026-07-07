@@ -1,0 +1,552 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('batch-renamer')!;
+
+const sortOptions = ['original', 'name-asc', 'name-desc', 'size-asc', 'size-desc'] as const;
+const caseOptions = ['none', 'lowercase', 'uppercase'] as const;
+const patternOptions = ['prefix-suffix-number', 'base-name-number', 'find-replace'] as const;
+---
+
+<section class="br-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-br-file-input hidden aria-hidden="true" multiple />
+
+  <section class="br-upload-info" data-br-upload-info hidden>
+    <p class="text-body-sm-strong" style="color:var(--color-ink);" data-br-file-count></p>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-br-file-count-detail></span>
+    </div>
+    <div slot="settings-controls">
+      <fieldset class="br-fieldset">
+        <legend class="text-caption-mono br-label">{_('batchRenamer.pattern')}</legend>
+        <div class="br-pattern-grid">
+          <label class="br-chip" data-checked="true" data-br-pattern="prefix-suffix-number">
+            <input type="radio" name="pattern" value="prefix-suffix-number" class="br-radio" checked />
+            <span class="text-body-sm">{_('batchRenamer.prefixSuffixNumber')}</span>
+          </label>
+          <label class="br-chip" data-br-pattern="base-name-number">
+            <input type="radio" name="pattern" value="base-name-number" class="br-radio" />
+            <span class="text-body-sm">{_('batchRenamer.baseNameNumber')}</span>
+          </label>
+          <label class="br-chip" data-br-pattern="find-replace">
+            <input type="radio" name="pattern" value="find-replace" class="br-radio" />
+            <span class="text-body-sm">{_('batchRenamer.findReplace')}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="br-pattern-fields" data-br-prefix-suffix-fields>
+        <div class="br-field-row">
+          <label class="br-field">
+            <span class="text-caption-mono br-field-label">{_('batchRenamer.prefix')}</span>
+            <input type="text" class="br-input" data-br-prefix placeholder={_('batchRenamer.prefixPlaceholder')} />
+          </label>
+          <label class="br-field">
+            <span class="text-caption-mono br-field-label">{_('batchRenamer.suffix')}</span>
+            <input type="text" class="br-input" data-br-suffix placeholder={_('batchRenamer.suffixPlaceholder')} />
+          </label>
+        </div>
+      </div>
+
+      <div class="br-pattern-fields" data-br-base-name-field hidden>
+        <label class="br-field">
+          <span class="text-caption-mono br-field-label">{_('batchRenamer.baseName')}</span>
+          <input type="text" class="br-input" data-br-base-name placeholder={_('batchRenamer.baseNamePlaceholder')} />
+        </label>
+      </div>
+
+      <div class="br-pattern-fields" data-br-find-replace-fields hidden>
+        <div class="br-field-row">
+          <label class="br-field">
+            <span class="text-caption-mono br-field-label">{_('batchRenamer.find')}</span>
+            <input type="text" class="br-input" data-br-find placeholder={_('batchRenamer.findPlaceholder')} />
+          </label>
+          <label class="br-field">
+            <span class="text-caption-mono br-field-label">{_('batchRenamer.replace')}</span>
+            <input type="text" class="br-input" data-br-replace placeholder={_('batchRenamer.replacePlaceholder')} />
+          </label>
+        </div>
+      </div>
+
+      <fieldset class="br-fieldset">
+        <legend class="text-caption-mono br-label">{_('batchRenamer.numbering')}</legend>
+        <div class="br-field-row">
+          <label class="br-field br-field-sm">
+            <span class="text-caption-mono br-field-label">{_('batchRenamer.start')}</span>
+            <input type="number" class="br-input" data-br-start value="1" min="0" max="99999" />
+          </label>
+          <label class="br-field br-field-sm">
+            <span class="text-caption-mono br-field-label">{_('batchRenamer.padding')}</span>
+            <select class="br-input" data-br-padding>
+              <option value="1">1, 2, 3…</option>
+              <option value="2" selected>01, 02, 03…</option>
+              <option value="3">001, 002, 003…</option>
+              <option value="4">0001, 0002…</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="br-field-row">
+        <label class="br-field br-field-sm">
+          <span class="text-caption-mono br-field-label">{_('batchRenamer.sort')}</span>
+          <select class="br-input" data-br-sort>
+            <option value="original">{_('batchRenamer.sortOriginal')}</option>
+            <option value="name-asc">{_('batchRenamer.sortNameAsc')}</option>
+            <option value="name-desc">{_('batchRenamer.sortNameDesc')}</option>
+            <option value="size-asc">{_('batchRenamer.sortSizeAsc')}</option>
+            <option value="size-desc">{_('batchRenamer.sortSizeDesc')}</option>
+          </select>
+        </label>
+        <label class="br-field br-field-sm">
+          <span class="text-caption-mono br-field-label">{_('batchRenamer.case')}</span>
+          <select class="br-input" data-br-case>
+            <option value="none">{_('batchRenamer.caseNone')}</option>
+            <option value="lowercase">{_('batchRenamer.caseLower')}</option>
+            <option value="uppercase">{_('batchRenamer.caseUpper')}</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="br-preview" data-br-preview hidden>
+    <div class="br-preview-header">
+      <h3 class="text-caption-mono br-preview-title">{_('batchRenamer.preview')}</h3>
+      <span class="text-caption-mono br-conflict-badge" data-br-conflict hidden>{_('batchRenamer.conflictWarning')}</span>
+    </div>
+    <div class="br-table-wrap">
+      <table class="br-table">
+        <thead>
+          <tr>
+            <th class="text-caption-mono">{_('batchRenamer.originalName')}</th>
+            <th class="text-caption-mono">{_('batchRenamer.newName')}</th>
+            <th class="text-caption-mono">{_('batchRenamer.size')}</th>
+          </tr>
+        </thead>
+        <tbody data-br-table-body></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="br-download" data-br-download hidden>
+    <div class="br-download-bar">
+      <div class="br-download-info">
+        <p class="text-caption-mono br-download-label">{_('batchRenamer.download')}</p>
+        <p class="text-body-sm-strong" data-br-download-count></p>
+      </div>
+      <div class="br-download-actions">
+        <button type="button" class="results-btn results-btn-primary" data-br-download-all>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          {_('batchRenamer.downloadZip')}
+        </button>
+        <button type="button" class="results-btn results-btn-ghost" data-br-clear>
+          {_('batchRenamer.clear')}
+        </button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script>
+  const brFileInput = document.querySelector<HTMLInputElement>('[data-br-file-input]');
+  const uploadInfo = document.querySelector<HTMLElement>('[data-br-upload-info]');
+  const fileCountEl = document.querySelector<HTMLElement>('[data-br-file-count]');
+  const fileCountDetailEl = document.querySelector<HTMLElement>('[data-br-file-count-detail]');
+  const previewSection = document.querySelector<HTMLElement>('[data-br-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-br-download]');
+  const tableBody = document.querySelector<HTMLElement>('[data-br-table-body]');
+  const conflictBadge = document.querySelector<HTMLElement>('[data-br-conflict]');
+  const downloadCountEl = document.querySelector<HTMLElement>('[data-br-download-count]');
+  const downloadAllBtn = document.querySelector<HTMLButtonElement>('[data-br-download-all]');
+  const clearBtn = document.querySelector<HTMLButtonElement>('[data-br-clear]');
+
+  const prefixInput = document.querySelector<HTMLInputElement>('[data-br-prefix]');
+  const suffixInput = document.querySelector<HTMLInputElement>('[data-br-suffix]');
+  const baseNameInput = document.querySelector<HTMLInputElement>('[data-br-base-name]');
+  const findInput = document.querySelector<HTMLInputElement>('[data-br-find]');
+  const replaceInput = document.querySelector<HTMLInputElement>('[data-br-replace]');
+  const startInput = document.querySelector<HTMLInputElement>('[data-br-start]');
+  const paddingSelect = document.querySelector<HTMLSelectElement>('[data-br-padding]');
+  const sortSelect = document.querySelector<HTMLSelectElement>('[data-br-sort]');
+  const caseSelect = document.querySelector<HTMLSelectElement>('[data-br-case]');
+  const patternRadios = document.querySelectorAll<HTMLInputElement>('[name="pattern"]');
+  const prefixSuffixFields = document.querySelector<HTMLElement>('[data-br-prefix-suffix-fields]');
+  const baseNameFields = document.querySelector<HTMLElement>('[data-br-base-name-field]');
+  const findReplaceFields = document.querySelector<HTMLElement>('[data-br-find-replace-fields]');
+
+  interface FileEntry {
+    file: File;
+    blobUrl: string;
+    newName: string;
+  }
+
+  let files: FileEntry[] = [];
+  let debounceTimer: number | null = null;
+
+  const formatBytes = (b: number): string => {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(1) + ' MB';
+  };
+
+  const getExtension = (name: string): string => {
+    const i = name.lastIndexOf('.');
+    return i >= 0 ? name.slice(i) : '';
+  };
+
+  const getNameWithoutExt = (name: string): string => {
+    const i = name.lastIndexOf('.');
+    return i >= 0 ? name.slice(0, i) : name;
+  };
+
+  const applyCase = (str: string, mode: string): string => {
+    if (mode === 'lowercase') return str.toLowerCase();
+    if (mode === 'uppercase') return str.toUpperCase();
+    return str;
+  };
+
+  const generateNewNames = () => {
+    const prefix = prefixInput?.value || '';
+    const suffix = suffixInput?.value || '';
+    const baseName = baseNameInput?.value || '';
+    const findText = findInput?.value || '';
+    const replaceText = replaceInput?.value || '';
+    const startNum = parseInt(startInput?.value || '1', 10);
+    const padding = parseInt(paddingSelect?.value || '2', 10);
+    const sortMode = sortSelect?.value || 'original';
+    const caseMode = caseSelect?.value || 'none';
+
+    let activePattern = 'prefix-suffix-number';
+    patternRadios.forEach((r) => { if (r.checked) activePattern = r.value; });
+
+    let sorted = [...files];
+
+    if (sortMode === 'name-asc') {
+      sorted.sort((a, b) => a.file.name.localeCompare(b.file.name));
+    } else if (sortMode === 'name-desc') {
+      sorted.sort((a, b) => b.file.name.localeCompare(a.file.name));
+    } else if (sortMode === 'size-asc') {
+      sorted.sort((a, b) => a.file.size - b.file.size);
+    } else if (sortMode === 'size-desc') {
+      sorted.sort((a, b) => b.file.size - a.file.size);
+    }
+
+    const names = new Set<string>();
+    let hasConflict = false;
+
+    sorted.forEach((entry, i) => {
+      const origName = entry.file.name;
+      const ext = getExtension(origName);
+      const num = String(startNum + i).padStart(padding, '0');
+
+      let newName: string;
+
+      if (activePattern === 'prefix-suffix-number') {
+        newName = prefix + num + suffix + ext;
+      } else if (activePattern === 'base-name-number') {
+        const base = baseName || 'image';
+        newName = base + '-' + num + ext;
+      } else {
+        const base = getNameWithoutExt(origName);
+        const replaced = findText ? base.replaceAll(findText, replaceText) : base;
+        newName = (replaced || base) + ext;
+      }
+
+      newName = applyCase(newName, caseMode);
+
+      if (names.has(newName)) hasConflict = true;
+      names.add(newName);
+      entry.newName = newName;
+    });
+
+    return { sorted, hasConflict };
+  };
+
+  const renderTable = () => {
+    if (!tableBody) return;
+    const { sorted, hasConflict } = generateNewNames();
+    files = sorted;
+    updatePositions();
+
+    tableBody.innerHTML = sorted.map((entry, i) => {
+      const isConflict = sorted.some((e, j) => j !== i && e.newName === entry.newName);
+      return `<tr class="${isConflict ? 'br-row-conflict' : ''}">
+        <td class="text-body-sm br-cell-orig">${escapeHtml(entry.file.name)}</td>
+        <td class="text-body-sm-strong br-cell-new">${isConflict ? '<span class="br-warn-icon">⚠</span> ' : ''}${escapeHtml(entry.newName)}</td>
+        <td class="text-caption br-cell-size">${formatBytes(entry.file.size)}</td>
+      </tr>`;
+    }).join('');
+
+    if (conflictBadge) conflictBadge.hidden = !hasConflict;
+  };
+
+  const escapeHtml = (str: string): string => {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  };
+
+  const updatePositions = () => {
+    const entries: { file: File; blobUrl: string; newName: string }[] = [];
+    const rows = tableBody?.querySelectorAll('tr');
+    if (!rows) return;
+    rows.forEach((row, i) => {
+      const origName = row.querySelector('.br-cell-orig')?.textContent || '';
+      const match = files.find((e) => e.file.name === origName);
+      if (match) {
+        match.newName = '';
+        entries.push(match);
+      }
+    });
+    if (entries.length === files.length) files = entries;
+  };
+
+  const scheduleRender = () => {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(renderTable, 150);
+  };
+
+  const setupInputListeners = () => {
+    const inputs = [
+      prefixInput, suffixInput, baseNameInput, findInput, replaceInput,
+      startInput, paddingSelect, sortSelect, caseSelect,
+    ];
+    inputs.forEach((el) => {
+      el?.addEventListener('input', scheduleRender);
+      el?.addEventListener('change', scheduleRender);
+    });
+    patternRadios.forEach((r) => {
+      r.addEventListener('change', () => {
+        const val = r.value;
+        if (prefixSuffixFields) prefixSuffixFields.hidden = val !== 'prefix-suffix-number';
+        if (baseNameFields) baseNameFields.hidden = val !== 'base-name-number';
+        if (findReplaceFields) findReplaceFields.hidden = val !== 'find-replace';
+        scheduleRender();
+      });
+    });
+  };
+
+  const onFilesReceived = (incomingFiles: File[]) => {
+    if (!incomingFiles.length) return;
+
+    files = incomingFiles.map((f) => ({
+      file: f,
+      blobUrl: URL.createObjectURL(f),
+      newName: f.name,
+    }));
+
+    if (fileCountEl) fileCountEl.textContent = `${files.length} ${files.length === 1 ? 'file' : 'files'} selected`;
+    if (fileCountDetailEl) fileCountDetailEl.textContent = `${files.length} files`;
+    if (uploadInfo) uploadInfo.hidden = false;
+    if (previewSection) previewSection.hidden = false;
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadCountEl) downloadCountEl.textContent = `${files.length} files · ~${formatBytes(files.reduce((s, e) => s + e.file.size, 0))}`;
+
+    setupInputListeners();
+    renderTable();
+    previewSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  if (brFileInput) {
+    brFileInput.addEventListener('change', () => {
+      const incomingFiles = Array.from(brFileInput.files || []);
+      brFileInput.value = '';
+      if (incomingFiles.length) onFilesReceived(incomingFiles);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => brFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => brFileInput?.click());
+  }, { capture: true });
+
+  if (downloadAllBtn) {
+    downloadAllBtn.addEventListener('click', async () => {
+      if (!files.length) return;
+      const { sorted } = generateNewNames();
+      const { downloadFiles } = await import('../../lib/download');
+      const entries = sorted.map((e) => ({
+        name: e.newName,
+        blob: e.file,
+      }));
+      await downloadFiles(entries, 'renamed-images.zip');
+    });
+  }
+
+  const doClear = () => {
+    files.forEach((e) => URL.revokeObjectURL(e.blobUrl));
+    files = [];
+    if (uploadInfo) uploadInfo.hidden = true;
+    if (previewSection) previewSection.hidden = true;
+    if (downloadSection) downloadSection.hidden = true;
+    if (tableBody) tableBody.innerHTML = '';
+    const uploadZone = document.querySelector<HTMLElement>('[data-tool-upload]');
+    uploadZone?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  clearBtn?.addEventListener('click', doClear);
+
+  window.addEventListener('toolboximage:files', (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) onFilesReceived(detail.files);
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const storedFiles = await retrieveFiles();
+      if (storedFiles.length) onFilesReceived(storedFiles);
+    }
+  })();
+</script>
+
+<style>
+  .br-workflow { display: flex; flex-direction: column; gap: var(--space-2xl); }
+
+  .br-fieldset { border: none; margin: 0; padding: 0; }
+  .br-label { color: var(--color-mute); margin: 0 0 var(--space-sm); display: block; }
+
+  .br-pattern-grid { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+  .br-chip {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .br-chip:hover { background: var(--color-canvas-soft); border-color: var(--color-hairline-strong); }
+  .br-chip[data-checked="true"] { border-color: var(--color-link); background: color-mix(in srgb, var(--color-link) 10%, transparent); }
+  .br-radio { appearance: none; width: 0; height: 0; position: absolute; opacity: 0; }
+
+  .br-field-row { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+  .br-field { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 160px; }
+  .br-field-sm { min-width: 120px; }
+  .br-field-label { color: var(--color-mute); }
+  .br-input {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-size: var(--text-body-sm);
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .br-input:focus { outline: none; border-color: var(--color-link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent); }
+  select.br-input { cursor: pointer; }
+
+  .br-pattern-fields { margin-top: var(--space-sm); }
+  .br-pattern-fields[hidden] { display: none; }
+
+  .br-upload-info {
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .br-preview {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    padding: var(--space-lg);
+  }
+  .br-preview-header {
+    display: flex; align-items: center; gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+  .br-preview-title { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+  .br-conflict-badge {
+    color: var(--color-warning-deep);
+    background: var(--color-warning-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+  }
+  .br-conflict-badge[hidden] { display: none; }
+
+  .br-table-wrap { overflow-x: auto; }
+  .br-table { width: 100%; border-collapse: collapse; }
+  .br-table th {
+    text-align: left; padding: var(--space-xs) var(--space-sm);
+    color: var(--color-mute); border-bottom: 1px solid var(--color-hairline);
+    white-space: nowrap;
+  }
+  .br-table td { padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--color-hairline); }
+  .br-row-conflict { background: color-mix(in srgb, var(--color-warning) 8%, transparent); }
+  .br-warn-icon { color: var(--color-warning-deep); margin-right: 4px; }
+  .br-cell-orig { color: var(--color-body); word-break: break-all; }
+  .br-cell-new { color: var(--color-ink); word-break: break-all; }
+  .br-cell-size { color: var(--color-mute); white-space: nowrap; text-align: right; }
+  .br-table tr:last-child td { border-bottom: none; }
+
+  .br-download {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+  .br-download-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--space-md); padding: var(--space-lg); flex-wrap: wrap;
+  }
+  .br-download-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .br-download-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .br-download-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+
+  .br-download .results-btn {
+    appearance: none; display: inline-flex; align-items: center; gap: var(--space-xs);
+    height: 40px; padding: 0 var(--space-md);
+    border-radius: var(--radius-pill); border: 1px solid transparent;
+    cursor: pointer; font-family: inherit; font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+  }
+  .br-download .results-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .br-download .results-btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .br-download .results-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28); }
+  .br-download .results-btn-ghost { background: transparent; color: var(--color-body); border-color: var(--color-hairline); }
+  .br-download .results-btn-ghost:hover { background: var(--color-canvas-soft); color: var(--color-error-deep); border-color: var(--color-hairline-strong); }
+
+  .br-preview[hidden] { display: none; }
+  .br-download[hidden] { display: none; }
+  .br-upload-info[hidden] { display: none; }
+
+  @media (max-width: 600px) {
+    .br-field-row { flex-direction: column; }
+    .br-download-bar { flex-direction: column; align-items: stretch; }
+    .br-download-actions { flex-direction: column; }
+    .br-download-actions .results-btn { justify-content: center; }
+  }
+</style>

@@ -80,6 +80,21 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/fr/tools/ico-converter/', present: ['Sélectionner les Tailles', 'Télécharger ICO'] },
   { url: '/de/tools/ico-converter/', present: ['Icon-Größen wählen', 'ICO herunterladen'] },
   { url: '/ja/tools/ico-converter/', present: ['サイズを選択', 'ICOをDL'] },
+  /* Batch Image Renamer translations */
+  { url: '/es/tools/batch-renamer/', present: ['Patrón de Nombres', 'Prefijo + Número + Sufijo'] },
+  { url: '/fr/tools/batch-renamer/', present: ['Modèle de Nom', 'Préfixe + Numéro + Suffixe'] },
+  { url: '/de/tools/batch-renamer/', present: ['Namensmuster', 'Präfix + Nummer + Suffix'] },
+  { url: '/ja/tools/batch-renamer/', present: ['命名パターン', '接頭辞 + 番号 + 接尾辞'] },
+  /* Sharpen translations */
+  { url: '/es/tools/sharpen/', present: ['Afinar', 'Fuerza'] },
+  { url: '/fr/tools/sharpen/', present: ['Affiner', 'Force'] },
+  { url: '/de/tools/sharpen/', present: ['Schärfen', 'Stärke'] },
+  { url: '/ja/tools/sharpen/', present: ['シャープ', '強さ'] },
+  /* Flipper translations */
+  { url: '/es/tools/flipper/', present: ['Voltear', 'Voltear Horizontal'] },
+  { url: '/fr/tools/flipper/', present: ['Retourner', 'Retourner Horizontalement'] },
+  { url: '/de/tools/flipper/', present: ['Spiegeln', 'Horizontal Spiegeln'] },
+  { url: '/ja/tools/flipper/', present: ['反転', '水平反転'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

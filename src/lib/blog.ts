@@ -355,6 +355,83 @@ export const posts: BlogPost[] = [
     tags: ['favicon-generator', 'png-to-ico', 'ico-converter', 'create-favicon-online', 'website-icon', 'favicon-ico'],
     readMinutes: 6,
   },
+  {
+    slug: 'how-to-rename-multiple-images-at-once',
+    title: 'How to Rename Multiple Images at Once: Free Online Batch Image Renamer Guide',
+    description:
+      'Learn how to rename multiple images at once using a free online batch image renamer. Add prefixes, suffixes, sequential numbering, find & replace — no software install, no uploads, no sign-up.',
+    date: '2026-07-07',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['batch-image-renamer-online', 'rename-multiple-images-at-once', 'bulk-image-renamer', 'batch-rename-photos', 'seo', 'wordpress', 'image-seo', 'rename-multiple-files', 'image-renamer'],
+    readMinutes: 7,
+  },
+  {
+    slug: 'how-to-rotate-images-online',
+    title: 'How to Rotate Images Online: Free Photo Rotator & Flipper Guide',
+    description:
+      'Learn how to rotate images online for free. Flip photos horizontally or vertically, rotate by 90°/180°/custom angle — no uploads, no sign-up, no software needed.',
+    date: '2026-07-08',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['rotate-image-online', 'flip-image-online', 'photo-rotator', 'flip-photo-horizontally', 'rotate-jpg', 'bulk-rotate-images'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'how-to-watermark-images-online',
+    title: 'How to Watermark Images Online: Free Photo Watermark Guide',
+    description:
+      'Learn how to add a watermark to images online for free. Protect your photos with text or image watermarks — no uploads, no sign-up, no software needed.',
+    date: '2026-07-08',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['add-watermark-to-image-online', 'image-watermark-free', 'watermark-photos-online', 'how-to-watermark-images', 'photo-watermark-tool', 'protect-images-online'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'how-to-create-passport-photos-online',
+    title: 'How to Create Passport Photos Online: Free ID Photo Maker Guide',
+    description:
+      'Learn how to create passport photos online for free. Generate ID photos in correct sizes for US, UK, India, and more — no uploads, no sign-up, no software needed.',
+    date: '2026-07-08',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['passport-photo-maker-online', 'create-passport-photo-free', 'id-photo-maker', 'passport-photo-size', 'photo-passport-generator', 'visa-photo-online'],
+    readMinutes: 7,
+  },
+  {
+    slug: 'how-to-resize-signature-for-email',
+    title: 'How to Resize a Signature for Email: Free Email Signature Resizer Guide',
+    description:
+      'Learn how to resize a signature image for email. Create perfectly sized email signatures for Gmail, Outlook, and more — no uploads, no sign-up, no software.',
+    date: '2026-07-08',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['email-signature-resizer', 'resize-signature-for-email', 'signature-size-email', 'create-email-signature-online', 'signature-image-resizer', 'gmail-signature-size'],
+    readMinutes: 5,
+  },
+  {
+    slug: 'how-to-optimize-svg-files-online',
+    title: 'How to Optimize SVG Files Online: Free SVG Compressor & Minifier Guide',
+    description:
+      'Learn how to optimize SVG files online for free. Compress and minify SVG files for faster website loading — no uploads, no sign-up, no software needed.',
+    date: '2026-07-08',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['svg-optimizer-online', 'compress-svg-online', 'minify-svg-online', 'optimize-svg-file', 'svg-compression-tool', 'reduce-svg-file-size'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'how-to-flip-images-online',
+    title: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+    description:
+      'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+    date: '2026-07-08',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
+    readMinutes: 6,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

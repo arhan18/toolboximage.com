@@ -115,7 +115,8 @@ export type ToolId =
   | 'dominant-color-extractor'
   | 'svg-optimizer'
   | 'denoiser'
-  | 'ico-converter';
+  | 'ico-converter'
+  | 'batch-renamer';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

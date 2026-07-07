@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper';
   lang?: string;
 }
 
@@ -40,9 +40,11 @@ const isDominantColorExtractor = toolId === 'dominant-color-extractor';
 const isSvgOptimizer = toolId === 'svg-optimizer';
 const isIcoConverter = toolId === 'ico-converter';
 const isDenoiser = toolId === 'denoiser';
+const isBatchRenamer = toolId === 'batch-renamer';
+const isFlipper = toolId === 'flipper';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : 'tools/denoiser';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : 'tools/flipper';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -432,6 +434,28 @@ const faqItems = isConverter
       { q: 'How to fix grainy photos on iPhone or Android?', a: 'Open ToolBox Image Denoiser on your phone\'s browser, tap the upload area to select a photo from your camera roll, choose Median mode at 30-50% strength, preview the result, and download the cleaned image. Works on any modern mobile browser — no app needed.' },
       { q: 'What strength setting should I use for denoising?', a: 'Start at 30-50% for most images. For Median mode, strength controls kernel size: low (3×3), medium (5×5), high (7×7). For Gaussian mode, it controls blur radius. Start low and increase until noise is reduced without losing too much detail — over-denoising removes texture.' },
       { q: 'Can I remove noise from scanned documents?', a: 'Yes. The Median filter is ideal for scanned documents and photos — it removes salt-and-pepper noise from dust on the scanner bed while keeping text and edges sharp. Use a 3×3 kernel (30-50% strength) for light speckle or 5×5 (50-70%) for heavier noise.' },
+    ]
+      : isBatchRenamer
+      ? [
+      { q: 'How do I rename multiple images at once online?', a: 'Upload your images to ToolBox Image Batch Renamer, choose a naming pattern (prefix + number, suffix + number, base name, find & replace, or case conversion), preview all filenames in real time, and download the renamed images as a ZIP file. No sign-up, no uploads — everything runs in your browser.' },
+      { q: 'What naming patterns are available for batch renaming?', a: 'The Batch Renamer supports five patterns: Prefix Name (add text before original name), Suffix Name (add text after), Base Name + Number (replace entire name with a custom base + sequential numbering), Find & Replace (find specific text and replace it), and Case Conversion (uppercase, lowercase, or title case). All patterns support zero-padded numbering with configurable start number and digits.' },
+      { q: 'Does renaming images help SEO?', a: 'Yes. Search engines like Google and Bing read image filenames as a signal to understand what the image contains. A descriptive filename like "red-leather-handbag-front.jpg" tells Google more than "IMG_4927.jpg". Renaming images with relevant keywords before uploading to your website is a simple but effective SEO practice that can improve visibility in Google Image Search. For best results, use hyphens between words, keep filenames under 60 characters, and match the filename keywords to your page content.' },
+      { q: 'How should I name images for SEO?', a: 'Use descriptive, keyword-rich filenames with hyphens between words. Follow this pattern: primary-keyword-descriptor-angle.jpg. For example, "nike-air-max-white-side-01.jpg" is better than "shoe1.jpg". Keep filenames under 60 characters, use lowercase, avoid special characters, and use hyphens (not underscores) since Google treats hyphens as word separators. Include relevant keywords that match what users would search for, but avoid keyword stuffing.' },
+      { q: 'Will batch renaming detect duplicate filenames?', a: 'Yes. The virtual preview table shows a warning for any duplicate filenames before you download. You can adjust the numbering start number or padding to avoid conflicts. The tool will not generate a ZIP with duplicate filenames.' },
+      { q: 'What image formats are supported for batch renaming?', a: 'The tool supports all common image formats: JPEG, PNG, WebP, AVIF, GIF, and BMP. You can mix different formats in the same batch. The output ZIP preserves the original files with no quality loss since renaming only changes the filename, not the file contents.' },
+      { q: 'Is my image data uploaded to a server during renaming?', a: 'No. All renaming happens locally in your browser using the File API and in-browser ZIP generation. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
+      { q: 'How many images can I rename at once?', a: 'You can rename up to 200 images in a single batch. The preview table updates in real time as you add or remove files, so you can see all filenames before downloading. For larger batches, process them in groups of 200.' },
+      { q: 'Can I sort images before renaming them?', a: 'Yes. The tool supports three sort modes: Original Order (the order you uploaded them), Name (alphabetical by filename), and Size (by file size, smallest to largest). The sort order determines which file gets which number in sequential numbering patterns.' },
+      { q: 'Can I rename images before uploading to WordPress?', a: 'Yes. In fact, renaming images before uploading to WordPress is recommended. WordPress does not allow you to change the filename of uploaded images without a plugin. By renaming your images with descriptive, SEO-friendly names before uploading, you save time and avoid needing additional plugins. Use ToolBox Image Batch Renamer to rename all your blog and page images at once before dragging them into your WordPress media library.' },
+    ]
+      : isFlipper
+      ? [
+      { q: 'How do I flip an image online for free?', a: 'Upload your image to ToolBox Image Flipper, click "Flip Horizontal" to mirror left-to-right or "Flip Vertical" to turn the image upside down. Toggle both for combined effects. Preview the result in real time and download as PNG. No sign-up, no uploads — everything runs in your browser.' },
+      { q: 'What is the difference between horizontal and vertical flip?', a: 'A horizontal flip mirrors the image left-to-right (like a mirror reflection) — text becomes reversed, and left and right swap sides. A vertical flip turns the image upside-down, reversing top and bottom. You can apply both at once to rotate the image 180 degrees. Flipping is different from rotating: rotation turns the image around a center point, while flipping reverses the pixel order along an axis.' },
+      { q: 'Does flipping an image reduce quality?', a: 'No. Flipping is a completely lossless operation. It simply repositions pixels by reversing their order along an axis. No interpolation, resampling, or compression is applied. The flipped image retains 100% of the original sharpness, color, and detail.' },
+      { q: 'What image formats are supported for flipping?', a: 'You can upload JPEG, PNG, WebP, AVIF, GIF, and BMP images. The flipped result is downloadable as PNG to preserve full quality including transparency. All processing happens locally in your browser — no uploads.' },
+      { q: 'Is my image uploaded to a server during flipping?', a: 'No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
+      { q: 'Why would I need to flip an image?', a: 'Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.' },
     ]
       : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
@@ -1612,11 +1636,167 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}blog/how-to-denoise-images-online/`}>How to Denoise Images Online — Full Guide</a>
         </nav>
       </>}
+      {isFlipper && <>
+        <h2>Image Flipper — Flip Images Horizontally or Vertically Online Free</h2>
+        <p>
+          ToolBox Image <strong>Image Flipper</strong> is a free online tool that lets you <strong>flip images horizontally or vertically</strong>
+          directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
+          No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
+        </p>
+        <p>
+          Unlike desktop software like Photoshop or GIMP that require installation and have a steep learning curve, ToolBox Image Flipper
+          provides one-click horizontal and vertical flip controls with instant preview. Use it to fix mirrored front-camera selfies, create
+          reflection effects for creative projects, correct upside-down scans, or prepare images for iron-on transfers. The tool preserves
+          100% of the original image quality since flipping is a lossless pixel operation.
+        </p>
+
+        <h3>Why Use This Free Online Image Flipper?</h3>
+        <ul>
+          <li><strong>No installation:</strong> Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup.</li>
+          <li><strong>100% private:</strong> All flipping happens locally on your device. Your images are never uploaded to a server.</li>
+          <li><strong>Lossless quality:</strong> Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail.</li>
+          <li><strong>Instant preview:</strong> See the result immediately as you toggle between horizontal, vertical, or both flip directions.</li>
+          <li><strong>Export as PNG:</strong> Download as high-quality PNG with transparency preserved for logos and graphics.</li>
+        </ul>
+
+        <h3>How to Flip an Image Online</h3>
+        <ol>
+          <li><strong>Upload your image</strong> — Drag and drop or click to select a JPEG, PNG, WebP, AVIF, GIF, or BMP file.</li>
+          <li><strong>Click Flip Horizontal</strong> — Mirror the image left-to-right to correct selfies or create a reflection effect.</li>
+          <li><strong>Click Flip Vertical</strong> — Turn the image upside down for creative compositions or water reflection effects.</li>
+          <li><strong>Toggle both</strong> — Apply horizontal and vertical flips together for a combined 180° mirror effect.</li>
+          <li><strong>Download your result</strong> — Preview the flipped image and download as PNG with full quality preservation.</li>
+        </ol>
+
+        <h3>Common Use Cases for Image Flipping</h3>
+        <ul>
+          <li><strong>Fix mirrored selfies:</strong> Front-facing cameras often save the mirrored preview. A horizontal flip corrects the image to how others see you.</li>
+          <li><strong>Create reflection effects:</strong> Flip an image vertically and combine with the original in a photo editor to create realistic water reflections.</li>
+          <li><strong>Correct upside-down scans:</strong> Scanned documents and photos sometimes load in the wrong orientation — a vertical flip fixes them instantly.</li>
+          <li><strong>Iron-on transfers:</strong> Heat transfer designs need to be horizontally flipped before printing so the text reads correctly when applied.</li>
+          <li><strong>Design symmetry:</strong> Create symmetrical compositions by flipping and aligning mirrored versions of the same image.</li>
+          <li><strong>Adjust photo direction:</strong> Make a person or object face the opposite direction in a layout for better visual flow.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+        <FAQ items={faqItems} />
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`}>Rotate Image</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`}>Image Cropper</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}blog/how-to-flip-images-online/`}>How to Flip Images Online — Full Guide</a>
+        </nav>
+      </>}
+      {isBatchRenamer && <>
+        <h2>Batch Image Renamer — Rename Multiple Images Instantly in Your Browser</h2>
+        <p>
+          ToolBox Image <strong>Batch Image Renamer</strong> is a free online tool that lets you <strong>rename multiple images at once</strong>
+          using customizable naming patterns. Add <strong>prefixes, suffixes, sequential numbering</strong> with zero-padding,
+          perform <strong>find & replace</strong> on filenames, and change <strong>case</strong> — all directly in your browser.
+          Preview every new filename before downloading, and export all renamed files as a single ZIP archive.
+        </p>
+        <p>
+          Unlike desktop-only tools like Bulk Rename Utility or Advanced Renamer, ToolBox Image Batch Renamer works
+          entirely in your browser with no installation required. Your images never leave your device — there are no
+          uploads, no accounts, and no privacy concerns. Support for JPG, PNG, WebP, AVIF, GIF, and BMP.
+        </p>
+
+        <h3>Why Use This Browser-Based Batch Image Renamer?</h3>
+        <ul>
+          <li><strong>No installation:</strong> Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup, no admin rights needed.</li>
+          <li><strong>100% private:</strong> All renaming happens locally on your device. Your files are never uploaded to a server.</li>
+          <li><strong>Flexible naming patterns:</strong> Combine prefixes, suffixes, sequential numbers (with configurable padding), and base names for complete control.</li>
+          <li><strong>Find and replace:</strong> Replace specific words or characters across all filenames at once — perfect for fixing typos or standardizing naming conventions.</li>
+          <li><strong>Case conversion:</strong> Switch between lowercase, UPPERCASE, or keep the original case in one click.</li>
+          <li><strong>Smart sorting:</strong> Sort files by name (A→Z or Z→A) or file size before renaming to control the numbering sequence.</li>
+          <li><strong>Conflict detection:</strong> The tool automatically warns you about duplicate filenames before you download, preventing accidental overwrites.</li>
+          <li><strong>ZIP export:</strong> Download all renamed files as a single ZIP archive — no need to download files one by one.</li>
+        </ul>
+
+        <h3>How to Batch Rename Images Online</h3>
+        <ol>
+          <li><strong>Upload your images</strong> — Drag and drop or click to select multiple JPG, PNG, WebP, AVIF, GIF, or BMP files.</li>
+          <li><strong>Choose a naming pattern</strong> — Select from Prefix + Number + Suffix, Base Name + Number, or Find & Replace modes.</li>
+          <li><strong>Configure settings</strong> — Enter your prefix, suffix, base name, find/replace text, starting number, padding, sort order, and case preference.</li>
+          <li><strong>Preview the results</strong> — Review the live table showing original filenames next to new filenames. Check for conflict warnings.</li>
+          <li><strong>Download your ZIP</strong> — Click "Download All as ZIP" to save all renamed files in a single archive.</li>
+        </ol>
+
+        <h3>Common Use Cases for Batch Image Renaming</h3>
+        <ul>
+          <li><strong>SEO optimization for websites:</strong> Rename images with descriptive, keyword-rich filenames before uploading to WordPress, Shopify, or any CMS. Search engines use filenames as a ranking signal for Google Image Search. This is one of the simplest ways to improve image SEO across your entire site.</li>
+          <li><strong>E-commerce product photos:</strong> Standardize product images with SKU-based naming like product-red-01.jpg, product-blue-01.jpg. Consistent product image naming improves catalog management and helps product pages rank for specific search queries.</li>
+          <li><strong>WordPress media library:</strong> WordPress does not let you rename uploaded files without a plugin. Batch rename all your blog and page images before uploading to your WordPress media library for cleaner URLs and better SEO.</li>
+          <li><strong>Organizing vacation photos:</strong> Turn IMG_4927.jpg, IMG_4928.jpg into hawaii-001.jpg, hawaii-002.jpg for a clean photo album that is searchable and shareable.</li>
+          <li><strong>Digital asset management:</strong> Apply consistent naming conventions across your entire image library for easier searching, retrieval, and team collaboration.</li>
+          <li><strong>Preparing images for clients:</strong> Rename photos with the client name, project ID, and sequence number before delivery for a professional handoff experience.</li>
+          <li><strong>Fixing camera exports:</strong> Camera-generated names like DSC_0001.CR2 can be renamed to meaningful names like wedding-photo-001.jpg during export.</li>
+        </ul>
+
+        <h3>Batch Renamer vs Desktop Renaming Tools</h3>
+        <p>
+          Desktop tools like Bulk Rename Utility, Advanced Renamer, and Ant Renamer offer powerful renaming capabilities but require
+          installation, have a steep learning curve, and only work on one operating system. ToolBox Image Batch Renamer gives you
+          the core renaming features — prefix, suffix, numbering, find & replace, and case change — in a clean, intuitive interface
+          that works on any device with a browser. No installation, no OS restrictions, no learning curve.
+        </p>
+
+        <h3>How Batch Renaming Images Improves SEO</h3>
+        <p>
+          <strong>Renaming images for SEO</strong> is one of the most overlooked quick wins in search engine optimization.
+          Every time you upload an image with a name like <code>IMG_4927.jpg</code> or <code>DSC_0001.png</code>,
+          you miss an opportunity to tell Google what that image is about. Search engines read filenames as a ranking
+          signal — a descriptive name like <code>red-leather-handbag-front-01.jpg</code> provides context that helps
+          your images appear in Google Image Search and supports your page's overall relevance.
+        </p>
+        <p>
+          Using a <strong>batch image renamer</strong> to rename multiple images at once with consistent,
+          keyword-rich filenames takes minutes but pays dividends in search visibility. This is especially important
+          for ecommerce stores with hundreds of product photos, blogs with many images per post, and real estate
+          listings with property galleries. Pair descriptive filenames with matching alt text for the strongest
+          image SEO signal.
+        </p>
+
+        <h3>Best Practices for SEO-Friendly Image Filenames</h3>
+        <p>When you rename images for your website, follow these naming conventions:</p>
+        <ul>
+          <li><strong>Use hyphens as word separators:</strong> Google treats hyphens as spaces but ignores underscores. Write <code>blue-running-shoes.jpg</code> not <code>blue_running_shoes.jpg</code>.</li>
+          <li><strong>Keep it descriptive:</strong> Include the primary keyword and a descriptor. <code>nike-air-max-white-side.jpg</code> is better than just <code>shoes.jpg</code>. Be specific about product, color, and angle.</li>
+          <li><strong>Stay under 60 characters:</strong> Long filenames get truncated in search results and can cause issues on some platforms. Aim for 30-50 characters.</li>
+          <li><strong>Use lowercase only:</strong> Mixing case can cause duplicate content issues on case-sensitive servers. Always use lowercase filenames.</li>
+          <li><strong>Avoid special characters:</strong> Stick to letters, numbers, hyphens, and underscores. Avoid spaces, &, %, #, and accented characters.</li>
+          <li><strong>Add sequential numbering for multiple images:</strong> For product galleries or blog posts with multiple images, use <code>product-name-01.jpg</code>, <code>product-name-02.jpg</code> to keep them organized.</li>
+        </ul>
+
+        <h3>Tips for Effective Batch Renaming</h3>
+        <ul>
+          <li><strong>Use zero-padding for correct sorting:</strong> When numbering files, use padding (001, 002 instead of 1, 2) so files sort correctly in file explorers.</li>
+          <li><strong>Keep filenames under 60 characters:</strong> Long filenames can cause issues on some platforms and may be truncated in search results.</li>
+          <li><strong>Use hyphens, not underscores:</strong> Google treats hyphens as word separators but ignores underscores. For SEO, use hyphens between words.</li>
+          <li><strong>Preview before downloading:</strong> Always check the preview table to ensure the new names are exactly what you want before downloading the ZIP.</li>
+          <li><strong>Sort files first:</strong> The numbering sequence follows the sort order. Sort by name or size before applying numbering to get the desired sequence.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+        <FAQ items={faqItems} />
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`}>Rotate Image</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
     </Prose>
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -1848,6 +2028,40 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/passport/`} class="seo-related-card">
             <strong>Passport Photo Maker</strong>
             <span>Create passport and ID photos</span>
+          </a>
+        </> : isFlipper ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
+            <strong>Rotate Image</strong>
+            <span>Rotate and flip images</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
+            <strong>Image Cropper</strong>
+            <span>Crop images with preset ratios</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+        </> : isBatchRenamer ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
+            <strong>Rotate Image</strong>
+            <span>Rotate and flip images</span>
           </a>
         </> : <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
