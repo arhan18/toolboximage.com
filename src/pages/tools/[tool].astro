@@ -20,6 +20,8 @@ import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
 import SharpenTool from '../../components/tools/SharpenTool.astro';
 import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
 import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
+import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
+import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -111,6 +113,10 @@ if (!tool) {
           <><ColorPickerTool /><ToolSeoContent toolId="color-picker" lang="en" /></>
         ) : tool.id === 'dominant-color-extractor' ? (
           <><DominantColorExtractorTool /><ToolSeoContent toolId="dominant-color-extractor" lang="en" /></>
+        ) : tool.id === 'svg-optimizer' ? (
+          <><SVGOptimizerTool /><ToolSeoContent toolId="svg-optimizer" lang="en" /></>
+        ) : tool.id === 'denoiser' ? (
+          <><DenoiseImageTool /><ToolSeoContent toolId="denoiser" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

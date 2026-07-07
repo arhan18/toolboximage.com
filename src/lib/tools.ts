@@ -274,6 +274,21 @@ export const tools: ToolConfig[] = [
   },
 
   {
+    id: 'denoiser',
+    name: 'Image Denoiser',
+    shortName: 'Denoiser',
+    description: 'Remove noise and grain from images with median filter and Gaussian blur',
+    longDescription: 'Reduce unwanted noise and grain from your photos with two powerful denoising modes. The Median filter removes salt-and-pepper noise while preserving edges. The Gaussian blur smooths out uniform noise for a cleaner look. Adjust strength in real time, preview side by side, and download. All processing happens locally — no uploads.',
+    icon: 'image',
+    path: '/tools/denoiser/',
+    category: 'transform',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+
+  {
     id: 'color-picker',
     name: 'Color Picker',
     shortName: 'Color Picker',
@@ -301,6 +316,22 @@ export const tools: ToolConfig[] = [
     inputFormats: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'],
     maxInputs: 1,
     steps: ['upload', 'configure', 'results'],
+  },
+
+  {
+    id: 'svg-optimizer',
+    name: 'SVG Optimizer',
+    shortName: 'SVG Optimizer',
+    description: 'Optimize and minify SVG files — remove metadata, comments, and redundant data to reduce file size',
+    longDescription: 'Optimize SVG files using SVGO engine entirely in your browser. Remove metadata, comments, editor data, empty attributes, unused defs, and redundant code. Configure precision, collapse groups, merge paths, and minify styles. Side-by-side preview with file size comparison — all processing stays on your device.',
+    icon: 'image',
+    path: '/tools/svg-optimizer/',
+    category: 'transform',
+    status: 'live',
+    inputFormats: ['image/svg+xml'],
+    outputFormats: ['SVG'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
   },
 
   {

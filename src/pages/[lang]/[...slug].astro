@@ -24,6 +24,8 @@ import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
 import SharpenTool from '../../components/tools/SharpenTool.astro';
 import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
 import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
+import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
+import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import CompressorSeoContent from '../../components/seo/CompressorSeoContent.astro';
 import { tools } from '../../lib/tools';
@@ -56,14 +58,17 @@ export async function getStaticPaths() {
     'lossy-vs-lossless-compression',
     'blog/dominant-color-extractor-guide',
     'blog/color-picker-from-image-guide',
+    'blog/svg-optimizer-guide',
+    'blog/how-to-denoise-images-online',
     'best-image-format-websites', 'best-image-format-wordpress', 'best-image-format-seo',
     'toolbox-vs-squoosh',
     'toolbox-vs-tinycompressor',
+    'toolbox-vs-coolors',
     'faq', 'about', 'contact', 'support', 'troubleshooting',
     'legal/privacy', 'legal/terms',
     'tools/rotator', 'tools/converter', 'tools/resizer',
     'tools/cropper', 'tools/watermark', 'tools/passport', 'tools/flipper', 'tools/heic-converter', 'tools/signature',
-    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/color-picker', 'tools/dominant-color-extractor',
+    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer', 'tools/denoiser',
   ];
   const paths: { params: { lang: string; slug: string } }[] = [];
   for (const lang of langs) {
@@ -114,6 +119,7 @@ function pageTitle(slug: string): string {
     'best-image-format-seo': _('tools.bestFormatSeo'),
     'toolbox-vs-squoosh': _('tools.toolboxVsSquoosh'),
     'toolbox-vs-tinycompressor': _('tools.toolboxVsTinycompressor'),
+    'toolbox-vs-coolors': _('tools.toolboxVsCoolors'),
     'image-tools': _('nav.allTools'),
     blog: _('nav.blog'),
     faq: _('nav.faq'),
@@ -136,6 +142,7 @@ function pageTitle(slug: string): string {
     passport: _('tools.passport'),
     'circle-crop': _('tools.circleCrop'),
     'image-redactor': _('tools.imageRedactor'),
+    'tools/svg-optimizer': _('tools.svgOptimizer'),
   };
   return map[slug] || map[last] || titleCase(last);
 }
@@ -168,6 +175,7 @@ function pageDesc(slug: string): string {
   'tools/image-to-pdf': 'page.desc.imageToPdf',
     'tools/circle-crop': 'page.desc.circleCrop',
     'tools/image-redactor': 'page.desc.imageRedactor',
+    'tools/svg-optimizer': 'page.desc.svgOptimizer',
     support: 'page.desc.support',
     faq: 'page.desc.faq',
     about: 'page.desc.about',
@@ -213,6 +221,9 @@ const toolKeyFromId: Record<string, string> = {
   sharpen: 'tools.sharpen',
   'color-picker': 'tools.colorPicker',
   'dominant-color-extractor': 'tools.dominantColorExtractor',
+  svgOptimizer: 'tools.svgOptimizer',
+  'svg-optimizer': 'tools.svgOptimizer',
+  'denoiser': 'tools.denoiser',
 };
 const toolDescFromId: Record<string, string> = {
   converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
@@ -226,6 +237,8 @@ const toolDescFromId: Record<string, string> = {
   sharpen: 'tools.sharpenDesc',
   'color-picker': 'tools.colorPickerDesc',
   'dominant-color-extractor': 'tools.dominantColorExtractorDesc',
+  'svg-optimizer': 'tools.svgOptimizerDesc',
+  'denoiser': 'tools.denoiserDesc',
 };
 const getName = (id: string) => _(toolKeyFromId[id] || `tools.${id}`);
 const getDesc = (id: string) => _(toolDescFromId[id] || `${toolKeyFromId[id] || `tools.${id}`}Desc`);
@@ -246,7 +259,9 @@ const isImageRedactorPage = slug === 'tools/image-redactor';
 const isSharpenPage = slug === 'tools/sharpen';
 const isColorPickerPage = slug === 'tools/color-picker';
 const isDominantColorExtractorPage = slug === 'tools/dominant-color-extractor';
-const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isResizerPage || isCropperPage || isWatermarkPage || isMetadataPage || isPassportPage || isHeicConverterPage || isSignaturePage || isImageToPdfPage || isCircleCropPage || isImageRedactorPage || isSharpenPage || isColorPickerPage || isDominantColorExtractorPage;
+const isSvgOptimizerPage = slug === 'tools/svg-optimizer';
+const isDenoiserPage = slug === 'tools/denoiser';
+const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isResizerPage || isCropperPage || isWatermarkPage || isMetadataPage || isPassportPage || isHeicConverterPage || isSignaturePage || isImageToPdfPage || isCircleCropPage || isImageRedactorPage || isSharpenPage || isColorPickerPage || isDominantColorExtractorPage || isSvgOptimizerPage || isDenoiserPage;
 const isBlogSlug = slug?.startsWith('blog/');
 const isBlogIndex = slug === 'blog';
 const isFaq = slug === 'faq';
@@ -293,6 +308,8 @@ const ogImageMap: Record<string, string> = {
   'tools/image-redactor': '/og-image.png',
   'tools/color-picker': '/og-image.png',
   'tools/dominant-color-extractor': '/og-image.png',
+  'tools/svg-optimizer': '/og-image.png',
+  'tools/denoiser': '/og-image.png',
 };
 const pageOgImage = ogImageMap[slug] || '/og-image.png';
 
@@ -491,7 +508,7 @@ const faqItems = [
         </div>
       </section>
     ) : isLiveTool ? (
-      isCompressorPage ? <><CompressorTool lang={langCode} /><CompressorSeoContent variant={slug} lang={langCode} /></> : isRotatorPage ? <><RotatorTool lang={langCode} /><ToolSeoContent toolId="rotator" lang={langCode} /></> : isConverterPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="converter" lang={langCode} /></> : isResizerPage ? <><ResizerTool lang={langCode} /><ToolSeoContent toolId="resizer" lang={langCode} /></> : isCropperPage ? <><CropperTool lang={langCode} /><ToolSeoContent toolId="cropper" lang={langCode} /></> : isWatermarkPage ? <><WatermarkTool lang={langCode} /><ToolSeoContent toolId="watermark" lang={langCode} /></> : isMetadataPage ? <><MetadataTool lang={langCode} /><ToolSeoContent toolId="metadata" lang={langCode} /></> : isPassportPage ? <><PassportTool lang={langCode} /><ToolSeoContent toolId="passport" lang={langCode} /></> : isHeicConverterPage ? <><HeicConverterTool lang={langCode} /><ToolSeoContent toolId="heic-converter" lang={langCode} /></> :   isSignaturePage ? <><SignatureTool lang={langCode} /><ToolSeoContent toolId="signature" lang={langCode} /></> : isImageToPdfPage ? <><ImageToPdfTool lang={langCode} /><ToolSeoContent toolId="image-to-pdf" lang={langCode} /></> : isCircleCropPage ? <><CircleCropTool lang={langCode} /><ToolSeoContent toolId="circle-crop" lang={langCode} /></> : isImageRedactorPage ? <><ImageRedactorTool lang={langCode} /><ToolSeoContent toolId="image-redactor" lang={langCode} /></> : isSharpenPage ? <><SharpenTool lang={langCode} /><ToolSeoContent toolId="sharpen" lang={langCode} /></> : isColorPickerPage ? <><ColorPickerTool lang={langCode} /><ToolSeoContent toolId="color-picker" lang={langCode} /></> : isDominantColorExtractorPage ? <><DominantColorExtractorTool lang={langCode} /><ToolSeoContent toolId="dominant-color-extractor" lang={langCode} /></> : null
+      isCompressorPage ? <><CompressorTool lang={langCode} /><CompressorSeoContent variant={slug} lang={langCode} /></> : isRotatorPage ? <><RotatorTool lang={langCode} /><ToolSeoContent toolId="rotator" lang={langCode} /></> : isConverterPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="converter" lang={langCode} /></> : isResizerPage ? <><ResizerTool lang={langCode} /><ToolSeoContent toolId="resizer" lang={langCode} /></> : isCropperPage ? <><CropperTool lang={langCode} /><ToolSeoContent toolId="cropper" lang={langCode} /></> : isWatermarkPage ? <><WatermarkTool lang={langCode} /><ToolSeoContent toolId="watermark" lang={langCode} /></> : isMetadataPage ? <><MetadataTool lang={langCode} /><ToolSeoContent toolId="metadata" lang={langCode} /></> : isPassportPage ? <><PassportTool lang={langCode} /><ToolSeoContent toolId="passport" lang={langCode} /></> : isHeicConverterPage ? <><HeicConverterTool lang={langCode} /><ToolSeoContent toolId="heic-converter" lang={langCode} /></> :   isSignaturePage ? <><SignatureTool lang={langCode} /><ToolSeoContent toolId="signature" lang={langCode} /></> : isImageToPdfPage ? <><ImageToPdfTool lang={langCode} /><ToolSeoContent toolId="image-to-pdf" lang={langCode} /></> : isCircleCropPage ? <><CircleCropTool lang={langCode} /><ToolSeoContent toolId="circle-crop" lang={langCode} /></> : isImageRedactorPage ? <><ImageRedactorTool lang={langCode} /><ToolSeoContent toolId="image-redactor" lang={langCode} /></> : isSharpenPage ? <><SharpenTool lang={langCode} /><ToolSeoContent toolId="sharpen" lang={langCode} /></> : isColorPickerPage ? <><ColorPickerTool lang={langCode} /><ToolSeoContent toolId="color-picker" lang={langCode} /></> : isDominantColorExtractorPage ? <><DominantColorExtractorTool lang={langCode} /><ToolSeoContent toolId="dominant-color-extractor" lang={langCode} /></> : isSvgOptimizerPage ? <><SVGOptimizerTool lang={langCode} /><ToolSeoContent toolId="svg-optimizer" lang={langCode} /></> : isDenoiserPage ? <><DenoiseImageTool lang={langCode} /><ToolSeoContent toolId="denoiser" lang={langCode} /></> : null
     ) : isNonLiveTool ? (
       <section class="band band-canvas">
         <div class="container" style="padding-top: var(--space-5xl); max-width: 640px; text-align: center;">

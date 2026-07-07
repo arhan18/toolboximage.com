@@ -4057,7 +4057,374 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/tools/color-picker/">Color Picker from Image</a> — Pick exact pixel colors with magnifier precision</li>
 <li><a href="/tools/converter/">Image Converter</a> — Convert images between formats for your color projects</li>
 <li><a href="/tools/resizer/">Image Resizer</a> — Resize images before color extraction</li>
-<li><a href="/compressor/">Image Compressor</a> — Compress images without losing color quality</li>
+    <li><a href="/compressor/">Image Compressor</a> — Compress images without losing color quality</li>
+<li><a href="/toolbox-vs-coolors/">ToolBox Image vs Coolors</a> — Compare our color extractor with Coolors for free palette extraction</li>
+    </ul>`,
+    },
+  ),
+  'svg-optimizer-guide': t(
+    {
+      en: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      es: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      fr: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      de: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      it: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      pt: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      ru: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      zh: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      ja: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      ko: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      ar: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      hi: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+      tr: 'How to Optimize SVG Files — Free Online SVG Optimizer Guide',
+    },
+    {
+      en: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      es: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      fr: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      de: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      it: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      pt: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      ru: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      zh: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      ja: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      ko: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      ar: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      hi: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+      tr: 'Learn how to optimize SVG files online for free with our browser-based SVG optimizer. Reduce file size by 40-80%, remove metadata, and minify SVG code — all processed locally in your browser.',
+    },
+    {
+      en: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      es: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      fr: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      de: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      it: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      pt: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      ru: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      zh: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      ja: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      ko: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      ar: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      hi: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+      tr: ['svg-optimizer', 'optimize-svg', 'svg-minify', 'compress-svg', 'svg-compression', 'web-performance', 'privacy'],
+    },
+    {
+      en: en`<p>SVG files are the backbone of modern web design — icons, logos, illustrations, and animations all benefit from vector graphics' infinite scalability and small file sizes. But SVG files exported from design tools like <strong>Adobe Illustrator, Figma, Sketch, and Inkscape</strong> are rarely optimized for the web. They come packed with editor metadata, hidden layers, comments, redundant attributes, and excessive coordinate precision — all of which bloat file size without improving how the image looks.</p>
+
+<p>This guide explains everything you need to know about <strong>SVG optimization</strong>: what it is, why it matters, how much you can save, and how to use our free <strong><a href="/tools/svg-optimizer/">online SVG optimizer</a></strong> to <strong>minify SVG files</strong> in your browser — no uploads, no sign-up, completely private.</p>
+
+<h2>What Is SVG Optimization?</h2>
+<p><strong>SVG optimization</strong> is the process of removing unnecessary data from SVG files without changing their visual appearance. Since SVGs are text-based XML files, they can be minified just like HTML, CSS, or JavaScript — by stripping whitespace, comments, metadata, unused definitions, default attributes, and redundant markup.</p>
+<p>Unlike raster image compression (JPEG, PNG, WebP) which reduces quality to save space, <strong>SVG compression</strong> is <strong>lossless</strong>. The optimized SVG renders identically to the original — it's just smaller because it contains less extraneous code.</p>
+<p>Our <a href="/tools/svg-optimizer/">SVG Optimizer</a> uses <strong>SVGO</strong> (SVG Optimizer), the industry-standard library trusted by Google, Facebook, and thousands of development teams worldwide. SVGO applies 40+ optimization plugins that systematically clean and compress SVG markup.</p>
+
+<h2>How Much Can You Compress SVG Files?</h2>
+<p>Savings depend on the source file. Here are typical results:</p>
+<table>
+<thead>
+<tr><th>Source</th><th>Typical Savings</th><th>Example</th></tr>
+</thead>
+<tbody>
+<tr><td>Adobe Illustrator export</td><td>50-80%</td><td>120 KB → 35 KB</td></tr>
+<tr><td>Figma export</td><td>40-70%</td><td>85 KB → 30 KB</td></tr>
+<tr><td>Inkscape export</td><td>60-80%</td><td>200 KB → 45 KB</td></tr>
+<tr><td>Auto-traced bitmap (PNG to SVG)</td><td>30-50%</td><td>500 KB → 280 KB</td></tr>
+<tr><td>Hand-crafted SVG</td><td>10-30%</td><td>15 KB → 12 KB</td></tr>
+</tbody>
+</table>
+<p>The largest savings come from <strong>editor metadata removal</strong> — Illustrator and Inkscape embed extensive metadata about the document, layers, and editing history. Disabling "Remove Editor Data" can leave 30-50% of the file as useless metadata.</p>
+
+<h2>Why Optimize SVG Files?</h2>
+<p>Every kilobyte counts on the modern web. <strong>Optimizing SVGs</strong> delivers multiple benefits:</p>
+
+<h3>Faster Page Loads</h3>
+<p>A 50 KB SVG file optimized down to 12 KB saves 38 KB of bandwidth. On a site using 50 SVG icons, that's nearly 2 MB of savings. Smaller files = faster downloads = better <strong>Core Web Vitals</strong> scores (LCP, FCP, TBT).</p>
+
+<h3>Better SEO Rankings</h3>
+<p>Google uses page speed as a ranking factor. Sites serving optimized SVGs load faster, especially on mobile connections. <strong>SVG optimization</strong> is a high-ROI performance improvement — minimal effort, significant impact.</p>
+
+<h3>Improved Developer Experience</h3>
+<p>Clean SVGs without editor metadata are easier to read, edit, and maintain. Removing inline styles, collapsing groups, and sorting attributes makes the code more predictable for version control reviews.</p>
+
+<h3>Lower Bandwidth Costs</h3>
+<p>For high-traffic websites, every byte matters. A site serving 100,000 SVG views per day with 50 KB average reduction saves 5 GB of bandwidth daily — that's 150 GB per month in reduced transfer.</p>
+
+<h3>Privacy-First Processing</h3>
+<p>Unlike online SVG optimizers that upload your files to servers, ToolBox Image's <strong>SVG optimizer</strong> processes everything locally in your browser. Your SVGs never leave your device. This is critical for proprietary icon sets, client logos, and sensitive design assets.</p>
+
+<h2>How to Optimize SVG Files Online Free</h2>
+<p>Using ToolBox Image's <a href="/tools/svg-optimizer/">free SVG optimizer</a> is simple:</p>
+<ol>
+<li><strong>Open the SVG Optimizer.</strong> Navigate to the <a href="/tools/svg-optimizer/">SVG Optimizer tool</a> on ToolBox Image.</li>
+<li><strong>Upload your SVG.</strong> Click the upload area or drag and drop an SVG file onto it.</li>
+<li><strong>Configure options.</strong> Toggle optimization plugins — remove comments, metadata, editor data, empty attributes, unused defs, and more. Adjust numeric precision (1-5 decimal places). Enable multipass for maximum compression.</li>
+<li><strong>Optimize.</strong> Click "Optimize" to process your SVG with SVGO. The first optimization loads the SVGO library from CDN (about 500 KB, cached on subsequent use).</li>
+<li><strong>Compare results.</strong> View the original and optimized SVGs side by side with file size and gzip size comparisons.</li>
+<li><strong>Download or copy.</strong> Download the optimized SVG file or copy the minified code to your clipboard.</li>
+</ol>
+
+<h2>Which SVGO Plugins Should You Use?</h2>
+<p>Our SVG Optimizer provides 20+ toggleable plugins. Here's what each one does:</p>
+
+<h3>Safe Plugins (Enabled by Default)</h3>
+<ul>
+<li><strong>Remove DOCTYPE</strong> — Strips the optional DOCTYPE declaration (not needed in HTML5)</li>
+<li><strong>Remove XML Declaration</strong> — Removes the &lt;?xml ...?&gt; prolog (not needed in modern browsers)</li>
+<li><strong>Remove Comments</strong> — Deletes all &lt;!-- comments --&gt; from the file</li>
+<li><strong>Remove Metadata</strong> — Strips the &lt;metadata&gt; element and its contents</li>
+<li><strong>Remove Editor Data</strong> — Removes editor-specific attributes like inkscape:*, illustrator:*, sodipodi:*</li>
+<li><strong>Clean Up Attributes</strong> — Removes default attribute values and unnecessary whitespace</li>
+<li><strong>Remove Empty Attributes</strong> — Deletes attributes with empty values</li>
+<li><strong>Remove Empty Containers</strong> — Removes empty &lt;g&gt;, &lt;defs&gt;, &lt;svg&gt; elements</li>
+<li><strong>Remove Unused Defs</strong> — Removes definitions that are never referenced</li>
+<li><strong>Collapse Groups</strong> — Merges single-child groups into their parent element</li>
+<li><strong>Merge Paths</strong> — Combines adjacent path elements into a single path</li>
+<li><strong>Ellipse to Circle</strong> — Converts non-eccentric ellipses to simpler circle elements</li>
+<li><strong>Merge Styles</strong> — Combines multiple &lt;style&gt; elements</li>
+<li><strong>Inline Styles</strong> — Moves CSS from &lt;style&gt; to inline presentation attributes</li>
+<li><strong>Minify Styles</strong> — Minifies CSS within &lt;style&gt; elements</li>
+<li><strong>Style to Attributes</strong> — Converts CSS properties to SVG presentation attributes</li>
+</ul>
+
+<h3>Power User Plugins (Use with Care)</h3>
+<ul>
+<li><strong>Clean Up IDs</strong> — Minifies and removes unused element IDs. Can break external CSS/JS references to IDs</li>
+<li><strong>Sort Attributes</strong> — Reorders attributes alphabetically (improves gzip compression)</li>
+<li><strong>Remove Title</strong> — Removes &lt;title&gt; elements (not recommended for accessibility)</li>
+<li><strong>Remove Description</strong> — Removes &lt;desc&gt; elements (not recommended for accessibility)</li>
+<li><strong>Shapes to Paths</strong> — Converts rectangles, circles, and polygons to &lt;path&gt; elements. Simplifies markup but can reduce editability</li>
+<li><strong>Remove Unused Namespaces</strong> — Strips unused XML namespace declarations</li>
+</ul>
+
+<h2>Understanding the Results</h2>
+<p>The SVG Optimizer shows three key metrics:</p>
+<ul>
+<li><strong>File Size</strong> — Raw bytes of the SVG text. This is what your users download.</li>
+<li><strong>Gzip Size</strong> — Size after gzip compression. Since most web servers serve SVG with gzip, this is closer to the actual bandwidth impact.</li>
+<li><strong>Savings Percentage</strong> — How much smaller the optimized version is compared to the original.</li>
+</ul>
+<p>A file might show 50% raw savings but only 20% gzip savings because gzip already compresses whitespace effectively. Both metrics matter — raw size affects unzipped memory usage, gzip size affects network transfer.</p>
+
+<h2>SVG Optimization Best Practices</h2>
+<ul>
+<li><strong>Always optimize before deploying.</strong> Make SVG optimization part of your build pipeline. Tools like SVGO integrate with webpack, Vite, Rollup, and Gulp.</li>
+<li><strong>Keep accessibility.</strong> Don't remove &lt;title&gt; or &lt;desc&gt; elements from decorative icons if they provide screen reader context. Use aria-hidden="true" for purely decorative SVGs.</li>
+<li><strong>Balance precision with size.</strong> Lower precision (1-2 decimal places) saves more space but can slightly shift paths. For most web use, precision 2 or 3 delivers a perfect balance of size and accuracy.</li>
+<li><strong>Use multipass.</strong> Running SVGO multiple times can squeeze out additional bytes as each pass finds new optimization opportunities. The gains diminish after 2-3 passes.</li>
+<li><strong>Inline critical SVGs.</strong> For above-the-fold SVGs (hero images, logos), inline them in HTML to avoid extra HTTP requests. Use our optimizer first, then paste the minified code directly.</li>
+<li><strong>Sprite sheets for icons.</strong> Combine multiple icons into a single SVG sprite using &lt;symbol&gt; elements. Optimize the sprite sheet for maximum savings.</li>
+</ul>
+
+<h2>SVG Optimization vs Raster Compression</h2>
+<table>
+<thead>
+<tr><th>Feature</th><th>SVG Optimization</th><th>Raster Compression</th></tr>
+</thead>
+<tbody>
+<tr><td>Type</td><td>Lossless (no visual change)</td><td>Lossless or lossy</td></tr>
+<tr><td>Technique</td><td>Remove redundant code</td><td>Reduce pixel data / change encoding</td></tr>
+<tr><td>Scalability</td><td>Infinite (vector)</td><td>Fixed resolution</td></tr>
+<tr><td>Savings</td><td>30-80%</td><td>50-90% (lossy)</td></tr>
+<tr><td>Tool</td><td>SVGO / SVG Optimizer</td><td>JPEG Mini / PNG Quant / WebP</td></tr>
+<tr><td>Animation</td><td>Yes (CSS/SMIL)</td><td>Only GIF / APNG</td></tr>
+</tbody>
+</table>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Can I optimize SVG files from Adobe Illustrator?</h3>
+<p>Yes. Illustrator exports are among the most bloated SVG files, often containing 50-80% unnecessary data including editor metadata, layer information, and verbose path data. Our optimizer typically reduces Illustrator SVGs by 60-80%.</p>
+
+<h3>Does SVG optimization affect image quality?</h3>
+<p>No. SVG optimization is lossless — it only removes code that doesn't affect rendering. The optimized SVG looks identical to the original. You can verify this with the side-by-side preview in our tool.</p>
+
+<h3>Can I optimize multiple SVGs at once?</h3>
+<p>Our online tool optimizes one SVG at a time. For batch optimization, use the SVGO command-line tool (npx svgo -rf folder/). We plan to add batch support in a future update.</p>
+
+<h3>Is it safe to remove SVG IDs?</h3>
+<p>The "Clean Up IDs" plugin minifies and removes unused IDs. This is safe if no external CSS, JavaScript, or URL fragments reference those IDs. If your SVG is used with CSS animations, JS interactions, or external stylesheets, keep IDs enabled.</p>
+
+<h3>What is gzip and how does it affect SVG?</h3>
+<p>Gzip is a compression algorithm used by web servers to reduce file sizes during transfer. SVGs compress well with gzip (typically 60-80% reduction on top of SVGO optimization). We show both raw and gzip sizes so you can see the actual network transfer impact.</p>
+
+<h3>Does ToolBox Image store my SVG files?</h3>
+<p>No. All processing happens in your browser. SVGO is loaded from CDN, your SVG data is processed locally, and nothing is ever uploaded to any server. You can verify this by checking the Network tab in your browser's DevTools — zero outbound requests.</p>
+
+<h2>Conclusion</h2>
+<p>SVG optimization is one of the highest-ROI performance improvements you can make to a website. With typical savings of 40-80% and zero quality loss, there's no reason to deploy unoptimized SVGs. Our free <a href="/tools/svg-optimizer/">online SVG optimizer</a> makes it easy: upload, configure, optimize, and download — all processed locally in your browser with complete privacy.</p>
+
+<p>Start optimizing your SVGs today and see the difference smaller, cleaner vector files make in your page speed and development workflow.</p>
+
+<p><em>Note: The SVGO library (~500 KB) is loaded from CDN on first use and cached by your browser for subsequent sessions.</em></p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/svg-optimizer/">SVG Optimizer</a> — Optimize SVG files online for free</li>
+<li><a href="/tools/color-picker/">Color Picker from Image</a> — Extract colors from any image</li>
+<li><a href="/tools/dominant-color-extractor/">Dominant Color Extractor</a> — Extract color palettes from images</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert SVG to PNG and other formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for web and social media</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress JPEG, PNG, WebP, and AVIF</li>
+</ul>`,
+    },
+  ),
+  'how-to-denoise-images-online': t(
+    {
+      en: 'How to Remove Noise from Images Online Free — Guide to Denoising Photos',
+      es: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      fr: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      de: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      it: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      pt: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      ru: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      zh: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      ja: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      ko: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      ar: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      hi: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+      tr: 'How to Denoise Images Online Free — Remove Noise & Grain from Photos',
+    },
+    {
+      en: 'Learn how to remove noise from images online for free with this browser-based image denoiser guide. Median filter for salt-and-pepper noise, Gaussian blur for grain — no uploads, no sign-up.',
+      es: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      fr: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      de: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      it: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      pt: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      ru: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      zh: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      ja: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      ko: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      ar: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      hi: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+      tr: 'Learn how to remove noise and grain from photos online for free with our browser-based image denoiser. Median filter and Gaussian blur modes — no uploads, no sign-up, instant preview.',
+    },
+    {
+      en: ['image-denoise', 'remove-noise-from-image', 'fix-grainy-photos', 'photo-noise-reduction', 'median-filter', 'privacy'],
+      es: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      fr: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      de: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      it: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      pt: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      ru: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      zh: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      ja: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      ko: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      ar: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      hi: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+      tr: ['image-denoise', 'denoise-image', 'remove-noise-from-image', 'photo-editing', 'privacy', 'browser-based'],
+    },
+    {
+      en: en`<p>Grainy photos, speckled scans, and noisy low-light shots — these are among the most common image quality issues people face. Whether you're dealing with <strong>salt-and-pepper noise from a scanner</strong>, <strong>ISO grain from a night photo</strong>, or <strong>JPEG artifacts from a compressed image</strong>, there's a simple solution: <strong>remove noise from images online free</strong> using a browser-based tool that processes everything locally on your device.</p>
+
+<p>In this guide, you'll learn how to <strong>remove noise from images online</strong> with ToolBox Image's free <a href="/tools/denoiser/">Image Denoiser</a>, understand the different types of image noise, and discover which denoising method works best for your specific situation — all without uploading your photos to any server.</p>
+
+<h2>What Is Image Noise?</h2>
+<p><strong>Image noise</strong> is random variation in brightness or color information that appears as grain, speckles, or color artifacts in your photos. Learning how to <strong>remove noise from photos</strong> starts with understanding what causes it:</p>
+<ul>
+<li><strong>High ISO settings:</strong> When shooting in low light, cameras increase sensor sensitivity (ISO), which amplifies random electrical signals and creates a grainy texture — the most common reason people search for <strong>photo noise reduction</strong> tools.</li>
+<li><strong>Low light conditions:</strong> Even at moderate ISO, insufficient light means fewer photons hit the sensor, resulting in a lower signal-to-noise ratio.</li>
+<li><strong>Sensor heat:</strong> Long exposures (night photography, astrophotography) heat the sensor, introducing thermal noise.</li>
+<li><strong>Scanner artifacts:</strong> Dust, scratches, and sensor imperfections on flatbed scanners create salt-and-pepper noise.</li>
+<li><strong>JPEG compression:</strong> Heavy compression introduces block artifacts and color banding that look like noise.</li>
+</ul>
+
+<h2>Types of Image Noise</h2>
+<p>Different types of noise respond differently to denoising. Our <a href="/tools/denoiser/">free online image denoiser</a> offers two modes to handle the most common types:</p>
+
+<h3>Salt-and-Pepper Noise (Impulse Noise)</h3>
+<p>This appears as random white and black pixels scattered across the image. It's common in scanned photos, old camera sensors, and images transmitted over noisy channels. The <strong>Median filter</strong> is specifically designed for this type of noise — it replaces each pixel with the median value of its neighbors, effectively eliminating the speckles without blurring edges.</p>
+
+<h3>Gaussian Noise (Uniform Noise)</h3>
+<p>This is the most common type of noise in digital photography — a grainy texture with random variations in brightness. It appears as a fine film grain over the image, especially visible in uniform areas like sky or skin. The <strong>Gaussian blur</strong> mode smooths this type of noise by averaging pixels with their neighbors, weighted by a Gaussian distribution.</p>
+
+<h3>Color Noise (Chroma Noise)</h3>
+<p>Color noise appears as random red, green, or blue specks, particularly in the shadow areas of digital photos. To <strong>remove color noise from photos</strong>, the Median filter at 5×5 or 7×7 kernel size can significantly reduce visible chromatic artifacts by averaging color values within each neighborhood.</p>
+
+<h2>How to Remove Noise from Images Online Free — Step by Step</h2>
+<p>Using ToolBox Image's <a href="/tools/denoiser/">image denoiser</a> to <strong>remove grain from photos online free</strong> is straightforward:</p>
+<ol>
+<li><strong>Open the Image Denoiser tool.</strong> Navigate to the <a href="/tools/denoiser/">Image Denoiser</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, and AVIF.</li>
+<li><strong>Choose your denoising mode.</strong> Select <strong>Median</strong> for salt-and-pepper noise or <strong>Gaussian</strong> for uniform noise reduction.</li>
+<li><strong>Adjust the strength slider.</strong> For Median mode, strength controls the kernel size (3×3, 5×5, or 7×7). For Gaussian mode, it controls the blur radius. Start at 30-50% and increase until noise is reduced without losing too much detail.</li>
+<li><strong>Compare before and after.</strong> The original image is displayed alongside the denoised result, with file sizes shown for both.</li>
+<li><strong>Download your denoised image.</strong> Click the download button to save the result as a PNG file. All processing stays on your device — nothing is uploaded to any server.</li>
+</ol>
+
+<h2>Choosing the Right Denoising Mode</h2>
+<p>The key to effective <strong>photo noise reduction</strong> is matching the mode to the type of noise in your image:</p>
+<table>
+<thead>
+<tr><th>Noise Type</th><th>Recommended Mode</th><th>Starting Strength</th></tr>
+</thead>
+<tbody>
+<tr><td>Salt-and-pepper (scanned photos, dust)</td><td>Median</td><td>30-50% (3×3 kernel)</td></tr>
+<tr><td>ISO grain (low-light digital photos)</td><td>Gaussian</td><td>20-40%</td></tr>
+<tr><td>JPEG artifacts (compressed images)</td><td>Median</td><td>30% (3×3)</td></tr>
+<tr><td>Color noise (red/green specks)</td><td>Median</td><td>50-70% (5×5)</td></tr>
+<tr><td>Film grain (scanned analog photos)</td><td>Gaussian</td><td>30-50%</td></tr>
+<tr><td>Heavy uniform noise</td><td>Gaussian</td><td>50-80%</td></tr>
+</tbody>
+</table>
+
+<h2>Best Practices for Denoising Images</h2>
+<ul>
+<li><strong>Use the minimum strength needed.</strong> The goal is to remove noise, not to make the image look plastic-smooth. Over-denoising destroys texture and fine detail.</li>
+<li><strong>Preview at 100% zoom.</strong> Compare the denoised result at actual pixel size to evaluate whether important details are preserved.</li>
+<li><strong>Denoise before resizing.</strong> Unlike sharpening, denoising works better before resizing, because resizing can mask some noise but also redistributes it.</li>
+<li><strong>Start with Median for mixed noise.</strong> If you're unsure what type of noise your image has, start with the Median filter at low strength. It handles most noise types reasonably well while keeping edges intact.</li>
+<li><strong>Switch to Gaussian for fine grain.</strong> For uniform, fine-grained noise (typical of high-ISO digital photos), Gaussian mode provides smoother results than median filtering.</li>
+<li><strong>Check smooth areas carefully.</strong> Sky, skin, walls, and other uniform areas show denoising artifacts first. Keep an eye on these regions as you adjust the slider.</li>
+</ul>
+
+<h2>Browser-Based Denoising vs AI Denoising</h2>
+<p>The <strong>denoise image online free</strong> market has two main approaches. Here's how they compare:</p>
+<table>
+<thead>
+<tr><th>Feature</th><th>ToolBox Image Denoiser</th><th>AI Denoisers (Topaz, Let's Enhance)</th></tr>
+</thead>
+<tbody>
+<tr><td>Processing location</td><td>Your browser (local)</td><td>Remote server</td></tr>
+<tr><td>Privacy</td><td>100% — no uploads</td><td>Images uploaded to server</td></tr>
+<tr><td>Cost</td><td>Free forever</td><td>$9-80/month or per-image credits</td></tr>
+<tr><td>Internet required</td><td>After page load</td><td>Always required</td></tr>
+<tr><td>Best for</td><td>Light-moderate noise, quick edits</td><td>Heavy noise, professional restoration</td></tr>
+<tr><td>Edge preservation</td><td>Excellent (Median mode)</td><td>Excellent (AI upscaling models)</td></tr>
+<tr><td>Batch processing</td><td>Single image</td><td>Batch available (paid plans)</td></tr>
+</tbody>
+</table>
+
+<h2>Common Denoising Scenarios</h2>
+
+<h3>How to Fix Grainy Photos from Low-Light Smartphone Shots</h3>
+<p>Smartphone cameras produce the most noise in low-light conditions. To <strong>fix grainy photos</strong> from your phone, use Median filter at 30-50% strength. The 3×3 kernel is usually sufficient for the moderate noise levels in modern phone cameras. This is one of the most common use cases for <strong>image noise reduction</strong> tools.</p>
+
+<h3>Remove Noise from Scanned Documents and Photos</h3>
+<p>Flatbed scanners often produce salt-and-pepper noise from tiny dust particles on the scanning surface. To <strong>remove noise from scanned images</strong>, the Median filter excels — a 3×3 or 5×5 kernel removes virtually all speckles while preserving text sharpness and photo details.</p>
+
+<h3>Preparing Images for Print</h3>
+<p>Noise that's invisible on screen becomes visible in print. Before sending images to a print service, apply a light denoise (Gaussian mode at 20-30%) to ensure a clean, professional result. The Gaussian mode is preferred here because printed images benefit from smoother tonality.</p>
+
+<h3>Social Media Photo Optimization</h3>
+<p>Social platforms recompress images, which can amplify existing noise. <strong>Removing grain from photos</strong> before uploading to Instagram, Facebook, or Twitter ensures they look clean and professional after the platform's compression. Use Median mode at low strength — just enough to reduce noise without making the image look processed.</p>
+
+<h2>Limitations of Browser-Based Denoising</h2>
+<p>While browser-based Canvas denoising is excellent for most everyday use cases, there are limits to be aware of:</p>
+<ul>
+<li><strong>Heavy noise:</strong> Extremely noisy images (ISO 6400+ or heavily compressed) may exceed what median filtering and Gaussian blur can fix without unacceptable quality loss.</li>
+<li><strong>Large images:</strong> Very large images (8000+ pixels) may process slowly due to pixel-level computation in the browser.</li>
+<li><strong>Memory constraints:</strong> Browsers have limited memory for canvas operations. Very large images may fail to process on devices with limited RAM.</li>
+<li><strong>No recovery of lost detail:</strong> Denoising cannot recover detail that was lost to noise. It can only smooth the noise, which may also smooth genuine detail.</li>
+</ul>
+<p>For professional restoration of heavily damaged images, dedicated AI software like Topaz Photo AI or DxO PureRAW may produce better results — at the cost of privacy and price.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Sharpen blurry images online for free</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for web and social media</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between formats</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress JPEG, PNG, WebP, and AVIF</li>
 </ul>`,
     },
   ),

@@ -36,6 +36,7 @@ Every new tool MUST follow ALL steps below. Skipping any step is a bug.
 ### Rules
 - NEVER skip Phase 1-2. Research and SEO are not optional extras — they are part of the tool.
 - NEVER assume a blog post, FAQ, or keyword research is "done later." It must be done before the tool is considered complete.
+- **CRITICAL: NEVER write SEO content, blog posts, or FAQ without Ahrefs keyword research data.** Using general knowledge or assumptions instead of actual keyword data is a bug. Always run Ahrefs Free Keyword Generator (or equivalent) first to identify primary keyword, secondary keywords, long-tail keywords, question keywords, related searches, low-competition keywords, and high-traffic keywords. Record the findings. Then base all SEO content, blog headings, FAQ questions, and metadata exclusively on that data.
 - Read the Bible `bible/TOOL_PRIORITY.md` to pick the next tool.
 - Read the Bible handbook for the specific tool category before implementing.
 - If a bug is discovered post-implementation, add a handbook rule to prevent it recurring.
@@ -373,3 +374,43 @@ When adding a new tool or page:
 - Tests are fully parallel by default (Chromium-only: ~700 tests in ~35s; six projects: ~4200 tests in ~5min)
 - Failed tests capture screenshots and traces in `test-results/`
 - Do not skip console-error checks — a page with JS errors is a broken page
+
+## Monthly Tasks (Repeating)
+
+These need to be done every ~30 days. Remind the user at the start of each session:
+
+### Directory Re-Submissions
+1. **Submitx.com** — Re-submit to 376 search engines/directories (URL: `https://toolboximage.com`, category: Internet & Web Services, description: "Privacy-first browser-based image tools. Compress, resize, convert, edit")
+2. **Entireweb.com** — Re-submit manually in browser to avoid spam filter (email: `toolboximageofficial@gmail.com`)
+3. **FreeWebSubmission.com** — Re-submit (email: `toolboximageofficial@gmail.com`)
+
+### Directory Submissions (Done)
+4. **SaaSHub** — Submitted ✅
+5. **DevHunt** — Submitted ✅
+6. **Submitx.com** — 376 directories ✅
+7. **FreeWebSubmission** — Verify email ✅
+8. **Active Search Results** — 37 pages submitted ✅
+
+### IndexNow
+IndexNow key: `5b8eb44c08f070e11b6defb645c515df` (file at `public/5b8eb44c08f070e11b6defb645c515df.txt`)
+Pings Bing + Yandex + Seznam about URL changes. Run after deploying new pages:
+```bash
+curl -X POST "https://www.bing.com/indexnow" \
+  -H "Content-Type: application/json" \
+  -d '{"host":"toolboximage.com","key":"5b8eb44c08f070e11b6defb645c515df","urlList":["https://toolboximage.com/new-page"]}'
+```
+
+### dev.to
+- API key: `fTMQq5fCfyjVzDJ8pwU8MHX9`
+- 30 posts/day limit. Post more blog content there.
+- Profile: `https://dev.to/arhan_ahmad_a67ef7bd2b992`
+
+### Gmail SMTP (for outreach & signups)
+- Email: `toolboximageofficial@gmail.com`
+- App Password: `bngx wkla ltny jqpx`
+- SMTP: `smtp.gmail.com:587` (TLS)
+
+### Account-Age-Gated (only if HN/Reddit/PH accounts are old enough)
+9. **Hacker News Show HN** — Post the draft (see session history)
+10. **AlternativeTo** — Re-submit listing (they decline "simple collections of tools" — position as privacy-first comprehensive toolkit)
+11. **Product Hunt** — Launch post

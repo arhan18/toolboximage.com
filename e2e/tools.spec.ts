@@ -986,4 +986,146 @@ test.describe('Dominant Color Extractor tool', () => {
     const excludeBlack = page.locator('.dce-switch-track').last();
     await expect(excludeBlack).toBeVisible({ timeout: 5000 });
   });
+
+  // ── SVG Optimizer ───────────────────────────────────────────
+
+  const TEST_SVG = path.resolve('e2e/fixtures/test.svg');
+
+  test.describe('SVG Optimizer', () => {
+    test('page loads with upload zone', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+    });
+
+    test('upload SVG shows preview', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await page.locator('[data-so-file-input]').setInputFiles(TEST_SVG);
+      const controls = page.locator('[data-so-controls]');
+      await expect(controls).toBeVisible({ timeout: 10000 });
+    });
+
+    test('optimize button becomes active after upload', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await page.locator('[data-so-file-input]').setInputFiles(TEST_SVG);
+      const optimizeBtn = page.locator('[data-so-optimize]');
+      await expect(optimizeBtn).toBeVisible({ timeout: 10000 });
+    });
+
+    test('optimization options are togglable', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await page.locator('[data-so-file-input]').setInputFiles(TEST_SVG);
+      const commentsToggle = page.locator('[data-so-opt="removeComments"]');
+      await expect(commentsToggle).toBeChecked();
+      await page.locator('label:has([data-so-opt="removeComments"]) > .so-toggle-track').click();
+      await expect(commentsToggle).not.toBeChecked();
+      await page.locator('label:has([data-so-opt="removeComments"]) > .so-toggle-track').click();
+      await expect(commentsToggle).toBeChecked();
+    });
+
+    test('reset button clears state', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await page.locator('[data-so-file-input]').setInputFiles(TEST_SVG);
+      const controls = page.locator('[data-so-controls]');
+      await expect(controls).not.toHaveAttribute('hidden', { timeout: 15000 });
+      const resetBtn = page.locator('[data-so-reset]');
+      await expect(resetBtn).toBeVisible({ timeout: 5000 });
+      await resetBtn.click();
+      await expect(controls).toHaveAttribute('hidden', '', { timeout: 5000 });
+    });
+
+    test('drag-drop zone is present', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+    });
+
+    test('no console errors on load', async ({ page }) => {
+      const errors: string[] = [];
+      page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+      page.on('pageerror', (err) => errors.push(err.message));
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await page.waitForTimeout(1000);
+      expect(errors.filter(e => !e.includes('favicon') && !e.includes('504') && !e.includes('Failed to load resource: the server responded with a status of 404') && !e.includes('net::ERR_FILE_NOT_FOUND')).length).toBe(0);
+    });
+
+    test('download and copy code buttons are present after upload', async ({ page }) => {
+      await page.goto('/tools/svg-optimizer/', { waitUntil: 'load' });
+      await page.locator('[data-so-file-input]').setInputFiles(TEST_SVG);
+      // Download and copy buttons exist in the DOM (visible after optimization)
+      await expect(page.locator('[data-so-download]')).toBeAttached({ timeout: 5000 });
+      await expect(page.locator('[data-so-copy-code]')).toBeAttached({ timeout: 5000 });
+      // Reset button should now be visible
+      await expect(page.locator('[data-so-reset]')).toBeVisible({ timeout: 5000 });
+    });
+  });
+});
+
+test.describe('Image Denoiser tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview area', async ({ page }) => {
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const previewArea = page.locator('[data-denoiser-preview]');
+    await expect(previewArea).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('mode buttons are present and switch correctly', async ({ page }) => {
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const medianBtn = page.locator('[data-denoiser-mode="median"]');
+    const gaussianBtn = page.locator('[data-denoiser-mode="gaussian"]');
+
+    await expect(medianBtn).toBeVisible({ timeout: 10000 });
+    await expect(gaussianBtn).toBeVisible();
+
+    // Median should be active by default
+    await expect(medianBtn).toHaveAttribute('data-active', 'true');
+
+    // Switch to Gaussian
+    await gaussianBtn.click();
+    await expect(gaussianBtn).toHaveAttribute('data-active', 'true');
+    await expect(medianBtn).toHaveAttribute('data-active', 'false');
+  });
+
+  test('strength slider is functional', async ({ page }) => {
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const slider = page.locator('[data-denoiser-strength]');
+    await expect(slider).toBeVisible({ timeout: 10000 });
+    await expect(slider).toHaveValue('50');
+
+    const valDisplay = page.locator('[data-denoiser-strength-val]');
+    await expect(valDisplay).toHaveText('50%');
+
+    // Change slider value
+    await slider.fill('75');
+    await expect(valDisplay).toHaveText('75%');
+  });
+
+  test('downloads denoised image', async ({ page }) => {
+    await page.goto('/tools/denoiser/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+
+    const downloadSection = page.locator('[data-denoiser-download]');
+    await expect(downloadSection).not.toBeHidden({ timeout: 10000 });
+
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-denoiser-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before_denoised\..+$/i);
+    expect(buffer.length).toBeGreaterThan(500);
+  });
 });

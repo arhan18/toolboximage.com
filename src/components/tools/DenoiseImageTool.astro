@@ -1,0 +1,585 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('denoiser')!;
+---
+<section class="denoiser-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-denoiser-file-input hidden aria-hidden="true" />
+
+  <section class="denoiser-preview-area" data-denoiser-preview hidden>
+    <figure class="denoiser-preview-fig">
+      <figcaption class="text-caption-mono denoiser-preview-label">{_('denoiser.original')}</figcaption>
+      <div class="denoiser-preview-frame">
+        <img data-denoiser-original alt={_('denoiser.original')} class="denoiser-preview-img" />
+      </div>
+      <p class="text-caption denoiser-preview-size" data-denoiser-original-size></p>
+    </figure>
+    <div class="denoiser-preview-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <figure class="denoiser-preview-fig">
+      <figcaption class="text-caption-mono denoiser-preview-label" data-denoiser-result-label>{_('denoiser.result')}</figcaption>
+      <div class="denoiser-preview-frame">
+        <img data-denoiser-result alt={_('denoiser.result')} class="denoiser-preview-img" />
+      </div>
+      <p class="text-caption denoiser-preview-size" data-denoiser-result-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-denoiser-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <fieldset class="denoiser-mode-group">
+        <legend class="text-caption-mono denoiser-label">{_('denoiser.mode')}</legend>
+        <div class="denoiser-mode-row">
+          <button type="button" class="denoiser-mode-btn" data-denoiser-mode="median" data-active="true">{_('denoiser.median')}</button>
+          <button type="button" class="denoiser-mode-btn" data-denoiser-mode="gaussian">{_('denoiser.gaussian')}</button>
+        </div>
+      </fieldset>
+      <label class="denoiser-field">
+        <span class="text-caption-mono denoiser-label">{_('denoiser.strength')}</span>
+        <div class="denoiser-slider-row">
+          <input type="range" class="denoiser-slider" data-denoiser-strength min="0" max="100" value="50" />
+          <span class="text-body-sm-strong denoiser-value" data-denoiser-strength-val>50%</span>
+        </div>
+      </label>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="denoiser-download" data-denoiser-download hidden>
+    <div class="denoiser-download-bar">
+      <div class="denoiser-download-info">
+        <p class="text-caption-mono denoiser-download-label">{_('denoiser.result')}</p>
+        <p class="text-body-sm-strong" data-denoiser-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-denoiser-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('denoiser.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const origImg = document.querySelector<HTMLImageElement>('[data-denoiser-original]');
+  const origSize = document.querySelector<HTMLElement>('[data-denoiser-original-size]');
+  const resultImg = document.querySelector<HTMLImageElement>('[data-denoiser-result]');
+  const resultSize = document.querySelector<HTMLElement>('[data-denoiser-result-size]');
+  const resultLabel = document.querySelector<HTMLElement>('[data-denoiser-result-label]');
+  const previewArea = document.querySelector<HTMLElement>('[data-denoiser-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-denoiser-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-denoiser-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-denoiser-download-name]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-denoiser-file-name]');
+  const strengthSlider = document.querySelector<HTMLInputElement>('[data-denoiser-strength]');
+  const strengthVal = document.querySelector<HTMLElement>('[data-denoiser-strength-val]');
+  const denoiserFileInput = document.querySelector<HTMLInputElement>('[data-denoiser-file-input]');
+  const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-denoiser-mode]');
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let currentBlobUrl: string | null = null;
+  let denoiseTimeout: number | null = null;
+  let currentMode: 'median' | 'gaussian' = 'median';
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const medianFilter = (img: HTMLImageElement, kernelSize: number): Blob => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    ctx.drawImage(img, 0, 0);
+
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const w = canvas.width;
+    const h = canvas.height;
+    const half = Math.floor(kernelSize / 2);
+    const output = ctx.createImageData(w, h);
+    const outData = output.data;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const rVals: number[] = [];
+        const gVals: number[] = [];
+        const bVals: number[] = [];
+
+        for (let ky = -half; ky <= half; ky++) {
+          for (let kx = -half; kx <= half; kx++) {
+            const px = x + kx;
+            const py = y + ky;
+            if (px < 0 || px >= w || py < 0 || py >= h) continue;
+            const idx = (py * w + px) * 4;
+            rVals.push(data[idx]);
+            gVals.push(data[idx + 1]);
+            bVals.push(data[idx + 2]);
+          }
+        }
+
+        rVals.sort((a, b) => a - b);
+        gVals.sort((a, b) => a - b);
+        bVals.sort((a, b) => a - b);
+
+        const mid = Math.floor(rVals.length / 2);
+        const outIdx = (y * w + x) * 4;
+        outData[outIdx] = rVals[mid];
+        outData[outIdx + 1] = gVals[mid];
+        outData[outIdx + 2] = bVals[mid];
+        outData[outIdx + 3] = data[(y * w + x) * 4 + 3];
+      }
+    }
+
+    ctx.putImageData(output, 0, 0);
+    return dataUrlToBlob(canvas.toDataURL('image/png'));
+  };
+
+  const gaussianFilter = (img: HTMLImageElement, sigma: number): Blob => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    ctx.drawImage(img, 0, 0);
+
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const w = canvas.width;
+    const h = canvas.height;
+    const size = Math.max(3, Math.ceil(sigma * 3) | 1);
+    const half = Math.floor(size / 2);
+
+    const kernel: number[] = [];
+    let sum = 0;
+    for (let ky = -half; ky <= half; ky++) {
+      for (let kx = -half; kx <= half; kx++) {
+        const val = Math.exp(-(kx * kx + ky * ky) / (2 * sigma * sigma));
+        kernel.push(val);
+        sum += val;
+      }
+    }
+    for (let i = 0; i < kernel.length; i++) kernel[i] /= sum;
+
+    const output = ctx.createImageData(w, h);
+    const outData = output.data;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let r = 0, g = 0, b = 0;
+
+        for (let ky = -half; ky <= half; ky++) {
+          for (let kx = -half; kx <= half; kx++) {
+            const px = x + kx;
+            const py = y + ky;
+            if (px < 0 || px >= w || py < 0 || py >= h) continue;
+
+            const kidx = (ky + half) * size + (kx + half);
+            const weight = kernel[kidx];
+            const srcIdx = (py * w + px) * 4;
+
+            r += data[srcIdx] * weight;
+            g += data[srcIdx + 1] * weight;
+            b += data[srcIdx + 2] * weight;
+          }
+        }
+
+        const outIdx = (y * w + x) * 4;
+        outData[outIdx] = Math.round(r);
+        outData[outIdx + 1] = Math.round(g);
+        outData[outIdx + 2] = Math.round(b);
+        outData[outIdx + 3] = data[(y * w + x) * 4 + 3];
+      }
+    }
+
+    ctx.putImageData(output, 0, 0);
+    return dataUrlToBlob(canvas.toDataURL('image/png'));
+  };
+
+  const dataUrlToBlob = (dataUrl: string): Blob => {
+    const parts = dataUrl.split(',');
+    const mime = parts[0].match(/:(.*?);/)![1];
+    const bytes = atob(parts[1]);
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  };
+
+  const applyDenoise = () => {
+    if (!currentImg || !strengthSlider) return;
+    const strength = Number(strengthSlider.value);
+
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+
+    let blob: Blob;
+    if (currentMode === 'median') {
+      const kernelSize = strength <= 33 ? 3 : strength <= 66 ? 5 : 7;
+      blob = medianFilter(currentImg, kernelSize);
+    } else {
+      const sigma = Math.max(0.3, (strength / 100) * 3);
+      blob = gaussianFilter(currentImg, sigma);
+    }
+
+    currentBlobUrl = URL.createObjectURL(blob);
+
+    if (resultImg) resultImg.src = currentBlobUrl;
+    if (resultSize) resultSize.textContent = `${currentImg.naturalWidth} × ${currentImg.naturalHeight} · ${formatBytes(blob.size)}`;
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadNameEl && currentFile) {
+      const ext = currentFile.name.split('.').pop() || 'png';
+      downloadNameEl.textContent = currentFile.name.replace(/\.[^.]+$/, '') + '_denoised.' + ext;
+    }
+  };
+
+  if (strengthSlider && strengthVal) {
+    strengthSlider.addEventListener('input', () => {
+      strengthVal.textContent = strengthSlider.value + '%';
+      if (denoiseTimeout) clearTimeout(denoiseTimeout);
+      denoiseTimeout = window.setTimeout(applyDenoise, 150);
+    });
+  }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.denoiserMode as 'median' | 'gaussian';
+      if (mode === currentMode) return;
+      currentMode = mode;
+      modeBtns.forEach((b) => b.dataset.active = String(b.dataset.denoiserMode === mode));
+      if (currentImg) applyDenoise();
+    });
+  });
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentFile || !currentBlobUrl) return;
+      const ext = currentFile.name.split('.').pop() || 'png';
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_denoised.' + ext;
+      const a = document.createElement('a');
+      a.href = currentBlobUrl;
+      a.download = name;
+      a.click();
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const origUrl = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = origUrl;
+    });
+
+    currentImg = img;
+
+    if (origImg) origImg.src = origUrl;
+    if (origSize) origSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (previewArea) previewArea.hidden = false;
+    if (resultImg) resultImg.src = origUrl;
+    if (resultSize) resultSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (resultLabel) resultLabel.textContent = 'Original';
+    if (downloadSection) downloadSection.hidden = true;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    applyDenoise();
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+
+  if (denoiserFileInput) {
+    denoiserFileInput.addEventListener('change', () => {
+      const files = Array.from(denoiserFileInput.files || []);
+      denoiserFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => denoiserFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => denoiserFileInput?.click());
+  }, { capture: true });
+</script>
+
+<style>
+  .denoiser-preview-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .denoiser-preview-fig {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .denoiser-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .denoiser-preview-frame {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .denoiser-preview-img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .denoiser-preview-size {
+    margin: 0;
+    color: var(--color-body);
+  }
+
+  .denoiser-preview-arrow {
+    flex-shrink: 0;
+    color: var(--color-mute);
+  }
+
+  .denoiser-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .denoiser-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .denoiser-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .denoiser-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-hairline-strong);
+    appearance: none;
+    outline: none;
+  }
+
+  .denoiser-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+  }
+
+  .denoiser-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .denoiser-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+  }
+
+  .denoiser-value {
+    min-width: 3.5ch;
+    text-align: right;
+    color: var(--color-ink);
+  }
+
+  .denoiser-mode-group {
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .denoiser-mode-row {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .denoiser-mode-btn {
+    flex: 1;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .denoiser-mode-btn:hover {
+    background: var(--color-canvas-soft);
+    border-color: var(--color-hairline-strong);
+  }
+
+  .denoiser-mode-btn[data-active="true"] {
+    border-color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 10%, transparent);
+  }
+
+  .denoiser-mode-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .denoiser-download {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+
+  .denoiser-download-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .denoiser-download-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .denoiser-download-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .denoiser-download-info .text-body-sm-strong {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .denoiser-download .results-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .denoiser-download .results-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .denoiser-download .results-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .denoiser-download .results-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .denoiser-download .results-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+
+  @media (max-width: 600px) {
+    .denoiser-preview-area {
+      flex-direction: column;
+    }
+    .denoiser-preview-arrow {
+      transform: rotate(90deg);
+    }
+  }
+</style>

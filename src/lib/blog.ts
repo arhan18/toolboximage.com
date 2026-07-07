@@ -333,6 +333,17 @@ export const posts: BlogPost[] = [
     tags: ['color-picker', 'pick-color-from-image', 'hex-color-picker', 'image-color-picker', 'extract-color', 'photo-editing', 'privacy'],
     readMinutes: 5,
   },
+  {
+    slug: 'how-to-denoise-images-online',
+    title: 'How to Remove Noise from Images Online Free — Guide to Denoising Photos',
+    description:
+      'Learn how to remove noise from images online for free with this browser-based image denoiser guide. Median filter for salt-and-pepper noise, Gaussian blur for grain — no uploads, no sign-up.',
+    date: '2026-07-06',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['image-denoise', 'remove-noise-from-image', 'fix-grainy-photos', 'photo-noise-reduction', 'median-filter', 'privacy'],
+    readMinutes: 5,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

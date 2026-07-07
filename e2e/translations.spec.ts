@@ -65,6 +65,16 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
   { url: '/fr/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
   { url: '/de/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
+  /* SVG Optimizer translations */
+  { url: '/es/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  { url: '/fr/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  { url: '/de/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  { url: '/ja/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  /* Denoiser translations */
+  { url: '/es/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  { url: '/fr/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  { url: '/de/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  { url: '/ja/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

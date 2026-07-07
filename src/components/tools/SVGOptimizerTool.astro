@@ -1,0 +1,912 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import ToolProgress from './ToolProgress.astro';
+import ToolResultsSummary from './ToolResultsSummary.astro';
+import ToolFooter from './ToolFooter.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('svg-optimizer')!;
+---
+
+<section class="so-workflow stack stack-lg" data-so-root>
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept=".svg,image/svg+xml" data-so-file-input hidden aria-hidden="true" />
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-so-file-name></span>
+    </div>
+    <div slot="settings-controls" class="so-controls" data-so-controls hidden>
+      <fieldset class="so-fieldset">
+        <legend class="text-caption-mono so-label">{_('svgOptimizer.globalSettings')}</legend>
+        <div class="so-options">
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="multipass" />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.multipass')}</span>
+          </label>
+        </div>
+        <div class="so-precision">
+          <span class="text-caption-mono">{_('svgOptimizer.precision')}</span>
+          <input type="range" data-so-precision min="1" max="5" value="3" class="so-range" />
+          <span class="text-body-sm-strong" data-so-precision-value>3</span>
+        </div>
+      </fieldset>
+
+      <fieldset class="so-fieldset">
+        <legend class="text-caption-mono so-label">{_('svgOptimizer.removeSection')}</legend>
+        <div class="so-options so-options-grid">
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeDoctype" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeDoctype')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeXMLProcInst" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeXMLDecl')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeComments" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeComments')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeMetadata" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeMetadata')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeEditorsNSData" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeEditorData')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="cleanupAttrs" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.cleanupAttrs')}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="so-fieldset">
+        <legend class="text-caption-mono so-label">{_('svgOptimizer.optimizeSection')}</legend>
+        <div class="so-options so-options-grid">
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="mergeStyles" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.mergeStyles')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="inlineStyles" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.inlineStyles')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="minifyStyles" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.minifyStyles')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="convertStyleToAttrs" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.styleToAttrs')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="cleanupIds" />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.cleanupIds')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeUnusedDefs" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeUnusedDefs')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeEmptyAttrs" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeEmptyAttrs')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeEmptyContainers" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeEmptyContainers')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeUnusedNS" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeUnusedNS')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="sortAttrs" />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.sortAttrs')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeTitle" />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeTitle')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="removeDesc" />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.removeDesc')}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="so-fieldset">
+        <legend class="text-caption-mono so-label">{_('svgOptimizer.shapeSection')}</legend>
+        <div class="so-options so-options-grid">
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="convertShapeToPath" />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.shapesToPaths')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="convertEllipseToCircle" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.ellipseToCircle')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="collapseGroups" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.collapseGroups')}</span>
+          </label>
+          <label class="so-toggle">
+            <input type="checkbox" data-so-opt="mergePaths" checked />
+            <span class="so-toggle-track"></span>
+            <span class="text-body-sm">{_('svgOptimizer.mergePaths')}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="so-actions">
+        <button type="button" class="so-optimize-btn" data-so-optimize disabled>
+          <span class="so-optimize-btn-content" data-so-optimize-label>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>{_('svgOptimizer.optimize')}</span>
+          </span>
+          <span class="so-spinner" data-so-spinner hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" class="so-spin-icon"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            <span>{_('svgOptimizer.optimizing')}</span>
+          </span>
+        </button>
+        <button type="button" class="results-btn results-btn-ghost" data-so-reset hidden>
+          {_('svgOptimizer.reset')}
+        </button>
+      </div>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="so-preview" data-so-preview hidden>
+    <div class="so-preview-grid">
+      <figure class="so-figure">
+        <figcaption class="text-caption-mono so-fig-label">{_('svgOptimizer.original')}</figcaption>
+        <div class="so-frame" data-so-original-frame>
+          <div class="so-frame-meta">
+            <span class="text-body-sm-strong" data-so-original-size></span>
+            <span class="text-caption" data-so-original-gzip style="color:var(--color-mute)"></span>
+          </div>
+        </div>
+      </figure>
+      <figure class="so-figure">
+        <figcaption class="text-caption-mono so-fig-label">
+          <span>{_('svgOptimizer.optimized')}</span>
+          <span class="so-badge" data-so-badge hidden></span>
+        </figcaption>
+        <div class="so-frame" data-so-optimized-frame>
+          <div class="so-frame-meta">
+            <span class="text-body-sm-strong" data-so-optimized-size></span>
+            <span class="text-caption" data-so-optimized-gzip style="color:var(--color-mute)"></span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="so-result" data-so-result hidden>
+    <div class="so-result-bar">
+      <div class="so-result-info">
+        <span class="text-caption-mono so-result-label">{_('svgOptimizer.savings')}</span>
+        <span class="text-display-sm" data-so-savings></span>
+      </div>
+      <div class="so-result-actions">
+        <button type="button" class="results-btn results-btn-primary" data-so-download>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          {_('svgOptimizer.download')}
+        </button>
+        <button type="button" class="results-btn results-btn-ghost" data-so-copy-code>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          {_('svgOptimizer.copyCode')}
+        </button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<span hidden data-i18n="svgOptimizer.optimize">{_('svgOptimizer.optimize')}</span>
+<span hidden data-i18n="svgOptimizer.optimizing">{_('svgOptimizer.optimizing')}</span>
+<span hidden data-i18n="svgOptimizer.loading">{_('svgOptimizer.loading')}</span>
+
+<style>
+  .so-controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .so-fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .so-label {
+    color: var(--color-mute);
+    margin: 0 0 var(--space-sm);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .so-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .so-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xs);
+  }
+
+  .so-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 4px 0;
+    cursor: pointer;
+  }
+
+  .so-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .so-toggle-track {
+    width: 32px;
+    height: 18px;
+    border-radius: 9px;
+    background: var(--color-hairline-strong);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+  }
+
+  .so-toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--color-canvas);
+    transition: transform 0.15s ease;
+    box-shadow: var(--shadow-1);
+  }
+
+  .so-toggle input:checked + .so-toggle-track {
+    background: var(--color-link);
+  }
+
+  .so-toggle input:checked + .so-toggle-track::after {
+    transform: translateX(14px);
+  }
+
+  .so-toggle .text-body-sm {
+    margin: 0;
+    color: var(--color-body);
+  }
+
+  .so-precision {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  .so-range {
+    flex: 1;
+    accent-color: var(--color-link);
+  }
+
+  .so-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  .so-optimize-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: 10px 24px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--color-link);
+    color: white;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    position: relative;
+    min-width: 140px;
+  }
+
+  .so-optimize-btn:hover:not(:disabled) {
+    background: var(--color-link-hover, #1a6dd4);
+    transform: translateY(-1px);
+  }
+
+  .so-optimize-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .so-optimize-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .so-optimize-btn-content {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .so-spinner {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .so-spin-icon {
+    animation: so-spin 0.8s linear infinite;
+  }
+
+  @keyframes so-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .so-preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .so-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .so-fig-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .so-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill-sm);
+    background: var(--color-success);
+    color: white;
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+  }
+
+  .so-frame {
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-canvas);
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .so-frame-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    background: var(--color-canvas-soft);
+  }
+
+  .so-frame svg {
+    display: block;
+    padding: var(--space-md);
+    max-height: 320px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .so-result-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .so-result-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .so-result-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .so-result-actions {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .so-savings-positive {
+    color: var(--color-success);
+  }
+
+  @media (max-width: 600px) {
+    .so-options-grid {
+      grid-template-columns: 1fr;
+    }
+    .so-preview-grid {
+      grid-template-columns: 1fr;
+    }
+    .so-result-bar {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: center;
+    }
+    .so-result-actions {
+      justify-content: center;
+    }
+  }
+
+  .svgo-loading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    color: var(--color-body);
+  }
+
+  .svgo-loading .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--color-hairline);
+    border-top-color: var(--color-link);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-so-root]');
+  if (!root) throw new Error('SO root missing');
+
+  const toolFileInput = document.querySelector<HTMLInputElement>('[data-so-file-input]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-so-file-name]');
+  const controls = document.querySelector<HTMLElement>('[data-so-controls]');
+  const preview = document.querySelector<HTMLElement>('[data-so-preview]');
+  const result = document.querySelector<HTMLElement>('[data-so-result]');
+  const optimizeBtn = document.querySelector<HTMLButtonElement>('[data-so-optimize]');
+  const resetBtn = document.querySelector<HTMLButtonElement>('[data-so-reset]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-so-download]');
+  const spinner = document.querySelector<HTMLElement>('[data-so-spinner]');
+  const optimizeLabel = document.querySelector<HTMLElement>('[data-so-optimize-label]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-so-copy-code]');
+
+  const originalSizeEl = document.querySelector<HTMLElement>('[data-so-original-size]');
+  const originalGzipEl = document.querySelector<HTMLElement>('[data-so-original-gzip]');
+  const optimizedSizeEl = document.querySelector<HTMLElement>('[data-so-optimized-size]');
+  const optimizedGzipEl = document.querySelector<HTMLElement>('[data-so-optimized-gzip]');
+  const savingsEl = document.querySelector<HTMLElement>('[data-so-savings]');
+  const badgeEl = document.querySelector<HTMLElement>('[data-so-badge]');
+
+  const originalFrame = document.querySelector<HTMLElement>('[data-so-original-frame]');
+  const optimizedFrame = document.querySelector<HTMLElement>('[data-so-optimized-frame]');
+  const precisionInput = document.querySelector<HTMLInputElement>('[data-so-precision]');
+  const precisionValue = document.querySelector<HTMLElement>('[data-so-precision-value]');
+
+  let currentFile: File | null = null;
+  let originalSvg = '';
+  let optimizedSvg = '';
+  let svgoReady = false;
+  let svgoLoadPromise: Promise<void> | null = null;
+
+  const i18n = (key: string): string => document.querySelector(`[data-i18n="${key}"]`)?.textContent ?? key;
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  };
+
+  const gzipSize = async (str: string): Promise<number> => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(str);
+    const compressed = await new Response(
+      new Blob([data]).stream().pipeThrough(new CompressionStream('gzip'))
+    ).blob();
+    return compressed.size;
+  };
+
+  const bytesToGzip = async (str: string): Promise<string> => {
+    const size = await gzipSize(str);
+    return formatBytes(size);
+  };
+
+  const loadSVGO = async (): Promise<void> => {
+    if (svgoReady) return;
+    if (svgoLoadPromise) return svgoLoadPromise;
+
+    svgoLoadPromise = new Promise<void>((resolve, reject) => {
+      const existing = document.querySelector('script[data-svgo]');
+      if (existing) {
+        svgoReady = true;
+        resolve();
+        return;
+      }
+
+      const showLoading = () => {
+        const loadingEl = document.createElement('div');
+        loadingEl.className = 'svgo-loading';
+        loadingEl.innerHTML = '<div class="spinner"></div><span class="text-body-sm">Loading SVG optimizer engine…</span>';
+        loadingEl.dataset.soLoading = '';
+        controls?.before(loadingEl);
+      };
+      showLoading();
+
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/svgo@4/dist/svgo.browser.min.js';
+      script.dataset.svgo = '';
+      script.onload = () => {
+        svgoReady = true;
+        document.querySelector('[data-so-loading]')?.remove();
+        if (optimizeBtn && currentFile) optimizeBtn.disabled = false;
+        resolve();
+      };
+      script.onerror = () => {
+        document.querySelector('[data-so-loading]')?.remove();
+        reject(new Error('Failed to load SVGO'));
+      };
+      document.head.appendChild(script);
+    });
+
+    return svgoLoadPromise;
+  };
+
+  const getConfig = (): any => {
+    const getChecked = (key: string): boolean =>
+      (document.querySelector<HTMLInputElement>(`[data-so-opt="${key}"]`))?.checked ?? false;
+
+    const precision = Number(precisionInput?.value || 3);
+
+    const plugins: any[] = [];
+
+    if (getChecked('removeDoctype')) plugins.push('removeDoctype');
+    if (getChecked('removeXMLProcInst')) plugins.push('removeXMLProcInst');
+    if (getChecked('removeComments')) plugins.push('removeComments');
+    if (getChecked('removeMetadata')) plugins.push('removeMetadata');
+    if (getChecked('removeEditorsNSData')) plugins.push('removeEditorsNSData');
+    if (getChecked('cleanupAttrs')) plugins.push('cleanupAttrs');
+    if (getChecked('mergeStyles')) plugins.push('mergeStyles');
+    if (getChecked('inlineStyles')) plugins.push('inlineStyles');
+    if (getChecked('minifyStyles')) plugins.push({ name: 'minifyStyles' });
+    if (getChecked('convertStyleToAttrs')) plugins.push('convertStyleToAttrs');
+    if (getChecked('cleanupIds')) plugins.push({ name: 'cleanupIds', params: { remove: true, minify: true } });
+    if (getChecked('removeUnusedDefs')) plugins.push('removeUnusedDefs');
+    if (getChecked('removeEmptyAttrs')) plugins.push('removeEmptyAttrs');
+    if (getChecked('removeEmptyContainers')) plugins.push('removeEmptyContainers');
+    if (getChecked('removeUnusedNS')) plugins.push('removeUnusedNS');
+    if (getChecked('sortAttrs')) plugins.push('sortAttrs');
+    if (getChecked('removeTitle')) plugins.push('removeTitle');
+    if (getChecked('removeDesc')) plugins.push('removeDesc');
+    if (getChecked('convertShapeToPath')) plugins.push({ name: 'convertShapeToPath', params: { convertArcs: true } });
+    if (getChecked('convertEllipseToCircle')) plugins.push('convertEllipseToCircle');
+    if (getChecked('collapseGroups')) plugins.push('collapseGroups');
+    if (getChecked('mergePaths')) plugins.push({ name: 'mergePaths', params: { force: true } });
+
+    // Always include cleanupNumericValues with precision
+    plugins.push({ name: 'cleanupNumericValues', params: { floatPrecision: precision } });
+    plugins.push({ name: 'convertPathData', params: { floatPrecision: precision } });
+    plugins.push({ name: 'convertTransform', params: { floatPrecision: precision } });
+    plugins.push({ name: 'removeUselessStrokeAndFill' });
+    plugins.push({ name: 'removeUnknownsAndDefaults' });
+    plugins.push({ name: 'removeHiddenElems' });
+    plugins.push({ name: 'removeEmptyText' });
+    plugins.push({ name: 'removeRasterImages' });
+
+    const multipass = getChecked('multipass');
+
+    return { multipass, plugins };
+  };
+
+  const optimizeSvg = async (svg: string): Promise<string> => {
+    await loadSVGO();
+    // @ts-ignore
+    const svgo = window.svgo || window.SVGO;
+    if (!svgo?.optimize) throw new Error('SVGO not loaded');
+
+    const config = getConfig();
+    const result = svgo.optimize(svg, config);
+    return result.data;
+  };
+
+  const renderPreview = (frame: HTMLElement, svg: string) => {
+    const meta = frame.querySelector('.so-frame-meta');
+    frame.innerHTML = '';
+    if (meta) frame.appendChild(meta);
+    try {
+      const wrapper = document.createElement('div');
+      wrapper.innerHTML = svg;
+      const svgEl = wrapper.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.maxWidth = '100%';
+        svgEl.style.maxHeight = '320px';
+        svgEl.style.display = 'block';
+        svgEl.style.margin = '0 auto';
+        frame.appendChild(svgEl);
+      } else {
+        const pre = document.createElement('pre');
+        pre.className = 'text-caption';
+        pre.style.padding = 'var(--space-md)';
+        pre.textContent = 'SVG element not found in output';
+        frame.appendChild(pre);
+      }
+    } catch {
+      const pre = document.createElement('pre');
+      pre.className = 'text-caption';
+      pre.style.padding = 'var(--space-md)';
+      pre.textContent = 'Could not render preview';
+      frame.appendChild(pre);
+    }
+  };
+
+  const runOptimization = async () => {
+    if (!originalSvg || !originalFrame || !optimizedFrame) return;
+
+    if (optimizeBtn) {
+      optimizeBtn.disabled = true;
+      if (optimizeLabel) optimizeLabel.hidden = true;
+      if (spinner) spinner.hidden = false;
+    }
+
+    try {
+      optimizedSvg = await optimizeSvg(originalSvg);
+
+      // Update optimized preview
+      renderPreview(optimizedFrame, optimizedSvg);
+
+      // Update sizes
+      const origBytes = new Blob([originalSvg]).size;
+      const optBytes = new Blob([optimizedSvg]).size;
+      const savings = origBytes - optBytes;
+      const pct = origBytes > 0 ? Math.round((savings / origBytes) * 100) : 0;
+
+      if (originalSizeEl) originalSizeEl.textContent = formatBytes(origBytes);
+      if (optimizedSizeEl) optimizedSizeEl.textContent = formatBytes(optBytes);
+
+      const [origGzip, optGzip] = await Promise.all([
+        bytesToGzip(originalSvg),
+        bytesToGzip(optimizedSvg),
+      ]);
+      if (originalGzipEl) originalGzipEl.textContent = `gzip: ${origGzip}`;
+      if (optimizedGzipEl) optimizedGzipEl.textContent = `gzip: ${optGzip}`;
+
+      if (savingsEl) {
+        savingsEl.textContent = pct > 0 ? `−${pct}% (${formatBytes(savings)})` : 'No savings';
+        savingsEl.style.color = pct > 0 ? 'var(--color-success)' : 'var(--color-body)';
+      }
+
+      if (badgeEl) {
+        badgeEl.hidden = false;
+        badgeEl.textContent = pct > 0 ? `−${pct}%` : 'Same size';
+      }
+
+      if (preview) preview.hidden = false;
+
+      // Check if we should show the result bar
+      if (result && optBytes > 0) {
+        result.hidden = false;
+      }
+
+      // Scroll to preview
+      preview?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      console.error('SVG optimization failed:', err);
+      alert('Optimization failed. The SVG might be invalid or too complex.');
+    } finally {
+      if (optimizeBtn) {
+        optimizeBtn.disabled = false;
+        if (optimizeLabel) optimizeLabel.hidden = false;
+        if (spinner) spinner.hidden = true;
+      }
+    }
+  };
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+
+    if (!file.name.endsWith('.svg') && !file.type.includes('svg')) {
+      alert('Please upload an SVG file.');
+      return;
+    }
+
+    currentFile = file;
+    const text = await file.text();
+    originalSvg = text;
+
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    // Show original preview immediately
+    if (originalFrame) renderPreview(originalFrame, originalSvg);
+    const origBytes = new Blob([originalSvg]).size;
+    if (originalSizeEl) originalSizeEl.textContent = formatBytes(origBytes);
+    bytesToGzip(originalSvg).then((g) => {
+      if (originalGzipEl) originalGzipEl.textContent = `gzip: ${g}`;
+    });
+
+    // Clear previous results
+    if (optimizedFrame) {
+      const meta = optimizedFrame.querySelector('.so-frame-meta');
+      optimizedFrame.innerHTML = '';
+      if (meta) optimizedFrame.appendChild(meta);
+    }
+    if (optimizedSizeEl) optimizedSizeEl.textContent = '—';
+    if (optimizedGzipEl) optimizedGzipEl.textContent = '';
+    if (badgeEl) badgeEl.hidden = true;
+    if (result) result.hidden = true;
+    if (controls) controls.hidden = false;
+    if (resetBtn) resetBtn.hidden = false;
+
+    // Show original preview immediately (optimized side will show after processing)
+    if (preview) preview.hidden = false;
+
+    if (svgoReady && optimizeBtn) optimizeBtn.disabled = false;
+
+    // Load SVGO in background
+    loadSVGO().catch(console.error);
+  };
+
+  // File input change handler
+  if (toolFileInput) {
+    toolFileInput.addEventListener('change', () => {
+      const files = Array.from(toolFileInput.files || []);
+      toolFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  // Click interceptor for ToolUpload
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  // Keyboard interceptor
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  // Precision slider
+  if (precisionInput && precisionValue) {
+    precisionInput.addEventListener('input', () => {
+      precisionValue.textContent = precisionInput.value;
+    });
+  }
+
+  // Optimize button
+  optimizeBtn?.addEventListener('click', runOptimization);
+
+  // Reset button
+  resetBtn?.addEventListener('click', () => {
+    originalSvg = '';
+    optimizedSvg = '';
+    currentFile = null;
+    if (controls) controls.hidden = true;
+    if (preview) preview.hidden = true;
+    if (result) result.hidden = true;
+    if (resetBtn) resetBtn.hidden = true;
+    if (fileNameEl) fileNameEl.textContent = '';
+    if (optimizeBtn) optimizeBtn.disabled = true;
+  });
+
+  // Download
+  downloadBtn?.addEventListener('click', () => {
+    if (!optimizedSvg || !currentFile) return;
+    const blob = new Blob([optimizedSvg], { type: 'image/svg+xml' });
+    const name = currentFile.name.replace(/\.svg$/i, '') + '_optimized.svg';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  // Copy code
+  copyBtn?.addEventListener('click', async () => {
+    if (!optimizedSvg) return;
+    try {
+      await navigator.clipboard.writeText(optimizedSvg);
+      const orig = copyBtn.innerHTML;
+      copyBtn.innerHTML = 'Copied!';
+      setTimeout(() => { copyBtn.innerHTML = orig; }, 2000);
+    } catch {
+      alert('Failed to copy to clipboard');
+    }
+  });
+
+  // Listen for file transfer from homepage
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  // Retrieve files from IndexedDB
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+</script>

@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'denoiser';
   lang?: string;
 }
 
@@ -37,9 +37,11 @@ const isImageRedactor = toolId === 'image-redactor';
 const isSharpen = toolId === 'sharpen';
 const isColorPicker = toolId === 'color-picker';
 const isDominantColorExtractor = toolId === 'dominant-color-extractor';
+const isSvgOptimizer = toolId === 'svg-optimizer';
+const isDenoiser = toolId === 'denoiser';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : 'tools/dominant-color-extractor';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isDenoiser ? 'Image Denoiser' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : 'tools/denoiser';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -51,34 +53,38 @@ const breadcrumbItems = [
 const appSchema = softwareAppSchema({
   name: `ToolBox Image ${toolName}`,
   description: isConverter
-    ? 'Free online image converter — convert PNG, JPG, WebP, and AVIF images instantly in your browser. No uploads, no sign-up, unlimited.'
+    ? 'Free online image converter — convert JPEG, PNG, WebP, AVIF to any format in your browser. No uploads, fast conversion. Supports batch input, real-time preview.'
     : isResizer
-    ? 'Free online image resizer — resize images for social media, web, and print. Social media presets, multiple resize modes, no uploads.'
+    ? 'Free online image resizer — resize photos for social media, web, and email. Social media preset sizes, fit/fill/pad modes. Browser-based, no uploads, no sign-up.'
     : isRotator
-    ? 'Free online image rotator — rotate and flip images in your browser. 90° CW/CCW, 180°, custom angles, horizontal and vertical flip. No uploads.'
+    ? 'Free online image rotator — rotate JPG, PNG, WebP photos. 90° CW/CCW, 180°, custom angle, and flip. Fix upside-down photos instantly. Browser-based, no uploads, no sign-up.'
     : isCropper
-    ? 'Free online image cropper — crop images with preset aspect ratios or freeform selection. Square, 4:5, 16:9, and custom crops. No uploads.'
+    ? 'Free online image cropper — crop photos to any aspect ratio. Square, 4×5 for Instagram, 16×9, 3×2 presets. Browser-based crop tool, no uploads, no sign-up.'
     : isWatermark
-    ? 'Free online image watermark tool — add text watermarks to images with custom opacity, position, font, and styling. No uploads, no sign-up.'
+    ? 'Free online image watermark tool — add text watermark to photos with custom opacity, position, font, and color. Protect your images before sharing. Browser-based, no uploads, privacy-first.'
     : isMetadata
-    ? 'Free online image metadata viewer — view EXIF, GPS, and camera metadata. Strip private data before sharing. No uploads, no sign-up.'
+    ? 'Free online EXIF viewer — view and remove metadata from photos. Strip GPS location, camera info, and private EXIF data before sharing. Browser-based, no uploads, private.'
     : isHeicConverter
-    ? 'Free online HEIC converter — convert Apple HEIC/HEIF photos to JPEG, PNG, or WebP instantly in your browser. No uploads, no sign-up, unlimited.'
+    ? 'Free online HEIC to JPEG converter — convert Apple HEIC/HEIF photos to JPG, PNG, or WebP in your browser. No uploads, works offline. Best free HEIC to JPG converter online.'
     : isSignature
-    ? 'Free online signature resizer — resize your signature image for email, documents, and digital forms. Preset sizes, custom dimensions, white or transparent background. No uploads, no sign-up.'
+    ? 'Free online signature resizer — resize your signature for Gmail, Outlook, and documents. Preset email signature dimensions, white or transparent background. Browser-based, no uploads, no sign-up.'
     : isImageToPdf
-    ? 'Free online image to PDF converter — combine JPG, PNG, WebP, and more into a single PDF. Reorder pages, choose page size, orientation, margins. No uploads, no sign-up.'
+    ? 'Free online image to PDF converter — combine JPG, PNG, WebP into a single PDF with custom page size and orientation. Perfect for merging scanned documents. Browser-based, no uploads.'
     : isCircleCrop
-    ? 'Free online circle crop tool — crop images into perfect circles with drag-and-drop. Circular profile pictures, avatars, thumbnails. Transparent PNG output. No uploads, no sign-up.'
+    ? 'Free online circle crop tool — crop images into perfect circles for profile pictures, avatars, and logos. Drag-and-drop, transparent PNG output, custom size. Browser-based, no uploads.'
     : isImageRedactor
-    ? 'Free online image redactor — redact sensitive information from images by blurring, pixelating, or blacking out text, faces, and regions. No uploads, no sign-up.'
+    ? 'Free online image redactor — blur, pixelate, or blackout sensitive text, faces, and regions in images. Best for anonymizing screenshots before sharing. Browser-based, no uploads, no sign-up.'
     : isSharpen
-    ? 'Free online image sharpener — sharpen blurry photos and enhance image details with a simple strength slider. No uploads, no sign-up.'
+    ? 'Free online image sharpener — fix blurry photos and enhance details with a strength slider. Perfect for fixing slightly soft photos and preparing images for print. Browser-based, no uploads.'
     : isColorPicker
-    ? 'Free online color picker from image — pick HEX, RGB, and HSL colors from any image instantly. Magnifier zoom, color history, and one-click copy. No uploads, no sign-up.'
+    ? 'Free online color picker from image — pick HEX, RGB, HSL colors. Magnifier zoom, color history, one-click copy. No uploads, browser-based. The fastest way to sample colors from photos.'
     : isDominantColorExtractor
-    ? 'Free online dominant color extractor — extract color palettes from any image instantly. HEX codes, RGB values, and percentage coverage. No uploads, no sign-up.'
-    : 'Free online passport photo maker — create passport and ID photos with correct dimensions and background color. Print-ready layout. No uploads, no sign-up.',
+    ? 'Free online color palette generator from image — extract dominant colors and HEX codes instantly. Perfect for designers, brand color matching, and web design. Browser-based, no uploads.'
+    : isSvgOptimizer
+    ? 'Free online SVG optimizer — minify SVG files using SVGO. Reduce file size 40-80%, remove metadata and editor cruft. Perfect for web performance. Browser-based, no uploads, no sign-up.'
+    : isDenoiser
+    ? 'Median filter image denoiser — remove salt-and-pepper noise, scanned document grain, and photo noise in your browser. Private, no uploads. Alternative to AI denoisers that keeps edges sharp.'
+    : 'Free online passport photo maker — create US passport, UK, India, and EU ID photos with correct dimensions and background color. Print-ready layout with multiple copies. Browser-based, no uploads.',
   url: `${SITE_URL}${toolSlug}`,
 });
 
@@ -212,6 +218,30 @@ const howTo = isCropper
         { name: 'Preview in real-time', text: 'The sharpened result updates as you adjust the slider. Compare side by side with the original.' },
         { name: 'Fine-tune', text: 'Adjust the strength up or down until you achieve the desired level of sharpness without introducing artifacts.' },
         { name: 'Download', text: 'Click the download button to save your sharpened image. All processing stays on your device.' },
+      ],
+    }
+      : isSvgOptimizer
+      ? {
+      name: 'How to Optimize SVG Files Online',
+      description: 'A step-by-step guide to optimizing and minifying SVG files using ToolBox Image SVG Optimizer.',
+      steps: [
+        { name: 'Upload your SVG', text: 'Click the upload area or drag and drop an SVG file. Supports .svg files up to 100 MB.' },
+        { name: 'Configure plugins', text: 'Toggle optimization options — remove comments, metadata, editor data, empty attributes, unused defs, and more. Adjust numeric precision (1-5 decimal places).' },
+        { name: 'Optimize', text: 'Click the Optimize button to process with SVGO. The library is loaded from CDN on first use (~500 KB, cached thereafter).' },
+        { name: 'Compare results', text: 'View original and optimized SVGs side by side with raw file size, gzip size, and savings percentage.' },
+        { name: 'Download or copy', text: 'Download the optimized SVG file or copy the minified code to your clipboard. All processing stays on your device.' },
+      ],
+    }
+      : isDenoiser
+      ? {
+      name: 'How to Remove Noise from a Photo Online',
+      description: 'A step-by-step guide to removing noise and grain from photos online using ToolBox Image Denoiser — free, private, browser-based.',
+      steps: [
+        { name: 'Upload your noisy image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, and AVIF.' },
+        { name: 'Choose denoising mode', text: 'Select Median filter for salt-and-pepper noise and speckles, or Gaussian blur for uniform grain and high-ISO noise.' },
+        { name: 'Adjust strength', text: 'Move the strength slider to control denoising intensity. Start at 30-50% — higher values remove more noise but may soften fine details.' },
+        { name: 'Preview the result', text: 'The denoised image updates in real time as you adjust settings. Compare original and result side by side.' },
+        { name: 'Download your clean photo', text: 'Click download to save your denoised image as PNG. All processing stays on your device — zero uploads.' },
       ],
     }
       : isSignature
@@ -365,7 +395,30 @@ const faqItems = isConverter
       { q: 'What strength setting should I use for sharpening?', a: 'Start at 30-40% for most images. Portraits typically need less (20-40%) to keep skin looking natural. Product photos and landscapes can handle more (40-70%). If you see white halos around edges or increased grain, reduce the strength.' },
       { q: 'Can I sharpen images on my phone or tablet?', a: 'Yes. The tool works in any modern mobile browser. Upload from your camera roll, adjust the slider with touch input, and download directly to your device.' },
     ]
-  : [
+      : isSvgOptimizer
+      ? [
+      { q: 'What is SVG optimization?', a: 'SVG optimization is the process of removing unnecessary code from SVG files — metadata, comments, empty attributes, unused definitions, and redundant data — without changing how the graphic looks. This reduces file size and improves website performance.' },
+      { q: 'Is SVG optimization lossless?', a: 'Yes, SVG optimization is lossless. It only removes data that does not affect the visual rendering of the image. The optimized SVG looks exactly the same as the original but with a smaller file size.' },
+      { q: 'How much can SVGO reduce file size?', a: 'Typical savings range from 30% to 80% depending on the source file. SVGs exported from Adobe Illustrator or Inkscape often contain 40-60% bloat that can be safely removed. Complex SVGs with many paths see even greater savings.' },
+      { q: 'Will optimization break my SVG?', a: 'No — the default plugins (preset-default) are designed to never break rendering. Some advanced options like removeViewBox can affect responsiveness, but our tool uses safe defaults. Always check the preview before downloading.' },
+      { q: 'Can I optimize SVGs from Figma?', a: 'Yes, Figma exports SVGs with editor metadata and redundant code. Our optimizer removes this bloat, often reducing Figma-exported SVGs by 50% or more.' },
+      { q: 'Do you support batch SVG optimization?', a: 'Currently we optimize one SVG at a time. For batch processing, you can use SVGO CLI on your computer: npx svgo -rf folder/.' },
+      { q: 'Is my SVG data private?', a: 'Absolutely. All processing happens in your browser. The SVGO library runs locally, and your SVG files are never uploaded to any server.' },
+      { q: 'What is gzip comparison?', a: 'SVG files are often served with gzip compression on the web. We show both the raw file size and the gzip-compressed size so you can see the real-world impact on page load times.' },
+    ]
+      : isDenoiser
+      ? [
+      { q: 'How do I remove noise from a photo online for free?', a: 'Upload your image to ToolBox Image Denoiser, select Median or Gaussian mode, adjust the strength slider, preview the result in real time, and download the denoised image. No sign-up, no watermarks, and all processing happens in your browser — your photo never leaves your device.' },
+      { q: 'What does denoising mean in photo editing?', a: 'Denoising removes unwanted grain, speckles, and color artifacts from images, restoring clarity and natural detail. It is especially useful for photos taken in low light, at high ISO settings, or scanned from old prints. ToolBox Image Denoiser uses Median filter (edge-preserving, ideal for salt-and-pepper noise) and Gaussian blur (effective for uniform noise reduction).' },
+      { q: 'What is the difference between Median and Gaussian denoising?', a: 'Median filter replaces each pixel with the median value of its neighbors, removing salt-and-pepper noise effectively while keeping edges sharp. Gaussian blur applies a weighted average based on a Gaussian distribution, smoothing uniform grain but softening edges. Use Median for scanned photos with speckle noise; use Gaussian for high-ISO digital photos with fine grain.' },
+      { q: 'Will denoising make my image look blurry?', a: 'Median filter preserves edges much better than traditional blurring — images stay sharp while noise is reduced. Gaussian blur does soften the image, so use the strength slider to balance noise removal with detail preservation. The real-time preview lets you compare before and downloading.' },
+      { q: 'Is my image uploaded to a server during denoising?', a: 'No. All denoising happens entirely in your browser using the Canvas API. Your images never leave your device — not a single pixel is uploaded. Check the Network tab in developer tools to verify zero outbound requests during processing.' },
+      { q: 'What image formats are supported?', a: 'Upload JPEG, PNG, WebP, and AVIF images. The denoised result downloads as PNG to preserve visual quality. Maximum file size depends on your browser\'s memory limits.' },
+      { q: 'How to fix grainy photos on iPhone or Android?', a: 'Open ToolBox Image Denoiser on your phone\'s browser, tap the upload area to select a photo from your camera roll, choose Median mode at 30-50% strength, preview the result, and download the cleaned image. Works on any modern mobile browser — no app needed.' },
+      { q: 'What strength setting should I use for denoising?', a: 'Start at 30-50% for most images. For Median mode, strength controls kernel size: low (3×3), medium (5×5), high (7×7). For Gaussian mode, it controls blur radius. Start low and increase until noise is reduced without losing too much detail — over-denoising removes texture.' },
+      { q: 'Can I remove noise from scanned documents?', a: 'Yes. The Median filter is ideal for scanned documents and photos — it removes salt-and-pepper noise from dust on the scanner bed while keeping text and edges sharp. Use a 3×3 kernel (30-50% strength) for light speckle or 5×5 (50-70%) for heavier noise.' },
+    ]
+      : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
       { q: _('rotator.faq.q2'), a: _('rotator.faq.a2') },
       { q: _('rotator.faq.q3'), a: _('rotator.faq.a3') },
@@ -1319,11 +1372,159 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>GDPR and privacy compliance:</strong> Redact personally identifiable information (PII) from images to comply with data protection regulations. All processing is local, avoiding data transfer concerns.</li>
         </ul>
       </>}
+      {isSvgOptimizer && <>
+        <h2>Free Online SVG Optimizer — Minify & Compress SVG Files</h2>
+        <p>Our free <strong>SVG optimizer</strong> is a browser-based tool that <strong>optimizes SVG</strong> files by removing metadata, comments, editor data, and redundant code. Whether you need to <strong>compress SVG</strong> files for faster page loads or <strong>minify SVG</strong> code before deployment, this tool handles it all. Powered by <strong>SVGO</strong> (the industry-standard SVG compression tool), it processes everything locally — your files never leave your device. This <strong>free SVG optimizer</strong> is perfect for developers and designers who want to <strong>optimize SVG for web</strong> performance without losing visual quality. <strong>How to optimize SVG files?</strong> Just upload, configure, optimize, and download — it's that simple.</p>
+
+        <h3>Why Optimize SVG Files?</h3>
+        <p>SVG files exported from design tools like <strong>Adobe Illustrator, Figma, Sketch, and Inkscape</strong> contain a lot of bloat: editor metadata, hidden layers, comments, default attributes, and excessive coordinate precision. Optimizing your SVGs can reduce file size by <strong>40–80%</strong> without any visual change, leading to faster page loads and better Core Web Vitals scores.</p>
+
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Lossless optimization</strong> — removes only unnecessary data, preserving visual fidelity</li>
+          <li><strong>Configurable plugins</strong> — toggle 20+ optimization options (remove metadata, collapse groups, merge paths, minify styles, etc.)</li>
+          <li><strong>Precision control</strong> — adjust numeric precision from 1–5 decimal places</li>
+          <li><strong>Side-by-side preview</strong> — compare original and optimized SVGs with file size and gzip size</li>
+          <li><strong>Multipass mode</strong> — run optimization multiple times for maximum compression</li>
+          <li><strong>Copy code or download</strong> — get optimized SVG code directly or download as a file</li>
+          <li><strong>100% private</strong> — all processing in your browser, no uploads, no servers</li>
+        </ul>
+
+        <h3>How to Optimize SVG Files</h3>
+        <ol>
+          <li><strong>Upload</strong> — drag & drop or click to select an SVG file (up to 100 MB)</li>
+          <li><strong>Configure</strong> — toggle optimization options like removing comments, metadata, empty attributes, or collapsing groups</li>
+          <li><strong>Optimize</strong> — click the Optimize button to process your SVG with SVGO</li>
+          <li><strong>Compare</strong> — review the side-by-side preview with file size and gzip size comparison</li>
+          <li><strong>Download</strong> — save the optimized SVG or copy the code to your clipboard</li>
+        </ol>
+
+        <h3>What Gets Removed During SVG Optimization?</h3>
+        <table>
+          <thead><tr><th>Item</th><th>Typical Savings</th></tr></thead>
+          <tbody>
+            <tr><td>Editor metadata (Illustrator, Inkscape, Figma)</td><td>20–40%</td></tr>
+            <tr><td>Comments, hidden elements, empty containers</td><td>10–20%</td></tr>
+            <tr><td>Excessive decimal precision</td><td>15–30%</td></tr>
+            <tr><td>Redundant attributes, unused defs, empty attributes</td><td>5–15%</td></tr>
+            <tr><td>Unnecessary XML declarations, DOCTYPE, metadata</td><td>2–5%</td></tr>
+          </tbody>
+        </table>
+
+        <h3>When to Use SVG Optimization</h3>
+        <p>Optimize SVGs when:</p>
+        <ul>
+          <li><strong>Before deploying to production</strong> — every kilobyte matters for page speed</li>
+          <li><strong>After exporting from design tools</strong> — Illustrator and Figma add significant bloat</li>
+          <li><strong>For icon libraries and SVG sprites</strong> — batch optimization saves bandwidth</li>
+          <li><strong>For email signatures</strong> — smaller SVGs render faster in email clients</li>
+          <li><strong>For WordPress and CMS sites</strong> — optimized SVGs improve Core Web Vitals scores</li>
+        </ul>
+
+        <h3>Supported Formats</h3>
+        <p>Input: <strong>SVG</strong> (.svg). Output: <strong>Optimized SVG</strong> (.svg). All optimization is lossless — the visual output is identical.</p>
+
+        <h3>Privacy & Security</h3>
+        <p>Your files never leave your device. The SVG Optimizer uses <strong>SVGO</strong> loaded from CDN and runs entirely in your browser. No uploads, no servers, no data collection. Your SVGs remain completely private.</p>
+
+        <h3>Frequently Asked Questions</h3>
+        <FAQ items={[
+          { q: 'What is SVG optimization?', a: 'SVG optimization is the process of removing unnecessary code from SVG files — metadata, comments, empty attributes, unused definitions, and redundant data — without changing how the graphic looks. This reduces file size and improves website performance.' },
+          { q: 'Is SVG optimization lossless?', a: 'Yes, SVG optimization is lossless. It only removes data that does not affect the visual rendering of the image. The optimized SVG looks exactly the same as the original but with a smaller file size.' },
+          { q: 'How much can SVGO reduce file size?', a: 'Typical savings range from 30% to 80% depending on the source file. SVGs exported from Adobe Illustrator or Inkscape often contain 40-60% bloat that can be safely removed. Complex SVGs with many paths see even greater savings.' },
+          { q: 'Will optimization break my SVG?', a: 'No — the default plugins (preset-default) are designed to never break rendering. Some advanced options like removeViewBox can affect responsiveness, but our tool uses safe defaults. Always check the preview before downloading.' },
+          { q: 'Can I optimize SVGs from Figma?', a: 'Yes, Figma exports SVGs with editor metadata and redundant code. Our optimizer removes this bloat, often reducing Figma-exported SVGs by 50% or more.' },
+          { q: 'Do you support batch SVG optimization?', a: 'Currently we optimize one SVG at a time. For batch processing, you can use SVGO CLI on your computer: npx svgo -rf folder/.' },
+          { q: 'Is my SVG data private?', a: 'Absolutely. All processing happens in your browser. The SVGO library runs locally, and your SVG files are never uploaded to any server.' },
+          { q: 'What is gzip comparison?', a: 'SVG files are often served with gzip compression on the web. We show both the raw file size and the gzip-compressed size so you can see the real-world impact on page load times.' },
+        ]} />
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-picker/`}>Color Picker from Image</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/dominant-color-extractor/`}>Dominant Color Extractor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}blog/svg-optimizer-guide/`}>SVG Optimization Guide</a>
+        </nav>
+      </>}
+      {isDenoiser && <>
+        <h2>Median Filter Image Denoiser — Remove Salt-and-Pepper Noise & Grain from Photos</h2>
+        <p>
+          ToolBox Image <strong>Image Denoiser</strong> is a <strong>median filter image denoiser</strong> that runs entirely in your browser —
+          no uploads, no servers, no sign-up. Whether you need to <strong>remove salt-and-pepper noise from scanned documents</strong>,
+          <strong>fix grainy low-light photos</strong>, or <strong>remove grain from photos without uploading</strong> to a remote server,
+          this tool handles it instantly using edge-preserving median filtering and Gaussian blur.
+        </p>
+        <p>
+          Unlike AI-powered image denoisers that send your photos to external servers (Topaz, Nero AI, Pixelcut), ToolBox Image Denoiser
+          applies <strong>median filtering and Gaussian blur</strong> directly via the Canvas API — every pixel stays on your device.
+          This makes it the most private <strong>browser-based image denoiser</strong> available. The real-time preview updates as you
+          adjust the strength slider or switch between modes, so you see exactly how the final result will look.
+        </p>
+
+        <h3>Median Filter Denoiser — Edge-Preserving Noise Removal</h3>
+        <ul>
+          <li><strong>Median Filter:</strong> Replaces each pixel with the median value of its neighbors. Excellent for removing salt-and-pepper noise (random white and black pixels) while preserving edges and fine details. Best for scanned photos, documents, and images with speckle noise. Strength adjusts kernel size: low (3×3), medium (5×5), high (7×7).</li>
+          <li><strong>Gaussian Blur:</strong> Applies a weighted average based on a Gaussian distribution, smoothing out uniform grain for a cleaner appearance. Ideal for high-ISO digital photos and general noise reduction when edge preservation is less critical. Strength controls the blur radius.</li>
+        </ul>
+
+        <h3>Why Use This Browser-Based Image Denoiser?</h3>
+        <ul>
+          <li><strong>Median Filter — Not AI:</strong> Unlike black-box AI denoisers, our median filter is deterministic and predictable. You know exactly how it works: each pixel is replaced by the median of its neighbors. No opaque neural networks, no unexpected results.</li>
+          <li><strong>100% Private — Remove Noise Without Uploading:</strong> All processing happens in your browser. Your photos never leave your device — no servers, no tracking, no uploads. Check the Network tab to verify zero outbound requests.</li>
+          <li><strong>Edge-Preserving Noise Reduction:</strong> The median filter removes salt-and-pepper noise without blurring edges — ideal for scanned documents, text-heavy images, and photos with fine details. Unlike Gaussian blur, it doesn't trade sharpness for smoothness.</li>
+          <li><strong>Real-Time Preview:</strong> See the denoised result update instantly as you adjust the strength slider or switch modes. Compare original vs result side by side.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited image denoising.</li>
+        </ul>
+
+        <h3>How to Remove Salt-and-Pepper Noise from Images Online</h3>
+        <p>Using this median filter denoiser takes seconds:</p>
+        <ol>
+          <li><strong>Upload</strong> — Click the upload area or drag and drop your noisy image. Supports JPG, PNG, WebP, and AVIF.</li>
+          <li><strong>Choose a Mode</strong> — Select Median filter for salt-and-pepper noise / speckles, or Gaussian blur for uniform grain.</li>
+          <li><strong>Adjust Strength</strong> — Move the slider to control denoising intensity. Start at 30-50% and increase as needed.</li>
+          <li><strong>Preview</strong> — Compare original and denoised image side by side with real-time updates.</li>
+          <li><strong>Download</strong> — Click download to save your denoised image as PNG. Your original file stays untouched.</li>
+        </ol>
+
+        <h3>Common Use Cases for This Image Denoiser</h3>
+        <ul>
+          <li><strong>Remove salt-and-pepper noise from scanned documents:</strong> Flatbed scanners produce random speckles from dust and sensor artifacts. The median filter at 3×3 or 5×5 kernel removes virtually all speckles while keeping text sharp.</li>
+          <li><strong>Fix grainy low-light photos:</strong> Photos taken in dim lighting have visible noise and grain. A mild median filter (3×3 kernel at 30-50%) removes most noise while keeping details sharp.</li>
+          <li><strong>Clean high-ISO digital photos:</strong> Photos shot at ISO 1600+ have a characteristic grainy texture. Use Gaussian blur at low strength (20-40%) to smooth grain while preserving the overall image structure.</li>
+          <li><strong>Reduce JPEG artifacts:</strong> Heavily compressed JPEGs develop block artifacts and color banding. A light median filter (30% strength) softens artifacts for a cleaner look.</li>
+          <li><strong>Prepare images for print:</strong> Noise invisible on screen becomes visible in print. Apply light Gaussian denoising (20-30%) before sending to a print service for professional results.</li>
+        </ul>
+
+        <h3>Denoising Images in the Browser vs AI Denoisers</h3>
+        <p>Most online image denoisers (Topaz Labs, Nero AI, imgbuddy) upload your photos to remote servers for AI processing. ToolBox Image Denoiser is different — it uses a <strong>median filter approach</strong> that runs locally on your device. This means your photos stay private, you don't need an account, and there are no file size limits imposed by server bandwidth. The trade-off: median filtering handles light-to-moderate noise exceptionally well but may not match AI denoisers for extremely noisy images (ISO 6400+).</p>
+
+        <h3>Tips for Best Denoising Results</h3>
+        <ul>
+          <li><strong>Use Median for salt-and-pepper noise:</strong> If your image has random white or black pixels (common in scans), Median mode removes them while keeping edges sharp.</li>
+          <li><strong>Use Gaussian for uniform grain:</strong> If your image has consistent grainy texture (common in high-ISO photos), Gaussian mode provides even smoothing without blocky artifacts.</li>
+          <li><strong>Start low, increase gradually:</strong> Begin at 30% strength and slowly increase until noise is reduced without losing detail. Over-denoising creates a plastic, artificial look.</li>
+          <li><strong>Preview at full size:</strong> Check the denoised result at actual pixel size to evaluate whether important details are preserved before downloading.</li>
+          <li><strong>Denoise before resizing:</strong> Unlike sharpening, denoising works better before resizing. Resizing distributes noise across more pixels, making it harder to remove cleanly.</li>
+        </ul>
+
+        <h3>Frequently Asked Questions</h3>
+        <FAQ items={faqItems} />
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}blog/how-to-denoise-images-online/`}>How to Denoise Images Online — Full Guide</a>
+        </nav>
+      </>}
     </Prose>
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -1576,6 +1777,18 @@ const howToLd = howToSchema(howTo.steps);
         </>}
       </div>
     </aside>
+
+    {isDominantColorExtractor && <aside class="seo-related">
+      <SectionHeader eyebrow="Tool Comparisons">
+        <h2 class="text-display-lg">Compare Color Extraction Tools</h2>
+      </SectionHeader>
+      <div class="seo-related-grid">
+        <a href={`/${lang === 'en' ? '' : lang + '/'}toolbox-vs-coolors/`} class="seo-related-card">
+          <strong>ToolBox Image vs Coolors</strong>
+          <span>Color palette extraction compared — free vs freemium</span>
+        </a>
+      </div>
+    </aside>}
   </div>
 </section>
 
@@ -1622,6 +1835,26 @@ const howToLd = howToSchema(howTo.steps);
   }
   .seo-related-card strong { color: var(--color-ink); font-size: var(--text-body-md); }
   .seo-related-card span { color: var(--color-body); font-size: var(--text-body-sm); }
+
+  .related-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .related-tools a {
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-canvas-soft);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    color: var(--color-link);
+    text-decoration: none;
+    font-size: var(--text-body-sm);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .related-tools a:hover {
+    background: var(--color-canvas);
+    border-color: var(--color-hairline-strong);
+  }
 
   @media (max-width: 600px) {
     .band { padding: var(--space-4xl) 0; }

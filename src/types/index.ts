@@ -112,7 +112,9 @@ export type ToolId =
   | 'image-redactor'
   | 'sharpen'
   | 'color-picker'
-  | 'dominant-color-extractor';
+  | 'dominant-color-extractor'
+  | 'svg-optimizer'
+  | 'denoiser';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

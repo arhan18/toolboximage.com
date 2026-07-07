@@ -1,0 +1,342 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'ToolBox Image vs Coolors', href: '/toolbox-vs-coolors' },
+];
+
+const faqs = [
+  {
+    q: 'Is Coolors better than ToolBox Image for extracting colors?',
+    a: 'Coolors is a well-known color palette generator with a built-in image picker. However, extracting a color palette from an image requires a paid Coolors Pro subscription ($36/year). ToolBox Image\'s <a href="/tools/dominant-color-extractor/" class="cp-inline-link">Dominant Color Extractor</a> is completely free with no paywalls — extract up to 12 colors, get HEX/RGB/HSL values, copy individual swatches or the whole palette, all without uploading to a server. For one-off color extraction from images, ToolBox Image is faster, free, and equally accurate.',
+  },
+  {
+    q: 'Does ToolBox Image have a color palette generator like Coolors?',
+    a: 'Coolors is primarily a palette generation platform with color theory rules (complementary, analogous, triadic, etc.). ToolBox Image focuses on extracting real colors from real images — upload a photo, screenshot, or logo and get the actual dominant colors with precise HEX/RGB/HSL codes. For generating harmonies from scratch, we recommend using Coolors or Adobe Color. For extracting accurate colors from an image, ToolBox Image is more direct and free.',
+  },
+  {
+    q: 'Is the ToolBox Image Dominant Color Extractor private?',
+    a: 'Yes. ToolBox Image processes all images entirely in your browser using the Canvas API — no files are ever uploaded to any server. Your image stays on your device. Coolors also processes images locally for palette extraction. Both are privacy-respecting, but Coolors requires an account for saving palettes while ToolBox Image requires no account or sign-up at all.',
+  },
+  {
+    q: 'How many colors can I extract with each tool?',
+    a: 'ToolBox Image\'s Dominant Color Extractor supports 3–12 colors with adjustable extraction and sorting by dominance, hue, or brightness. Coolors\' image picker lets you manually click to sample colors or auto-extract, but many features (export, larger palettes, saving) require Pro. ToolBox Image gives full control for free with no feature limitations.',
+  },
+  {
+    q: 'Can I export extracted colors from ToolBox Image?',
+    a: 'Yes. ToolBox Image lets you copy individual HEX/RGB/HSL codes with one click and export the full palette as CSS variables or a PNG swatch image. Coolors also supports multiple export formats (CSS, SVG, PDF, PNG, SCSS, LESS) but most are Pro-only. ToolBox Image keeps exports free and unlimited.',
+  },
+  {
+    q: 'Which tool should I use for color extraction?',
+    a: 'For extracting dominant colors from an image, ToolBox Image is the better choice — it is completely free with no paywalls, processes locally in your browser, supports up to 12 colors, and exports to CSS/PNG. Use Coolors when you need to generate color harmonies from scratch, explore trending palettes, or build a palette from color theory rules. Both tools complement each other — extract from images with ToolBox Image, then refine harmonies in Coolors.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Price', toolbox: '100% free — no paywalls', competitor: 'Free tier + Pro ($36/yr)' },
+  { feature: 'Extract colors from image', toolbox: 'Full auto-extraction, free', competitor: 'Auto-extract, but save/export limited on free' },
+  { feature: 'Color count', toolbox: '3–12 colors', competitor: 'Up to 5 colors (free), 10+ (Pro)' },
+  { feature: 'Color formats', toolbox: 'HEX, RGB, HSL', competitor: 'HEX, RGB, HSL, CMYK, HSV' },
+  { feature: 'Color harmonies', toolbox: 'Not available', competitor: 'Full harmony rules (complementary, analogous, triadic, etc.)' },
+  { feature: 'Trending palettes', toolbox: 'Not available', competitor: '5M+ community palettes' },
+  { feature: 'Privacy', toolbox: '100% browser — no uploads', competitor: 'Browser-based extraction' },
+  { feature: 'Account required', toolbox: 'No account needed', competitor: 'Account required to save palettes' },
+  { feature: 'CSS export', toolbox: 'Free', competitor: 'Pro feature' },
+  { feature: 'PNG export', toolbox: 'Free', competitor: 'Free' },
+  { feature: 'Palette sharing', toolbox: 'Not available', competitor: 'Share links (free), collaboration (Pro)' },
+  { feature: 'Related tools', toolbox: '14 image tools (compressor, resizer, cropper, converter, etc.)', competitor: 'Color-focused only' },
+];
+---
+
+<Layout
+  title="ToolBox Image vs Coolors — Free Color Palette Extraction Compared | ToolBox Image"
+  description="ToolBox Image vs Coolors comparison for color palette extraction from images. Compare privacy, pricing, export formats, and features. ToolBox Image is 100% free with no paywalls."
+  canonical="https://toolboximage.com/toolbox-vs-coolors/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Color tools showdown</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">ToolBox Image vs Coolors.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Coolors is the most popular color palette generator on the web —
+            used by millions of designers for creating, exploring, and sharing
+            color schemes. ToolBox Image is a privacy-first image workspace.
+            Both can extract colors from images, but they serve fundamentally
+            different workflows. Here is how they compare for color extraction.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>ToolBox Image</th>
+                  <th>Coolors</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-toolbox">{row.toolbox}</td>
+                    <td class="compare-competitor">{row.competitor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">What Coolors does well</h2>
+          <p class="text-body-md cp-body-text">
+            Coolors is the gold standard for color palette <em>generation</em>.
+            Its palette generator uses color theory rules — complementary,
+            analogous, triadic, tetradic, split-complementary, and square — to
+            create harmonious color schemes from scratch. The platform hosts over
+            5 million community palettes, making it the largest color inspiration
+            library on the web. Its image picker lets you upload a photo and
+            extract colors by clicking individual pixels or auto-generating a
+            palette. The export options are extensive: CSS, SVG, PDF, PNG, SCSS,
+            LESS, and Adobe Swatch Exchange. Shareable palette links make
+            collaboration easy, and the iOS/macOS apps extend the workflow to
+            mobile and desktop. For designers who work extensively with color
+            theory and need a full palette management platform, Coolors is the
+            established leader.
+          </p>
+
+          <h2 class="text-display-md">Where Coolors falls short for extraction</h2>
+          <p class="text-body-md cp-body-text">
+            Coolors is a palette <em>generation</em> platform, not a dedicated
+            image color extraction tool. Its image picker is a secondary feature,
+            and many of the most useful extraction capabilities require a Pro
+            subscription ($36/year): larger palettes, CSS variable export, PDF
+            export, and saving extracted palettes. The free tier limits you to
+            5 colors per palette and basic export options. For designers who
+            simply need to "upload a photo and get the dominant colors" without
+            building an account or reaching for a credit card, Coolors creates
+            unnecessary friction. There is also no batch extraction — every image
+            must be processed individually — and the platform lacks any image
+            editing tools beyond color picking, so you cannot resize, compress,
+            or convert images in the same workflow.
+          </p>
+
+          <h2 class="text-display-md">What ToolBox Image offers for color extraction</h2>
+          <p class="text-body-md cp-body-text">
+            ToolBox Image's <a href="/tools/dominant-color-extractor/" class="cp-inline-link">Dominant Color Extractor</a>
+            is purpose-built for one thing: extracting the most representative
+            colors from any image, instantly, for free. Upload a photo, logo,
+            screenshot, or artwork, and the tool analyzes every pixel using
+            color quantization to identify 3–12 dominant colors ranked by how
+            much of the image they occupy. Each color is displayed with its HEX,
+            RGB, and HSL values. Click any swatch to copy the code to your
+            clipboard. Export the full palette as CSS custom properties or a
+            PNG swatch image — all free, no account, no paywalls.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The extraction runs entirely in your browser using the Canvas API.
+            Your image never leaves your device. And because ToolBox Image is a
+            full image workspace, you can immediately use the extracted colors
+            alongside other tools — <a href="/tools/resizer/" class="cp-inline-link">resize</a>
+            the source image, <a href="/tools/converter/" class="cp-inline-link">convert</a>
+            it to another format, or <a href="/image-compressor/" class="cp-inline-link">compress</a>
+            it for the web — all in one tab without switching between different
+            websites or services.
+          </p>
+
+          <h2 class="text-display-md">Color extraction: free vs freemium</h2>
+          <p class="text-body-md cp-body-text">
+            The single biggest difference between these two tools is the pricing
+            model for color extraction. Coolors offers image-based palette
+            extraction as a free feature, but many export and save capabilities
+            sit behind the Pro paywall. If you want to extract 10 colors from
+            a photo and export them as CSS variables or a palette link, you
+            need to pay. ToolBox Image gives you the complete color extraction
+            workflow — upload, extract up to 12 colors, copy codes, export CSS,
+            download PNG — all without spending a cent. For designers who
+            extract colors from images occasionally, ToolBox Image is the more
+            practical and cost-effective choice. For understanding which image
+            format works best alongside your color palette, see our
+            <a href="/best-image-format-websites/" class="cp-inline-link">best image format guide</a>.
+          </p>
+
+          <h2 class="text-display-md">When to use each tool</h2>
+          <p class="text-body-md cp-body-text">
+            The best tool depends on what you are trying to do. Use <strong>ToolBox Image</strong>
+            when you need to quickly extract dominant colors from an image —
+            grabbing brand colors from a logo, building a palette from a hero
+            photo, or analyzing color distribution in a screenshot. Use
+            <strong>Coolors</strong> when you need to generate color harmonies
+            from scratch, explore trending community palettes, or manage a
+            library of color schemes for ongoing projects. Many designers use
+            both: extract source colors from images with ToolBox Image, then
+            refine and explore harmonies in Coolors. Both are free to start
+            with, but ToolBox Image keeps the extraction workflow entirely
+            free with no feature gating.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to extract colors from your images?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 24ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

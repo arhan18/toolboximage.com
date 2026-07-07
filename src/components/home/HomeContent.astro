@@ -64,19 +64,19 @@ const toolCatFromId: Record<string, string> = {
   resizer: 'Resize', cropper: 'Resize',
   rotator: 'Edit', flipper: 'Edit', 'background-remover': 'Edit', blur: 'Edit', 'watermark-remover': 'Edit',
   'format-viewer': 'Analyze', metadata: 'Analyze',
-  passport: 'Edit', signature: 'Edit', 'image-to-pdf': 'Convert', 'circle-crop': 'Edit', 'image-redactor': 'Edit', sharpen: 'Edit', 'color-picker': 'Analyze', 'dominant-color-extractor': 'Analyze',
+  passport: 'Edit', signature: 'Edit', 'image-to-pdf': 'Convert', 'circle-crop': 'Edit', 'image-redactor': 'Edit', sharpen: 'Edit', 'color-picker': 'Analyze', 'dominant-color-extractor': 'Analyze', 'svg-optimizer': 'Edit', denoiser: 'Edit',
 };
 const toolKeyFromId: Record<string, string> = {
   converter: 'tools.converter', resizer: 'tools.resizer', cropper: 'tools.cropper', rotator: 'tools.rotator',
   flipper: 'tools.flipper', 'heic-converter': 'tools.heicConverter', 'background-remover': 'tools.backgroundRemover',
   blur: 'tools.blur', 'format-viewer': 'tools.formatViewer', metadata: 'tools.metadata', 'watermark-remover': 'tools.watermarkRemover',
-  passport: 'tools.passport', signature: 'tools.signature', 'image-to-pdf': 'tools.imageToPdf', 'circle-crop': 'tools.circleCrop', 'image-redactor': 'tools.imageRedactor', sharpen: 'tools.sharpen', 'color-picker': 'tools.colorPicker', 'dominant-color-extractor': 'tools.dominantColorExtractor',
+  passport: 'tools.passport', signature: 'tools.signature', 'image-to-pdf': 'tools.imageToPdf', 'circle-crop': 'tools.circleCrop', 'image-redactor': 'tools.imageRedactor', sharpen: 'tools.sharpen', 'color-picker': 'tools.colorPicker', 'dominant-color-extractor': 'tools.dominantColorExtractor', 'svg-optimizer': 'tools.svgOptimizer', denoiser: 'tools.denoiser',
 };
 const toolDescFromId: Record<string, string> = {
   converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
   flipper: 'tools.flipperDesc', 'heic-converter': 'tools.heicConverterDesc', 'background-remover': 'tools.backgroundRemoverDesc',
   blur: 'tools.blurDesc', 'format-viewer': 'tools.formatViewerDesc', metadata: 'tools.metadataDesc', 'watermark-remover': 'tools.watermarkRemoverDesc',
-  passport: 'tools.passportDesc', signature: 'tools.signatureDesc', 'image-to-pdf': 'tools.imageToPdfDesc', 'circle-crop': 'tools.circleCropDesc', 'image-redactor': 'tools.imageRedactorDesc', sharpen: 'tools.sharpenDesc', 'color-picker': 'tools.colorPickerDesc', 'dominant-color-extractor': 'tools.dominantColorExtractorDesc',
+  passport: 'tools.passportDesc', signature: 'tools.signatureDesc', 'image-to-pdf': 'tools.imageToPdfDesc', 'circle-crop': 'tools.circleCropDesc', 'image-redactor': 'tools.imageRedactorDesc', sharpen: 'tools.sharpenDesc', 'color-picker': 'tools.colorPickerDesc', 'dominant-color-extractor': 'tools.dominantColorExtractorDesc', 'svg-optimizer': 'tools.svgOptimizerDesc', denoiser: 'tools.denoiserDesc',
 };
 
 const staticTools = [
@@ -104,6 +104,7 @@ const pickerTools = [
   { href: isEn ? '/compress-for-email/' : `/${lang}/compress-for-email/`, label: p('tools.email'), desc: p('tools.emailDesc'), icon: 'email' },
   { href: isEn ? '/tools/color-picker/' : `/${lang}/tools/color-picker/`, label: p('tools.colorPicker'), desc: p('tools.colorPickerDesc'), icon: 'picker' },
   { href: isEn ? '/tools/dominant-color-extractor/' : `/${lang}/tools/dominant-color-extractor/`, label: p('tools.dominantColorExtractor'), desc: p('tools.dominantColorExtractorDesc'), icon: 'colors' },
+  { href: isEn ? '/tools/svg-optimizer/' : `/${lang}/tools/svg-optimizer/`, label: p('tools.svgOptimizer'), desc: p('tools.svgOptimizerDesc'), icon: 'compress' },
   { href: isEn ? '/image-tools/' : `/${lang}/image-tools/`, label: isEn ? 'All Tools' : p('nav.allTools'), desc: isEn ? 'Browse all image tools' : p('home.picker.allTools'), icon: 'grid' },
 ];
 
