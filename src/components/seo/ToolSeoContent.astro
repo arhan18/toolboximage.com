@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg' | 'background-remover';
   lang?: string;
 }
 
@@ -45,9 +45,10 @@ const isFlipper = toolId === 'flipper';
 const isColorCorrection = toolId === 'color-correction';
 const isBlurImage = toolId === 'blur-image';
 const isAvifToJpg = toolId === 'avif-to-jpg';
+const isBackgroundRemover = toolId === 'background-remover';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : isAvifToJpg ? 'AVIF to JPG Converter' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : isAvifToJpg ? 'tools/avif-to-jpg' : 'tools/flipper';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : isAvifToJpg ? 'tools/avif-to-jpg' : isBackgroundRemover ? 'tools/background-remover' : 'tools/flipper';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -94,6 +95,8 @@ const appSchema = softwareAppSchema({
     ? 'Remove noise from photos online free — fix grainy images, scanned document speckles, and low-light photo noise in your browser. No uploads, no sign-up.'
     : isAvifToJpg
     ? 'Free online AVIF to JPG converter — convert AVIF images to JPEG format instantly in your browser. No uploads, no sign-up, no limits. The best free AVIF to JPG converter online.'
+    : isBackgroundRemover
+    ? 'Private AI background remover — remove image backgrounds without uploading to any server. Runs entirely in your browser using Transformers.js. No sign-up, no limits — the most private browser-based background removal tool online.'
     : 'Free online ID photo maker — create US passport, UK visa, India, and EU ID photos with correct dimensions. Print-ready 4x6 layout with multiple copies. Browser-based, no uploads.',
   url: `${SITE_URL}${toolSlug}`,
 });
@@ -350,6 +353,18 @@ const howTo = isCropper
         { name: 'Download renamed images', text: 'Review the preview table for duplicates, then click Download ZIP. Your original files are never modified.' },
       ],
     }
+      : isBackgroundRemover
+      ? {
+      name: 'How to Remove Background from Image Without Uploading to Server',
+      description: 'A step-by-step guide to using ToolBox Image Private AI Background Remover — a no upload background remover that runs entirely in your browser.',
+      steps: [
+        { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, and WebP.' },
+        { name: 'AI processes the image', text: 'The AI model analyzes your image and automatically detects the foreground subject. A loading bar shows the model download progress on first use.' },
+        { name: 'Choose background color', text: 'Select from preset colors — Transparent, White, Black, Blue, Green — or pick a custom hex color for the background replacement.' },
+        { name: 'Preview the result', text: 'See the original and result side by side. The background removal updates instantly when you change colors.' },
+        { name: 'Download', text: 'Click the download button to save your image with the background removed as PNG. All processing happens in your browser — no uploads.' },
+      ],
+    }
       : isAvifToJpg
       ? {
       name: 'How to Convert AVIF to JPG Online',
@@ -576,6 +591,16 @@ const faqItems = isConverter
       { q: 'What image formats are supported for flipping?', a: 'You can upload JPEG, PNG, WebP, AVIF, GIF, and BMP images. The flipped result is downloadable as PNG to preserve full quality including transparency. All processing happens locally in your browser — no uploads.' },
       { q: 'Is my image uploaded to a server during flipping?', a: 'No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
       { q: 'Why would I need to flip an image?', a: 'Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.' },
+    ]
+      : isBackgroundRemover
+      ? [
+      { q: 'How to remove background from image without uploading to server?', a: 'Upload your image to ToolBox Image Private Background Remover — the best <strong>no upload background remover</strong> available online. The AI model (RMBG-1.4) runs entirely in your browser using Transformers.js — your image never leaves your device. The AI detects the foreground subject and removes the background locally. Choose from preset colors or custom hex, preview the result, and download as PNG. No sign-up, no server uploads.' },
+      { q: 'Is there a private AI background remover that does not upload images?', a: 'Yes. ToolBox Image Background Remover is a fully <strong>private background remover</strong> that processes everything in your browser using ONNX Runtime WebAssembly. Unlike Remove.bg, Adobe Express, or Canva which send images to their servers, our tool never uploads your image anywhere. The only network request is the initial AI model download from Hugging Face (~40MB, cached after first use) — making it the most <strong>private background remover</strong> for sensitive images.' },
+      { q: 'How accurate is a browser based background remover compared to cloud services?', a: 'The RMBG-1.4 model used in this <strong>browser based background remover</strong> is highly accurate for most subjects including people, products, pets, and objects. It performs especially well with clear subject-background contrast. Complex edges like hair or fur may show minor artifacts, but results are impressive for a fully client-side solution running via WebAssembly — no server needed.' },
+      { q: 'What image formats are supported for background removal?', a: 'You can upload JPEG, PNG, and WebP images. The result is always downloaded as PNG to preserve transparency or the selected background color.' },
+      { q: 'Why does the browser based background remover show a loading bar on first use?', a: 'The AI model (RMBG-1.4, ~40MB) downloads once before processing your first image. It is cached by your browser for subsequent visits, so the loading bar only appears on the very first use. After that, this <strong>browser based background remover</strong> processes images instantly.' },
+      { q: 'Can I set a custom background color?', a: 'Yes. In addition to the preset colors (Transparent, White, Black, Blue, Green), you can enter any hex color code to set a custom background. The preview updates instantly when you change the color.' },
+      { q: 'What is the best image for background removal without uploading?', a: 'Images with a clear, well-lit subject against a contrasting background work best. Solid color backgrounds (like green screen or white studio backgrounds) produce the most accurate results. Avoid busy backgrounds with similar colors to the subject — the <strong>no upload background remover</strong> works best with clear subject separation.' },
     ]
       : isAvifToJpg
       ? [
@@ -2002,6 +2027,67 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
         </nav>
       </>}
+      {isBackgroundRemover && <>
+        <h2>Private AI Background Remover — Remove Image Backgrounds Without Uploading to Any Server</h2>
+        <p>
+          ToolBox Image <strong>Private AI Background Remover</strong> is a free <strong>no upload background remover</strong> that lets you <strong>remove backgrounds from images without uploading</strong>
+          to any server. Powered by a client-side AI model (RMBG-1.4) running via Transformers.js, this tool detects the foreground subject
+          and removes the background entirely on your device. No uploads, no sign-up, no limits.
+        </p>
+        <p>
+          Unlike cloud-based background removers such as Remove.bg or Adobe Express that send your images to remote servers for processing,
+          ToolBox Image is a true <strong>browser based background remover</strong> — it runs everything locally on your device using ONNX Runtime WebAssembly. The AI model
+          downloads once (~40MB on first use) and processes entirely in your browser thereafter. Your images never leave your computer,
+          making this the most <strong>private background remover</strong> available online.
+        </p>
+
+        <h3>Why Use a Private AI Background Remover?</h3>
+        <ul>
+          <li><strong>E-commerce product photos:</strong> Remove backgrounds from product images to create clean, professional listings on Amazon, eBay, Shopify, and Etsy.</li>
+          <li><strong>Portrait and profile pictures:</strong> Replace distracting backgrounds with solid colors for LinkedIn, resume photos, or social media profiles.</li>
+          <li><strong>Graphic design:</strong> Extract subjects from photos to use in banners, posters, presentations, and marketing materials.</li>
+          <li><strong>Passport and ID photos:</strong> Remove backgrounds and replace with white or blue for official documents.</li>
+          <li><strong>Creative projects:</strong> Isolate people, pets, or objects for photo compositing, collages, and digital art.</li>
+        </ul>
+
+        <h3>How to Remove Background from Image Without Uploading to Server</h3>
+        <ol>
+          <li><strong>Upload your image</strong> — Click the upload area or drag and drop a JPEG, PNG, or WebP image onto the page. Your file stays on your device.</li>
+          <li><strong>AI processes automatically</strong> — The AI model analyzes your image and detects the foreground subject locally. A loading bar shows model download progress on first use.</li>
+          <li><strong>Choose background color</strong> — Select from preset colors (Transparent, White, Black, Blue, Green) or enter a custom hex color code.</li>
+          <li><strong>Preview the result</strong> — See the original and result side by side. The background updates instantly when you change colors.</li>
+          <li><strong>Download</strong> — Click download to save your image with the background removed as PNG. All processing is done locally with zero server uploads.</li>
+        </ol>
+
+        <h3>Supported Image Formats</h3>
+        <p>The AI Background Remover supports JPEG, PNG, and WebP input formats. The output is always saved as PNG to preserve transparency or the selected background color. PNG ensures lossless quality so your subject remains sharp and detailed.</p>
+
+        <h3>How the AI Background Removal Works</h3>
+        <p>The tool uses the RMBG-1.4 model, a deep learning model trained on thousands of images to identify foreground subjects. When you upload an image, the model generates a binary mask that separates the subject from the background. The mask is then applied to the original image, replacing the background with your chosen color or transparency.</p>
+        <p>All of this happens in your browser using the Transformers.js library, which runs the ONNX-exported model through WebAssembly. No GPU required — the model works on any modern device including laptops, tablets, and phones.</p>
+
+        <h3>Tips for Best Results</h3>
+        <ul>
+          <li><strong>Use high-contrast backgrounds:</strong> Images with clear subject-background separation produce the most accurate results.</li>
+          <li><strong>Good lighting:</strong> Well-lit subjects with even lighting are easier for the AI to segment accurately.</li>
+          <li><strong>Avoid busy backgrounds:</strong> Cluttered backgrounds with similar colors to the subject may cause edge artifacts.</li>
+          <li><strong>Solid color backgrounds work best:</strong> Green screen, white studio, or any solid contrasting background yields the cleanest removal.</li>
+          <li><strong>High resolution helps:</strong> Higher resolution images give the AI more pixels to work with for precise edge detection.</li>
+        </ul>
+
+        <h3>Privacy & Security</h3>
+        <p>Your images are processed entirely in your browser. The AI model runs locally using Transformers.js and ONNX Runtime — no image data is ever sent to any server. This means your images are never stored, analyzed, or accessible to anyone but you. For sensitive or confidential images, this zero-server approach provides complete privacy protection.</p>
+        <p><em>ToolBox Image runs Google AdSense ads to keep the service free. Your image processing stays 100% on your device — no uploads, no servers. Ads appear on the page only, never touch your images.</em></p>
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`}>Image Cropper</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/circle-crop/`}>Circle Crop</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
       {isAvifToJpg && <>
         <h2>Free Online AVIF to JPG Converter — Convert AVIF Images to JPEG</h2>
         <p>
@@ -2051,7 +2137,7 @@ const howToLd = howToSchema(howTo.steps);
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isAvifToJpg ? 'AVIF to JPG Converter' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -2317,6 +2403,23 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
             <strong>Rotate Image</strong>
             <span>Rotate and flip images</span>
+          </a>
+        </> : isBackgroundRemover ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
+            <strong>Image Cropper</strong>
+            <span>Crop images with preset ratios</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/circle-crop/`} class="seo-related-card">
+            <strong>Circle Crop</strong>
+            <span>Crop images into circles</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`} class="seo-related-card">
+            <strong>Image Sharpen</strong>
+            <span>Sharpen blurry images</span>
           </a>
         </> : isAvifToJpg ? <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">

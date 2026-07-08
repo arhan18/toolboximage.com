@@ -27,6 +27,7 @@ import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
 import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BatchRenamerTool from '../../components/tools/BatchRenamerTool.astro';
 import ColorCorrectionTool from '../../components/tools/ColorCorrectionTool.astro';
+import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -134,6 +135,8 @@ if (!tool) {
           <><ColorCorrectionTool /><ToolSeoContent toolId="color-correction" lang="en" /></>
         ) : tool.id === 'avif-to-jpg' ? (
           <><ConverterTool /><ToolSeoContent toolId="avif-to-jpg" lang="en" /></>
+        ) : tool.id === 'background-remover' ? (
+          <><BackgroundRemoverTool /><ToolSeoContent toolId="background-remover" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

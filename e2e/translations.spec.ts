@@ -121,6 +121,12 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/tools/avif-to-jpg/', present: ['AVIF to JPG Converter'] },
   { url: '/es/tools/avif-to-jpg/', present: ['AVIF to JPG Converter'] },
   { url: '/fr/tools/avif-to-jpg/', present: ['AVIF to JPG Converter'] },
+
+  /* Background Remover translations */
+  { url: '/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
+  { url: '/es/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
+  { url: '/fr/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
+  { url: '/de/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

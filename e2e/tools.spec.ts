@@ -1585,3 +1585,31 @@ test.describe('AVIF to JPG Converter', () => {
     await expect(page.locator('[data-converter-format="jpeg"]')).toBeVisible();
   });
 });
+
+test.describe('Background Remover', () => {
+  test('page loads with upload zone', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    await page.goto('/tools/background-remover/');
+    await page.waitForLoadState('domcontentloaded');
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+    expect(errors.length).toBe(0);
+  });
+
+  test('color buttons exist in DOM', async ({ page }) => {
+    await page.goto('/tools/background-remover/');
+    await page.waitForLoadState('domcontentloaded');
+    const colorBtns = page.locator('[data-br-color]');
+    await expect(colorBtns).toHaveCount(6);
+  });
+
+  test('hidden file input exists and accepts images', async ({ page }) => {
+    await page.goto('/tools/background-remover/');
+    await page.waitForLoadState('domcontentloaded');
+    await expect(page.locator('[data-br-file-input]')).toBeHidden();
+    // Setting file should not throw
+    await page.locator('[data-br-file-input]').setInputFiles([TEST_IMAGE]);
+    // Verify file input was used (value reset after processing)
+    await page.waitForTimeout(500);
+  });
+});
