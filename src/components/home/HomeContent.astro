@@ -117,6 +117,15 @@ const langInfo: Record<string, { label: string; flag: string }> = {
   ar: { label: 'العربية', flag: '🇸🇦' }, hi: { label: 'हिन्दी', flag: '🇮🇳' },
   tr: { label: 'Türkçe', flag: '🇹🇷' },
 };
+
+const liveTools = toolRegistry.filter(t => t.status === 'live');
+const liveToolCount = liveTools.length;
+const slideTools = liveTools.map(t => ({
+  name: t.name,
+  desc: t.description,
+  href: isEn ? t.path : `/${lang}${t.path}`,
+}));
+const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
 ---
 
 <!-- ============================================================
@@ -127,22 +136,24 @@ const langInfo: Record<string, { label: string; flag: string }> = {
 
   <div class="container hero-inner">
     <Reveal>
-      <Badge eyebrow={isEn ? 'Free Image Compressor' : p('hero.badge')} tone="info" class="hero-badge">
-        {isEn ? 'Image Compressor is live' : p('tools.live')}
+      <Badge eyebrow={isEn ? 'Live Tools' : p('hero.badge')} tone="info" class="hero-badge">
+        <span class="hero-badge-count">{liveToolCount}</span> {isEn ? 'Tools' : p('tools.live')}
       </Badge>
     </Reveal>
 
     <Reveal delay={80}>
-      <h1 class="text-display-xl hero-title">
-        {p('hero.title')}
+      <h1 class="text-display-xl hero-title" data-slide-title>
+        {slideTools[0].name}
       </h1>
     </Reveal>
 
     <Reveal delay={160}>
-      <p class="text-body-lg hero-subtitle">
-        {p('hero.lead')}
+      <p class="text-body-lg hero-subtitle" data-slide-desc>
+        {slideTools[0].desc}
       </p>
     </Reveal>
+
+    <script id="hero-slide-data" type="application/json" hidden>{JSON.stringify(slideTools.map(s => ({ n: s.name, d: s.desc, h: s.href })))}</script>
 
     <Reveal delay={220}>
       <div class="hero-actions">
@@ -151,7 +162,7 @@ const langInfo: Record<string, { label: string; flag: string }> = {
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </Button>
-        <Button label={isEn ? 'Try the Compressor' : p('nav.compressor')} href={isEn ? '/compressor/' : `/${lang}/compressor/`} variant="secondary" size="lg" />
+        <Button label={secBtnLabel} href={slideTools[0].href} variant="secondary" size="lg" data-slide-btn />
       </div>
     </Reveal>
 
@@ -412,7 +423,7 @@ const langInfo: Record<string, { label: string; flag: string }> = {
 <section class="band band-soft" id="why">
   <div class="container stack stack-3xl">
     <SectionHeader eyebrow={isEn ? 'Why ToolBox Image' : p('features.why.title')} leadMaxWidth="560px">
-      <h2 class="text-display-lg">{isEn ? "Privacy isn't a feature. It's the architecture." : p('features.why.title')}</h2>
+      <h2 class="text-display-lg">{isEn ? "Built differently. Built for you." : p('features.why.title')}</h2>
       <p class="lead">
         {isEn ? 'Most "free" image tools earn their keep by uploading your files or training on them. We earn it by being the fastest, cleanest tool on the web — everything runs in your browser, your files never leave your device.' : p('features.why.lead')}
       </p>
@@ -1580,4 +1591,28 @@ const langInfo: Record<string, { label: string; flag: string }> = {
     .ba-stats { flex-wrap: wrap; gap: var(--space-lg); }
     .cta-title { max-width: 100%; }
   }
+
+  .hero-badge-count {
+    font-variant-numeric: tabular-nums;
+  }
 </style>
+
+<script is:inline>
+  (function() {
+    const slides = JSON.parse(document.getElementById('hero-slide-data')?.textContent || '[]');
+    if (slides.length < 2) return;
+    const titleEl = document.querySelector('[data-slide-title]');
+    const descEl = document.querySelector('[data-slide-desc]');
+    const btnEl = document.querySelector('[data-slide-btn]');
+    if (!titleEl || !descEl || !btnEl) return;
+    let i = 0;
+    const tick = () => {
+      i = (i + 1) % slides.length;
+      const s = slides[i];
+      titleEl.textContent = s.n;
+      descEl.textContent = s.d;
+      btnEl.setAttribute('href', s.h);
+    };
+    setInterval(tick, 3000);
+  })();
+</script>

@@ -200,7 +200,7 @@ export const tools: ToolConfig[] = [
     id: 'circle-crop',
     name: 'Circle Crop',
     shortName: 'Circle Crop',
-    description: 'Crop images into circles — perfect for profile pictures, logos, and round thumbnails',
+    description: 'Crop images into perfect circles for profile pictures, logos, and round thumbnails',
     longDescription: 'Crop any image into a perfect circle with a live preview. Adjust the circle position and size, add optional borders, and download as PNG with transparency or JPEG with a solid background. All processing happens in your browser — no uploads, no sign-up.',
     icon: 'crop',
     path: '/tools/circle-crop/',
