@@ -1567,3 +1567,21 @@ test.describe('Blur Image Tool', () => {
     expect(buffer.length).toBeGreaterThan(500);
   });
 });
+
+test.describe('AVIF to JPG Converter', () => {
+  test('page loads with no console errors', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    await page.goto('/tools/avif-to-jpg/');
+    await page.waitForLoadState('domcontentloaded');
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+    expect(errors.length).toBe(0);
+  });
+
+  test('converter format buttons are present', async ({ page }) => {
+    await page.goto('/tools/avif-to-jpg/');
+    await page.waitForLoadState('domcontentloaded');
+    await expect(page.locator('[data-converter-formats]')).toBeVisible({ timeout: 10000 });
+    await expect(page.locator('[data-converter-format="jpeg"]')).toBeVisible();
+  });
+});

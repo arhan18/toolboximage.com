@@ -118,7 +118,8 @@ export type ToolId =
   | 'ico-converter'
   | 'batch-renamer'
   | 'color-correction'
-  | 'blur-image';
+  | 'blur-image'
+  | 'avif-to-jpg';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

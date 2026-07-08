@@ -233,6 +233,17 @@ export const posts: BlogPost[] = [
     featured: true,
   },
   {
+    slug: 'how-to-convert-avif-to-jpg',
+    title: 'How to Convert AVIF to JPG Online — Free Browser-Based AVIF Converter',
+    description:
+      'Learn how to convert AVIF images to JPG format online for free. Our browser-based AVIF to JPG converter works instantly with no uploads, no sign-up, and no file size limits.',
+    date: '2025-03-15',
+    author: 'ToolBox Image Team',
+    category: 'guides',
+    tags: ['AVIF', 'JPG', 'image conversion', 'AVIF to JPG', 'browser tools'],
+    readMinutes: 5,
+  },
+  {
     slug: 'how-to-convert-images-online',
     title: 'How to Convert Images Online Free — Convert JPG, PNG, WebP & AVIF',
     description:

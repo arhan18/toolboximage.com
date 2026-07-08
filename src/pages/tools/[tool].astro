@@ -132,6 +132,8 @@ if (!tool) {
           <><FlipperTool /><ToolSeoContent toolId="flipper" lang="en" /></>
         ) : tool.id === 'color-correction' ? (
           <><ColorCorrectionTool /><ToolSeoContent toolId="color-correction" lang="en" /></>
+        ) : tool.id === 'avif-to-jpg' ? (
+          <><ConverterTool /><ToolSeoContent toolId="avif-to-jpg" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

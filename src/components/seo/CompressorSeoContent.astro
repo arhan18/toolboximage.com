@@ -38,8 +38,8 @@ const dataMap: Record<string, VariantData> = {
   'compressor': {
     slug: 'compressor',
     label: 'Image Compressor',
-    h1: 'Compress images online — free and private.',
-    description: 'Free online image compressor — compress JPG, PNG, WebP, AVIF, and GIF images entirely in your browser. No uploads, no limits, no sign-up.',
+    h1: 'Compress images online — free and fast.',
+    description: 'Reduce image file size online — compress JPG, PNG, WebP, and AVIF in your browser. No uploads, no limits, no sign-up.',
     faqs: [
       { q: 'What is the best image compressor?', a: 'The best image compressor is one that works locally in your browser, supports all major formats, and gives you full control over quality. ToolBox Image Compressor does all of this — no uploads, no limits, no sign-up.' },
       { q: 'Can I compress images without losing quality?', a: 'Yes. Use lossless mode for PNG and WebP to preserve every pixel. For JPEG, quality 80+ is visually lossless on normal displays. Our side-by-side comparison slider lets you verify quality before downloading.' },
@@ -59,7 +59,7 @@ const dataMap: Record<string, VariantData> = {
       { name: 'Image Compressor', href: `${base}compressor/` },
     ],
     overview: [
-      'ToolBox Image Compressor is a fast, private, browser-based tool that compresses JPEG, PNG, WebP, AVIF, and more — all without uploading your files to any server. Processing happens locally on your device using WebAssembly-optimized encoders.',
+      'ToolBox Image Compressor is a fast, browser-based tool that compresses JPEG, PNG, WebP, AVIF, and more — all without uploading your files to any server. Processing happens locally on your device using WebAssembly-optimized encoders.',
       'Whether you need to shrink a single photo for email, compress a batch of product images for your e-commerce store, or hit an exact file size for a platform limit, our compressor gives you the tools you need with full control over quality and output format.',
     ],
     features: [
@@ -137,7 +137,7 @@ const dataMap: Record<string, VariantData> = {
       'Lossy quantization mode for dramatic size reductions',
       'Full alpha channel and transparency preservation',
       'Parallel batch processing — unlimited files',
-      'Metadata stripping for privacy and smaller files',
+      'Metadata stripping for smaller files',
     ],
   },
   'compress-webp': {
@@ -348,7 +348,7 @@ const dataMap: Record<string, VariantData> = {
       'JPEG quality 80-85 for visually lossless compression',
       'PNG lossless mode for screenshots and logos',
       'Batch processing for multiple images',
-      'Strips EXIF metadata for privacy',
+      'Strips EXIF metadata',
     ],
   },
   'compress-for-instagram': {
@@ -582,7 +582,7 @@ const path = `/${lang === 'en' ? '' : lang + '/'}${d.slug}/`;
         creator, optimizing images before publishing saves bandwidth, improves page load times,
         and ensures compatibility with platform-specific requirements. Our browser-based
         compressor works with all major image formats and processes everything locally for
-        maximum privacy.
+        your browser with no uploads.
       </p>
       <p>
         Need to convert images between formats? Try our <a href={`${base}tools/converter/`}>Image Converter</a>.

@@ -117,6 +117,10 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
   { url: '/fr/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
   { url: '/de/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
+  /* AVIF to JPG translations */
+  { url: '/tools/avif-to-jpg/', present: ['AVIF to JPG Converter'] },
+  { url: '/es/tools/avif-to-jpg/', present: ['AVIF to JPG Converter'] },
+  { url: '/fr/tools/avif-to-jpg/', present: ['AVIF to JPG Converter'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

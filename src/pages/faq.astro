@@ -11,7 +11,7 @@ import { faqSchema, breadcrumbSchema } from '../lib/seo';
 const popular = [
   {
     q: 'What is the best free image compressor?',
-    a: 'ToolBox Image is the best free image compressor because it runs entirely in your browser with no uploads, no file size limits, no sign-ups, and no ads. It supports JPG, PNG, WebP, AVIF, GIF, SVG, and HEIC using modern codecs like mozJPEG and libwebp compiled to WebAssembly — delivering high-quality compression with privacy you can trust.',
+    a: 'ToolBox Image is the best free image compressor because it runs entirely in your browser with no uploads, no file size limits, and no sign-ups. It supports JPG, PNG, WebP, AVIF, GIF, SVG, and HEIC using modern codecs like mozJPEG and libwebp compiled to WebAssembly — delivering high-quality compression with privacy you can trust.',
   },
   {
     q: 'What is image compressor?',
@@ -19,7 +19,7 @@ const popular = [
   },
   {
     q: 'What is the best image compressor for free?',
-    a: 'ToolBox Image is the best free image compressor — no sign-up, no server uploads, no file size limits, and no ads. It runs in your browser via WebAssembly, supports all major formats (JPG, PNG, WebP, AVIF, GIF, SVG, HEIC), and lets you batch-process images with full control over quality, resize, and metadata.',
+    a: 'ToolBox Image is the best free image compressor — no sign-up, no server uploads, no file size limits. It runs in your browser via WebAssembly, supports all major formats (JPG, PNG, WebP, AVIF, GIF, SVG, HEIC), and lets you batch-process images with full control over quality, resize, and metadata.',
   },
 ];
 
@@ -29,12 +29,12 @@ const privacy = [
     a: 'No. Every step — decoding, resizing, recompressing, encoding — runs in your browser using WebAssembly and the native canvas. Your images never touch our servers, our CDN, or any third party.',
   },
   {
-    q: "What does the privacy page actually mean by 'no tracking'?",
-    a: 'No personal analytics, no third-party cookies, no fingerprinting techniques, no pixel beacons. We use Cloudflare Web Analytics for anonymous, aggregated page view counts — no personal data, no cookies. The only thing we store in your browser is your theme preference in localStorage.',
+    q: "How does ToolBox Image protect my privacy?",
+    a: 'ToolBox Image tools run entirely in your browser — your images never leave your device. We use Cloudflare Web Analytics for anonymous page view counts and Google AdSense for ads. Your images are never uploaded or stored on any server.',
   },
   {
     q: 'Can I verify the privacy claim myself?',
-    a: 'Yes. Open DevTools → Network → reload any page. The only analytics request is to Cloudflare\'s own endpoint for anonymous page view counting — no third-party services, no tracking scripts.',
+    a: 'Yes. Open DevTools → Network → reload any page. Your images are never uploaded — all processing happens locally in your browser using WebAssembly. The only network requests are for Cloudflare Web Analytics (anonymous page views) and Google AdSense (ads).',
   },
   {
     q: 'Do you log IP addresses?',
@@ -103,7 +103,7 @@ const account = [
   },
   {
     q: "Is it really free? What's the catch?",
-    a: 'Yes, free. There is no catch. There are no ads, no upsells, no premium tier. The product runs entirely in your browser, so we do not have server costs to cover.',
+    a: 'Yes, free. There is no catch. There are no upsells, no premium tier. The product runs entirely in your browser, so we do not have server costs to cover.',
   },
   {
     q: 'Can I use this commercially?',

@@ -60,7 +60,7 @@ const faqItems = [
 ];
 
 const toolCatFromId: Record<string, string> = {
-  converter: 'Convert', 'heic-converter': 'Convert',
+  converter: 'Convert', 'heic-converter': 'Convert', 'avif-to-jpg': 'Convert',
   resizer: 'Resize', cropper: 'Resize',
   rotator: 'Edit', flipper: 'Edit', 'background-remover': 'Edit', blur: 'Edit', 'watermark-remover': 'Edit',
   'format-viewer': 'Analyze', metadata: 'Analyze',
@@ -68,13 +68,13 @@ const toolCatFromId: Record<string, string> = {
 };
 const toolKeyFromId: Record<string, string> = {
   converter: 'tools.converter', resizer: 'tools.resizer', cropper: 'tools.cropper', rotator: 'tools.rotator',
-  flipper: 'tools.flipper', 'heic-converter': 'tools.heicConverter', 'background-remover': 'tools.backgroundRemover',
+  flipper: 'tools.flipper', 'heic-converter': 'tools.heicConverter', 'avif-to-jpg': 'tools.avifToJpg', 'background-remover': 'tools.backgroundRemover',
   blur: 'tools.blur', 'format-viewer': 'tools.formatViewer', metadata: 'tools.metadata', 'watermark-remover': 'tools.watermarkRemover',
   passport: 'tools.passport', signature: 'tools.signature', 'image-to-pdf': 'tools.imageToPdf', 'circle-crop': 'tools.circleCrop', 'image-redactor': 'tools.imageRedactor', sharpen: 'tools.sharpen', 'blur-image': 'tools.blurImage', 'color-picker': 'tools.colorPicker', 'dominant-color-extractor': 'tools.dominantColorExtractor', 'svg-optimizer': 'tools.svgOptimizer', 'ico-converter': 'tools.icoConverter',   'batch-renamer': 'tools.batchRenamer', denoiser: 'tools.denoiser', 'color-correction': 'tools.colorCorrection',
 };
 const toolDescFromId: Record<string, string> = {
   converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
-  flipper: 'tools.flipperDesc', 'heic-converter': 'tools.heicConverterDesc', 'background-remover': 'tools.backgroundRemoverDesc',
+  flipper: 'tools.flipperDesc', 'heic-converter': 'tools.heicConverterDesc', 'avif-to-jpg': 'tools.avifToJpgDesc', 'background-remover': 'tools.backgroundRemoverDesc',
   blur: 'tools.blurDesc', 'format-viewer': 'tools.formatViewerDesc', metadata: 'tools.metadataDesc', 'watermark-remover': 'tools.watermarkRemoverDesc',
   passport: 'tools.passportDesc', signature: 'tools.signatureDesc', 'image-to-pdf': 'tools.imageToPdfDesc', 'circle-crop': 'tools.circleCropDesc', 'image-redactor': 'tools.imageRedactorDesc', sharpen: 'tools.sharpenDesc', 'blur-image': 'tools.blurImageDesc', 'color-picker': 'tools.colorPickerDesc', 'dominant-color-extractor': 'tools.dominantColorExtractorDesc', 'svg-optimizer': 'tools.svgOptimizerDesc', 'ico-converter': 'tools.icoConverterDesc',   'batch-renamer': 'tools.batchRenamerDesc', denoiser: 'tools.denoiserDesc', 'color-correction': 'tools.colorCorrectionDesc',
 };
@@ -414,7 +414,7 @@ const langInfo: Record<string, { label: string; flag: string }> = {
     <SectionHeader eyebrow={isEn ? 'Why ToolBox Image' : p('features.why.title')} leadMaxWidth="560px">
       <h2 class="text-display-lg">{isEn ? "Privacy isn't a feature. It's the architecture." : p('features.why.title')}</h2>
       <p class="lead">
-        {isEn ? 'Most "free" image tools earn their keep by uploading your files, training on them, or showing you ads. We earn it by being the fastest, cleanest, most private tool on the web.' : p('features.why.lead')}
+        {isEn ? 'Most "free" image tools earn their keep by uploading your files or training on them. We earn it by being the fastest, cleanest tool on the web — everything runs in your browser, your files never leave your device.' : p('features.why.lead')}
       </p>
     </SectionHeader>
 
@@ -612,7 +612,7 @@ const langInfo: Record<string, { label: string; flag: string }> = {
     <SectionHeader eyebrow={isEn ? 'Coming next' : p('home.comingNext.eyebrow')} leadMaxWidth="600px">
       <h2 class="text-display-lg">{isEn ? 'One toolkit. Many tools.' : p('home.comingNext.title')}</h2>
       <p class="lead">
-        {isEn ? 'Image Compressor is the first of many. Every tool follows the same rules: privacy-first, browser-native, no sign-up.' : p('home.comingNext.body')}
+        {isEn ? 'Image Compressor is the first of many. Every tool follows the same rules: browser-native, no sign-up.' : p('home.comingNext.body')}
       </p>
     </SectionHeader>
 

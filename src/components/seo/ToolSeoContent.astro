@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg';
   lang?: string;
 }
 
@@ -44,9 +44,10 @@ const isBatchRenamer = toolId === 'batch-renamer';
 const isFlipper = toolId === 'flipper';
 const isColorCorrection = toolId === 'color-correction';
 const isBlurImage = toolId === 'blur-image';
+const isAvifToJpg = toolId === 'avif-to-jpg';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : 'tools/flipper';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : isAvifToJpg ? 'AVIF to JPG Converter' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : isAvifToJpg ? 'tools/avif-to-jpg' : 'tools/flipper';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -57,28 +58,28 @@ const breadcrumbItems = [
 
 const appSchema = softwareAppSchema({
   name: `ToolBox Image ${toolName}`,
-  description: isConverter
-    ? 'Free online image converter — convert JPEG, PNG, WebP, AVIF to any format in your browser. No uploads, fast conversion. Supports batch input, real-time preview.'
+  description    : isConverter
+    ? 'Free online image converter — convert JPG to PNG, WebP to JPEG, and more in your browser. Batch convert multiple images at once. No uploads, no sign-up.'
     : isResizer
-    ? 'Free online image resizer — resize photos for social media, web, and email. Social media preset sizes, fit/fill/pad modes. Browser-based, no uploads, no sign-up.'
+    ? 'Free online photo resizer — resize image dimensions for Instagram, Twitter, and LinkedIn. Preset social media sizes, fit and fill modes. Browser-based, no uploads.'
     : isRotator
     ? 'Free online image rotator — rotate JPG, PNG, WebP photos. 90° CW/CCW, 180°, custom angle, and flip. Fix upside-down photos instantly. Browser-based, no uploads, no sign-up.'
     : isCropper
-    ? 'Free online image cropper — crop photos to any aspect ratio. Square, 4×5 for Instagram, 16×9, 3×2 presets. Browser-based crop tool, no uploads, no sign-up.'
+    ? 'Free online photo cropper — crop images to 4x5 for Instagram, 16x9 for YouTube, and 1x1 for profile pictures. Preset aspect ratios, freeform crop. Browser-based, no uploads.'
     : isWatermark
-    ? 'Free online image watermark tool — add text watermark to photos with custom opacity, position, font, and color. Protect your images before sharing. Browser-based, no uploads, privacy-first.'
+    ? 'Free online image watermark tool — add text watermark to photos with custom opacity, position, font, and color. Protect your images before sharing. Browser-based, no uploads.'
     : isMetadata
-    ? 'Free online EXIF viewer — view and remove metadata from photos. Strip GPS location, camera info, and private EXIF data before sharing. Browser-based, no uploads, private.'
+    ? 'Free online EXIF viewer — view and remove metadata from photos. Strip GPS location, camera info, and private EXIF data before sharing. Browser-based, no uploads.'
     : isHeicConverter
     ? 'Free online HEIC to JPEG converter — convert Apple HEIC/HEIF photos to JPG, PNG, or WebP in your browser. No uploads, works offline. Best free HEIC to JPG converter online.'
     : isSignature
     ? 'Free online signature resizer — resize your signature for Gmail, Outlook, and documents. Preset email signature dimensions, white or transparent background. Browser-based, no uploads, no sign-up.'
     : isImageToPdf
-    ? 'Free online image to PDF converter — combine JPG, PNG, WebP into a single PDF with custom page size and orientation. Perfect for merging scanned documents. Browser-based, no uploads.'
+    ? 'Free online image to PDF converter — merge multiple JPG, PNG, and WebP into a single PDF in your browser. Custom page size, orientation. No uploads, no sign-up.'
     : isCircleCrop
     ? 'Free online circle crop tool — crop images into perfect circles for profile pictures, avatars, and logos. Drag-and-drop, transparent PNG output, custom size. Browser-based, no uploads.'
     : isImageRedactor
-    ? 'Free online image redactor — blur, pixelate, or blackout sensitive text, faces, and regions in images. Best for anonymizing screenshots before sharing. Browser-based, no uploads, no sign-up.'
+    ? 'Free online image redactor — blur faces, pixelate text, or blackout sensitive info in screenshots. Anonymize images before sharing online. Browser-based, no uploads.'
     : isSharpen
     ? 'Free online image sharpener — fix blurry photos and enhance details with a strength slider. Perfect for fixing slightly soft photos and preparing images for print. Browser-based, no uploads.'
     : isColorPicker
@@ -90,8 +91,10 @@ const appSchema = softwareAppSchema({
     : isIcoConverter
     ? 'Free online ICO converter and favicon generator — convert PNG, JPG, and WebP to favicon.ico with multiple sizes (16×16 to 256×256). Browser-based, no uploads, no sign-up. The fastest way to create favicons for your website.'
     : isDenoiser
-    ? 'Median filter image denoiser — remove salt-and-pepper noise, scanned document grain, and photo noise in your browser. Private, no uploads. Alternative to AI denoisers that keeps edges sharp.'
-    : 'Free online passport photo maker — create US passport, UK, India, and EU ID photos with correct dimensions and background color. Print-ready layout with multiple copies. Browser-based, no uploads.',
+    ? 'Remove noise from photos online free — fix grainy images, scanned document speckles, and low-light photo noise in your browser. No uploads, no sign-up.'
+    : isAvifToJpg
+    ? 'Free online AVIF to JPG converter — convert AVIF images to JPEG format instantly in your browser. No uploads, no sign-up, no limits. The best free AVIF to JPG converter online.'
+    : 'Free online ID photo maker — create US passport, UK visa, India, and EU ID photos with correct dimensions. Print-ready 4x6 layout with multiple copies. Browser-based, no uploads.',
   url: `${SITE_URL}${toolSlug}`,
 });
 
@@ -242,7 +245,7 @@ const howTo = isCropper
       : isIcoConverter
       ? {
       name: 'How to Convert an Image to ICO Online',
-      description: 'A step-by-step guide to creating favicon.ico files from images using ToolBox Image ICO Converter — free, private, browser-based.',
+      description: 'A step-by-step guide to creating favicon.ico files from images using ToolBox Image ICO Converter — free, browser-based.',
       steps: [
         { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, AVIF, and GIF. Square images with transparent backgrounds work best for favicons.' },
         { name: 'Select icon sizes', text: 'Choose which sizes to include in the ICO file — 16×16 (favicon), 24×24, 32×32, 48×48, 64×64, 128×128, and 256×256. All sizes are pre-selected for maximum compatibility.' },
@@ -254,7 +257,7 @@ const howTo = isCropper
       : isDenoiser
       ? {
       name: 'How to Remove Noise from a Photo Online',
-      description: 'A step-by-step guide to removing noise and grain from photos online using ToolBox Image Denoiser — free, private, browser-based.',
+      description: 'A step-by-step guide to removing noise and grain from photos online using ToolBox Image Denoiser — free, browser-based.',
       steps: [
         { name: 'Upload your noisy image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, WebP, and AVIF.' },
         { name: 'Choose denoising mode', text: 'Select Median filter for salt-and-pepper noise and speckles, or Gaussian blur for uniform grain and high-ISO noise.' },
@@ -347,6 +350,16 @@ const howTo = isCropper
         { name: 'Download renamed images', text: 'Review the preview table for duplicates, then click Download ZIP. Your original files are never modified.' },
       ],
     }
+      : isAvifToJpg
+      ? {
+      name: 'How to Convert AVIF to JPG Online',
+      description: 'A step-by-step guide to converting AVIF images to JPEG format using ToolBox Image AVIF to JPG Converter.',
+      steps: [
+        { name: 'Upload your AVIF image', text: 'Click the upload area or drag and drop an AVIF file onto the page.' },
+        { name: 'Choose JPG output', text: 'Select JPG as your target format from the dropdown.' },
+        { name: 'Download your JPG', text: 'Click download to save your converted image.' },
+      ],
+    }
       : {
       name: 'How to Rotate an Image Online',
       description: 'A step-by-step guide to rotating and flipping images using ToolBox Image Rotator.',
@@ -432,7 +445,7 @@ const faqItems = isConverter
       { q: 'What is the best signature size for email signatures?', a: 'The standard email signature image size is 300-400 pixels wide by 80-150 pixels tall. ToolBox Image Signature Resizer includes a dedicated Email Signature preset (300×80) that works perfectly with most email clients including Gmail, Outlook, Apple Mail, and Yahoo Mail. For wider email layouts, use the Standard preset (350×110).' },
       { q: 'Can I resize a signature image without losing quality?', a: 'Yes, resizing maintains image clarity when you scale down from a larger scanned signature. For best results, upload a high-resolution scan or photo of your signature and scale it down to your desired size. The Signature Resizer uses the HTML5 Canvas API for precise pixel-based resizing.' },
       { q: 'What file format should I use for my digital signature?', a: 'PNG is the recommended format for signature images because it supports transparency and preserves crisp edges. ToolBox Image Signature Resizer outputs PNG files by default. Use the Transparent background option when you need to overlay your signature on different-colored documents or forms.' },
-      { q: 'Is it safe to upload my signature image online?', a: 'ToolBox Image Signature Resizer processes everything locally in your browser. Your signature image never leaves your device — there are no server uploads, no data storage, and no third-party processing. You can verify this by checking the Network tab in your browser\'s developer tools.' },
+      { q: 'Is it safe to upload my signature image online?', a: 'ToolBox Image Signature Resizer processes everything locally in your browser. Your signature image never leaves your device — there are no server uploads, no data storage, and no remote processing. You can verify this by checking the Network tab in your browser\'s developer tools.' },
     ]
   : isImageToPdf
   ? [
@@ -513,7 +526,7 @@ const faqItems = isConverter
       { q: 'What is the difference between Median and Gaussian denoising?', a: 'Median filter replaces each pixel with the median value of its neighbors, removing salt-and-pepper noise effectively while keeping edges sharp. Gaussian blur applies a weighted average based on a Gaussian distribution, smoothing uniform grain but softening edges. Use Median for scanned photos with speckle noise; use Gaussian for high-ISO digital photos with fine grain.' },
       { q: 'What is salt-and-pepper noise and how do I remove it?', a: 'Salt-and-pepper noise appears as random white and black pixels scattered across an image, like grains of salt and pepper on a dark surface. It is common in scanned documents, old photographs, and images from faulty sensors. The Median filter is the best way to remove it — it replaces each pixel with the median value of its neighbors, which naturally eliminates the outlier white and black pixels while keeping edges sharp.' },
       { q: 'Will denoising reduce image quality?', a: 'Median filter preserves edges and fine details remarkably well — it removes noise without blurring. Gaussian blur does soften the image, so there is a trade-off between noise removal and detail preservation. The key is to use the lowest strength that removes enough noise. Over-denoising removes texture and creates a plastic look. The real-time preview helps you find the sweet spot.' },
-      { q: 'Is my image uploaded to a server during denoising?', a: 'No. All denoising happens entirely in your browser using the Canvas API. Your images never leave your device — not a single pixel is uploaded. Check the Network tab in developer tools to verify zero outbound requests during processing. This is the most private way to remove noise from images online.' },
+      { q: 'Is my image uploaded to a server during denoising?', a: 'No. All denoising happens entirely in your browser using the Canvas API. Your images never leave your device — not a single pixel is uploaded. Check the Network tab in developer tools to verify zero outbound requests during processing. This is the most secure way to remove noise from images online.' },
       { q: 'How is this median filter denoiser different from AI denoisers like Topaz or Nero AI?', a: 'AI denoisers use neural networks trained on millions of images and can handle extreme noise levels (ISO 6400+). However, they upload your photos to remote servers, require accounts, and often have file size limits. ToolBox Image Denoiser uses a deterministic median filter that runs locally in your browser — no uploads, no accounts, unlimited use. For light-to-moderate noise (scanned speckles, low-light grain, JPEG artifacts), median filtering produces excellent results with full privacy. For extreme noise, dedicated AI software may perform better.' },
       { q: 'How to fix grainy photos on iPhone or Android?', a: 'Open ToolBox Image Denoiser on your phone\'s browser, tap the upload area to select a photo from your camera roll, choose Median mode at 30-50% strength, preview the result, and download the cleaned image. Works on any modern mobile browser — no app needed.' },
       { q: 'What strength setting should I use for denoising?', a: 'Start at 30-50% for most images. For Median mode, strength controls kernel size: low (3×3), medium (5×5), high (7×7). For Gaussian mode, it controls blur radius. Start low and increase until noise is reduced without losing too much detail — over-denoising removes texture.' },
@@ -564,6 +577,17 @@ const faqItems = isConverter
       { q: 'Is my image uploaded to a server during flipping?', a: 'No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during processing.' },
       { q: 'Why would I need to flip an image?', a: 'Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.' },
     ]
+      : isAvifToJpg
+      ? [
+      { q: 'What is AVIF?', a: 'AVIF (AV1 Image File Format) is a modern image format that uses AV1 compression to deliver high-quality images at smaller file sizes compared to JPEG, PNG, and WebP.' },
+      { q: 'Why would I need to convert AVIF to JPG?', a: 'Many platforms, apps, and social media sites do not yet support AVIF. Converting to JPG ensures your images can be viewed by anyone, anywhere.' },
+      { q: 'Is converting AVIF to JPG free?', a: 'Yes, our tool is completely free. There are no limits, no watermarks, and no sign-up required.' },
+      { q: 'Does the tool upload my images to a server?', a: 'No. All processing happens in your browser using Canvas API. Your files never leave your device.' },
+      { q: 'Will I lose quality converting AVIF to JPG?', a: 'JPEG is a lossy format, so there is some quality loss compared to the original AVIF. Use high quality settings (90-95%) to minimize visible differences.' },
+      { q: 'What is the maximum file size I can convert?', a: 'There is no hard limit, but very large images may take longer to process depending on your device\'s performance.' },
+      { q: 'Can I convert multiple AVIF files at once?', a: 'This tool converts one file at a time. For batch conversion, try our Image Converter tool which supports AVIF to JPG batch processing.' },
+      { q: 'Which browsers support this tool?', a: 'Any modern browser that supports Canvas and AVIF decoding, including Chrome, Firefox, Safari, and Edge.' },
+    ]
       : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
       { q: _('rotator.faq.q2'), a: _('rotator.faq.a2') },
@@ -599,7 +623,7 @@ const howToLd = howToSchema(howTo.steps);
       {isConverter && <>
         <h2>Free Online Image Converter — Convert PNG, JPG, WebP & AVIF</h2>
         <p>
-          ToolBox Image Converter is a fast, private, browser-based tool for converting images
+          ToolBox Image Converter is a fast, browser-based tool for converting images
           between the most popular web formats. Whether you need to convert PNG to JPG,
           JPG to WebP, WebP to PNG, or any other combination of JPEG, PNG, WebP, and AVIF,
           this free online image converter handles it instantly — with no uploads, no sign-up,
@@ -608,7 +632,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike online image converters that send your files to a remote server, ToolBox Image
           Converter processes everything locally using the HTML5 Canvas API. Your images stay on
-          your device, making this one of the most private image conversion tools available.
+          your device, making this one of the most secure image conversion tools available.
           The converter supports lossy and lossless formats, a quality slider for fine-grained
           control, and instant side-by-side previews so you can compare before and after.
         </p>
@@ -630,7 +654,7 @@ const howToLd = howToSchema(howTo.steps);
           or require software installation. ToolBox Image Converter is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All conversion happens in your browser.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All conversion happens in your browser.</li>
           <li><strong>No File Size Limits:</strong> Convert images of any size — the limitation is your device's memory, not our tool.</li>
           <li><strong>Quality Control:</strong> Fine-tune output quality with a precise slider (1-100%) for the perfect balance of size and clarity.</li>
           <li><strong>Instant Preview:</strong> See your original and converted image side by side with exact file size information.</li>
@@ -659,14 +683,14 @@ const howToLd = howToSchema(howTo.steps);
       {isRotator && <>
         <h2>Free Online Image Rotator — Rotate & Flip Images Online</h2>
         <p>
-          ToolBox Image Rotator is a fast, private browser-based tool for rotating and flipping
+          ToolBox Image Rotator is a fast browser-based tool for rotating and flipping
           images. Whether you need to rotate a photo 90 degrees, flip an image horizontally,
           or apply a precise custom angle, this free online image rotator handles it instantly
           — with no uploads, no sign-up, and no file size limits.
         </p>
         <p>
           All image processing happens locally on your device using the HTML5 Canvas API. Your
-          images never leave your computer, making this one of the most private image rotation
+          images never leave your computer, making this one of the most secure image rotation
           tools available. The rotator supports quick preset angles (90° CW, 90° CCW, 180°),
           custom degree input, and horizontal/vertical flipping with live preview.
         </p>
@@ -687,7 +711,7 @@ const howToLd = howToSchema(howTo.steps);
           installation. ToolBox Image Rotator is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All rotation happens in your browser.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All rotation happens in your browser.</li>
           <li><strong>Lossless Rotation:</strong> 90° and 180° rotations are lossless — no quality degradation.</li>
           <li><strong>Custom Angles:</strong> Enter any degree value for precise control over rotation.</li>
           <li><strong>Built-in Flip:</strong> Mirror images horizontally or vertically without separate tools.</li>
@@ -716,7 +740,7 @@ const howToLd = howToSchema(howTo.steps);
       {isResizer && <>
         <h2>Free Online Image Resizer — Resize for Social Media & More</h2>
         <p>
-          ToolBox Image Resizer is a powerful, private browser-based tool for resizing images
+          ToolBox Image Resizer is a powerful, browser-based tool for resizing images
           to any dimensions. Whether you need to resize images for Instagram, Facebook, X/Twitter,
           LinkedIn, YouTube, or custom dimensions, this free online image resizer handles it all
           with no uploads, no sign-up, and no file size limits.
@@ -724,7 +748,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           All image processing happens locally on your device using the HTML5 Canvas API with a
           step-down resizing algorithm for cleaner results. Your images never leave your computer,
-          making ToolBox Image Resizer one of the most private image resizing tools available.
+          making ToolBox Image Resizer one of the most secure image resizing tools available.
           Choose from social media presets, set custom dimensions, and pick your output format
           — all in one place.
         </p>
@@ -772,7 +796,7 @@ const howToLd = howToSchema(howTo.steps);
       {isWatermark && <>
         <h2>Free Online Image Watermark Tool — Add Watermarks to Images</h2>
         <p>
-          ToolBox Image Watermark is a fast, private, browser-based tool for adding <strong>text
+          ToolBox Image Watermark is a fast, browser-based tool for adding <strong>text
           watermarks</strong> to your images. Whether you need to protect your photography portfolio,
           brand your social media content, or add copyright notices before sharing, this free online
           watermark tool handles it instantly — with no uploads, no sign-up, and no file size limits.
@@ -780,7 +804,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike online watermark tools that send your images to a remote server, ToolBox Image
           Watermark processes everything locally using the HTML5 Canvas API. Your images and your
-          watermarked results never leave your device. This makes it one of the most private image
+          watermarked results never leave your device. This makes it one of the most secure image
           watermarking tools available online.
         </p>
 
@@ -804,7 +828,7 @@ const howToLd = howToSchema(howTo.steps);
           software. ToolBox Image Watermark is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All watermarking happens in your browser.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All watermarking happens in your browser.</li>
           <li><strong>No File Size Limits:</strong> Watermark images of any size — the only limit is your device's available memory.</li>
           <li><strong>Full Customization:</strong> Control every aspect of the watermark — text, font, size, color, opacity, rotation, and position.</li>
           <li><strong>Tile Mode:</strong> Cover the entire image with repeating watermarks for maximum protection against unauthorized use.</li>
@@ -834,7 +858,7 @@ const howToLd = howToSchema(howTo.steps);
       {isMetadata && <>
         <h2>Free Online Image Metadata Viewer — View & Strip EXIF Data</h2>
         <p>
-          ToolBox Image Metadata Viewer is a fast, private browser-based tool for viewing and
+          ToolBox Image Metadata Viewer is a fast browser-based tool for viewing and
           removing <strong>EXIF metadata</strong> from your images. Whether you need to inspect
           camera settings, check GPS coordinates, or strip private data before sharing online,
           this free online metadata viewer handles it instantly — with no uploads, no sign-up,
@@ -843,7 +867,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike online EXIF viewers that send your images to a remote server, ToolBox Image
           Metadata Viewer processes everything locally using the <strong>exifr</strong> library.
-          Your images never leave your device, making it one of the most private metadata
+          Your images never leave your device, making it one of the most secure metadata
           inspection tools available online.
         </p>
 
@@ -865,7 +889,7 @@ const howToLd = howToSchema(howTo.steps);
           private data. ToolBox Image Metadata Viewer is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All metadata processing happens in your browser using the exifr library.</li>
+          <li><strong>100% local:</strong> No uploads, no servers. All metadata processing happens in your browser using the exifr library.</li>
           <li><strong>No File Size Limits:</strong> Inspect images of any size — the only limit is your device's available memory.</li>
           <li><strong>Strip Private Data:</strong> Remove all EXIF metadata with one click. Perfect for privacy-conscious users who share photos online.</li>
           <li><strong>Clean Downloads:</strong> Download a metadata-free copy of your image in JPEG or PNG format.</li>
@@ -896,7 +920,7 @@ const howToLd = howToSchema(howTo.steps);
       {isPassport && <>
         <h2>Free Online Passport Photo Maker — Create Passport Size Photos for Any Country</h2>
         <p>
-          ToolBox Image <strong>Passport Photo Maker</strong> is a fast, private browser-based
+          ToolBox Image <strong>Passport Photo Maker</strong> is a fast browser-based
           tool for creating <strong>passport size photos</strong> and ID photos that meet official
           government specifications. Whether you need a US passport photo (2×2 inches, 600×600 px),
           a UK passport photo (35×45 mm, 413×531 px), or <strong>passport size photos</strong>
@@ -910,7 +934,7 @@ const howToLd = howToSchema(howTo.steps);
           Unlike other online passport photo tools that send your photos to a remote server,
           ToolBox Image <strong>passport photo maker</strong> processes everything locally using
           the HTML5 Canvas API. Your photos never leave your device, making it one of the most
-          private <strong>free passport photo maker</strong> tools available online.
+          secure <strong>free passport photo maker</strong> tools available online.
         </p>
 
         <h3>Supported Passport Photo Sizes by Country</h3>
@@ -958,7 +982,7 @@ const howToLd = howToSchema(howTo.steps);
           privacy. ToolBox Image Passport Photo Maker is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All processing happens in your browser using the Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All processing happens in your browser using the Canvas API.</li>
           <li><strong>Exact Government Specs:</strong> Each preset uses official passport photo dimensions at 300 DPI, so your photos meet submission requirements.</li>
           <li><strong>Print-Ready Layout:</strong> Download a 4×6 inch print layout with multiple passport photos and cut lines — perfect for printing at home or at a photo kiosk.</li>
           <li><strong>Multiple Background Colors:</strong> Switch between white, blue, gray, and red backgrounds to match different document requirements.</li>
@@ -989,7 +1013,7 @@ const howToLd = howToSchema(howTo.steps);
       {isCropper && <>
         <h2>Free Online Image Cropper — Crop Images with Aspect Ratio Presets</h2>
         <p>
-          ToolBox Image Cropper is a fast, private browser-based tool for cropping images to any
+          ToolBox Image Cropper is a fast browser-based tool for cropping images to any
           aspect ratio or dimension. Whether you need to <strong>crop images online</strong> for
           Instagram, create YouTube thumbnails, or remove unwanted edges from a photograph, this
           free online image cropper handles it instantly — with no uploads, no sign-up, and no
@@ -997,7 +1021,7 @@ const howToLd = howToSchema(howTo.steps);
         </p>
         <p>
           All image processing happens locally on your device using the HTML5 Canvas API. Your
-          images never leave your computer, making ToolBox Image Cropper one of the most private
+          images never leave your computer, making ToolBox Image Cropper one of the most secure
           image cropping tools online. Whether you choose a preset ratio or freeform selection,
           every crop is executed losslessly on the selected region.
         </p>
@@ -1022,7 +1046,7 @@ const howToLd = howToSchema(howTo.steps);
           ToolBox Image Cropper is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All cropping happens in your browser using the Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All cropping happens in your browser using the Canvas API.</li>
           <li><strong>No File Size Limits:</strong> Crop images of any size — the only limit is your device's available memory.</li>
           <li><strong>Pixel-Precise Controls:</strong> Drag crop handles, use arrow keys for nudge, or snap to edges for full-image selection.</li>
           <li><strong>Multiple Output Formats:</strong> Save cropped images as JPEG, PNG, or WebP with adjustable quality.</li>
@@ -1051,7 +1075,7 @@ const howToLd = howToSchema(howTo.steps);
       {isHeicConverter && <>
         <h2>Free Online HEIC Converter — Convert HEIC/HEIF to JPG, PNG & WebP</h2>
         <p>
-          ToolBox Image <strong>HEIC Converter</strong> is a fast, private browser-based tool for converting
+          ToolBox Image <strong>HEIC Converter</strong> is a fast browser-based tool for converting
           <strong>Apple HEIC/HEIF photos to JPEG, PNG, or WebP</strong>. If you have an iPhone or iPad,
           your photos are automatically saved in HEIC format — which is great for saving storage space but
           causes compatibility issues when you try to share or upload them on Windows, Android, or the web.
@@ -1062,7 +1086,7 @@ const howToLd = howToSchema(howTo.steps);
           Unlike online HEIC to JPG converters that send your photos to a remote server, ToolBox Image
           HEIC Converter processes everything locally using <strong>libheif</strong>, an open-source HEIC
           decoder compiled to WebAssembly. Your photos never leave your device, making it one of the most
-          private <strong>HEIC conversion tools</strong> available online. The tool supports batch
+          secure <strong>HEIC conversion tools</strong> available online. The tool supports batch
           conversion, a quality slider for fine-grained control, and instant side-by-side previews so
           you can compare before and after.
         </p>
@@ -1096,7 +1120,7 @@ const howToLd = howToSchema(howTo.steps);
           ToolBox Image HEIC Converter is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All HEIC decoding happens in your browser using a WebAssembly build of libheif.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All HEIC decoding happens in your browser using a WebAssembly build of libheif.</li>
           <li><strong>No File Size Limits:</strong> Convert HEIC photos of any size — the only limit is your device's available memory.</li>
           <li><strong>No Sign-Up:</strong> Start converting immediately. No account creation, no email, no credit card required.</li>
           <li><strong>Quality Control:</strong> Fine-tune output quality with a precise slider (1-100%) to balance file size and image clarity.</li>
@@ -1171,7 +1195,7 @@ const howToLd = howToSchema(howTo.steps);
           Signature Resizer is purpose-built for signature images:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All resizing happens locally in your browser using the HTML5 Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All resizing happens locally in your browser using the HTML5 Canvas API.</li>
           <li><strong>Signature-Specific Presets:</strong> Preset sizes optimized for email, documents, and digital forms — not generic photo dimensions.</li>
           <li><strong>PNG Output:</strong> Downloaded as PNG to preserve transparency and sharp edges. Perfect for signatures that need to look professional.</li>
           <li><strong>Background Control:</strong> Choose between white and transparent backgrounds depending on where you plan to use the signature.</li>
@@ -1202,7 +1226,7 @@ const howToLd = howToSchema(howTo.steps);
       {isImageToPdf && <>
         <h2>Free Online Image to PDF Converter — Combine Images into a Single PDF</h2>
         <p>
-          ToolBox Image <strong>to PDF</strong> is a fast, private browser-based tool for <strong>converting images to PDF</strong>
+          ToolBox Image <strong>to PDF</strong> is a fast browser-based tool for <strong>converting images to PDF</strong>
           and <strong>combining multiple images into a single PDF document</strong>. Whether you need to <strong>convert JPG to PDF</strong>,
           <strong>PNG to PDF</strong>, <strong>WebP to PDF</strong>, or mix different image formats in one document, this free online
           image to PDF converter handles it instantly — with no uploads, no sign-up, and no file size limits.
@@ -1210,7 +1234,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike online image to PDF converters that send your images to a remote server, ToolBox Image to PDF
           processes everything locally using <strong>pdf-lib</strong>, a powerful PDF generation library that runs entirely
-          in your browser. Your images never leave your device, making this one of the most private
+          in your browser. Your images never leave your device, making this one of the most secure
           <strong>image to PDF converters</strong> available online. Upload multiple images, rearrange them in any order,
           customize page settings, and download a professional PDF — all from your browser.
         </p>
@@ -1221,7 +1245,7 @@ const howToLd = howToSchema(howTo.steps);
           ToolBox Image to PDF is different:
         </p>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All PDF generation happens in your browser using pdf-lib.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All PDF generation happens in your browser using pdf-lib.</li>
           <li><strong>No File Size Limits:</strong> Convert images of any size — the only limit is your device's available memory.</li>
           <li><strong>Batch Convert:</strong> Combine up to 50 images into a single PDF document. Perfect for scanning batches of documents, receipts, or photos.</li>
           <li><strong>Customizable Page Settings:</strong> Choose page size (A4, Letter, or Fit to Image), orientation, margins, and image fit mode.</li>
@@ -1274,7 +1298,7 @@ const howToLd = howToSchema(howTo.steps);
       {isCircleCrop && <>
         <h2>Free Online Circle Crop Tool — Crop Images into Perfect Circles</h2>
         <p>
-          ToolBox Image <strong>Circle Crop</strong> is a fast, private browser-based tool for <strong>cropping images into perfect circles</strong>
+          ToolBox Image <strong>Circle Crop</strong> is a fast browser-based tool for <strong>cropping images into perfect circles</strong>
           with a drag-and-drop overlay. Whether you need <strong>circular profile pictures</strong>, <strong>round avatars</strong>,
           <strong>circular thumbnails</strong>, or <strong>circle-shaped product photos</strong>, this free online
           circle crop tool lets you create perfectly round images instantly — with no uploads, no sign-up, and no watermarks.
@@ -1282,14 +1306,14 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike online circle crop tools that send your images to a remote server, ToolBox Image Circle Crop
           processes everything locally using the <strong>HTML5 Canvas API</strong>. Your images never leave your device,
-          making this one of the most private <strong>circle image croppers</strong> available online. Upload your image,
+          making this one of the most secure <strong>circle image croppers</strong> available online. Upload your image,
           drag the circle overlay to frame the perfect crop, and download a circular PNG with a transparent background
           or a JPEG with a white background — all from your browser.
         </p>
 
         <h3>Why Use ToolBox Image Circle Crop?</h3>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All circle cropping happens in your browser using the Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All circle cropping happens in your browser using the Canvas API.</li>
           <li><strong>Draggable Circle Overlay:</strong> Drag the circle to position it exactly where you want. Use corner handles to resize the circle while maintaining its perfect round shape.</li>
           <li><strong>Transparent PNG Output:</strong> Export your circular image with a transparent background for use on any colored background — perfect for profile pictures and logos.</li>
           <li><strong>Custom Border:</strong> Add a border around your circle crop with adjustable color and width. Great for social media avatars and circular frames.</li>
@@ -1329,7 +1353,7 @@ const howToLd = howToSchema(howTo.steps);
       {isSharpen && <>
         <h2>Free Online Image Sharpener — Enhance Photo Clarity Instantly</h2>
         <p>
-          ToolBox Image <strong>Sharpen</strong> is a fast, private browser-based tool for <strong>sharpening blurry images</strong>
+          ToolBox Image <strong>Sharpen</strong> is a fast browser-based tool for <strong>sharpening blurry images</strong>
           and enhancing photo details using a simple strength slider. Whether you need to <strong>fix soft focus</strong>,
           <strong>sharpen product photos</strong>, <strong>enhance portrait clarity</strong>, or
           <strong>improve image definition</strong> for web publishing, this free online image sharpener
@@ -1338,7 +1362,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike AI-powered sharpening tools that send your photos to a remote server, ToolBox Image Sharpen
           uses the <strong>Canvas API</strong> to apply a <strong>3x3 convolution sharpen kernel</strong>
-          directly to every pixel. Your images never leave your device, making this one of the most private
+          directly to every pixel. Your images never leave your device, making this one of the most secure
           <strong>image sharpening tools</strong> available online. The real-time preview updates as you
           adjust the strength slider, so you see exactly how the final result will look.
         </p>
@@ -1372,21 +1396,21 @@ const howToLd = howToSchema(howTo.steps);
       {isDominantColorExtractor && <>
         <h2>Free Online Dominant Color Extractor — Extract Color Palettes from Any Image</h2>
         <p>
-          ToolBox Image <strong>Dominant Color Extractor</strong> is a fast, private browser-based tool for <strong>extracting dominant colors from any image</strong>
+          ToolBox Image <strong>Dominant Color Extractor</strong> is a fast browser-based tool for <strong>extracting dominant colors from any image</strong>
           using intelligent color quantization. Whether you need to <strong>find the most prominent colors in a photo</strong>,
           <strong>generate a color palette from an image</strong>, or <strong>analyze images for design consistency</strong>,
           this free online tool handles it instantly — with no uploads, no sign-up, and no file size limits.
         </p>
         <p>
           Unlike online palette generators that send your images to a remote server, ToolBox Image Dominant Color Extractor processes everything locally using the
-          <strong>HTML5 Canvas API</strong>. Your images never leave your device, making this one of the most private <strong>color extraction tools</strong>
+          <strong>HTML5 Canvas API</strong>. Your images never leave your device, making this one of the most secure <strong>color extraction tools</strong>
           available online. Upload any image, click "Extract Palette", and get instant <strong>HEX codes, RGB values, and percentage coverage</strong>
           for the most dominant colors. Adjust the color count, exclude white or black backgrounds, and copy any color with one click.
         </p>
 
         <h3>Why Use ToolBox Image Dominant Color Extractor?</h3>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All color extraction happens in your browser using the Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All color extraction happens in your browser using the Canvas API.</li>
           <li><strong>Smart Algorithm:</strong> Uses color quantization with bucket merging for accurate, fast extraction — optimized for browser performance.</li>
           <li><strong>Configurable Color Count:</strong> Choose from 3 to 12 colors to get the ideal level of detail. Default 8 provides a balanced palette.</li>
           <li><strong>Exclude White/Black:</strong> Filter out background colors with one click. Essential for product photos, logos, and images with solid backgrounds.</li>
@@ -1417,21 +1441,21 @@ const howToLd = howToSchema(howTo.steps);
       {isColorPicker && <>
         <h2>Free Online Color Picker from Image — Pick HEX, RGB & HSL Colors Instantly</h2>
         <p>
-          ToolBox Image <strong>Color Picker from Image</strong> is a fast, private browser-based tool for <strong>picking colors from any image</strong>
+          ToolBox Image <strong>Color Picker from Image</strong> is a fast browser-based tool for <strong>picking colors from any image</strong>
           with pixel-perfect precision. Whether you need to <strong>extract colors from a photo</strong>, <strong>find the HEX code of a specific pixel</strong>,
           or <strong>identify colors in an image for design work</strong>, this free online color picker handles it instantly — with no uploads,
           no sign-up, and no file size limits.
         </p>
         <p>
           Unlike online color pickers that send your images to a remote server, ToolBox Image Color Picker processes everything locally using the
-          <strong>HTML5 Canvas API</strong>. Your images never leave your device, making this one of the most private <strong>color picking tools</strong>
+          <strong>HTML5 Canvas API</strong>. Your images never leave your device, making this one of the most secure <strong>color picking tools</strong>
           available online. Upload any image, click on any pixel, and get instant <strong>HEX, RGB, and HSL values</strong> displayed alongside a
           color swatch. A <strong>3× magnifier lens</strong> helps you pick the exact pixel you need with precision.
         </p>
 
         <h3>Why Use ToolBox Image Color Picker?</h3>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All color picking happens in your browser using the Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All color picking happens in your browser using the Canvas API.</li>
           <li><strong>Pixel-Perfect Precision:</strong> Click on any pixel in your image to instantly get its exact color values. The 3× magnifier lens helps you target the exact pixel you want, even in small or detailed areas.</li>
           <li><strong>Multiple Color Formats:</strong> See HEX, RGB, and HSL values simultaneously. No need to convert between formats — all three are displayed the moment you click.</li>
           <li><strong>One-Click Copy:</strong> Copy any color value to your clipboard with a single click. The copy buttons next to each format make it effortless to paste colors into your design tools.</li>
@@ -1470,7 +1494,7 @@ const howToLd = howToSchema(howTo.steps);
       {isImageRedactor && <>
         <h2>Free Online Image Redactor — Blur, Pixelate & Blackout Sensitive Information</h2>
         <p>
-          ToolBox Image <strong>Redactor</strong> is a fast, private browser-based tool for <strong>redacting sensitive information from images</strong>
+          ToolBox Image <strong>Redactor</strong> is a fast browser-based tool for <strong>redacting sensitive information from images</strong>
           by applying blur, pixelation, or blackout effects. Whether you need to <strong>blur faces in photos</strong>,
           <strong>pixelate license plates</strong>, <strong>black out text</strong>, or <strong>censor confidential data in screenshots</strong>,
           this free online image redactor handles it instantly — with no uploads, no sign-up, and no watermarks.
@@ -1478,7 +1502,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike online image redaction tools that send your images to a remote server, ToolBox Image Redactor
           processes everything locally using the <strong>HTML5 Canvas API</strong>. Your images never leave your device,
-          making this one of the most private <strong>image redaction tools</strong> available online. The redacted pixels
+          making this one of the most secure <strong>image redaction tools</strong> available online. The redacted pixels
           are permanently modified in the output — there is no way to recover the original content from the downloaded file.
         </p>
 
@@ -1491,7 +1515,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Why Use ToolBox Image Redactor?</h3>
         <ul>
-          <li><strong>100% Private:</strong> No uploads, no servers, no tracking. All redaction happens in your browser using the Canvas API.</li>
+          <li><strong>100% Private:</strong> No uploads, no servers. All redaction happens in your browser using the Canvas API.</li>
           <li><strong>Permanent Redaction:</strong> The original pixel data is destroyed in the output. Unlike visual overlays, the redacted pixels cannot be separated or removed.</li>
           <li><strong>Adjustable Brush:</strong> Control the brush size for precise redaction of small text or broad coverage of large areas.</li>
           <li><strong>Undo Support:</strong> Made a mistake? Undo individual strokes or clear all redactions and start over.</li>
@@ -1533,7 +1557,7 @@ const howToLd = howToSchema(howTo.steps);
           <li><strong>Side-by-side preview</strong> — compare original and optimized SVGs with file size and gzip size</li>
           <li><strong>Multipass mode</strong> — run optimization multiple times for maximum compression</li>
           <li><strong>Copy code or download</strong> — get optimized SVG code directly or download as a file</li>
-          <li><strong>100% private</strong> — all processing in your browser, no uploads, no servers</li>
+          <li><strong>100% local</strong> — all processing in your browser, no uploads, no servers</li>
         </ul>
 
         <h3>How to Optimize SVG Files</h3>
@@ -1571,7 +1595,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>Input: <strong>SVG</strong> (.svg). Output: <strong>Optimized SVG</strong> (.svg). All optimization is lossless — the visual output is identical.</p>
 
         <h3>Privacy & Security</h3>
-        <p>Your files never leave your device. The SVG Optimizer uses <strong>SVGO</strong> loaded from CDN and runs entirely in your browser. No uploads, no servers, no data collection. Your SVGs remain completely private.</p>
+        <p>Your files never leave your device. The SVG Optimizer uses <strong>SVGO</strong> loaded from CDN and runs entirely in your browser. No uploads, no servers. Your SVGs remain completely on your device.</p>
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
@@ -1634,7 +1658,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
 
         <h3>ICO Converter vs Other Favicon Tools</h3>
-        <p>Most online favicon generators and ICO converters (ConvertICO, Favicon.io, EZGIF, FreeConvert) upload your images to remote servers for processing. ToolBox Image ICO Converter is different — it uses the <strong>Canvas API</strong> to generate ICO files entirely in your browser. This means your images stay private, you don't need an account, and there are no file size limits imposed by server upload constraints. The ICO file is constructed with properly formatted ICONDIR headers and PNG-encoded image data for maximum browser and OS compatibility.</p>
+        <p>Most online favicon generators and ICO converters (ConvertICO, Favicon.io, EZGIF, FreeConvert) upload your images to remote servers for processing. ToolBox Image ICO Converter is different — it uses the <strong>Canvas API</strong> to generate ICO files entirely in your browser. This means your images stay on your device, you don't need an account, and there are no file size limits imposed by server upload constraints. The ICO file is constructed with properly formatted ICONDIR headers and PNG-encoded image data for maximum browser and OS compatibility.</p>
 
         <h3>Tips for Creating the Best Favicon</h3>
         <ul>
@@ -1666,7 +1690,7 @@ const howToLd = howToSchema(howTo.steps);
         <p>
           Unlike AI-powered image denoisers that send your photos to external servers (Topaz, Nero AI, Pixelcut), ToolBox Image Denoiser
           applies <strong>median filtering and Gaussian blur</strong> directly via the Canvas API — every pixel stays on your device.
-          This makes it the most private <strong>browser-based image denoiser</strong> available. The real-time preview updates as you
+          This makes it the most secure <strong>browser-based image denoiser</strong> available. The real-time preview updates as you
           adjust the strength slider or switch between modes, so you see exactly how the final result will look.
         </p>
 
@@ -1679,7 +1703,7 @@ const howToLd = howToSchema(howTo.steps);
         <h3>Why Use This Browser-Based Image Denoiser?</h3>
         <ul>
           <li><strong>Median Filter — Not AI:</strong> Unlike black-box AI denoisers, our median filter is deterministic and predictable. You know exactly how it works: each pixel is replaced by the median of its neighbors. No opaque neural networks, no unexpected results.</li>
-          <li><strong>100% Private — Remove Noise Without Uploading:</strong> All processing happens in your browser. Your photos never leave your device — no servers, no tracking, no uploads. Check the Network tab to verify zero outbound requests.</li>
+          <li><strong>Remove Noise Without Uploading:</strong> All processing happens in your browser. Your photos never leave your device — no servers, no uploads. Check the Network tab to verify zero outbound requests.</li>
           <li><strong>Edge-Preserving Noise Reduction:</strong> The median filter removes salt-and-pepper noise without blurring edges — ideal for scanned documents, text-heavy images, and photos with fine details. Unlike Gaussian blur, it doesn't trade sharpness for smoothness.</li>
           <li><strong>Real-Time Preview:</strong> See the denoised result update instantly as you adjust the strength slider or switch modes. Compare original vs result side by side.</li>
           <li><strong>Free Forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited image denoising.</li>
@@ -1705,7 +1729,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
 
         <h3>Denoising Images in the Browser vs AI Denoisers</h3>
-        <p>Most online image denoisers (Topaz Labs, Nero AI, imgbuddy) upload your photos to remote servers for AI processing. ToolBox Image Denoiser is different — it uses a <strong>median filter approach</strong> that runs locally on your device. This means your photos stay private, you don't need an account, and there are no file size limits imposed by server bandwidth. The trade-off: median filtering handles light-to-moderate noise exceptionally well but may not match AI denoisers for extremely noisy images (ISO 6400+).</p>
+        <p>Most online image denoisers (Topaz Labs, Nero AI, imgbuddy) upload your photos to remote servers for AI processing. ToolBox Image Denoiser is different — it uses a <strong>median filter approach</strong> that runs locally on your device. This means your photos stay on your device, you don't need an account, and there are no file size limits imposed by server bandwidth. The trade-off: median filtering handles light-to-moderate noise exceptionally well but may not match AI denoisers for extremely noisy images (ISO 6400+).</p>
 
         <h3>Tips for Best Denoising Results</h3>
         <ul>
@@ -1742,7 +1766,7 @@ const howToLd = howToSchema(howTo.steps);
         <h3>Why Use This Free Online Image Flipper?</h3>
         <ul>
           <li><strong>No installation:</strong> Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup.</li>
-          <li><strong>100% private:</strong> All flipping happens locally on your device. Your images are never uploaded to a server.</li>
+          <li><strong>100% local:</strong> All flipping happens locally on your device. Your images are never uploaded to a server.</li>
           <li><strong>Lossless quality:</strong> Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail.</li>
           <li><strong>Instant preview:</strong> See the result immediately as you toggle between horizontal, vertical, or both flip directions.</li>
           <li><strong>Export as PNG:</strong> Download as high-quality PNG with transparency preserved for logos and graphics.</li>
@@ -1794,7 +1818,7 @@ const howToLd = howToSchema(howTo.steps);
         <ul>
           <li><strong>Four essential controls:</strong> Brightness, contrast, saturation, and exposure sliders give you complete control over your image's look. Adjust one or combine all four for precise results.</li>
           <li><strong>Real-time preview:</strong> See every adjustment update instantly as you move the sliders. Compare original vs corrected side by side.</li>
-          <li><strong>100% private:</strong> All processing happens in your browser using the Canvas API. Your photos never leave your device.</li>
+          <li><strong>100% local:</strong> All processing happens in your browser using the Canvas API. Your photos never leave your device.</li>
           <li><strong>Free forever:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited color correction.</li>
           <li><strong>Export as PNG:</strong> Download your corrected image as high-quality PNG with full color fidelity.</li>
         </ul>
@@ -1844,7 +1868,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Why Use This Free Online Image Blur Tool?</h3>
         <ul>
-          <li><strong>Privacy-first:</strong> Blur faces, license plates, names, addresses, and sensitive information before posting screenshots or photos online. No server uploads — your images stay on your device.</li>
+          <li><strong>Private processing:</strong> Blur faces, license plates, names, addresses, and sensitive information before posting screenshots or photos online. No server uploads — your images stay on your device.</li>
           <li><strong>Adjustable strength:</strong> Single slider from 0 to 100 controls the blur radius. Light blur for subtle background softening, heavy blur for complete privacy protection.</li>
           <li><strong>Real-time preview:</strong> See the blur effect update instantly as you move the slider. Compare original vs blurred side by side.</li>
           <li><strong>100% free:</strong> No sign-up, no paywall, no watermarks, no hidden charges. Unlimited image blurring.</li>
@@ -1896,7 +1920,7 @@ const howToLd = howToSchema(howTo.steps);
         <h3>Why Use This Browser-Based Batch Image Renamer?</h3>
         <ul>
           <li><strong>No installation:</strong> Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup, no admin rights needed.</li>
-          <li><strong>100% private:</strong> All renaming happens locally on your device. Your files are never uploaded to a server.</li>
+          <li><strong>100% local:</strong> All renaming happens locally on your device. Your files are never uploaded to a server.</li>
           <li><strong>Flexible naming patterns:</strong> Combine prefixes, suffixes, sequential numbers (with configurable padding), and base names for complete control.</li>
           <li><strong>Find and replace:</strong> Replace specific words or characters across all filenames at once — perfect for fixing typos or standardizing naming conventions.</li>
           <li><strong>Case conversion:</strong> Switch between lowercase, UPPERCASE, or keep the original case in one click.</li>
@@ -1978,11 +2002,56 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
         </nav>
       </>}
+      {isAvifToJpg && <>
+        <h2>Free Online AVIF to JPG Converter — Convert AVIF Images to JPEG</h2>
+        <p>
+          ToolBox Image <strong>AVIF to JPG Converter</strong> is a free online tool that lets you <strong>convert AVIF images to JPEG format</strong>
+          instantly in your browser. AVIF is a next-generation image format that offers excellent compression, but not all
+          platforms support it yet. Converting AVIF to JPG ensures your images can be viewed, shared, and uploaded everywhere.
+        </p>
+        <p>
+          All conversion happens locally on your device using the HTML5 Canvas API. Your images never leave your computer —
+          no uploads, no servers. This makes it one of the most secure AVIF to JPG converters available online.
+        </p>
+
+        <h3>Why Convert AVIF to JPG?</h3>
+        <ul>
+          <li><strong>Universal compatibility:</strong> JPG is supported by every device, browser, operating system, and platform. AVIF support is still growing.</li>
+          <li><strong>Social media ready:</strong> Upload your converted JPG images to Instagram, Facebook, Twitter, LinkedIn, and WhatsApp without compatibility issues.</li>
+          <li><strong>Email attachments:</strong> JPG files can be attached and previewed in any email client without special plugins or viewers.</li>
+          <li><strong>CMS and website uploads:</strong> WordPress, Shopify, Squarespace, and most CMS platforms work seamlessly with JPG files.</li>
+        </ul>
+
+        <h3>How to Convert AVIF to JPG Online</h3>
+        <ol>
+          <li><strong>Upload your AVIF file</strong> — Click the upload area or drag and drop an AVIF image onto the page.</li>
+          <li><strong>Select JPG output</strong> — Choose JPG as your target format from the output format dropdown.</li>
+          <li><strong>Adjust quality</strong> — Use the quality slider to control the JPEG compression level (higher = better quality, larger file).</li>
+          <li><strong>Preview the result</strong> — See a side-by-side comparison of your original AVIF and converted JPG.</li>
+          <li><strong>Download</strong> — Click download to save your JPG file. All processing stays on your device.</li>
+        </ol>
+
+        <h3>AVIF vs JPG: Which Format Should You Use?</h3>
+        <p>AVIF is ideal for archiving images and use on modern websites that support it, offering up to 50% smaller file sizes than JPEG at the same quality. However, JPG remains the most universally compatible format and is the safest choice when you need to share images with anyone, anywhere.</p>
+        <p>Converting AVIF to JPG gives you the best of both worlds: store your originals in AVIF for space efficiency, and convert to JPG on demand whenever you need to share or upload.</p>
+
+        <h3>Privacy & Security</h3>
+        <p>Your AVIF files are processed entirely in your browser. No data is uploaded to any server. This means your images are never stored, analyzed, or accessible to anyone but you. For sensitive images, this zero-server approach provides complete privacy protection.</p>
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/heic-converter/`}>HEIC to JPG Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/ico-converter/`}>ICO Converter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
     </Prose>
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isAvifToJpg ? 'AVIF to JPG Converter' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -2248,6 +2317,23 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
             <strong>Rotate Image</strong>
             <span>Rotate and flip images</span>
+          </a>
+        </> : isAvifToJpg ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/heic-converter/`} class="seo-related-card">
+            <strong>HEIC to JPG</strong>
+            <span>Convert HEIC photos to JPEG</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/ico-converter/`} class="seo-related-card">
+            <strong>ICO Converter</strong>
+            <span>Create favicons from images</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
           </a>
         </> : <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">

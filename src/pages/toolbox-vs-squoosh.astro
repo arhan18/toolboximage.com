@@ -27,8 +27,8 @@ const faqs = [
     a: 'Both tools support JPEG, PNG, WebP, and AVIF. The key difference is HEIC input: ToolBox Image converts HEIC/HEIF files from iPhones and newer cameras, while Squoosh does not. ToolBox Image also handles GIF, BMP, TIFF, and SVG as input formats across its broader tool suite.',
   },
   {
-    q: 'Is ToolBox Image as private as Squoosh?',
-    a: 'Yes. Both tools process images entirely in your browser — no files are uploaded to any server. ToolBox Image uses Cloudflare Web Analytics (cookieless, no personal data collected). No account, no sign-up, no tracking of your images. Your files never leave your device.',
+    q: 'Is ToolBox Image as secure as Squoosh?',
+    a: 'Yes. Both tools process images entirely in your browser — no files are uploaded to any server. ToolBox Image uses Cloudflare Web Analytics for anonymous page views and Google AdSense for ads. No account, no sign-up. Your files never leave your device.',
   },
   {
     q: 'Can I use ToolBox Image on mobile?',
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'Which tool should I choose?',
-    a: 'If you need advanced codec experimentation, per-pixel comparison views, and fine-grained encoder parameters for a single image, Squoosh is a great choice. If you need batch processing, a full tool ecosystem (resizer, cropper, rotator, converter, HEIC support, and more), target-size compression, or a simpler interface, choose ToolBox Image. Both are free, private, and browser-based — you can use both for different tasks.',
+    a: 'If you need advanced codec experimentation, per-pixel comparison views, and fine-grained encoder parameters for a single image, Squoosh is a great choice. If you need batch processing, a full tool ecosystem (resizer, cropper, rotator, converter, HEIC support, and more), target-size compression, or a simpler interface, choose ToolBox Image. Both are free and browser-based — you can use both for different tasks.',
   },
 ];
 
@@ -77,7 +77,7 @@ const comparisonTable = [
         <Reveal delay={160}>
           <p class="text-body-lg page-lead">
             Squoosh (by Google Chrome Labs) and ToolBox Image are both
-            privacy-first, browser-based image compressors. Both are free,
+            browser-based image compressors. Both are free,
             both process images on your device, and both produce excellent
             results. But they serve different workflows. Here is how they
             compare.

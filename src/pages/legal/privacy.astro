@@ -8,7 +8,7 @@ import Prose from '../../components/shared/Prose.astro';
 
 <Layout
   title="Privacy — ToolBox Image"
-  description="ToolBox Image runs entirely in your browser. No uploads, no tracking, no accounts. Your images never leave your device."
+  description="ToolBox Image runs entirely in your browser. Your images never leave your device. We use AdSense for ads — see below for details."
   schemas={[
     breadcrumbSchema([
       { name: 'Home', href: '/' },
@@ -35,20 +35,12 @@ import Prose from '../../components/shared/Prose.astro';
             shared with third parties.
           </p>
 
-          <h2>2. No tracking. No cookies.</h2>
+          <h2>2. Analytics &amp; Cookies</h2>
           <p>
-            We do not set tracking cookies, do not fingerprint your device,
-            and do not use third-party analytics on this site. We use
-            Cloudflare Web Analytics for anonymous, aggregated page view
-            counts — no personal data is collected and no cookies are set.
+            We use Cloudflare Web Analytics for anonymous, aggregated page view
+            counts — no personal data is collected by Cloudflare Analytics and no cookies are set by it.
             The only thing we store in your browser is your theme preference
             (light, dark, or system) in your <code>localStorage</code>.
-          </p>
-          <p>
-            You can verify this yourself. Open DevTools → Network → reload
-            the page. The only analytics requests are anonymous
-            Cloudflare Web Analytics beacons — no third-party services,
-            no personal data, no tracking scripts.
           </p>
 
           <h2>3. No accounts required.</h2>
@@ -75,14 +67,25 @@ import Prose from '../../components/shared/Prose.astro';
             device. You can clear it at any time from your browser settings.
           </p>
 
-          <h2>6. Open by default.</h2>
+          <h2>6. AdSense.</h2>
+          <p>
+            We participate in Google's AdSense program. Google uses cookies
+            to serve personalized ads based on your visits to this site and
+            other sites. You can opt out of personalized advertising by
+            visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google's Ad Settings</a>.
+            Google's use of advertising cookies is governed by
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.
+          </p>
+
+          <h2>7. Open by default.</h2>
+
           <p>
             Our compression engine is built on open standards (WebAssembly,
             Canvas, the browser's native decoders). You can verify this
             yourself in DevTools.
           </p>
 
-          <h2>7. Changes to this policy.</h2>
+          <h2>8. Changes to this policy.</h2>
           <p>
             If we ever change anything material about how your data is
             handled, we will post a notice on this page and update the
@@ -91,7 +94,7 @@ import Prose from '../../components/shared/Prose.astro';
             breaking changes here.
           </p>
 
-          <h2>8. Contact.</h2>
+          <h2>9. Contact.</h2>
           <p>
             Questions or concerns? <a href="/contact/">Get in touch</a> — we
             read every message.
