@@ -432,6 +432,26 @@ export const posts: BlogPost[] = [
     tags: ['flip-image-online', 'mirror-image-online', 'flip-photo-horizontally', 'flip-image-vertical', 'photo-editing', 'browser-based', 'privacy'],
     readMinutes: 6,
   },
+  {
+    slug: 'how-to-adjust-brightness-contrast-online',
+    title: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+    description: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+    date: '2026-07-09',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'how-to-blur-image-online-free',
+    title: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+    description: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+    date: '2026-07-09',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+    readMinutes: 6,
+  },
 ];
 
 export function getPost(slug: string): BlogPost | undefined {

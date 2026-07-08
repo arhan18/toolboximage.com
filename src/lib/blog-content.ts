@@ -4419,6 +4419,14 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 </ul>
 <p>For professional restoration of heavily damaged images, dedicated AI software like Topaz Photo AI or DxO PureRAW may produce better results — at the cost of privacy and price.</p>
 
+<h2>Frequently Asked Questions</h2>
+<p><strong>How do I remove noise from an image online for free?</strong> Upload your image to <a href="/tools/denoiser/">ToolBox Image Denoiser</a>, choose Median or Gaussian mode, adjust the strength slider, and download the denoised result. No sign-up, no watermarks, no uploads — everything runs in your browser.</p>
+<p><strong>Can you remove noise from an image without making it blurry?</strong> Yes, if you use the Median filter mode. Unlike traditional blurring, the median filter replaces each pixel with the median value of its neighbors, which removes outlier noise pixels while preserving edges. This makes it ideal for scanned documents and photos where sharpness matters. For uniform grain noise, Gaussian blur offers a trade-off between smoothness and detail retention — use the lowest effective strength.</p>
+<p><strong>What causes grainy photos?</strong> Grain (noise) occurs when a camera sensor amplifies the light signal at high ISO settings, typically in low-light conditions. Smartphone cameras, which have small sensors, produce more noise than larger DSLR or mirrorless sensors. Other causes include old film scans, high compression ratios, and sensor heat during long exposures.</p>
+<p><strong>How do I fix grainy photos from my iPhone?</strong> Open <a href="/tools/denoiser/">ToolBox Image Denoiser</a> in your iPhone's Safari browser, tap the upload area to select the grainy photo from your camera roll, choose Median mode at 30-50% strength, and download the cleaned image. All processing happens on your device — no app installation needed, and your photos stay private.</p>
+<p><strong>What's the difference between median filter and Gaussian blur for denoising?</strong> The median filter is best for salt-and-pepper noise (random black and white pixels) and speckle noise from scanners — it removes outliers while keeping edges sharp. Gaussian blur is better for uniform grain noise (common in high-ISO photos) — it smooths the entire image using weighted averaging but softens edges. The ToolBox Image Denoiser includes both modes so you can choose the right tool for your specific noise type.</p>
+<p><strong>Is the denoiser tool really private?</strong> Yes. All processing uses the Canvas API in your browser. Your images never leave your device. You can verify this by opening your browser's developer tools (F12) and watching the Network tab — you will see zero outbound requests during denoising.</p>
+
 <h2>Related Tools</h2>
 <ul>
 <li><a href="/tools/sharpen/">Image Sharpen</a> — Sharpen blurry images online for free</li>
@@ -5453,4 +5461,2677 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 </ul>`,
     },
   ),
+
+  'how-to-adjust-brightness-contrast-online': t(
+    {
+      en: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      es: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      fr: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      de: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      it: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      pt: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      ru: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      zh: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      ja: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      ko: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      ar: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      hi: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+      tr: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
+    },
+    {
+      en: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      es: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      fr: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      de: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      it: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      pt: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      ru: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      zh: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      ja: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      ko: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      ar: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      hi: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+      tr: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+    },
+    {
+      en: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      es: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      fr: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      de: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      it: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      pt: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      ru: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      zh: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      ja: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      ko: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      ar: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      hi: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+      tr: ['brightness-contrast', 'color-correction', 'adjust-image-brightness', 'image-editing', 'photo-retouching', 'online-photo-editor', 'privacy'],
+    },
+    {
+      en: en`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    es: es`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    fr: fr`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    de: de`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    it: it`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    pt: pt`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    ru: ru`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    zh: zh`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    ja: ja`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    ko: ko`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    ar: ar`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    hi: hi`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    tr: tr`<p>Color correction is one of the most powerful ways to improve a photograph. Whether your image is too dark, washed out, overly saturated, or lacks punch, adjusting brightness, contrast, and related settings can transform a flat photo into a stunning one. With ToolBox Image's free <a href="/tools/color-correction/">Color Correction tool</a>, you can <strong>adjust image brightness and contrast online</strong> in seconds — no software installation, no uploads to a server, and no sign-up required.</p>
+
+<p>In this comprehensive guide, you'll learn how to <strong>adjust brightness and contrast online</strong>, understand the differences between exposure, brightness, contrast, and saturation, and discover best practices for fixing common photo problems using a <strong>free online color correction tool</strong> that processes everything in your browser.</p>
+
+<h2>What Is Color Correction?</h2>
+<p><strong>Color correction</strong> is the process of adjusting the tonal balance and color characteristics of an image to achieve a natural, accurate, or desired look. Unlike creative filters that apply a one-size-fits-all effect, color correction gives you precise control over individual aspects of your image's appearance.</p>
+
+<p>When you <strong>adjust image brightness and contrast online</strong> with our tool, you're working with four distinct adjustments:</p>
+
+<p><strong>Brightness</strong> shifts every pixel's luminance value by the same amount. Increasing brightness makes everything lighter; decreasing it makes everything darker. Brightness adjustment is linear — it adds or subtracts the same value from every pixel. The range is -100 to +100, where 0 is the original image.</p>
+
+<p><strong>Contrast</strong> widens or narrows the gap between the darkest and lightest pixels. Higher contrast makes darks darker and lights lighter, creating a more punchy, defined look. Lower contrast pushes tones toward a middle gray, producing a softer, flatter appearance. Our tool uses a luminance-weighted contrast algorithm that applies the S-curve effect characteristic of professional photo editing, biased toward the green channel where human perception is most sensitive.</p>
+
+<p><strong>Saturation</strong> controls the intensity of all colors in the image simultaneously. At 0%, the image becomes grayscale (black and white). At 100%, colors are at their original intensity. You can push beyond 100% for a more vivid, punchy look, though this may cause color clipping in very saturated areas.</p>
+
+<p><strong>Exposure</strong> simulates changing the camera's exposure settings, applying a power curve adjustment rather than a linear shift. This means exposure adjustments better preserve highlight and shadow detail compared to simple brightness changes. The exposure slider uses a gamma-like power function, which is closer to how traditional photography exposure adjustments work.</p>
+
+<p>These four sliders — brightness, contrast, saturation, and exposure — give you professional-grade color correction capabilities in a simple, browser-based interface. Unlike filters that apply a fixed preset to every image, these controls let you tailor the adjustment to each photo's specific needs.</p>
+
+<h2>Why Use a Browser-Based Color Correction Tool?</h2>
+<p>There are dozens of ways to edit photos, from free smartphone apps to expensive desktop software. A <strong>browser-based color correction tool</strong> offers unique advantages that make it the best choice for many users:</p>
+
+<h3>Complete Privacy — No Uploads</h3>
+<p>When you use ToolBox Image's <a href="/tools/color-correction/">Color Correction tool</a>, all processing happens in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools (F12) and monitoring the Network tab — there will be zero outbound requests during processing. This is especially important for business documents, product photos before public launch, or personal images you want to keep private.</p>
+
+<p>Many online photo editors upload your images to remote servers for processing, where they may be stored, analyzed, or used for AI training. Our approach eliminates this risk entirely. When you <strong>adjust image brightness and contrast online</strong> with ToolBox Image, your data stays on your device from upload to download.</p>
+
+<h3>Free and Unlimited</h3>
+<p>Our color correction tool is completely free with no usage limits, no file size caps, no watermarks, and no sign-up requirements. Process as many images as you need, as often as you need. There are no premium tiers, no credit systems, and no hidden charges.</p>
+
+<h3>No Software Installation</h3>
+<p>There's nothing to download or install. The tool runs in any modern browser — Chrome, Firefox, Safari, Edge, and mobile browsers. This makes it perfect for quick edits when you're using a shared or public computer, or when you don't have access to your usual editing software.</p>
+
+<h3>Instant Preview</h3>
+<p>Every slider adjustment updates the preview in real time. You can see exactly how your changes affect the image before downloading. The original image is always displayed alongside the edited version, with file sizes shown for both, so you can compare before and after at a glance.</p>
+
+<h3>Professional Controls in a Simple Interface</h3>
+<p>Despite being free and browser-based, the Color Correction tool gives you professional-grade controls: adjustable brightness (-100 to +100), contrast (luminance-weighted S-curve), saturation (0% to 200%), and exposure (power curve adjustment). These are the same types of adjustments found in Adobe Lightroom, Capture One, and other professional RAW processors — just simpler to use and accessible from any browser.</p>
+
+<h2>How to Adjust Brightness, Contrast, and Saturation Online</h2>
+<p>Using ToolBox Image's <a href="/tools/color-correction/">free online color correction tool</a> is straightforward. Here's a step-by-step guide:</p>
+<ol>
+<li><strong>Open the Color Correction tool.</strong> Navigate to the <a href="/tools/color-correction/">Color Correction</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, and GIF. The tool handles images of any size that your browser can process.</li>
+<li><strong>Adjust the brightness slider.</strong> Drag the Brightness slider to the right to lighten the image or to the left to darken it. The range -100 to +100 gives you fine control. For most underexposed photos, a brightness adjustment of +10 to +30 is a good starting point.</li>
+<li><strong>Adjust the contrast slider.</strong> Increase contrast (+10 to +40) to make the image more punchy and defined. Decrease contrast (-10 to -30) to create a softer, flatter look. The contrast adjustment uses a luminance-weighted algorithm for more natural-looking results.</li>
+<li><strong>Adjust saturation (optional).</strong> Increase saturation to make colors more vivid. Decrease toward 0% to create a black and white effect. The saturation range goes from 0% (grayscale) to 200% (highly saturated).</li>
+<li><strong>Adjust exposure (optional).</strong> Use the exposure slider for a more photography-style adjustment that preserves highlight and shadow detail better than the brightness slider. This is especially useful for images with a wide dynamic range.</li>
+<li><strong>Preview your changes.</strong> The before-and-after comparison shows the original image alongside your edited version. File sizes for both are displayed below the previews.</li>
+<li><strong>Download the result.</strong> Click the Download button to save your edited image as a PNG file. All processing has stayed on your device — nothing was uploaded to any server.</li>
+</ol>
+
+<h2>Common Color Correction Scenarios</h2>
+<p>Different types of photos need different color correction approaches. Here are the most common scenarios and how to handle them:</p>
+
+<h3>Fix Underexposed (Too Dark) Photos</h3>
+<p>Underexposed photos are one of the most common problems, especially for photos taken in low light or against bright backgrounds. To fix an underexposed photo: increase brightness by +15 to +40 to lighten the overall image. If the image looks flat after brightening, increase contrast by +10 to +25 to restore definition. Check for noise in shadow areas — if noise becomes visible, reduce brightness slightly and use a gentler contrast adjustment. A small exposure increase (+0.3 to +0.7) can also help recover detail without amplifying noise.</p>
+
+<h3>Correct Overexposed (Too Bright) Shots</h3>
+<p>Overexposed photos have lost detail in the brightest areas (highlights are "blown out"). To correct overexposure: reduce brightness by -10 to -30 to bring overall exposure down. Increase contrast by +15 to +30 to restore punch after darkening. If the image looks muddy, check saturation — overexposed images often appear desaturated, so a small saturation boost (+10 to +20%) may help. Be aware that blown-out highlights (pure white areas) cannot be recovered since the pixel data has been clipped.</p>
+
+<h3>Boost Faded or Washed-Out Colors</h3>
+<p>Faded colors are common in older photographs, flat-lit smartphone shots, and images scanned from prints. To revive faded colors: increase contrast by +20 to +40 to spread the tonal range. Increase saturation by +15 to +30% to make colors more vibrant. If the image still looks flat, try a small exposure increase (+0.2 to +0.5) to brighten midtones. For very faded images, work in stages — apply moderate adjustments, evaluate, then apply more if needed.</p>
+
+<h3>Create Black and White (Desaturated) Effects</h3>
+<p>Turning a color photo into black and white is simple: drag the saturation slider all the way to 0%. But the best black and white conversions also use contrast adjustments. After desaturating, increase contrast by +20 to +50 to create a full tonal range from pure black to pure white. Adjust brightness to set the overall mood — brighter for a high-key look, darker for a moody, dramatic effect. The exposure slider can fine-tune midtone brightness without affecting the extreme highlights and shadows.</p>
+
+<h3>E-Commerce Product Photography</h3>
+<p>Product photos need to be accurate and appealing. Start by adjusting exposure to match the real product appearance. Use brightness for fine-tuning overall lightness. Apply moderate contrast (+10 to +20) to make product details pop. Be conservative with saturation — products should look true to life, not artificially vivid. If you're editing multiple product photos, try to use consistent settings across the batch for a uniform catalog appearance.</p>
+
+<h3>Social Media Optimization</h3>
+<p>Social media platforms compress uploaded images, which can soften details and flatten colors. To compensate: apply a mild contrast boost (+10 to +20) to maintain punch after platform compression. Increase saturation slightly (+5 to +15%) since platforms tend to desaturate images during recompression. Adjust brightness to ensure the image reads well on mobile screens (many users browse with reduced brightness). Export as PNG to avoid additional JPEG compression artifacts.</p>
+
+<h2>Understanding the Technical Side</h2>
+<p>For users who want to understand what happens under the hood when you <strong>adjust image brightness and contrast online</strong>, here's a brief technical overview:</p>
+
+<p><strong>Canvas Pixel Processing.</strong> All adjustments are applied directly to pixel data using the HTML5 Canvas API. When you upload an image, it's drawn onto an invisible canvas. The tool reads the raw RGBA pixel values from this canvas, applies the selected adjustments, and writes the modified pixels back. This is the same approach used by professional browser-based editors.</p>
+
+<p><strong>Luminance-Weighted Contrast.</strong> Our contrast adjustment doesn't simply stretch the histogram evenly. Instead, it uses a luminance-weighted algorithm that weights the green channel more heavily (since human vision is most sensitive to green light). The contrast curve follows an S-shape — dark tones are pulled darker and light tones are pulled lighter — but the pivot point is calculated based on the image's median luminance rather than a fixed 50% gray. This produces more natural-looking results across different image types.</p>
+
+<p><strong>Exposure Power Curve.</strong> Unlike the linear brightness adjustment, the exposure slider applies a power function (gamma-like curve) to pixel values. This means it affects midtones more than highlights and shadows, preserving detail at both ends of the tonal range. The mathematical model approximates how camera exposure settings work in photography, making it more suitable for correcting exposure errors than the linear brightness slider.</p>
+
+<p><strong>Slider Ranges and Meaning.</strong> Brightness and contrast range from -100 to +100, where 0 means no change. Saturation ranges from 0% (fully desaturated / grayscale) to 200% (double the original saturation), with 100% being the original. Exposure ranges from -2.0 to +2.0 (in EV / stops), where 0 is no change. These ranges provide fine enough control for precise adjustments while being intuitive enough for casual users.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What's the difference between brightness and exposure?</strong> Brightness adjusts every pixel linearly — adding or subtracting the same value from all pixels. Exposure applies a power curve that affects midtones more than highlights and shadows, better preserving detail at the extremes. Exposure is more like adjusting a camera's exposure settings; brightness is a simpler global lighten/darken.</p>
+<p><strong>Can I make a black and white photo with this tool?</strong> Yes. Drag the saturation slider to 0% to fully desaturate the image. Then use the brightness, contrast, and exposure sliders to fine-tune the black and white look. A contrast boost of +20 to +50 after desaturation creates a full tonal range from pure black to pure white.</p>
+<p><strong>What image formats are supported?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The edited result is downloadable as a PNG file to preserve full visual quality and support transparency.</p>
+<p><strong>Does color correction reduce image quality?</strong> No. The adjustments are applied mathematically to existing pixel data. No recompression, resampling, or quality loss occurs. The output PNG preserves all the detail of the edited image. However, aggressive adjustments (especially extreme brightness or exposure changes) can reveal banding in gradients if the original image has limited bit depth.</p>
+<p><strong>Is the processing done server-side or client-side?</strong> Entirely client-side. All processing uses the HTML5 Canvas API in your browser. Your images never leave your device. You can verify this by checking the Network tab in your browser's DevTools — there will be no upload requests during processing.</p>
+<p><strong>Can I undo individual adjustments?</strong> Each slider returns to 0 (no change) when you reset it. For a full reset, reload the image. For non-destructive editing, consider saving intermediate versions with different filenames.</p>
+<p><strong>What does saturation above 100% do?</strong> Saturation above 100% pushes colors beyond their original intensity, creating a more vivid, punchy look. Values up to 150% are usually safe for most images. Above 150%, you may experience color clipping, where very saturated areas lose detail as colors hit the maximum representable value.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust brightness, contrast, saturation, and exposure online free</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF formats</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop images with custom and preset aspect ratios</li>
+</ul>`,
+    }),
+  'how-to-blur-image-online-free': t(
+    {
+      en: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      es: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      fr: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      de: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      it: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      pt: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      ru: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      zh: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      ja: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      ko: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      ar: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      hi: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+      tr: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
+    },
+    {
+      en: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      es: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      fr: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      de: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      it: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      pt: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      ru: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      zh: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      ja: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      ko: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      ar: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      hi: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+      tr: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+    },
+    {
+      en: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      es: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      fr: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      de: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      it: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      pt: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      ru: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      zh: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      ja: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      ko: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      ar: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      hi: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+      tr: ['blur-image-online', 'blur-photo-free', 'privacy-tools', 'screenshot-redaction', 'image-blur', 'online-photo-editor', 'privacy'],
+    },
+    {
+      en: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      es: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      fr: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      de: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      it: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      pt: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      ru: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      zh: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      ja: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      ko: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      ar: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      hi: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+      tr: en`<p>Blurring images is one of the simplest and most effective ways to protect privacy in visual content. Whether you need to hide a face in a crowd photo, obscure a license plate before selling a car online, or redact sensitive information from a screenshot, <strong>blurring images online for free</strong> is an essential skill in today's privacy-conscious world. With ToolBox Image's free <a href="/tools/blur-image/">Image Blur tool</a>, you can apply precise Gaussian blur to any image — entirely in your browser, with no uploads to any server.</p>
+
+<h2>Why Blurring Images Matters for Online Privacy</h2>
+<p>Every day, millions of images are shared online — on social media, in emails, on forums, and in business communications. Many of these images contain sensitive information that their owners never intended to share. A photograph taken at a protest might capture someone's face who could face retaliation. A screenshot of a bank transfer might accidentally include an account number. A photo of a new car might reveal a license plate that could be used for doxxing.</p>
+<p>Privacy regulations like the <strong>General Data Protection Regulation (GDPR)</strong> in Europe and the <strong>California Consumer Privacy Act (CCPA)</strong> in the United States have made it clear: individuals have a right to control their personal data. Visual data — faces, license plates, identifying documents — falls squarely under these protections. Blurring is often the most practical way to anonymize visual information while keeping the image usable.</p>
+<p>Beyond legal compliance, there are ethical reasons to blur images. Doxxing — the malicious publication of someone's private information — often begins with a single unredacted image. Journalists blur faces to protect sources. Content creators blur background details to avoid revealing their location. Parents blur other children's faces in school event photos before posting online.</p>
+<p>Using a <strong>free online image blur tool</strong> like ToolBox Image gives you complete control over what you share. Since everything runs in your browser, your original image and any sensitive information it contains never leaves your device.</p>
+
+<h2>What Is Image Blur? Understanding the Box Blur Algorithm</h2>
+<p>At its core, image blurring is a mathematical process of averaging pixel values with their neighbors. The most common blur algorithm used in image editing tools is the <strong>box blur</strong> (also known as the averaging blur), which is a simplified version of the Gaussian blur.</p>
+<p>Here's how it works at a pixel level: imagine each pixel in your image as a single cell in a grid. The box blur algorithm takes each pixel and replaces its value with the average value of all the pixels within a square region (the "kernel") centered on that pixel. For example, a 3x3 box blur would take each pixel and replace it with the average of itself and its eight surrounding neighbors.</p>
+<p>The size of this kernel determines the strength of the blur. A 3x3 kernel produces a subtle softening effect. A 15x15 kernel creates a much stronger blur where individual details become unrecognizable. Our <a href="/tools/blur-image/">Image Blur tool</a> uses a variable-radius box blur with a 0-100% strength slider, where 0% is no blur and 100% applies a kernel large enough to make the entire image unrecognizable.</p>
+<p>ToolBox Image implements this algorithm using the HTML5 Canvas API, processing each pixel in JavaScript. The implementation uses an optimized separable approach — first blurring horizontally, then vertically — which significantly reduces the number of calculations needed. For a radius R on an image of width W and height H, the naive approach requires O(R² × W × H) operations, while the separable approach requires only O(R × W × H). This makes the blur fast enough for real-time preview even on mobile devices.</p>
+<p>The result is a natural-looking blur that smooths away fine details while preserving the overall structure of the image. Unlike pixelation (which creates obvious blocky artifacts), a box blur produces a gradual, photographic softening that's ideal for privacy protection while maintaining visual context.</p>
+
+<h2>Why Blur Images Online? Common Use Cases</h2>
+<p>There are dozens of scenarios where you might need to <strong>blur an image online</strong>. Here are the most common ones:</p>
+
+<h3>Blurring Faces in Photos</h3>
+<p>Facial blurring is essential for privacy protection in public photography. Street photographers, event photographers, and journalists routinely blur faces to protect the identity of subjects who haven't consented to be photographed. School newsletters blur children's faces for safety. Real estate photographers blur faces of tenants in common areas. Our <a href="/tools/blur-image/">blur image tool</a> makes it easy to apply selective blur to faces while keeping the rest of the image sharp.</p>
+
+<h3>Blurring License Plates</h3>
+<p>When selling a car online, you need clear photos of the vehicle — but that license plate can be used to look up your home address, full name, and other personal details. Blurring the license plate before posting on Craigslist, Facebook Marketplace, or AutoTrader is a basic privacy precaution. With a strength of 30-50%, the plate numbers become unreadable while the car itself remains clearly visible.</p>
+
+<h3>Redacting Screenshots</h3>
+<p>Screenshots are one of the most common ways sensitive information gets leaked accidentally. An email inbox screenshot might reveal someone's email address. A payment confirmation screenshot shows a bank account number. A chat log screenshot reveals phone numbers or private conversations. By blurring the sensitive portions of a screenshot before sharing, you protect both yourself and others. Text typically requires a stronger blur (50-70%) because characters are thin and easily reconstructed by the human eye at low blur levels.</p>
+
+<h3>Document Censorship for Legal Compliance</h3>
+<p>Legal documents, medical records, and financial statements often contain information that must be redacted before public disclosure. FOIA (Freedom of Information Act) requests frequently result in documents with blurred sections. Medical practices blur patient information from records used in publications. Law firms blur confidential client information from evidence documents. For document redaction, we recommend strength levels of 60-80% to ensure the underlying text is completely illegible.</p>
+
+<h3>Background Blur for Artistic Effects</h3>
+<p>Not all blurring is about privacy. Photographers and designers use blur creatively to create depth-of-field effects, draw attention to a subject, or remove distracting background details. A subtle blur (10-20% strength) applied to a busy background can make the foreground subject stand out dramatically, simulating the bokeh effect of a professional portrait lens.</p>
+
+<h2>Blur vs Pixelation: When to Use Each</h2>
+<p>Both blurring and pixelation are used to obscure image content, but they produce very different results and are appropriate for different situations:</p>
+<p><strong>Blur</strong> (specifically Gaussian or box blur) creates a smooth, gradual softening of the image. Details fade out organically, and the edges of the blurred area blend naturally into the unblurred portions. Blur is ideal for:
+<ul>
+<li>Privacy protection where you want the image to look natural</li>
+<li>Facial anonymization in documentary photography</li>
+<li>Creating artistic bokeh effects</li>
+<li>Situations where the blurred area should not draw attention</li>
+</ul>
+</p>
+<p><strong>Pixelation</strong> (also called mosaic or tiling) divides the image into visible square blocks and replaces each block with a single color. This creates an obvious, intentional-looking censorship effect. Pixelation is better for:
+<ul>
+<li>Making it visually clear that content has been redacted</li>
+<li>Legal document redaction where the fact of redaction must be obvious</li>
+<li>Content moderation where you want viewers to know something was removed</li>
+<li>Situations where the underlying information must be absolutely unrecoverable</li>
+</ul>
+</p>
+<p>For most privacy use cases, blur is the better choice because it doesn't draw attention to the redacted content. However, for legal documents where auditable redaction is required, pixelation is often preferred because the censorship is visually unmistakable.</p>
+
+<h2>Best Practices for Blurring Images</h2>
+<p>Getting the blur strength right depends on what you're trying to obscure:</p>
+<ul>
+<li><strong>Faces:</strong> 20-35% strength is usually sufficient. The facial features become unrecognizable while the head shape and expression remain visible for context.</li>
+<li><strong>License plates:</strong> 30-50% strength. Numbers and letters become illegible while the plate itself is still identifiable.</li>
+<li><strong>Text (email addresses, phone numbers):</strong> 50-70% strength. Text characters are thin and require more blur to prevent recognition.</li>
+<li><strong>Credit card numbers, account numbers:</strong> 60-80% strength. These are high-value targets and should be completely unreadable.</li>
+<li><strong>Background details (location info, street signs):</strong> 40-60% strength depending on text size.</li>
+</ul>
+<p>Always preview your blurred image before sharing. What looks sufficiently blurred on a small preview might still be readable when the image is viewed at full size or zoomed in. Download the result and check it at full resolution before publishing.</p>
+
+<h2>How to Blur an Image Online with ToolBox Image</h2>
+<p>Using our free <a href="/tools/blur-image/">Image Blur tool</a> is simple and takes just a few seconds:</p>
+<ol>
+<li><strong>Open the Image Blur tool.</strong> Navigate to the <a href="/tools/blur-image/">Blur Image</a> page on ToolBox Image.</li>
+<li><strong>Upload your image.</strong> Drag and drop an image file or click the upload area. Supported formats include JPEG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Adjust the blur strength.</strong> Drag the slider from 0% (no blur) to 100% (maximum blur). The preview updates in real time so you can see exactly how much detail is being obscured.</li>
+<li><strong>Preview the result.</strong> The before-and-after comparison shows your original image alongside the blurred version, along with file sizes for both.</li>
+<li><strong>Download your blurred image.</strong> Click the Download button to save the result as a PNG file. All processing happened locally in your browser — nothing was uploaded to any server.</li>
+</ol>
+<p>All processing is done using the HTML5 Canvas API with a separable box blur algorithm. Your image never leaves your device, so your privacy is protected from the moment you upload to the moment you download.</p>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Can I blur part of an image instead of the whole thing?</strong> Our current blur tool applies the blur to the entire image. For selective blurring (redacting specific areas), check out our <a href="/tools/image-redactor/">Image Redactor tool</a> which lets you blur, pixelate, or black out selected regions.</p>
+<p><strong>What image formats can I blur?</strong> You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is always downloaded as a PNG to maintain maximum quality after processing.</p>
+<p><strong>Is it really free with no limits?</strong> Yes. Our blur tool is completely free with no file size limits, no watermarks, and no sign-up required. You can process as many images as you need.</p>
+<p><strong>Do you store my images on your server?</strong> No. All processing happens entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by opening your browser's DevTools Network tab — you'll see zero outbound requests during processing.</p>
+<p><strong>What's the difference between blur and pixelation?</strong> Blur creates a smooth, gradual softening by averaging pixel colors. Pixelation creates visible square blocks by grouping pixels into a coarse grid. Blur looks more natural; pixelation looks like intentional censorship. Use blur for privacy with context, pixelation for obvious redaction.</p>
+<p><strong>Can I undo a blur?</strong> No. Blurring discards pixel detail, and the process is irreversible. Always keep a copy of your original unblurred image before applying blur.</p>
+<p><strong>What blur strength should I use for faces?</strong> 20-35% is usually enough to make facial features unrecognizable while keeping the photo visually useful. For maximum privacy, use 40-50%.</p>
+<p><strong>Is blurring enough for GDPR compliance?</strong> Blurring is generally considered a form of anonymization and can satisfy GDPR requirements for data protection, provided the blur is strong enough to prevent re-identification. We recommend testing your blurred image to ensure no identifying features remain recoverable.</p>
+
+<h2>Related Tools</h2>
+<ul>
+<li><a href="/tools/image-redactor/">Image Redactor</a> — Selectively blur, pixelate, or black out parts of an image</li>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Fix blurry photos with our free image sharpener</li>
+<li><a href="/tools/denoiser/">Image Denoiser</a> — Reduce noise from low-light and high-ISO photos</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert images between JPEG, PNG, WebP, AVIF, and GIF</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize images for social media, web, and print</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
+<li><a href="/tools/color-correction/">Color Correction</a> — Adjust image brightness, contrast, and saturation</li>
+</ul>`,
+    },
+  ),
+
 };

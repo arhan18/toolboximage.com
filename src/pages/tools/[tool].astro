@@ -18,6 +18,7 @@ import ImageToPdfTool from '../../components/tools/ImageToPdfTool.astro';
 import CircleCropTool from '../../components/tools/CircleCropTool.astro';
 import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
 import SharpenTool from '../../components/tools/SharpenTool.astro';
+import BlurImageTool from '../../components/tools/BlurImageTool.astro';
 import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
 import FlipperTool from '../../components/tools/FlipperTool.astro';
 import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
@@ -25,6 +26,7 @@ import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
 import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
 import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BatchRenamerTool from '../../components/tools/BatchRenamerTool.astro';
+import ColorCorrectionTool from '../../components/tools/ColorCorrectionTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -112,6 +114,8 @@ if (!tool) {
           <><ImageRedactorTool /><ToolSeoContent toolId="image-redactor" lang="en" /></>
         ) : tool.id === 'sharpen' ? (
           <><SharpenTool /><ToolSeoContent toolId="sharpen" lang="en" /></>
+        ) : tool.id === 'blur-image' ? (
+          <><BlurImageTool /><ToolSeoContent toolId="blur-image" lang="en" /></>
         ) : tool.id === 'color-picker' ? (
           <><ColorPickerTool /><ToolSeoContent toolId="color-picker" lang="en" /></>
         ) : tool.id === 'dominant-color-extractor' ? (
@@ -126,6 +130,8 @@ if (!tool) {
           <><DenoiseImageTool /><ToolSeoContent toolId="denoiser" lang="en" /></>
         ) : tool.id === 'flipper' ? (
           <><FlipperTool /><ToolSeoContent toolId="flipper" lang="en" /></>
+        ) : tool.id === 'color-correction' ? (
+          <><ColorCorrectionTool /><ToolSeoContent toolId="color-correction" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

@@ -477,6 +477,24 @@ test.describe('Image Metadata Viewer tool', () => {
     await expect(resultsSection).toBeHidden({ timeout: 5000 });
     expect(errors).toEqual([]);
   });
+
+  test('strips metadata and downloads cleaned image', async ({ page }) => {
+    await page.goto('/tools/metadata/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+    await expect(page.locator('[data-md-results]')).not.toBeHidden({ timeout: 15000 });
+    // Open the strip details section
+    await page.locator('.metadata-strip-summary').click();
+    // Click the strip button
+    await page.locator('[data-md-strip-btn]').click();
+    // Wait for download section to appear
+    await expect(page.locator('[data-md-download]')).not.toBeHidden({ timeout: 10000 });
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-md-download-btn]')
+    );
+    expect(suggestedName).toMatch(/_clean\.\w+$/i);
+    expect(buffer.length).toBeGreaterThan(500);
+  });
 });
 
 test.describe('Signature Resizer tool', () => {
@@ -500,6 +518,12 @@ test.describe('Signature Resizer tool', () => {
   test('background buttons are visible', async ({ page }) => {
     await page.goto('/tools/signature/', { waitUntil: 'load' });
     await expect(page.locator('[data-sig-bg]')).toHaveCount(2);
+  });
+
+  test('uploads image and shows preset options', async ({ page }) => {
+    await page.goto('/tools/signature/', { waitUntil: 'load' });
+    await uploadViaInput(page, TEST_IMAGE);
+    await expect(page.locator('[data-sig-preset]').first()).toBeVisible({ timeout: 10000 });
   });
 });
 
@@ -1441,6 +1465,105 @@ test.describe('Image Flipper tool', () => {
       page.locator('[data-flip-download-btn]')
     );
     expect(suggestedName).toMatch(/demo-before_flipped\..+$/i);
+    expect(buffer.length).toBeGreaterThan(500);
+  });
+});
+
+test.describe('Color Correction Tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/color-correction/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/color-correction/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview', async ({ page }) => {
+    await page.goto('/tools/color-correction/', { waitUntil: 'load' });
+    await page.locator('[data-cc-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-cc-preview]')).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('sliders adjust and result updates', async ({ page }) => {
+    await page.goto('/tools/color-correction/', { waitUntil: 'load' });
+    await page.locator('[data-cc-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-cc-preview]')).not.toBeHidden({ timeout: 10000 });
+
+    const brightnessSlider = page.locator('[data-cc-brightness]');
+    const contrastSlider = page.locator('[data-cc-contrast]');
+    const saturationSlider = page.locator('[data-cc-saturation]');
+    const exposureSlider = page.locator('[data-cc-exposure]');
+
+    await expect(brightnessSlider).toBeVisible();
+    await expect(contrastSlider).toBeVisible();
+    await expect(saturationSlider).toBeVisible();
+    await expect(exposureSlider).toBeVisible();
+
+    await brightnessSlider.fill('50');
+    await expect(page.locator('[data-cc-brightness-val]')).toHaveText('+50', { timeout: 5000 });
+  });
+
+  test('downloads corrected image', async ({ page }) => {
+    await page.goto('/tools/color-correction/', { waitUntil: 'load' });
+    await page.locator('[data-cc-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-cc-preview]')).not.toBeHidden({ timeout: 10000 });
+    // Adjust a slider so download section appears
+    await page.locator('[data-cc-brightness]').fill('10');
+    await page.waitForTimeout(500);
+    await expect(page.locator('[data-cc-download-btn]')).toBeVisible({ timeout: 10000 });
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-cc-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before_adjusted\..+$/i);
+    expect(buffer.length).toBeGreaterThan(500);
+  });
+});
+
+test.describe('Blur Image Tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/blur-image/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/blur-image/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview', async ({ page }) => {
+    await page.goto('/tools/blur-image/', { waitUntil: 'load' });
+    await page.locator('[data-blur-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-blur-preview]')).not.toBeHidden({ timeout: 10000 });
+  });
+
+  test('slider adjusts and value display updates', async ({ page }) => {
+    await page.goto('/tools/blur-image/', { waitUntil: 'load' });
+    await page.locator('[data-blur-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-blur-preview]')).not.toBeHidden({ timeout: 10000 });
+
+    const slider = page.locator('[data-blur-strength]');
+    await expect(slider).toBeVisible();
+    await slider.fill('60');
+    await expect(page.locator('[data-blur-strength-val]')).toHaveText('60px');
+  });
+
+  test('downloads blurred image', async ({ page }) => {
+    await page.goto('/tools/blur-image/', { waitUntil: 'load' });
+    await page.locator('[data-blur-file-input]').setInputFiles([TEST_IMAGE]);
+    await page.waitForTimeout(2000);
+    await page.locator('[data-blur-strength]').fill('10');
+    await page.waitForTimeout(1000);
+    await expect(page.locator('[data-blur-download-btn]')).toBeVisible({ timeout: 15000 });
+    const { suggestedName, buffer } = await captureDownload(
+      page,
+      page.locator('[data-blur-download-btn]')
+    );
+    expect(suggestedName).toMatch(/demo-before_blurred\..+$/i);
     expect(buffer.length).toBeGreaterThan(500);
   });
 });

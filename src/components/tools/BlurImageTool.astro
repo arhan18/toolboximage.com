@@ -1,0 +1,418 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('blur-image')!;
+---
+<section class="blur-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-blur-file-input hidden aria-hidden="true" />
+
+  <section class="blur-preview-area" data-blur-preview hidden>
+    <figure class="blur-preview-fig">
+      <figcaption class="text-caption-mono blur-preview-label">{_('blur.original')}</figcaption>
+      <div class="blur-preview-frame">
+        <img data-blur-original alt={_('blur.original')} class="blur-preview-img" />
+      </div>
+      <p class="text-caption blur-preview-size" data-blur-original-size></p>
+    </figure>
+    <div class="blur-preview-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <figure class="blur-preview-fig">
+      <figcaption class="text-caption-mono blur-preview-label" data-blur-result-label>{_('blur.result')}</figcaption>
+      <div class="blur-preview-frame">
+        <img data-blur-result alt={_('blur.result')} class="blur-preview-img" />
+      </div>
+      <p class="text-caption blur-preview-size" data-blur-result-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-blur-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <label class="blur-field">
+        <span class="text-caption-mono blur-label">{_('blur.strength')}</span>
+        <div class="blur-slider-row">
+          <input type="range" class="blur-slider" data-blur-strength min="0" max="100" value="30" />
+          <span class="text-body-sm-strong blur-value" data-blur-strength-val>30px</span>
+        </div>
+      </label>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="blur-download" data-blur-download hidden>
+    <div class="blur-download-bar">
+      <div class="blur-download-info">
+        <p class="text-caption-mono blur-download-label">{_('blur.result')}</p>
+        <p class="text-body-sm-strong" data-blur-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-blur-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('blur.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const origImg = document.querySelector<HTMLImageElement>('[data-blur-original]');
+  const origSize = document.querySelector<HTMLElement>('[data-blur-original-size]');
+  const resultImg = document.querySelector<HTMLImageElement>('[data-blur-result]');
+  const resultSize = document.querySelector<HTMLElement>('[data-blur-result-size]');
+  const resultLabel = document.querySelector<HTMLElement>('[data-blur-result-label]');
+  const previewArea = document.querySelector<HTMLElement>('[data-blur-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-blur-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-blur-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-blur-download-name]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-blur-file-name]');
+  const strengthSlider = document.querySelector<HTMLInputElement>('[data-blur-strength]');
+  const strengthVal = document.querySelector<HTMLElement>('[data-blur-strength-val]');
+  const blurFileInput = document.querySelector<HTMLInputElement>('[data-blur-file-input]');
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let currentBlobUrl: string | null = null;
+  let blurTimeout: number | null = null;
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const blurCanvas = (img: HTMLImageElement, strength: number): Blob => {
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    const radius = strength * 0.3;
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d')!;
+    ctx.filter = `blur(${radius}px)`;
+    ctx.drawImage(img, 0, 0);
+    return dataUrlToBlob(canvas.toDataURL('image/png'));
+  };
+
+  const dataUrlToBlob = (dataUrl: string): Blob => {
+    const parts = dataUrl.split(',');
+    const mime = parts[0].match(/:(.*?);/)![1];
+    const bytes = atob(parts[1]);
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  };
+
+  const applyBlur = () => {
+    if (!currentImg || !strengthSlider) return;
+    const strength = Number(strengthSlider.value);
+
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+
+    const blob = blurCanvas(currentImg, strength);
+    currentBlobUrl = URL.createObjectURL(blob);
+
+    if (resultImg) resultImg.src = currentBlobUrl;
+    if (resultSize && currentImg) resultSize.textContent = `${currentImg.naturalWidth} × ${currentImg.naturalHeight} · ${formatBytes(blob.size)}`;
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadNameEl && currentFile) {
+      const ext = currentFile.name.split('.').pop() || 'png';
+      downloadNameEl.textContent = currentFile.name.replace(/\.[^.]+$/, '') + '_blurred.' + ext;
+    }
+  };
+
+  if (strengthSlider && strengthVal) {
+    strengthSlider.addEventListener('input', () => {
+      strengthVal.textContent = strengthSlider.value + 'px';
+      if (blurTimeout) clearTimeout(blurTimeout);
+      blurTimeout = window.setTimeout(applyBlur, 150);
+    });
+  }
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentFile || !currentBlobUrl) return;
+      const ext = currentFile.name.split('.').pop() || 'png';
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_blurred.' + ext;
+      const a = document.createElement('a');
+      a.href = currentBlobUrl;
+      a.download = name;
+      a.click();
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const origUrl = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = origUrl;
+    });
+
+    currentImg = img;
+
+    if (origImg) origImg.src = origUrl;
+    if (origSize) origSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (previewArea) previewArea.hidden = false;
+    if (resultImg) resultImg.src = origUrl;
+    if (resultSize) resultSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (resultLabel) resultLabel.textContent = 'Original';
+    if (downloadSection) downloadSection.hidden = true;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    applyBlur();
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+
+  if (blurFileInput) {
+    blurFileInput.addEventListener('change', () => {
+      const files = Array.from(blurFileInput.files || []);
+      blurFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => blurFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => blurFileInput?.click());
+  }, { capture: true });
+</script>
+
+<style>
+  .blur-preview-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .blur-preview-fig {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .blur-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .blur-preview-frame {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .blur-preview-img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .blur-preview-size {
+    margin: 0;
+    color: var(--color-body);
+  }
+
+  .blur-preview-arrow {
+    flex-shrink: 0;
+    color: var(--color-mute);
+  }
+
+  .blur-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .blur-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .blur-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .blur-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-hairline-strong);
+    appearance: none;
+    outline: none;
+  }
+
+  .blur-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+  }
+
+  .blur-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .blur-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+  }
+
+  .blur-value {
+    min-width: 3.5ch;
+    text-align: right;
+    color: var(--color-ink);
+  }
+
+  .blur-download {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+
+  .blur-download-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+
+  .blur-download-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .blur-download-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .blur-download-info .text-body-sm-strong {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .blur-download .results-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .blur-download .results-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .blur-download .results-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .blur-download .results-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .blur-download .results-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+
+  @media (max-width: 600px) {
+    .blur-preview-area {
+      flex-direction: column;
+    }
+    .blur-preview-arrow {
+      transform: rotate(90deg);
+    }
+  }
+</style>

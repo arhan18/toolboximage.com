@@ -32,7 +32,7 @@ register('background-remover', () => import('./background'));
 register('watermark-remover', () => import('./watermark-remover'));
 register('heic-converter', () => import('./heic'));
 register('metadata', () => import('./metadata'));
-register('blur', () => import('./blur'));
+
 
 export async function loadToolModule(id: ToolId): Promise<ToolModule> {
   const loader = registry.get(id);

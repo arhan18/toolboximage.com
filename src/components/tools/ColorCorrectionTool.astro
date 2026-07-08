@@ -1,0 +1,494 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('color-correction')!;
+---
+<section class="cc-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-cc-file-input hidden aria-hidden="true" />
+
+  <section class="cc-preview-area" data-cc-preview hidden>
+    <figure class="cc-preview-fig">
+      <figcaption class="text-caption-mono cc-preview-label">{_('cc.original')}</figcaption>
+      <div class="cc-preview-frame">
+        <img data-cc-original alt={_('cc.original')} class="cc-preview-img" />
+      </div>
+      <p class="text-caption cc-preview-size" data-cc-original-size></p>
+    </figure>
+    <div class="cc-preview-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <figure class="cc-preview-fig">
+      <figcaption class="text-caption-mono cc-preview-label" data-cc-result-label>{_('cc.result')}</figcaption>
+      <div class="cc-preview-frame">
+        <img data-cc-result alt={_('cc.result')} class="cc-preview-img" />
+      </div>
+      <p class="text-caption cc-preview-size" data-cc-result-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-cc-file-name></span>
+    </div>
+    <div slot="settings-controls">
+      <label class="cc-field">
+        <span class="text-caption-mono cc-label">{_('cc.brightness')}</span>
+        <div class="cc-slider-row">
+          <input type="range" class="cc-slider" data-cc-brightness min="-100" max="100" value="0" />
+          <span class="text-body-sm-strong cc-value" data-cc-brightness-val>0</span>
+        </div>
+      </label>
+      <label class="cc-field">
+        <span class="text-caption-mono cc-label">{_('cc.contrast')}</span>
+        <div class="cc-slider-row">
+          <input type="range" class="cc-slider" data-cc-contrast min="-100" max="100" value="0" />
+          <span class="text-body-sm-strong cc-value" data-cc-contrast-val>0</span>
+        </div>
+      </label>
+      <label class="cc-field">
+        <span class="text-caption-mono cc-label">{_('cc.saturation')}</span>
+        <div class="cc-slider-row">
+          <input type="range" class="cc-slider" data-cc-saturation min="-100" max="100" value="0" />
+          <span class="text-body-sm-strong cc-value" data-cc-saturation-val>0</span>
+        </div>
+      </label>
+      <label class="cc-field">
+        <span class="text-caption-mono cc-label">{_('cc.exposure')}</span>
+        <div class="cc-slider-row">
+          <input type="range" class="cc-slider" data-cc-exposure min="-100" max="100" value="0" />
+          <span class="text-body-sm-strong cc-value" data-cc-exposure-val>0</span>
+        </div>
+      </label>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="cc-download" data-cc-download hidden>
+    <div class="cc-download-bar">
+      <div class="cc-download-info">
+        <p class="text-caption-mono cc-download-label">{_('cc.result')}</p>
+        <p class="text-body-sm-strong" data-cc-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-cc-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('cc.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const origImg = document.querySelector<HTMLImageElement>('[data-cc-original]');
+  const origSize = document.querySelector<HTMLElement>('[data-cc-original-size]');
+  const resultImg = document.querySelector<HTMLImageElement>('[data-cc-result]');
+  const resultSize = document.querySelector<HTMLElement>('[data-cc-result-size]');
+  const resultLabel = document.querySelector<HTMLElement>('[data-cc-result-label]');
+  const previewArea = document.querySelector<HTMLElement>('[data-cc-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-cc-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-cc-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-cc-download-name]');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-cc-file-name]');
+  const ccFileInput = document.querySelector<HTMLInputElement>('[data-cc-file-input]');
+
+  const brightnessSlider = document.querySelector<HTMLInputElement>('[data-cc-brightness]');
+  const contrastSlider = document.querySelector<HTMLInputElement>('[data-cc-contrast]');
+  const saturationSlider = document.querySelector<HTMLInputElement>('[data-cc-saturation]');
+  const exposureSlider = document.querySelector<HTMLInputElement>('[data-cc-exposure]');
+  const brightnessVal = document.querySelector<HTMLElement>('[data-cc-brightness-val]');
+  const contrastVal = document.querySelector<HTMLElement>('[data-cc-contrast-val]');
+  const saturationVal = document.querySelector<HTMLElement>('[data-cc-saturation-val]');
+  const exposureVal = document.querySelector<HTMLElement>('[data-cc-exposure-val]');
+
+  let currentFile: File | null = null;
+  let currentImg: HTMLImageElement | null = null;
+  let currentBlobUrl: string | null = null;
+  let ccTimeout: number | null = null;
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const clamp = (v: number): number => Math.max(0, Math.min(255, Math.round(v)));
+
+  const adjustImage = (img: HTMLImageElement, brightness: number, contrast: number, saturation: number, exposure: number): Blob => {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    ctx.drawImage(img, 0, 0);
+
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const data = imageData.data;
+    const w = canvas.width;
+    const h = canvas.height;
+
+    const bFactor = 1 + brightness / 100;
+    const cFactor = 1 + contrast / 100;
+    const sFactor = 1 + saturation / 100;
+    const eFactor = Math.pow(2, exposure / 100);
+
+    const len = w * h * 4;
+    for (let i = 0; i < len; i += 4) {
+      let r = data[i];
+      let g = data[i + 1];
+      let b = data[i + 2];
+      let a = data[i + 3];
+
+      // Exposure
+      r *= eFactor;
+      g *= eFactor;
+      b *= eFactor;
+
+      // Brightness
+      r += brightness;
+      g += brightness;
+      b += brightness;
+
+      // Contrast
+      const gray = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      r = gray + (r - gray) * cFactor;
+      g = gray + (g - gray) * cFactor;
+      b = gray + (b - gray) * cFactor;
+
+      // Saturation
+      if (saturation !== 0) {
+        r = gray + (r - gray) * sFactor;
+        g = gray + (g - gray) * sFactor;
+        b = gray + (b - gray) * sFactor;
+      }
+
+      data[i] = clamp(r);
+      data[i + 1] = clamp(g);
+      data[i + 2] = clamp(b);
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+    return dataUrlToBlob(canvas.toDataURL('image/png'));
+  };
+
+  const dataUrlToBlob = (dataUrl: string): Blob => {
+    const parts = dataUrl.split(',');
+    const mime = parts[0].match(/:(.*?);/)![1];
+    const bytes = atob(parts[1]);
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  };
+
+  const applyAdjustment = () => {
+    if (!currentImg) return;
+    const brightness = Number(brightnessSlider?.value || 0);
+    const contrast = Number(contrastSlider?.value || 0);
+    const saturation = Number(saturationSlider?.value || 0);
+    const exposure = Number(exposureSlider?.value || 0);
+
+    if (brightness === 0 && contrast === 0 && saturation === 0 && exposure === 0) {
+      if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+      if (resultImg) resultImg.src = origImg?.src || '';
+      if (resultSize && currentImg) resultSize.textContent = `${currentImg.naturalWidth} × ${currentImg.naturalHeight} · ${formatBytes(currentFile?.size || 0)}`;
+      if (downloadSection) downloadSection.hidden = true;
+      return;
+    }
+
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+
+    const blob = adjustImage(currentImg, brightness, contrast, saturation, exposure);
+    currentBlobUrl = URL.createObjectURL(blob);
+
+    if (resultImg) resultImg.src = currentBlobUrl;
+    if (resultSize && currentImg) resultSize.textContent = `${currentImg.naturalWidth} × ${currentImg.naturalHeight} · ${formatBytes(blob.size)}`;
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadNameEl && currentFile) {
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_adjusted.png';
+      downloadNameEl.textContent = name;
+    }
+  };
+
+  const setupSlider = (slider: HTMLInputElement | null, valEl: HTMLElement | null) => {
+    if (!slider) return;
+    slider.addEventListener('input', () => {
+      const v = Number(slider.value);
+      const sign = v > 0 ? '+' : '';
+      if (valEl) valEl.textContent = `${sign}${v}`;
+      if (ccTimeout) clearTimeout(ccTimeout);
+      ccTimeout = window.setTimeout(applyAdjustment, 150);
+    });
+  };
+
+  setupSlider(brightnessSlider, brightnessVal);
+  setupSlider(contrastSlider, contrastVal);
+  setupSlider(saturationSlider, saturationVal);
+  setupSlider(exposureSlider, exposureVal);
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentFile || !currentBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = currentBlobUrl;
+      a.download = currentFile.name.replace(/\.[^.]+$/, '') + '_adjusted.png';
+      a.click();
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+
+    const origUrl = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = origUrl;
+    });
+
+    currentImg = img;
+
+    if (origImg) origImg.src = origUrl;
+    if (origSize) origSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (previewArea) previewArea.hidden = false;
+    if (resultImg) resultImg.src = origUrl;
+    if (resultSize) resultSize.textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatBytes(file.size)}`;
+    if (resultLabel) resultLabel.textContent = 'Original';
+    if (downloadSection) downloadSection.hidden = true;
+    if (fileNameEl) fileNameEl.textContent = file.name;
+
+    // Reset sliders
+    if (brightnessSlider) brightnessSlider.value = '0';
+    if (contrastSlider) contrastSlider.value = '0';
+    if (saturationSlider) saturationSlider.value = '0';
+    if (exposureSlider) exposureSlider.value = '0';
+    if (brightnessVal) brightnessVal.textContent = '0';
+    if (contrastVal) contrastVal.textContent = '0';
+    if (saturationVal) saturationVal.textContent = '0';
+    if (exposureVal) exposureVal.textContent = '0';
+
+    applyAdjustment();
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+
+  if (ccFileInput) {
+    ccFileInput.addEventListener('change', () => {
+      const files = Array.from(ccFileInput.files || []);
+      ccFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => ccFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => ccFileInput?.click());
+  }, { capture: true });
+</script>
+
+<style>
+  .cc-preview-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+  .cc-preview-fig {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .cc-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .cc-preview-frame {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .cc-preview-img {
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+  }
+  .cc-preview-size {
+    margin: 0;
+    color: var(--color-body);
+  }
+  .cc-preview-arrow {
+    flex-shrink: 0;
+    color: var(--color-mute);
+  }
+  .cc-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .cc-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .cc-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .cc-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--color-hairline-strong);
+    appearance: none;
+    outline: none;
+  }
+  .cc-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s ease;
+  }
+  .cc-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .cc-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    cursor: pointer;
+    border: none;
+  }
+  .cc-value {
+    min-width: 4ch;
+    text-align: right;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .cc-download {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+  .cc-download-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+  }
+  .cc-download-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .cc-download-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .cc-download-info .text-body-sm-strong {
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cc-download .results-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cc-download .results-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+  .cc-download .results-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+  .cc-download .results-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .cc-download .results-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+  @media (max-width: 600px) {
+    .cc-preview-area {
+      flex-direction: column;
+    }
+    .cc-preview-arrow {
+      transform: rotate(90deg);
+    }
+  }
+</style>

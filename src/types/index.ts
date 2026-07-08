@@ -102,7 +102,7 @@ export type ToolId =
   | 'watermark-remover'
   | 'heic-converter'
   | 'metadata'
-  | 'blur'
+
   | 'rotator'
   | 'flipper'
   | 'format-viewer'
@@ -116,7 +116,9 @@ export type ToolId =
   | 'svg-optimizer'
   | 'denoiser'
   | 'ico-converter'
-  | 'batch-renamer';
+  | 'batch-renamer'
+  | 'color-correction'
+  | 'blur-image';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

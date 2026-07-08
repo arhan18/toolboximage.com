@@ -95,6 +95,28 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/fr/tools/flipper/', present: ['Retourner', 'Retourner Horizontalement'] },
   { url: '/de/tools/flipper/', present: ['Spiegeln', 'Horizontal Spiegeln'] },
   { url: '/ja/tools/flipper/', present: ['反転', '水平反転'] },
+  /* Color Correction translations */
+  { url: '/es/tools/color-correction/', present: ['Corrección de Color'] },
+  { url: '/fr/tools/color-correction/', present: ['Correction des Couleurs'] },
+  { url: '/de/tools/color-correction/', present: ['Farbkorrektur'] },
+  { url: '/ja/tools/color-correction/', present: ['色補正'] },
+  /* Blur Image translations */
+  { url: '/en/tools/blur-image/', present: ['Blur Image'] },
+  { url: '/es/tools/blur-image/', present: ['Desenfocar Imagen'] },
+  { url: '/fr/tools/blur-image/', present: ['Flouter une Image'] },
+  { url: '/de/tools/blur-image/', present: ['Bild Unschärfe'] },
+  /* Passport Photo Maker translations */
+  { url: '/es/tools/passport/', present: ['Photo Size', 'Background Color'] },
+  { url: '/fr/tools/passport/', present: ['Photo Size', 'Background Color'] },
+  { url: '/de/tools/passport/', present: ['Photo Size', 'Background Color'] },
+  /* Circle Crop translations */
+  { url: '/es/tools/circle-crop/', present: ['Circle Crop', 'Border'] },
+  { url: '/fr/tools/circle-crop/', present: ['Circle Crop', 'Border'] },
+  { url: '/de/tools/circle-crop/', present: ['Circle Crop', 'Border'] },
+  /* Metadata translations */
+  { url: '/es/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
+  { url: '/fr/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
+  { url: '/de/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

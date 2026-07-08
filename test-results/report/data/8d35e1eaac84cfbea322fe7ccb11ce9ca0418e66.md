@@ -1,0 +1,397 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: translations.spec.ts >> Translations render correctly per language >> /fr/tools/flipper/ has translated content
+- Location: e2e/translations.spec.ts:124:5
+
+# Error details
+
+```
+Error: expect(locator).toContainText(expected) failed
+
+Locator: locator('body')
+Timeout: 10000ms
+- Expected substring  -  1
++ Received string     + 14
+
+- Retourner
++   Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color     Bientôt   Format Info     Prévu   Bg Remover  Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF, GIF    Ignoré        Original          Aperçu         Paramètres      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Image Flipper — Flip Images Horizontally or Vertically Online Free 
++ ToolBox Image Image Flipper is a free online tool that lets you flip images horizontally or vertically
++ directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
++           No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
++  
++ Unlike desktop software like Photoshop or GIMP that require installation and have a steep learning curve, ToolBox Image Flipper
++           provides one-click horizontal and vertical flip controls with instant preview. Use it to fix mirrored front-camera selfies, create
++           reflection effects for creative projects, correct upside-down scans, or prepare images for iron-on transfers. The tool preserves
++           100% of the original image quality since flipping is a lossless pixel operation.
++  Why Use This Free Online Image Flipper?  No installation: Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup. 100% private: All flipping happens locally on your device. Your images are never uploaded to a server. Lossless quality: Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail. Instant preview: See the result immediately as you toggle between horizontal, vertical, or both flip directions. Export as PNG: Download as high-quality PNG with transparency preserved for logos and graphics.  How to Flip an Image Online  Upload your image — Drag and drop or click to select a JPEG, PNG, WebP, AVIF, GIF, or BMP file. Click Flip Horizontal — Mirror the image left-to-right to correct selfies or create a reflection effect. Click Flip Vertical — Turn the image upside down for creative compositions or water reflection effects. Toggle both — Apply horizontal and vertical flips together for a combined 180° mirror effect. Download your result — Preview the flipped image and download as PNG with full quality preservation.  Common Use Cases for Image Flipping  Fix mirrored selfies: Front-facing cameras often save the mirrored preview. A horizontal flip corrects the image to how others see you. Create reflection effects: Flip an image vertically and combine with the original in a photo editor to create realistic water reflections. Correct upside-down scans: Scanned documents and photos sometimes load in the wrong orientation — a vertical flip fixes them instantly. Iron-on transfers: Heat transfer designs need to be horizontally flipped before printing so the text reads correctly when applied. Design symmetry: Create symmetrical compositions by flipping and aligning mirrored versions of the same image. Adjust photo direction: Make a person or object face the opposite direction in a layout for better visual flow.  Related Tools  Rotate Image Image Cropper Image Resizer Image Converter How to Flip Images Online — Full Guide       Image Flipper   Frequently Asked Questions        01 How do I flip an image online for free?          Upload your image to ToolBox Image Flipper, click "Flip Horizontal" to mirror left-to-right or "Flip Vertical" to turn the image upside down. Toggle both for combined effects. Preview the result in real time and download as PNG. No sign-up, no uploads — everything runs in your browser.       02 What is the difference between horizontal and vertical flip?          A horizontal flip mirrors the image left-to-right (like a mirror reflection) — text becomes reversed, and left and right swap sides. A vertical flip turns the image upside-down, reversing top and bottom. You can apply both at once to rotate the image 180 degrees. Flipping is different from rotating: rotation turns the image around a center point, while flipping reverses the pixel order along an axis.       03 Does flipping an image reduce quality?          No. Flipping is a completely lossless operation. It simply repositions pixels by reversing their order along an axis. No interpolation, resampling, or compression is applied. The flipped image retains 100% of the original sharpness, color, and detail.       04 What image formats are supported for flipping?          You can upload JPEG, PNG, WebP, AVIF, GIF, and BMP images. The flipped result is downloadable as PNG to preserve full quality including transparency. All processing happens locally in your browser — no uploads.       05 Is my image uploaded to a server during flipping?          No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.       06 Why would I need to flip an image?          Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.         Related Tools   More Image Tools      Rotate Image Rotate and flip images   Image Cropper Crop images with preset ratios   Image Resizer Resize images for any platform   Image Converter Convert between image formats         
++
++
++           ToolBox Image   Des outils d'image rapides et privés qui fonctionnent dans votre navigateur. Sans téléchargement. Sans pistage. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
++ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels            
+
+Call log:
+  - Expect "toContainText" with timeout 10000ms
+  - waiting for locator('body')
+    24 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+       - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color     Bientôt   Format Info     Prévu   Bg Remover  Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF, GIF    Ignoré        Original          Aperçu         Paramètres      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Image Flipper — Flip Images Horizontally or Vertically Online Free 
+ToolBox Image Image Flipper is a free online tool that lets you flip images horizontally or vertically
+directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
+          No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
+ 
+Unlike desktop software like Photoshop or GIMP that require installation and have a steep learning curve, ToolBox Image Flipper
+          provides one-click horizontal and vertical flip controls with instant preview. Use it to fix mirrored front-camera selfies, create
+          reflection effects for creative projects, correct upside-down scans, or prepare images for iron-on transfers. The tool preserves
+          100% of the original image quality since flipping is a lossless pixel operation.
+ Why Use This Free Online Image Flipper?  No installation: Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup. 100% private: All flipping happens locally on your device. Your images are never uploaded to a server. Lossless quality: Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail. Instant preview: See the result immediately as you toggle between horizontal, vertical, or both flip directions. Export as PNG: Download as high-quality PNG with transparency preserved for logos and graphics.  How to Flip an Image Online  Upload your image — Drag and drop or click to select a JPEG, PNG, WebP, AVIF, GIF, or BMP file. Click Flip Horizontal — Mirror the image left-to-right to correct selfies or create a reflection effect. Click Flip Vertical — Turn the image upside down for creative compositions or water reflection effects. Toggle both — Apply horizontal and vertical flips together for a combined 180° mirror effect. Download your result — Preview the flipped image and download as PNG with full quality preservation.  Common Use Cases for Image Flipping  Fix mirrored selfies: Front-facing cameras often save the mirrored preview. A horizontal flip corrects the image to how others see you. Create reflection effects: Flip an image vertically and combine with the original in a photo editor to create realistic water reflections. Correct upside-down scans: Scanned documents and photos sometimes load in the wrong orientation — a vertical flip fixes them instantly. Iron-on transfers: Heat transfer designs need to be horizontally flipped before printing so the text reads correctly when applied. Design symmetry: Create symmetrical compositions by flipping and aligning mirrored versions of the same image. Adjust photo direction: Make a person or object face the opposite direction in a layout for better visual flow.  Related Tools  Rotate Image Image Cropper Image Resizer Image Converter How to Flip Images Online — Full Guide       Image Flipper   Frequently Asked Questions        01 How do I flip an image online for free?          Upload your image to ToolBox Image Flipper, click "Flip Horizontal" to mirror left-to-right or "Flip Vertical" to turn the image upside down. Toggle both for combined effects. Preview the result in real time and download as PNG. No sign-up, no uploads — everything runs in your browser.       02 What is the difference between horizontal and vertical flip?          A horizontal flip mirrors the image left-to-right (like a mirror reflection) — text becomes reversed, and left and right swap sides. A vertical flip turns the image upside-down, reversing top and bottom. You can apply both at once to rotate the image 180 degrees. Flipping is different from rotating: rotation turns the image around a center point, while flipping reverses the pixel order along an axis.       03 Does flipping an image reduce quality?          No. Flipping is a completely lossless operation. It simply repositions pixels by reversing their order along an axis. No interpolation, resampling, or compression is applied. The flipped image retains 100% of the original sharpness, color, and detail.       04 What image formats are supported for flipping?          You can upload JPEG, PNG, WebP, AVIF, GIF, and BMP images. The flipped result is downloadable as PNG to preserve full quality including transparency. All processing happens locally in your browser — no uploads.       05 Is my image uploaded to a server during flipping?          No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.       06 Why would I need to flip an image?          Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.         Related Tools   More Image Tools      Rotate Image Rotate and flip images   Image Cropper Crop images with preset ratios   Image Resizer Resize images for any platform   Image Converter Convert between image formats         
+
+
+          ToolBox Image   Des outils d'image rapides et privés qui fonctionnent dans votre navigateur. Sans téléchargement. Sans pistage. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels            "
+
+```
+
+```yaml
+- link "Skip to content":
+  - /url: "#main"
+- banner:
+  - navigation "Main navigation":
+    - link "ToolBox Image — Home":
+      - /url: /
+      - text: ToolBox Image
+    - button "Outils"
+    - link "Blog":
+      - /url: /fr/blog/
+    - link "FAQ":
+      - /url: /fr/faq/
+    - link "À propos":
+      - /url: /fr/about/
+    - button "Select language": FR
+    - link "Contact":
+      - /url: /fr/contact/
+    - button "Switch to light mode": Light Dark
+- main:
+  - region "Déposez des images n'importe où sur cette page ou cliquez pour parcourir":
+    - button "Déposez des images n'importe où sur cette page ou cliquez pour parcourir":
+      - paragraph: Déposez des images n'importe où sur cette page ou cliquez pour parcourir
+      - paragraph:
+        - button "Parcourir"
+        - text: ·
+        - button "Coller depuis le Presse-papiers"
+      - paragraph: JPEG, PNG, WEBP, AVIF, GIF
+  - region "Paramètres":
+    - heading "Paramètres" [level=2]
+    - group "Flip Controls":
+      - text: Flip Controls
+      - button "Flip Horizontal":
+        - img
+        - text: Flip Horizontal
+      - button "Flip Vertical":
+        - img
+        - text: Flip Vertical
+    - paragraph
+  - navigation "Breadcrumb":
+    - list:
+      - listitem:
+        - link "Home":
+          - /url: /fr/
+      - listitem:
+        - text: /
+        - link "Image Tools":
+          - /url: /fr/image-tools/
+      - listitem: / Image Flipper
+  - heading "Image Flipper — Flip Images Horizontally or Vertically Online Free" [level=2]
+  - paragraph:
+    - text: ToolBox Image
+    - strong: Image Flipper
+    - text: is a free online tool that lets you
+    - strong: flip images horizontally or vertically
+    - text: directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect. No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
+  - paragraph: Unlike desktop software like Photoshop or GIMP that require installation and have a steep learning curve, ToolBox Image Flipper provides one-click horizontal and vertical flip controls with instant preview. Use it to fix mirrored front-camera selfies, create reflection effects for creative projects, correct upside-down scans, or prepare images for iron-on transfers. The tool preserves 100% of the original image quality since flipping is a lossless pixel operation.
+  - heading "Why Use This Free Online Image Flipper?" [level=3]
+  - list:
+    - listitem:
+      - strong: "No installation:"
+      - text: Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup.
+    - listitem:
+      - strong: "100% private:"
+      - text: All flipping happens locally on your device. Your images are never uploaded to a server.
+    - listitem:
+      - strong: "Lossless quality:"
+      - text: Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail.
+    - listitem:
+      - strong: "Instant preview:"
+      - text: See the result immediately as you toggle between horizontal, vertical, or both flip directions.
+    - listitem:
+      - strong: "Export as PNG:"
+      - text: Download as high-quality PNG with transparency preserved for logos and graphics.
+  - heading "How to Flip an Image Online" [level=3]
+  - list:
+    - listitem:
+      - strong: Upload your image
+      - text: — Drag and drop or click to select a JPEG, PNG, WebP, AVIF, GIF, or BMP file.
+    - listitem:
+      - strong: Click Flip Horizontal
+      - text: — Mirror the image left-to-right to correct selfies or create a reflection effect.
+    - listitem:
+      - strong: Click Flip Vertical
+      - text: — Turn the image upside down for creative compositions or water reflection effects.
+    - listitem:
+      - strong: Toggle both
+      - text: — Apply horizontal and vertical flips together for a combined 180° mirror effect.
+    - listitem:
+      - strong: Download your result
+      - text: — Preview the flipped image and download as PNG with full quality preservation.
+  - heading "Common Use Cases for Image Flipping" [level=3]
+  - list:
+    - listitem:
+      - strong: "Fix mirrored selfies:"
+      - text: Front-facing cameras often save the mirrored preview. A horizontal flip corrects the image to how others see you.
+    - listitem:
+      - strong: "Create reflection effects:"
+      - text: Flip an image vertically and combine with the original in a photo editor to create realistic water reflections.
+    - listitem:
+      - strong: "Correct upside-down scans:"
+      - text: Scanned documents and photos sometimes load in the wrong orientation — a vertical flip fixes them instantly.
+    - listitem:
+      - strong: "Iron-on transfers:"
+      - text: Heat transfer designs need to be horizontally flipped before printing so the text reads correctly when applied.
+    - listitem:
+      - strong: "Design symmetry:"
+      - text: Create symmetrical compositions by flipping and aligning mirrored versions of the same image.
+    - listitem:
+      - strong: "Adjust photo direction:"
+      - text: Make a person or object face the opposite direction in a layout for better visual flow.
+  - heading "Related Tools" [level=3]
+  - navigation:
+    - link "Rotate Image":
+      - /url: /fr/tools/rotator/
+    - link "Image Cropper":
+      - /url: /fr/tools/cropper/
+    - link "Image Resizer":
+      - /url: /fr/tools/resizer/
+    - link "Image Converter":
+      - /url: /fr/tools/converter/
+    - link "How to Flip Images Online — Full Guide":
+      - /url: /fr/blog/how-to-flip-images-online/
+  - paragraph: Image Flipper
+  - heading "Frequently Asked Questions" [level=2]
+  - list:
+    - listitem:
+      - group: How do I flip an image online for free?
+    - listitem:
+      - group: What is the difference between horizontal and vertical flip?
+    - listitem:
+      - group: Does flipping an image reduce quality?
+    - listitem:
+      - group: What image formats are supported for flipping?
+    - listitem:
+      - group: Is my image uploaded to a server during flipping?
+    - listitem:
+      - group: Why would I need to flip an image?
+  - complementary:
+    - paragraph: Related Tools
+    - heading "More Image Tools" [level=2]
+    - link "Rotate Image Rotate and flip images":
+      - /url: /fr/tools/rotator/
+      - strong: Rotate Image
+      - text: Rotate and flip images
+    - link "Image Cropper Crop images with preset ratios":
+      - /url: /fr/tools/cropper/
+      - strong: Image Cropper
+      - text: Crop images with preset ratios
+    - link "Image Resizer Resize images for any platform":
+      - /url: /fr/tools/resizer/
+      - strong: Image Resizer
+      - text: Resize images for any platform
+    - link "Image Converter Convert between image formats":
+      - /url: /fr/tools/converter/
+      - strong: Image Converter
+      - text: Convert between image formats
+- contentinfo:
+  - link "ToolBox Image — Home":
+    - /url: /
+    - text: ToolBox Image
+  - paragraph: Des outils d'image rapides et privés qui fonctionnent dans votre navigateur. Sans téléchargement. Sans pistage. Sans compromis.
+  - heading "Outils" [level=4]
+  - list:
+    - listitem:
+      - link "Compresseur":
+        - /url: /fr/compressor/
+    - listitem:
+      - link "Rotate Image":
+        - /url: /fr/rotator/
+    - listitem:
+      - link "Format Converter":
+        - /url: /fr/converter/
+    - listitem:
+      - link "Image Resizer":
+        - /url: /fr/resizer/
+    - listitem:
+      - link "Image Cropper":
+        - /url: /fr/cropper/
+    - listitem:
+      - link "Tous les outils":
+        - /url: /fr/image-tools/
+  - heading "Ressources" [level=4]
+  - list:
+    - listitem:
+      - link "Blog":
+        - /url: /fr/blog/
+    - listitem:
+      - link "FAQ":
+        - /url: /fr/faq/
+  - heading "Société" [level=4]
+  - list:
+    - listitem:
+      - link "À propos":
+        - /url: /fr/about/
+    - listitem:
+      - link "Soutien":
+        - /url: /fr/support/
+    - listitem:
+      - link "Contact":
+        - /url: /fr/contact/
+    - listitem:
+      - link "Confidentialité":
+        - /url: /fr/legal/privacy/
+    - listitem:
+      - link "Conditions":
+        - /url: /fr/legal/terms/
+  - paragraph: © 2026 ToolBox Image. Tous droits réservés.
+  - button "Select language": FR
+  - paragraph: Tous les systèmes opérationnels
+- region "Notifications"
+```
+
+# Test source
+
+```ts
+  28  |   { url: '/it/tools/converter/', present: ['Formato Destinazione', 'Scarica'] },
+  29  |   { url: '/pt/tools/converter/', present: ['Formato de Destino', 'Baixar'] },
+  30  |   { url: '/ja/tools/converter/', present: ['変換先形式', 'ダウンロード'] },
+  31  |   { url: '/hi/tools/converter/', present: ['लक्ष्य प्रारूप', 'डाउनलोड'] },
+  32  |   /* Resizer more languages */
+  33  |   { url: '/it/tools/resizer/', present: ['Larghezza', 'Scarica'] },
+  34  |   { url: '/pt/tools/resizer/', present: ['Largura', 'Baixar'] },
+  35  |   { url: '/fr/image-tools/', present: ['Tous les Outils d\'Image'] },
+  36  |   { url: '/de/image-tools/', present: ['Alle Bildtools'] },
+  37  |   /* Watermark translations (UI falls back to EN) */
+  38  |   { url: '/es/tools/watermark/', present: ['Watermark Text', 'Apply Watermark'] },
+  39  |   { url: '/fr/tools/watermark/', present: ['Watermark Text', 'Download'] },
+  40  |   { url: '/de/tools/watermark/', present: ['Watermark Text', 'Apply Watermark'] },
+  41  |   /* HEIC Converter translations */
+  42  |   { url: '/es/tools/heic-converter/', present: ['Formato Destino', 'Descargar'] },
+  43  |   { url: '/fr/tools/heic-converter/', present: ['Format de Sortie', 'Télécharger'] },
+  44  |   { url: '/de/tools/heic-converter/', present: ['Zielformat', 'Herunterladen'] },
+  45  |   { url: '/ja/tools/heic-converter/', present: ['変換先形式', 'ダウンロード'] },
+  46  |   { url: '/hi/tools/heic-converter/', present: ['लक्ष्य प्रारूप', 'डाउनलोड करें'] },
+  47  |   /* Signature Resizer translations */
+  48  |   { url: '/es/tools/signature/', present: ['Preset Sizes', 'Custom Dimensions'] },
+  49  |   { url: '/fr/tools/signature/', present: ['Preset Sizes', 'Custom Dimensions'] },
+  50  |   { url: '/de/tools/signature/', present: ['Preset Sizes', 'Custom Dimensions'] },
+  51  |   /* Image Redactor translations (UI mostly EN fallback) */
+  52  |   { url: '/es/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  53  |   { url: '/fr/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  54  |   { url: '/de/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  55  |   { url: '/ja/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  56  |   /* Image to PDF translations */
+  57  |   { url: '/es/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
+  58  |   { url: '/fr/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
+  59  |   { url: '/de/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
+  60  |   /* Color Picker translations */
+  61  |   { url: '/es/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
+  62  |   { url: '/fr/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
+  63  |   { url: '/de/tools/color-picker/', present: ['Magnifier', 'Click anywhere'] },
+  64  |   /* Dominant Color Extractor translations */
+  65  |   { url: '/es/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
+  66  |   { url: '/fr/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
+  67  |   { url: '/de/tools/dominant-color-extractor/', present: ['Number of Colors', 'Extract Palette'] },
+  68  |   /* SVG Optimizer translations */
+  69  |   { url: '/es/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  70  |   { url: '/fr/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  71  |   { url: '/de/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  72  |   { url: '/ja/tools/svg-optimizer/', present: ['Optimize', 'Download Optimized SVG'] },
+  73  |   /* Denoiser translations */
+  74  |   { url: '/es/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  75  |   { url: '/fr/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  76  |   { url: '/de/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  77  |   { url: '/ja/tools/denoiser/', present: ['Median', 'Denoising Strength'] },
+  78  |   /* ICO Converter translations */
+  79  |   { url: '/es/tools/ico-converter/', present: ['Seleccionar Tamaños de Icono', 'Descargar ICO'] },
+  80  |   { url: '/fr/tools/ico-converter/', present: ['Sélectionner les Tailles', 'Télécharger ICO'] },
+  81  |   { url: '/de/tools/ico-converter/', present: ['Icon-Größen wählen', 'ICO herunterladen'] },
+  82  |   { url: '/ja/tools/ico-converter/', present: ['サイズを選択', 'ICOをDL'] },
+  83  |   /* Batch Image Renamer translations */
+  84  |   { url: '/es/tools/batch-renamer/', present: ['Patrón de Nombres', 'Prefijo + Número + Sufijo'] },
+  85  |   { url: '/fr/tools/batch-renamer/', present: ['Modèle de Nom', 'Préfixe + Numéro + Suffixe'] },
+  86  |   { url: '/de/tools/batch-renamer/', present: ['Namensmuster', 'Präfix + Nummer + Suffix'] },
+  87  |   { url: '/ja/tools/batch-renamer/', present: ['命名パターン', '接頭辞 + 番号 + 接尾辞'] },
+  88  |   /* Sharpen translations */
+  89  |   { url: '/es/tools/sharpen/', present: ['Afinar', 'Fuerza'] },
+  90  |   { url: '/fr/tools/sharpen/', present: ['Affiner', 'Force'] },
+  91  |   { url: '/de/tools/sharpen/', present: ['Schärfen', 'Stärke'] },
+  92  |   { url: '/ja/tools/sharpen/', present: ['シャープ', '強さ'] },
+  93  |   /* Flipper translations */
+  94  |   { url: '/es/tools/flipper/', present: ['Voltear', 'Voltear Horizontal'] },
+  95  |   { url: '/fr/tools/flipper/', present: ['Retourner', 'Retourner Horizontalement'] },
+  96  |   { url: '/de/tools/flipper/', present: ['Spiegeln', 'Horizontal Spiegeln'] },
+  97  |   { url: '/ja/tools/flipper/', present: ['反転', '水平反転'] },
+  98  |   /* Color Correction translations */
+  99  |   { url: '/es/tools/color-correction/', present: ['Corrección de Color'] },
+  100 |   { url: '/fr/tools/color-correction/', present: ['Correction des Couleurs'] },
+  101 |   { url: '/de/tools/color-correction/', present: ['Farbkorrektur'] },
+  102 |   { url: '/ja/tools/color-correction/', present: ['色補正'] },
+  103 |   /* Blur Image translations */
+  104 |   { url: '/en/tools/blur-image/', present: ['Blur Image'] },
+  105 |   { url: '/es/tools/blur-image/', present: ['Desenfocar Imagen'] },
+  106 |   { url: '/fr/tools/blur-image/', present: ['Flouter une Image'] },
+  107 |   { url: '/de/tools/blur-image/', present: ['Bild Unschärfe'] },
+  108 |   /* Passport Photo Maker translations */
+  109 |   { url: '/es/tools/passport/', present: ['Photo Size', 'Background Color'] },
+  110 |   { url: '/fr/tools/passport/', present: ['Photo Size', 'Background Color'] },
+  111 |   { url: '/de/tools/passport/', present: ['Photo Size', 'Background Color'] },
+  112 |   /* Circle Crop translations */
+  113 |   { url: '/es/tools/circle-crop/', present: ['Circle Crop', 'Border'] },
+  114 |   { url: '/fr/tools/circle-crop/', present: ['Circle Crop', 'Border'] },
+  115 |   { url: '/de/tools/circle-crop/', present: ['Circle Crop', 'Border'] },
+  116 |   /* Metadata translations */
+  117 |   { url: '/es/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
+  118 |   { url: '/fr/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
+  119 |   { url: '/de/tools/metadata/', present: ['Metadata Viewer', 'Camera Info'] },
+  120 | ];
+  121 | 
+  122 | test.describe('Translations render correctly per language', () => {
+  123 |   for (const { url, present } of LANG_CHECKS) {
+  124 |     test(`${url} has translated content`, async ({ page }) => {
+  125 |       await page.goto(url, { waitUntil: 'load' });
+  126 | 
+  127 |       for (const text of present) {
+> 128 |         await expect(page.locator('body')).toContainText(text, { timeout: 10000 });
+      |                                            ^ Error: expect(locator).toContainText(expected) failed
+  129 |       }
+  130 |     });
+  131 |   }
+  132 | });
+  133 | 
+  134 | test.describe('Blog post title translations', () => {
+  135 |   const BLOG_CHECKS: { url: string; text: string }[] = [
+  136 |     { url: '/es/blog/why-client-side/', text: 'Por qué creamos ToolBox Image' },
+  137 |     { url: '/fr/blog/why-client-side/', text: 'Pourquoi nous avons conçu' },
+  138 |     { url: '/de/blog/why-client-side/', text: 'Warum wir ToolBox Image' },
+  139 |   ];
+  140 | 
+  141 |   for (const { url, text } of BLOG_CHECKS) {
+  142 |     test(`${url} has translated title`, async ({ page }) => {
+  143 |       await page.goto(url, { waitUntil: 'load' });
+  144 |       await expect(page.locator('h1')).toContainText(text, { timeout: 10000 });
+  145 |     });
+  146 |   }
+  147 | });
+  148 | 
+```
