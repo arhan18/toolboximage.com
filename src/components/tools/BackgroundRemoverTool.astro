@@ -239,18 +239,13 @@ const isEn = lang === 'en';
     if (modelLoading) modelLoading.hidden = false;
 
     try {
-      const { pipeline, env } = await import('@xenova/transformers');
-
-      // Use local model cache
-      env.localModelPath = '/models/';
-      env.allowLocalModels = true;
-      env.allowRemoteModels = true;
+      const { AutoModel, AutoProcessor, RawImage } = await import('@xenova/transformers');
 
       if (loadingText) loadingText.textContent = i18n('bgRemover.loading');
       if (loadingSub) loadingSub.textContent = '';
 
-      // Load the image segmentation pipeline
-      modelPipeline = await pipeline('image-segmentation', 'Xenova/rmbg-1.4', {
+      const model = await AutoModel.from_pretrained('Xenova/modnet', {
+        dtype: 'fp32',
         progress_callback: (progress: any) => {
           if (progress && typeof progress.progress === 'number') {
             const pct = Math.round(progress.progress * 100);
@@ -262,13 +257,16 @@ const isEn = lang === 'en';
           }
         },
       });
+      const processor = await AutoProcessor.from_pretrained('Xenova/modnet');
+
+      modelPipeline = { model, processor, RawImage };
 
       if (modelLoading) modelLoading.hidden = true;
       return modelPipeline;
     } catch (err) {
       console.error('Model loading failed:', err);
       if (loadingText) loadingText.textContent = i18n('bgRemover.error');
-      if (loadingSub) loadingSub.textContent = String(err);
+      if (loadingSub) loadingSub.textContent = 'Model download failed. Please check your internet connection and try again.';
       modelLoading_ = false;
       throw err;
     }
@@ -277,80 +275,67 @@ const isEn = lang === 'en';
   // ── Process image ─────────────────────────────────────────
   async function processImage(file: File) {
     try {
-      const pipeline = await loadModel();
+      const { model, processor, RawImage } = await loadModel();
 
       if (loadingText) loadingText.textContent = i18n('bgRemover.processing');
       if (modelLoading) modelLoading.hidden = false;
       if (progressBar) progressBar.style.width = '50%';
       if (progressPct) progressPct.textContent = '50%';
 
-      // Load image into an Image element
-      const img = await loadImage(URL.createObjectURL(file));
+      // Load image for display
       const origUrl = URL.createObjectURL(file);
+      const img = await loadImage(origUrl);
 
-      // Draw original to canvas to get pixel data
+      // Read image for model processing via RawImage
+      const rawImage = await RawImage.read(file);
+
+      // Pre-process and run MODNet
+      const { pixel_values } = await processor(rawImage);
+      const { output } = await model({ input: pixel_values });
+
+      // Convert output tensor to mask image resized to original dimensions
+      const maskRaw = await RawImage.fromTensor(
+        output[0].mul(255).to('uint8')
+      ).resize(img.width, img.height);
+
+      // Get original pixel data for compositing
       const origCanvas = document.createElement('canvas');
       origCanvas.width = img.width;
       origCanvas.height = img.height;
       const origCtx = origCanvas.getContext('2d')!;
       origCtx.drawImage(img, 0, 0);
       const origData = origCtx.getImageData(0, 0, img.width, img.height);
-
       currentOrigData = { width: img.width, height: img.height, data: origData };
 
-      // Run segmentation
-      const output = await pipeline(img);
-
-      // Output is an array of mask objects
-      // The mask is typically at output[0].mask (ImageData-like)
-      let maskData: ImageData;
-      if (output && output[0] && output[0].mask) {
-        maskData = output[0].mask;
-      } else if (output && output.mask) {
-        maskData = output.mask;
-      } else {
-        throw new Error('Unexpected model output format');
+      // Create ImageData from the alpha matte
+      const maskImageData = origCtx.createImageData(img.width, img.height);
+      const maskPixels = maskImageData.data;
+      for (let i = 0; i < img.width * img.height; i++) {
+        const val = maskRaw.data[i];
+        maskPixels[i * 4] = val;
+        maskPixels[i * 4 + 1] = val;
+        maskPixels[i * 4 + 2] = val;
+        maskPixels[i * 4 + 3] = 255;
       }
-
-      // Ensure mask matches original dimensions
-      if (maskData.width !== img.width || maskData.height !== img.height) {
-        const resizedMaskCanvas = document.createElement('canvas');
-        resizedMaskCanvas.width = img.width;
-        resizedMaskCanvas.height = img.height;
-        const resizedMaskCtx = resizedMaskCanvas.getContext('2d')!;
-        const tempCanvas = document.createElement('canvas');
-        tempCanvas.width = maskData.width;
-        tempCanvas.height = maskData.height;
-        const tempCtx = tempCanvas.getContext('2d')!;
-        tempCtx.putImageData(maskData, 0, 0);
-        resizedMaskCtx.drawImage(tempCanvas, 0, 0, img.width, img.height);
-        const resizedData = resizedMaskCtx.getImageData(0, 0, img.width, img.height);
-        currentMask = resizedData;
-      } else {
-        currentMask = maskData;
-      }
+      currentMask = maskImageData;
 
       if (progressBar) progressBar.style.width = '90%';
       if (progressPct) progressPct.textContent = '90%';
       if (loadingText) loadingText.textContent = i18n('bgRemover.done');
       if (modelLoading) modelLoading.hidden = true;
 
-      // Show preview
       if (originalImg) originalImg.src = origUrl;
       if (originalSize) originalSize.textContent = `${img.width} × ${img.height} · ${formatBytes(file.size)}`;
       if (figure) figure.hidden = false;
       if (previewArea) previewArea.hidden = false;
       if (downloadBtn) downloadBtn.hidden = false;
 
-      // Apply initial background (transparent)
       applyBackground();
-
-      // Auto-scroll to preview
       previewArea?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } catch (err) {
       console.error('Processing failed:', err);
       if (loadingText) loadingText.textContent = i18n('bgRemover.error');
-      if (loadingSub) loadingSub.textContent = String(err);
+      if (loadingSub) loadingSub.textContent = 'Processing failed. Please try a different image.';
       if (modelLoading) modelLoading.hidden = false;
     }
   }
