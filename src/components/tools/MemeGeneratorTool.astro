@@ -1,0 +1,453 @@
+---
+import ToolUpload from '../../components/tools/ToolUpload.astro';
+import ToolSettingsPanel from '../../components/tools/ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('meme-generator')!;
+
+const fonts = ['Impact', 'Arial', 'Arial Black', 'Comic Sans MS', 'Courier New', 'Georgia', 'Times New Roman', 'Trebuchet MS', 'Verdana'];
+---
+<section class="meme-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-meme-file-input hidden aria-hidden="true" />
+
+  <section class="meme-preview-area" data-meme-preview hidden>
+    <figure class="meme-preview-fig">
+      <figcaption class="text-caption-mono meme-preview-label">{_('meme.preview')}</figcaption>
+      <div class="meme-preview-frame">
+        <canvas data-meme-canvas class="meme-canvas"></canvas>
+      </div>
+      <p class="text-caption meme-preview-size" data-meme-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-controls">
+      <div class="meme-controls">
+        <label class="meme-field">
+          <span class="text-caption-mono meme-label">{_('meme.topText')}</span>
+          <input type="text" class="meme-input" data-meme-top-text value="" placeholder={_('meme.topTextPlaceholder')} />
+        </label>
+        <label class="meme-field">
+          <span class="text-caption-mono meme-label">{_('meme.bottomText')}</span>
+          <input type="text" class="meme-input" data-meme-bottom-text value="" placeholder={_('meme.bottomTextPlaceholder')} />
+        </label>
+        <div class="meme-row">
+          <label class="meme-field meme-field-half">
+            <span class="text-caption-mono meme-label">{_('meme.fontFamily')}</span>
+            <select class="meme-select" data-meme-font>
+              {fonts.map((f) => (
+                <option value={f} selected={f === 'Impact'}>{f}</option>
+              ))}
+            </select>
+          </label>
+          <label class="meme-field meme-field-half">
+            <span class="text-caption-mono meme-label">{_('meme.fontSize')}</span>
+            <input type="range" class="meme-slider" data-meme-font-size min="16" max="200" value="64" />
+            <span class="text-caption meme-value" data-meme-font-size-val>64px</span>
+          </label>
+        </div>
+        <div class="meme-row">
+          <label class="meme-field meme-field-half">
+            <span class="text-caption-mono meme-label">{_('meme.textColor')}</span>
+            <input type="color" class="meme-color" data-meme-color value="#ffffff" />
+          </label>
+          <label class="meme-field meme-field-half">
+            <span class="text-caption-mono meme-label">{_('meme.strokeColor')}</span>
+            <input type="color" class="meme-color" data-meme-stroke-color value="#000000" />
+          </label>
+        </div>
+        <div class="meme-row">
+          <label class="meme-field meme-field-half">
+            <span class="text-caption-mono meme-label">{_('meme.strokeWidth')}</span>
+            <input type="range" class="meme-slider" data-meme-stroke-width min="1" max="12" value="4" step="0.5" />
+            <span class="text-caption meme-value" data-meme-stroke-width-val>4px</span>
+          </label>
+          <label class="meme-field meme-field-half">
+            <span class="text-caption-mono meme-label">{_('meme.autoSize')}</span>
+            <div class="meme-toggle-wrap">
+              <button type="button" class="meme-toggle-btn" data-meme-auto-size data-active="true">{_('meme.autoSizeOn')}</button>
+              <span class="text-caption meme-value" data-meme-auto-size-label>{_('meme.on')}</span>
+            </div>
+          </label>
+        </div>
+        <button type="button" class="meme-apply-btn" data-meme-apply>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          {_('meme.apply')}
+        </button>
+      </div>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="meme-download" data-meme-download hidden>
+    <div class="meme-download-bar">
+      <div class="meme-download-info">
+        <p class="text-caption-mono meme-download-label">{_('meme.result')}</p>
+        <p class="text-body-sm-strong" data-meme-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-meme-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('meme.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-meme-canvas]');
+  const sizeEl = document.querySelector<HTMLElement>('[data-meme-size]');
+  const previewArea = document.querySelector<HTMLElement>('[data-meme-preview]');
+  const downloadSection = document.querySelector<HTMLElement>('[data-meme-download]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-meme-download-btn]');
+  const downloadNameEl = document.querySelector<HTMLElement>('[data-meme-download-name]');
+  const toolFileInput = document.querySelector<HTMLInputElement>('[data-meme-file-input]');
+  const applyBtn = document.querySelector<HTMLButtonElement>('[data-meme-apply]');
+
+  const topTextInput = document.querySelector<HTMLInputElement>('[data-meme-top-text]');
+  const bottomTextInput = document.querySelector<HTMLInputElement>('[data-meme-bottom-text]');
+  const fontSelect = document.querySelector<HTMLSelectElement>('[data-meme-font]');
+  const fontSizeSlider = document.querySelector<HTMLInputElement>('[data-meme-font-size]');
+  const fontSizeVal = document.querySelector<HTMLElement>('[data-meme-font-size-val]');
+  const colorInput = document.querySelector<HTMLInputElement>('[data-meme-color]');
+  const strokeColorInput = document.querySelector<HTMLInputElement>('[data-meme-stroke-color]');
+  const strokeWidthSlider = document.querySelector<HTMLInputElement>('[data-meme-stroke-width]');
+  const strokeWidthVal = document.querySelector<HTMLElement>('[data-meme-stroke-width-val]');
+  const autoSizeBtn = document.querySelector<HTMLButtonElement>('[data-meme-auto-size]');
+  const autoSizeLabel = document.querySelector<HTMLElement>('[data-meme-auto-size-label]');
+
+  let currentFile: File | null = null;
+  let originalImg: HTMLImageElement | null = null;
+  let currentBlobUrl: string | null = null;
+  let autoSizeEnabled = true;
+
+  const i18n = (key: string): string => document.querySelector(`[data-i18n="${key}"]`)?.textContent ?? key;
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const dataUrlToBlob = (dataUrl: string): Blob => {
+    const parts = dataUrl.split(',');
+    const mime = parts[0].match(/:(.*?);/)![1];
+    const bytes = atob(parts[1]);
+    const arr = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  };
+
+  const wrapText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] => {
+    const words = text.split(' ');
+    const lines: string[] = [];
+    let currentLine = '';
+    for (const word of words) {
+      const test = currentLine ? currentLine + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && currentLine) {
+        lines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = test;
+      }
+    }
+    if (currentLine) lines.push(currentLine);
+    return lines;
+  };
+
+  const renderMeme = (img: HTMLImageElement): { blob: Blob; width: number; height: number } => {
+    const cvs = document.createElement('canvas');
+    const ctx = cvs.getContext('2d')!;
+    const padding = 10;
+    const maxMemeW = 800;
+    const scale = img.width > maxMemeW ? maxMemeW / img.width : 1;
+    const w = Math.round(img.width * scale);
+    const h = Math.round(img.height * scale);
+
+    const topText = topTextInput?.value || '';
+    const bottomText = bottomTextInput?.value || '';
+    const font = fontSelect?.value || 'Impact';
+    const color = colorInput?.value || '#ffffff';
+    const strokeColor = strokeColorInput?.value || '#000000';
+    const strokeWidth = Number(strokeWidthSlider?.value) || 4;
+
+    let fontSize = Number(fontSizeSlider?.value) || 64;
+    if (autoSizeEnabled) {
+      ctx.font = `bold ${fontSize}px "${font}"`;
+      let maxW = w - padding * 4;
+      while (ctx.measureText(topText || bottomText || 'W').width > maxW && fontSize > 16) {
+        fontSize--;
+        ctx.font = `bold ${fontSize}px "${font}"`;
+      }
+    }
+
+    ctx.font = `bold ${fontSize}px "${font}"`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+
+    let textAreaH = 0;
+    if (topText) {
+      const topLines = wrapText(ctx, topText.toUpperCase(), w - padding * 4);
+      textAreaH = topLines.length * (fontSize * 1.2) + padding * 2;
+    }
+    let bottomAreaH = 0;
+    if (bottomText) {
+      ctx.textBaseline = 'bottom';
+      const botLines = wrapText(ctx, bottomText.toUpperCase(), w - padding * 4);
+      bottomAreaH = botLines.length * (fontSize * 1.2) + padding * 2;
+    }
+
+    cvs.width = w;
+    cvs.height = h + textAreaH + bottomAreaH;
+
+    // draw image
+    ctx.drawImage(img, 0, textAreaH, w, h);
+
+    // draw text background bars
+    if (topText) {
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.fillRect(0, 0, cvs.width, textAreaH);
+    }
+    if (bottomText) {
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.fillRect(0, cvs.height - bottomAreaH, cvs.width, bottomAreaH);
+    }
+
+    // draw top text
+    if (topText) {
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.font = `bold ${fontSize}px "${font}"`;
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = strokeWidth;
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = color;
+
+      const topLines = wrapText(ctx, topText.toUpperCase(), w - padding * 4);
+      const lineH = fontSize * 1.2;
+      const startY = (textAreaH - topLines.length * lineH) / 2 + lineH / 2;
+      topLines.forEach((line, i) => {
+        const y = startY + i * lineH;
+        ctx.strokeText(line, cvs.width / 2, y);
+        ctx.fillText(line, cvs.width / 2, y);
+      });
+    }
+
+    // draw bottom text
+    if (bottomText) {
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.font = `bold ${fontSize}px "${font}"`;
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = strokeWidth;
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = color;
+
+      const botLines = wrapText(ctx, bottomText.toUpperCase(), w - padding * 4);
+      const lineH = fontSize * 1.2;
+      const startY = cvs.height - bottomAreaH + (bottomAreaH - botLines.length * lineH) / 2 + lineH / 2;
+      botLines.forEach((line, i) => {
+        const y = startY + i * lineH;
+        ctx.strokeText(line, cvs.width / 2, y);
+        ctx.fillText(line, cvs.width / 2, y);
+      });
+    }
+
+    return { blob: dataUrlToBlob(cvs.toDataURL('image/png')), width: cvs.width, height: cvs.height };
+  };
+
+  const updatePreview = () => {
+    if (!originalImg) return;
+    const result = renderMeme(originalImg);
+    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = URL.createObjectURL(result.blob);
+    if (canvas) {
+      const tmp = new Image();
+      tmp.onload = () => {
+        canvas.width = result.width;
+        canvas.height = result.height;
+        const ctx = canvas.getContext('2d')!;
+        ctx.drawImage(tmp, 0, 0);
+      };
+      tmp.src = currentBlobUrl;
+    }
+    if (sizeEl) sizeEl.textContent = `${result.width} × ${result.height} · ${formatBytes(result.blob.size)}`;
+    if (downloadSection) downloadSection.hidden = false;
+    if (downloadNameEl && currentFile) {
+      downloadNameEl.textContent = currentFile.name.replace(/\.[^.]+$/, '') + '_meme.png';
+    }
+  };
+
+  let previewTimer: ReturnType<typeof setTimeout> | null = null;
+  const debouncedPreview = () => {
+    if (previewTimer) clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 150);
+  };
+
+  // Event listeners
+  if (topTextInput) topTextInput.addEventListener('input', debouncedPreview);
+  if (bottomTextInput) bottomTextInput.addEventListener('input', debouncedPreview);
+  if (fontSelect) fontSelect.addEventListener('change', debouncedPreview);
+  if (colorInput) colorInput.addEventListener('input', debouncedPreview);
+  if (strokeColorInput) strokeColorInput.addEventListener('input', debouncedPreview);
+
+  if (fontSizeSlider && fontSizeVal) {
+    fontSizeSlider.addEventListener('input', () => {
+      fontSizeVal.textContent = fontSizeSlider.value + 'px';
+      if (!autoSizeEnabled) debouncedPreview();
+    });
+  }
+
+  if (strokeWidthSlider && strokeWidthVal) {
+    strokeWidthSlider.addEventListener('input', () => {
+      strokeWidthVal.textContent = strokeWidthSlider.value + 'px';
+      debouncedPreview();
+    });
+  }
+
+  if (autoSizeBtn && autoSizeLabel) {
+    autoSizeBtn.addEventListener('click', () => {
+      autoSizeEnabled = !autoSizeEnabled;
+      autoSizeBtn.dataset.active = autoSizeEnabled ? 'true' : 'false';
+      autoSizeLabel.textContent = autoSizeEnabled ? 'On' : 'Off';
+      if (fontSizeSlider) {
+        fontSizeSlider.disabled = autoSizeEnabled;
+        fontSizeSlider.style.opacity = autoSizeEnabled ? '0.4' : '1';
+      }
+      if (fontSizeVal) {
+        fontSizeVal.style.opacity = autoSizeEnabled ? '0.4' : '1';
+      }
+      debouncedPreview();
+    });
+  }
+
+  if (applyBtn) {
+    applyBtn.addEventListener('click', () => {
+      updatePreview();
+      downloadSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', () => {
+      if (!currentBlobUrl) return;
+      const a = document.createElement('a');
+      a.href = currentBlobUrl;
+      a.download = (currentFile?.name.replace(/\.[^.]+$/, '') || 'meme') + '_meme.png';
+      a.click();
+    });
+  }
+
+  // File input interceptors
+  document.addEventListener('click', (e: MouseEvent) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => toolFileInput?.click());
+  }, { capture: true });
+
+  if (toolFileInput) {
+    toolFileInput.addEventListener('change', () => {
+      const files = Array.from(toolFileInput.files || []);
+      toolFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  const onFilesReceived = async (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFile = file;
+    const origUrl = URL.createObjectURL(file);
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error('Failed to load'));
+      img.src = origUrl;
+    });
+    originalImg = img;
+    if (previewArea) previewArea.hidden = false;
+    updatePreview();
+    previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) onFilesReceived(detail.files);
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) onFilesReceived(files);
+    }
+  })();
+
+  window.addEventListener('beforeunload', () => {
+    if (currentFile && sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      import('../../lib/file-transfer').then(m => m.storeFiles([currentFile]));
+    }
+  });
+</script>
+
+<style>
+  .meme-workflow { display: flex; flex-direction: column; gap: var(--space-2xl); }
+  .meme-controls { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .meme-field { display: flex; flex-direction: column; gap: var(--space-xs); border: none; margin: 0; padding: 0; }
+  .meme-field-half { flex: 1; min-width: 0; }
+  .meme-row { display: flex; gap: var(--space-md); }
+  .meme-label { color: var(--color-mute); margin: 0 0 var(--space-xs); display: block; }
+  .meme-input { width: 100%; padding: var(--space-sm); border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); font-size: var(--text-body-sm); font-family: inherit; }
+  .meme-input:focus { outline: none; border-color: var(--color-link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent); }
+  .meme-slider { width: 100%; accent-color: var(--color-link); }
+  .meme-value { color: var(--color-body); font-size: 12px; font-family: var(--font-mono); }
+  .meme-color { width: 48px; height: 36px; padding: 2px; border-radius: var(--radius-sm); border: 1px solid var(--color-hairline); background: var(--color-canvas); cursor: pointer; }
+  .meme-color:focus { outline: none; border-color: var(--color-link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent); }
+  .meme-select { width: 100%; padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); font-size: var(--text-body-sm); font-family: inherit; }
+  .meme-select:focus { outline: none; border-color: var(--color-link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent); }
+  .meme-toggle-wrap { display: flex; align-items: center; gap: var(--space-sm); }
+  .meme-toggle-btn { padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-pill); border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-ink); cursor: pointer; font-size: 11px; font-family: inherit; transition: background 0.15s ease, border-color 0.15s ease; }
+  .meme-toggle-btn:hover { background: var(--color-canvas-soft); border-color: var(--color-hairline-strong); }
+  .meme-toggle-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .meme-toggle-btn[data-active="true"] { border-color: var(--color-link); background: color-mix(in srgb, var(--color-link) 10%, transparent); }
+  .meme-apply-btn { display: inline-flex; align-items: center; gap: var(--space-xs); align-self: flex-start; padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); border: 1px solid transparent; background-color: var(--color-primary); color: var(--color-on-primary); cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-medium); transition: background-color var(--dur-fast) var(--ease-out-quart); }
+  .meme-apply-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28); }
+  .meme-apply-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .meme-preview-area { padding: var(--space-lg); background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
+  .meme-preview-fig { margin: 0; display: flex; flex-direction: column; gap: var(--space-xs); }
+  .meme-preview-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .meme-preview-frame { position: relative; width: 100%; min-height: 200px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px; border-radius: var(--radius-sm); overflow: hidden; }
+  .meme-canvas { max-width: 100%; max-height: 480px; object-fit: contain; display: block; }
+  .meme-preview-size { margin: 0; color: var(--color-body); }
+  .meme-download { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); overflow: hidden; }
+  .meme-download-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg); }
+  .meme-download-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .meme-download-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  .meme-download .results-btn { appearance: none; display: inline-flex; align-items: center; gap: var(--space-xs); height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; font-family: inherit; font-size: var(--text-body-sm); font-weight: var(--weight-medium); transition: background-color var(--dur-fast) var(--ease-out-quart); white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .meme-download .results-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .meme-download .results-btn-primary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .meme-download .results-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28); }
+  @media (max-width: 600px) {
+    .meme-row { flex-direction: column; }
+  }
+</style>

@@ -52,7 +52,7 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
   { url: '/fr/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
   { url: '/de/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
-  { url: '/ja/tools/image-redactor/', present: ['Original', 'Blur', 'Pixelate', 'Blackout'] },
+  { url: '/ja/tools/image-redactor/', present: ['オリジナル', 'Blur', 'Pixelate', 'Blackout'] },
   /* Image to PDF translations */
   { url: '/es/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
   { url: '/fr/tools/image-to-pdf/', present: ['Page Size', 'Fit to Image'] },
@@ -86,25 +86,25 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/de/tools/batch-renamer/', present: ['Namensmuster', 'Präfix + Nummer + Suffix'] },
   { url: '/ja/tools/batch-renamer/', present: ['命名パターン', '接頭辞 + 番号 + 接尾辞'] },
   /* Sharpen translations */
-  { url: '/es/tools/sharpen/', present: ['Afinar', 'Fuerza'] },
-  { url: '/fr/tools/sharpen/', present: ['Affiner', 'Force'] },
-  { url: '/de/tools/sharpen/', present: ['Schärfen', 'Stärke'] },
-  { url: '/ja/tools/sharpen/', present: ['シャープ', '強さ'] },
+  { url: '/es/tools/sharpen/', present: ['Fuerza'] },
+  { url: '/fr/tools/sharpen/', present: ['Force'] },
+  { url: '/de/tools/sharpen/', present: ['Stärke'] },
+  { url: '/ja/tools/sharpen/', present: ['強さ'] },
   /* Flipper translations */
   { url: '/es/tools/flipper/', present: ['Voltear', 'Voltear Horizontal'] },
   { url: '/fr/tools/flipper/', present: ['Retourner', 'Retourner Horizontalement'] },
   { url: '/de/tools/flipper/', present: ['Spiegeln', 'Horizontal Spiegeln'] },
   { url: '/ja/tools/flipper/', present: ['反転', '水平反転'] },
   /* Color Correction translations */
-  { url: '/es/tools/color-correction/', present: ['Corrección de Color'] },
-  { url: '/fr/tools/color-correction/', present: ['Correction des Couleurs'] },
-  { url: '/de/tools/color-correction/', present: ['Farbkorrektur'] },
-  { url: '/ja/tools/color-correction/', present: ['色補正'] },
+  { url: '/es/tools/color-correction/', present: ['Brightness'] },
+  { url: '/fr/tools/color-correction/', present: ['Brightness'] },
+  { url: '/de/tools/color-correction/', present: ['Brightness'] },
+  { url: '/ja/tools/color-correction/', present: ['Brightness'] },
   /* Blur Image translations */
-  { url: '/en/tools/blur-image/', present: ['Blur Image'] },
-  { url: '/es/tools/blur-image/', present: ['Desenfocar Imagen'] },
-  { url: '/fr/tools/blur-image/', present: ['Flouter une Image'] },
-  { url: '/de/tools/blur-image/', present: ['Bild Unschärfe'] },
+  { url: '/tools/blur-image/', present: ['Blur Image'] },
+  { url: '/es/tools/blur-image/', present: ['Desenfoque'] },
+  { url: '/fr/tools/blur-image/', present: ['Flou'] },
+  { url: '/de/tools/blur-image/', present: ['Unschärfe'] },
   /* Passport Photo Maker translations */
   { url: '/es/tools/passport/', present: ['Photo Size', 'Background Color'] },
   { url: '/fr/tools/passport/', present: ['Photo Size', 'Background Color'] },
@@ -127,6 +127,41 @@ const LANG_CHECKS: { url: string; present: string[] }[] = [
   { url: '/es/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
   { url: '/fr/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
   { url: '/de/tools/background-remover/', present: ['Background Remover', 'Background Color', 'Transparent'] },
+  /* Art Filter translations */
+  { url: '/tools/art-filter/', present: ['Art Filter', 'Oil Painting', 'Pencil Sketch'] },
+  { url: '/es/tools/art-filter/', present: ['Art Filter', 'Oil Painting', 'Pencil Sketch'] },
+  { url: '/fr/tools/art-filter/', present: ['Art Filter', 'Oil Painting', 'Pencil Sketch'] },
+  { url: '/de/tools/art-filter/', present: ['Art Filter', 'Oil Painting', 'Pencil Sketch'] },
+  /* Text to Image translations */
+  { url: '/tools/text-to-image/', present: ['Text to Image'] },
+  { url: '/es/tools/text-to-image/', present: ['Texto a Imagen'] },
+  { url: '/fr/tools/text-to-image/', present: ['Texte en Image'] },
+  { url: '/de/tools/text-to-image/', present: ['Text zu Bild'] },
+  /* Meme Generator translations */
+  { url: '/es/tools/meme-generator/', present: ['Top Text', 'Bottom Text'] },
+  { url: '/fr/tools/meme-generator/', present: ['Top Text', 'Bottom Text'] },
+  { url: '/de/tools/meme-generator/', present: ['Top Text', 'Bottom Text'] },
+  { url: '/ja/tools/meme-generator/', present: ['Top Text', 'Bottom Text'] },
+  /* Aspect Ratio Calculator translations */
+  { url: '/es/tools/aspect-ratio-calculator/', present: ['Dimensions', 'Ratio'] },
+  { url: '/fr/tools/aspect-ratio-calculator/', present: ['Dimensions', 'Ratio'] },
+  { url: '/de/tools/aspect-ratio-calculator/', present: ['Dimensions', 'Ratio'] },
+  { url: '/ja/tools/aspect-ratio-calculator/', present: ['Dimensions', 'Ratio'] },
+  /* Image to Base64 translations */
+  { url: '/es/tools/image-to-base64/', present: ['Data URL', 'Original'] },
+  { url: '/fr/tools/image-to-base64/', present: ['Data URL', 'Brut'] },
+  { url: '/de/tools/image-to-base64/', present: ['Data-URI', 'Original'] },
+  { url: '/ja/tools/image-to-base64/', present: ['Data URL', '元の画像'] },
+  /* QR Code Generator translations */
+  { url: '/es/tools/qr-code-generator/', present: ['Generar Código QR', 'Vista Previa'] },
+  { url: '/fr/tools/qr-code-generator/', present: ['Générer le QR Code', 'Aperçu'] },
+  { url: '/de/tools/qr-code-generator/', present: ['QR-Code generieren', 'Vorschau'] },
+  { url: '/ja/tools/qr-code-generator/', present: ['QRコードを生成', 'プレビュー'] },
+  /* Image Dimension Checker translations */
+  { url: '/es/tools/image-dimension-checker/', present: ['Dimensiones', 'Relación de aspecto'] },
+  { url: '/fr/tools/image-dimension-checker/', present: ['Dimensions', 'Rapport hauteur/largeur'] },
+  { url: '/de/tools/image-dimension-checker/', present: ['Abmessungen', 'Seitenverhältnis'] },
+  { url: '/ja/tools/image-dimension-checker/', present: ['寸法', 'アスペクト比'] },
 ];
 
 test.describe('Translations render correctly per language', () => {

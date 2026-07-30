@@ -15,7 +15,7 @@ import {
   websiteSchema,
   renderJsonLd,
 } from '../../lib/seo';
-import { ogLocaleFromLang, type LangCode } from '../../i18n';
+import { ogLocaleFromLang, LANG_CODES, type LangCode } from '../../i18n';
 
 interface Props extends SeoMeta {
   /** Current page language code. */
@@ -45,6 +45,13 @@ const locale = ogLocaleFromLang(lang as LangCode);
 
 const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
 
+// Extract language-independent path for hreflang
+let slug = Astro.url.pathname;
+if (lang !== 'en' && slug.startsWith(`/${lang}/`)) {
+  slug = slug.slice(`/${lang}`.length);
+}
+if (slug === '' || !slug.startsWith('/')) slug = '/' + slug;
+
 const defaultSchemas = includeDefaultSchema
   ? [organizationSchema(), websiteSchema()]
   : [];
@@ -58,6 +65,12 @@ const allSchemas = [...defaultSchemas, ...schemas];
 <link rel="canonical" href={canonical} />
 
 {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Hreflang -->
+{!noIndex && LANG_CODES.map((l) => (
+  <link rel="alternate" hreflang={l} href={l === 'en' ? `${SITE_URL}${slug}` : `${SITE_URL}/${l}${slug}`} />
+))}
+{!noIndex && <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${slug}`} />}
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />

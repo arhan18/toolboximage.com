@@ -1,23 +1,246 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import AppShell from '../components/layout/AppShell.astro';
-import CompressorTool from '../components/tools/CompressorTool.astro';
-import { softwareAppSchema, breadcrumbSchema } from '../lib/seo';
+import CompressorPageLayout from '../layouts/CompressorPageLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { faqSchema, howToSchema } from '../lib/seo';
+
+const faqs = [
+  {
+    q: 'What image formats can I compress?',
+    a: 'Our compressor supports JPEG, PNG, WebP, AVIF, GIF, SVG, HEIC, and TIFF input. You can output to any of these formats, plus optimize HEIC and TIFF. Each format uses its own encoder — mozJPEG for JPEG, libwebp for WebP, libaom for AVIF, and optimized deflate for PNG.',
+  },
+  {
+    q: 'How much can you compress an image?',
+    a: 'Typical savings depend on the format: JPEG photos compress 40-80%, PNG screenshots compress 10-40% lossless or 60-80% lossy, WebP images compress 25-35% better than JPEG, and AVIF compresses 30-50% better than WebP. Actual results vary by image content and quality setting.',
+  },
+  {
+    q: 'Does image compression lose quality?',
+    a: 'Lossy compression discards some image data to reduce file size — the key is that at quality settings above 75-80, the visual difference from the original is imperceptible at normal viewing sizes. Our side-by-side comparison slider lets you verify quality before downloading. We also offer lossless modes that preserve every pixel.',
+  },
+  {
+    q: 'What is the best image quality setting?',
+    a: 'Quality 75-85 is the sweet spot for web use: excellent compression with no visible loss. Quality 60-70 works for thumbnails and backgrounds. Below 50, artefacts become noticeable. Our Auto mode starts at quality 80 as a safe default for most use cases.',
+  },
+  {
+    q: 'Can I batch compress multiple images?',
+    a: 'Yes. Drop an entire folder of images and the queue processes them in parallel using all available CPU cores. No hard limit on quantity — compress as many images as you need, each up to 100 MB. Download individual files or everything as a ZIP.',
+  },
+  {
+    q: 'Are my images uploaded to a server?',
+    a: 'No. All compression happens entirely in your browser using WebAssembly — your images never touch our servers, CDN, or any third party. This means your photos, screenshots, and sensitive documents stay on your device at all times.',
+  },
+];
+
+const howToSteps = [
+  { name: 'Drop your images', text: 'Drag and drop one or more images onto the upload area, or click to browse. Supports JPEG, PNG, WebP, AVIF, GIF, SVG, HEIC, and TIFF.' },
+  { name: 'Adjust compression settings', text: 'Use the quality slider (1-100), enable target-size mode for a specific file size, or switch to lossless mode to preserve every pixel.' },
+  { name: 'Preview the result', text: 'Drag the side-by-side comparison slider to verify quality. The compressor shows the original and compressed file sizes for every image.' },
+  { name: 'Download your compressed images', text: 'Save individual files or download all compressed images as a ZIP archive. Your files never left your device.' },
+];
 ---
-<Layout
-  title="Compress Images Online — Free Browser-Based Tool | ToolBox Image"
-  description="Compress JPG, PNG, WebP, GIF, AVIF, SVG, and HEIC images without ever leaving your browser. Drop a folder of 500 photos — we'll handle the queue."
+
+<CompressorPageLayout
+  title="Compress Images Online — Free Browser-Based Image Compressor | ToolBox Image"
+  description="Compress JPG, PNG, WebP, GIF, AVIF, SVG, and HEIC images without ever leaving your browser. Drop a folder of 500 photos — we'll handle the queue. No uploads, browser-based, unlimited."
+  canonical="https://toolboximage.com/compressor/"
   ogImage="/og-image-compressor.png"
-  schemas={[
-    softwareAppSchema(),
-    breadcrumbSchema([
-      { name: 'Home', href: '/' },
-      { name: 'Image Tools', href: '/image-tools' },
-      { name: 'Compressor', href: '/compressor' },
-    ]),
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Image Tools', href: '/image-tools' },
+    { name: 'Compressor', href: '/compressor' },
   ]}
+  schemas={[faqSchema(faqs), howToSchema(howToSteps)]}
 >
-  <AppShell hideFooter={true}>
-    <CompressorTool />
-  </AppShell>
-</Layout>
+  <section slot="hero">
+    <Reveal>
+      <Badge eyebrow="Image Compressor" tone="info">Free</Badge>
+    </Reveal>
+    <Reveal delay={80}>
+      <h1 class="text-display-xl cp-title">Compress images online &mdash; free and private.</h1>
+    </Reveal>
+    <Reveal delay={160}>
+      <p class="text-body-lg cp-lead">
+        Drop a JPEG, PNG, WebP, AVIF, GIF, SVG, or HEIC &mdash; or five hundred of them &mdash;
+        and let our browser-based encoders shrink them down. No uploads, no server, no sign-up.
+        Your photos stay on your device.
+      </p>
+    </Reveal>
+  </section>
+
+  <section class="band band-canvas" slot="content">
+    <div class="container-narrow stack stack-lg">
+      <Reveal>
+        <h2 class="text-display-md">The most capable browser-based image compressor.</h2>
+        <p class="text-body-md cp-body-text">
+          This tool compresses images using industry-leading encoders compiled to WebAssembly &mdash;
+          mozJPEG for JPEG, libwebp for WebP, libaom for AVIF, and optimized deflate for PNG.
+          Every format gets its own specialized encoder tuned for maximum compression efficiency.
+          Unlike server-based tools that upload your images to a remote data centre, all processing
+          happens locally in your browser. Your images never travel across the internet &mdash;
+          they stay on your device from the moment you drop them until the moment you download
+          the compressed result.
+        </p>
+        <p class="text-body-md cp-body-text">
+          A typical 8-megapixel photo from a modern smartphone is 4-6 MB. Compressed at quality 80,
+          the same image becomes 200-600 KB &mdash; a 90% reduction &mdash; with no visible difference at
+          normal viewing distances. For websites, this means dramatically faster load times, lower
+          bandwidth costs, and better Core Web Vitals scores. For email attachments, it means your
+          photos arrive sharp and well within attachment limits. For social media, it means uploads
+          that process instantly instead of hanging on "uploading."
+        </p>
+
+        <h3 class="text-display-sm">Format-specific compression</h3>
+        <p class="text-body-md cp-body-text">
+          Each image format has different strengths and optimal use cases. JPEG is ideal for
+          photographs and complex images with smooth gradients &mdash; portraits, landscapes, and
+          product shots. PNG excels at images with sharp edges, text overlays, and transparency
+          &mdash; logos, screenshots, and UI elements. WebP offers the best all-around balance with
+          25-35% smaller files than JPEG at the same quality, plus transparency and animation
+          support. AVIF represents the state of the art with 30-50% better compression than WebP,
+          HDR support, and wide colour gamut. GIF is best kept for simple animations; converting
+          to WebP or AVIF typically reduces file size by 60-90%.
+        </p>
+
+        <h3 class="text-display-sm">Compression modes explained</h3>
+        <p class="text-body-md cp-body-text">
+          Our compressor offers three modes to match your workflow. <strong>Auto mode</strong>
+          applies heuristic defaults &mdash; quality 80, metadata stripping, and format-appropriate
+          defaults &mdash; for a one-click compress experience. <strong>Custom mode</strong> gives
+          you full control over quality (1-100), output format, resize dimensions, and metadata
+          preservation. <strong>Target-size mode</strong> automatically finds the optimal quality
+          setting to hit a specific file size target &mdash; for example, compress all images to
+          under 500 KB for email attachments. This mode uses a binary search algorithm to find
+          the highest quality that stays within your limit.
+        </p>
+
+        <h3 class="text-display-sm">Batch processing and parallel compression</h3>
+        <p class="text-body-md cp-body-text">
+          Our compressor processes images using all available CPU cores via Web Workers. A batch of
+          50 images is split across cores and compressed simultaneously, completing in seconds rather
+          than minutes. There is no hard limit on the number of images you can process at once &mdash;
+          the only constraint is your device's available memory. The queue is fully interactive: you
+          can remove individual images, adjust settings per-file, or apply the same settings to
+          everything. When processing is complete, download individual files or the entire batch
+          as a structured ZIP archive that preserves your folder organisation.
+        </p>
+
+        <h3 class="text-display-sm">Metadata handling and privacy</h3>
+        <p class="text-body-md cp-body-text">
+          Images carry hidden metadata that most people never see. EXIF data from cameras includes
+          make and model, lens and focal length, aperture, shutter speed, ISO, and GPS coordinates.
+          IPTC and XMP metadata contain captions, keywords, copyright, and author information. Our
+          compressor can strip all of this automatically &mdash; useful for privacy when sharing
+          images online &mdash; or preserve it when copyright and provenance must be maintained.
+        </p>
+
+        <h3 class="text-display-sm">A complete image optimization workflow</h3>
+        <p class="text-body-md cp-body-text">
+          Image compression is most effective as part of a broader optimization pipeline. Start by
+          <a href="/tools/resizer/" class="cp-inline-link">resizing</a> images to their display
+          dimensions &mdash; serving a 4000px-wide image in a 600px-wide slot wastes bandwidth.
+          Then <a href="/tools/cropper/" class="cp-inline-link">crop</a> to the exact aspect ratio
+          you need. Apply the appropriate compression settings for your output format. Finally,
+          <a href="/tools/converter/" class="cp-inline-link">convert</a> to a modern format like
+          WebP or AVIF if supported. Our tool ecosystem covers every step of this pipeline, all
+          running locally in your browser with no uploads required.
+        </p>
+
+        <p class="text-body-md cp-body-text">
+          The real-world impact of image compression is substantial. A photography portfolio with
+          50 full-resolution images at 5 MB each totals 250 MB. Compressing each to 500 KB brings
+          that down to 25 MB &mdash; a 10x reduction that turns a sluggish gallery into a snappy
+          one. An e-commerce catalogue with 1,000 product images at 2 MB each drops from 2 GB to
+          roughly 200 MB. A news site serving 500,000 article views per month with three images
+          per article saves approximately 3 TB of bandwidth monthly &mdash; cutting CDN costs by
+          hundreds of dollars. For email marketing, reducing a hero image from 1.5 MB to 300 KB
+          means it renders instantly instead of showing a broken placeholder while the recipient
+          waits. Social media managers compressing batches of 30-50 images before uploading can
+          cut monthly bandwidth from several gigabytes to a few hundred megabytes, keeping team
+          workflows fast and cloud storage bills low.
+        </p>
+
+        <p class="text-body-md cp-body-text">
+          Understanding which format to use for which image type is the difference between good
+          compression and great compression. High-detail photographs &mdash; landscapes with
+          foliage, cityscapes with brickwork, or macro shots with fine texture &mdash; benefit
+          most from quality settings of 85-95 in JPEG, WebP, or AVIF. Smooth-gradient images
+          like portraits, skies, or product shots on seamless backgrounds compress extremely
+          well at quality 60-75 because large areas of similar colour are efficiently encoded.
+          Screenshots and images with text overlays should use PNG with lossless compression or
+          WebP with alpha channel to preserve sharp edges and prevent the blocking artefacts that
+          JPEG introduces around high-contrast boundaries. Icons and simple graphics with fewer
+          than 256 colours compress best as 8-bit PNG or WebP with palette reduction. Matching
+          the format and quality to the image content is the most impactful optimisation you can
+          make &mdash; and our compressor gives you the tools and preview to get it right every
+          time.
+        </p>
+
+        <h3 class="text-display-sm">How to compress images &mdash; step by step</h3>
+        <p class="text-body-md cp-body-text">
+          <strong>1. Drop your images.</strong> Drag files onto the upload area or click to browse.
+          <strong>2. Choose your mode.</strong> Auto for one-click, Custom for full control, or
+          Target-size for a specific file size. <strong>3. Preview.</strong> Drag the comparison
+          slider to verify quality on any image. <strong>4. Download.</strong> Save individual
+          files or everything as a ZIP.
+        </p>
+        <p class="text-body-md cp-body-text">
+          Need format-specific help? Try our dedicated
+          <a href="/compress-jpeg/" class="cp-inline-link">JPEG compressor</a>,
+          <a href="/compress-png/" class="cp-inline-link">PNG compressor</a>,
+          <a href="/compress-webp/" class="cp-inline-link">WebP compressor</a>, and
+          <a href="/compress-avif/" class="cp-inline-link">AVIF compressor</a> pages.
+          For batch jobs, use the <a href="/bulk-image-compressor/" class="cp-inline-link">bulk compressor</a>.
+          Compare formats with our
+          <a href="/webp-vs-avif-compression/" class="cp-inline-link">WebP vs AVIF comparison</a>
+          and <a href="/lossy-vs-lossless-compression/" class="cp-inline-link">lossy vs lossless guide</a>.
+        </p>
+      </Reveal>
+    </div>
+  </section>
+
+  <section class="band band-soft" slot="faq">
+    <div class="container container-narrow stack stack-lg">
+      <Reveal>
+        <h2 class="text-display-lg">Frequently asked questions</h2>
+      </Reveal>
+      <Reveal delay={80}>
+        <FAQ items={faqs} tone="light" />
+      </Reveal>
+    </div>
+  </section>
+</CompressorPageLayout>
+
+<style>
+  .cp-title { margin: 0; max-width: 22ch; }
+  .cp-lead { margin: 0; color: var(--color-body); max-width: 64ch; }
+
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  @media (max-width: 600px) {
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

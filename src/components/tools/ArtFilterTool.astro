@@ -1,0 +1,752 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('art-filter')!;
+const isEn = lang === 'en';
+const filters = [
+  { id: 'oil-paint', name: isEn ? 'Oil Painting' : _('artFilter.oilPaint') },
+  { id: 'pencil-sketch', name: isEn ? 'Pencil Sketch' : _('artFilter.pencilSketch') },
+  { id: 'watercolor', name: isEn ? 'Watercolor' : _('artFilter.watercolor') },
+  { id: 'mosaic', name: isEn ? 'Mosaic' : _('artFilter.mosaic') },
+  { id: 'neon-glow', name: isEn ? 'Neon Glow' : _('artFilter.neonGlow') },
+  { id: 'pop-art', name: isEn ? 'Pop Art' : _('artFilter.popArt') },
+  { id: 'pointilism', name: isEn ? 'Pointilism' : _('artFilter.pointilism') },
+  { id: 'crosshatch', name: isEn ? 'Crosshatch' : _('artFilter.crosshatch') },
+];
+---
+<section class="af-workflow stack stack-lg" data-art-filter>
+  <ToolUpload {tool} lang={lang} />
+  <input type="file" accept="image/*" data-af-file-input hidden aria-hidden="true" />
+
+  <section class="af-preview-area" data-af-preview hidden>
+    <figure class="af-preview-fig">
+      <figcaption class="text-caption-mono af-preview-label">{_('artFilter.original')}</figcaption>
+      <div class="af-preview-frame">
+        <img data-af-original alt={_('artFilter.original')} class="af-preview-img" />
+      </div>
+      <p class="text-caption af-preview-size" data-af-original-size></p>
+    </figure>
+    <div class="af-preview-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+    <figure class="af-preview-fig">
+      <figcaption class="text-caption-mono af-preview-label" data-af-result-label>{_('artFilter.result')}</figcaption>
+      <div class="af-preview-frame">
+        <img data-af-result alt={_('artFilter.result')} class="af-preview-img" />
+      </div>
+      <p class="text-caption af-preview-size" data-af-result-size></p>
+    </figure>
+  </section>
+
+  <ToolSettingsPanel {tool} lang={lang}>
+    <div slot="settings-actions">
+      <span class="text-caption-mono" style="color:var(--color-mute);" data-af-file-name></span>
+    </div>
+    <div slot="settings-controls" class="af-controls">
+      <div class="af-filter-grid">
+        {filters.map(f => (
+          <button type="button" class="af-filter-btn" data-af-filter={f.id}>
+            {f.name}
+          </button>
+        ))}
+      </div>
+      <label class="af-field">
+        <span class="text-caption-mono af-label">{_('artFilter.strength')}</span>
+        <div class="af-slider-row">
+          <input type="range" class="af-slider" data-af-strength min="0" max="100" value="50" />
+          <span class="text-body-sm-strong af-value" data-af-strength-val>50%</span>
+        </div>
+      </label>
+      <div class="af-actions">
+        <button type="button" class="af-apply-btn" data-af-apply disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          {_('artFilter.apply')}
+        </button>
+      </div>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="af-download" data-af-download hidden>
+    <div class="af-download-bar">
+      <div class="af-download-info">
+        <p class="text-caption-mono af-download-label">{_('artFilter.result')}</p>
+        <p class="text-body-sm-strong" data-af-download-name></p>
+      </div>
+      <button type="button" class="results-btn results-btn-primary" data-af-download-btn>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('artFilter.downloadBtn')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<!-- Processing overlay -->
+<div class="af-overlay" data-af-overlay hidden>
+  <div class="af-overlay-card">
+    <div class="af-spinner"></div>
+    <span class="text-body-sm-strong">{_('artFilter.processing')}</span>
+  </div>
+</div>
+
+<script>
+const origImg = document.querySelector<HTMLImageElement>('[data-af-original]');
+const origSize = document.querySelector<HTMLElement>('[data-af-original-size]');
+const resultImg = document.querySelector<HTMLImageElement>('[data-af-result]');
+const resultSize = document.querySelector<HTMLElement>('[data-af-result-size]');
+const resultLabel = document.querySelector<HTMLElement>('[data-af-result-label]');
+const previewArea = document.querySelector<HTMLElement>('[data-af-preview]');
+const downloadSection = document.querySelector<HTMLElement>('[data-af-download]');
+const downloadBtn = document.querySelector<HTMLButtonElement>('[data-af-download-btn]');
+const downloadNameEl = document.querySelector<HTMLElement>('[data-af-download-name]');
+const fileNameEl = document.querySelector<HTMLElement>('[data-af-file-name]');
+const strengthSlider = document.querySelector<HTMLInputElement>('[data-af-strength]');
+const strengthVal = document.querySelector<HTMLElement>('[data-af-strength-val]');
+const applyBtn = document.querySelector<HTMLButtonElement>('[data-af-apply]');
+const overlay = document.querySelector<HTMLElement>('[data-af-overlay]');
+const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-af-filter]');
+const toolFileInput = document.querySelector<HTMLInputElement>('[data-af-file-input]');
+
+let sourceFile: File | null = null;
+let sourceData: ImageData | null = null;
+let filteredData: ImageData | null = null;
+let currentFilter = 'oil-paint';
+
+function i18n(key: string): string {
+  return document.querySelector(`[data-i18n="${key}"]`)?.textContent ?? key;
+}
+
+// ====== Canvas Filters ======
+
+function clamp(v: number, lo = 0, hi = 255): number {
+  return v < lo ? lo : v > hi ? hi : v;
+}
+
+function sobelEdgeMagnitude(gray: Float32Array, w: number, h: number): Float32Array {
+  const edges = new Float32Array(w * h);
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const tl = gray[i - w - 1], tc = gray[i - w], tr = gray[i - w + 1];
+      const ml = gray[i - 1], mr = gray[i + 1];
+      const bl = gray[i + w - 1], bc = gray[i + w], br = gray[i + w + 1];
+      const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+      const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+      edges[i] = Math.sqrt(gx * gx + gy * gy);
+    }
+  }
+  return edges;
+}
+
+function gaussianKernel(radius: number): Float32Array {
+  const size = 2 * radius + 1;
+  const kernel = new Float32Array(size);
+  const sigma = radius / 2;
+  let sum = 0;
+  for (let i = 0; i < size; i++) {
+    const x = i - radius;
+    kernel[i] = Math.exp(-(x * x) / (2 * sigma * sigma));
+    sum += kernel[i];
+  }
+  for (let i = 0; i < size; i++) kernel[i] /= sum;
+  return kernel;
+}
+
+function gaussianBlurChannel(data: Float32Array, w: number, h: number, radius: number): void {
+  if (radius < 1) return;
+  const kernel = gaussianKernel(radius);
+  const tmp = new Float32Array(w * h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      for (let kx = -radius; kx <= radius; kx++) {
+        const px = clamp(x + kx, 0, w - 1);
+        sum += data[y * w + px] * kernel[kx + radius];
+      }
+      tmp[y * w + x] = sum;
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      for (let ky = -radius; ky <= radius; ky++) {
+        const py = clamp(y + ky, 0, h - 1);
+        sum += tmp[py * w + x] * kernel[ky + radius];
+      }
+      data[y * w + x] = sum;
+    }
+  }
+}
+
+function luminance(d: Uint8ClampedArray, i: number): number {
+  return 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+}
+
+function applyOilPaint(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const out = new Uint8ClampedArray(d.length);
+  const radius = Math.max(2, Math.round(strength * 5 / 100 + 1));
+  const bins = 20;
+  const sumR = new Int32Array(bins);
+  const sumG = new Int32Array(bins);
+  const sumB = new Int32Array(bins);
+  const cnt = new Int32Array(bins);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      sumR.fill(0); sumG.fill(0); sumB.fill(0); cnt.fill(0);
+      for (let dy = -radius; dy <= radius; dy++) {
+        for (let dx = -radius; dx <= radius; dx++) {
+          const px = x + dx, py = y + dy;
+          if (px < 0 || px >= w || py < 0 || py >= h) continue;
+          const i = (py * w + px) * 4;
+          const lum = luminance(d, i);
+          const bin = Math.min(bins - 1, Math.floor(lum * bins / 256));
+          sumR[bin] += d[i]; sumG[bin] += d[i + 1]; sumB[bin] += d[i + 2];
+          cnt[bin]++;
+        }
+      }
+      let maxC = 0, maxB = 0;
+      for (let b = 0; b < bins; b++) {
+        if (cnt[b] > maxC) { maxC = cnt[b]; maxB = b; }
+      }
+      const oi = (y * w + x) * 4;
+      const n = Math.max(1, cnt[maxB]);
+      out[oi] = clamp(sumR[maxB] / n);
+      out[oi + 1] = clamp(sumG[maxB] / n);
+      out[oi + 2] = clamp(sumB[maxB] / n);
+      out[oi + 3] = d[oi + 3];
+    }
+  }
+  return new ImageData(out, w, h);
+}
+
+function applyPencilSketch(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const out = new Uint8ClampedArray(d.length);
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const di = i * 4;
+    gray[i] = luminance(d, di);
+  }
+  const edges = sobelEdgeMagnitude(gray, w, h);
+  const threshold = 255 * (1 - strength / 100);
+  const blurR = Math.max(1, Math.round(strength * 2 / 100 + 1));
+  gaussianBlurChannel(gray, w, h, blurR);
+
+  for (let i = 0; i < w * h; i++) {
+    const e = edges[i];
+    const line = e > threshold ? clamp(255 - e * 2) : 255;
+    const tone = gray[i];
+    const mix = line < 200 ? line : clamp(tone * 0.85 + 30);
+    const oi = i * 4;
+    out[oi] = mix; out[oi + 1] = mix; out[oi + 2] = mix; out[oi + 3] = d[oi + 3];
+  }
+  return new ImageData(out, w, h);
+}
+
+function applyWatercolor(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const out = new Uint8ClampedArray(d.length);
+  const passes = Math.max(1, Math.round(strength / 15));
+  const radius = Math.max(1, Math.round(strength * 2 / 100 + 1));
+  let temp = new Uint8ClampedArray(d);
+
+  for (let p = 0; p < passes; p++) {
+    const inData = temp;
+    temp = new Uint8ClampedArray(d.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const valsR: number[] = [];
+        const valsG: number[] = [];
+        const valsB: number[] = [];
+        for (let dy = -radius; dy <= radius; dy++) {
+          for (let dx = -radius; dx <= radius; dx++) {
+            const px = clamp(x + dx, 0, w - 1);
+            const py = clamp(y + dy, 0, h - 1);
+            const i = (py * w + px) * 4;
+            valsR.push(inData[i]); valsG.push(inData[i + 1]); valsB.push(inData[i + 2]);
+          }
+        }
+        valsR.sort((a, b) => a - b);
+        valsG.sort((a, b) => a - b);
+        valsB.sort((a, b) => a - b);
+        const mid = Math.floor(valsR.length / 2);
+        const ci = (y * w + x) * 4;
+        temp[ci] = valsR[mid]; temp[ci + 1] = valsG[mid]; temp[ci + 2] = valsB[mid]; temp[ci + 3] = inData[ci + 3];
+      }
+    }
+  }
+
+  const q = Math.max(4, Math.round(24 - strength * 0.16));
+  const edgeStr = strength / 300;
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const di = i * 4;
+    gray[i] = luminance(temp, di);
+  }
+  const edges = sobelEdgeMagnitude(gray, w, h);
+
+  for (let i = 0; i < w * h; i++) {
+    const oi = i * 4;
+    out[oi] = clamp(Math.round(temp[oi] / q) * q - edges[i] * edgeStr);
+    out[oi + 1] = clamp(Math.round(temp[oi + 1] / q) * q - edges[i] * edgeStr * 0.8);
+    out[oi + 2] = clamp(Math.round(temp[oi + 2] / q) * q - edges[i] * edgeStr * 0.6);
+    out[oi + 3] = temp[oi + 3];
+  }
+  return new ImageData(out, w, h);
+}
+
+function applyMosaic(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const out = new Uint8ClampedArray(d.length);
+  const cell = Math.max(6, Math.round(strength / 100 * 28 + 6));
+  const grout = Math.max(1, Math.round(cell * 0.08));
+
+  for (let y = 0; y < h; y += cell) {
+    for (let x = 0; x < w; x += cell) {
+      let r = 0, g = 0, b = 0, count = 0;
+      const ey = Math.min(y + cell, h), ex = Math.min(x + cell, w);
+      for (let dy = y; dy < ey; dy++) {
+        for (let dx = x; dx < ex; dx++) {
+          const i = (dy * w + dx) * 4;
+          r += d[i]; g += d[i + 1]; b += d[i + 2]; count++;
+        }
+      }
+      r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
+      for (let dy = y; dy < ey; dy++) {
+        for (let dx = x; dx < ex; dx++) {
+          const i = (dy * w + dx) * 4;
+          const nearLeft = dx - x < grout || dy - y < grout;
+          const nearRight = ex - dx <= grout || ey - dy <= grout;
+          if (nearLeft || nearRight) {
+            const darken = 0.4;
+            out[i] = clamp(r * darken); out[i + 1] = clamp(g * darken); out[i + 2] = clamp(b * darken);
+          } else {
+            out[i] = r; out[i + 1] = g; out[i + 2] = b;
+          }
+          out[i + 3] = d[i + 3];
+        }
+      }
+    }
+  }
+  return new ImageData(out, w, h);
+}
+
+function applyNeonGlow(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const out = new Uint8ClampedArray(d.length);
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const di = i * 4;
+    gray[i] = luminance(d, di);
+  }
+  const edges = sobelEdgeMagnitude(gray, w, h);
+
+  const glowRadius = Math.max(1, Math.round(strength * 3 / 100 + 1));
+  const glowBuf = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) glowBuf[i] = edges[i];
+  gaussianBlurChannel(glowBuf, w, h, glowRadius);
+
+  const neonColors: [number, number, number][] = [
+    [0, 255, 255], [255, 0, 255], [255, 255, 0], [0, 255, 128], [255, 128, 0]
+  ];
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const glow = clamp(glowBuf[i] * (strength / 50));
+      const col = neonColors[(x + y) % neonColors.length];
+      const oi = i * 4;
+      const bg = 10;
+      out[oi] = clamp(bg + (col[0] - bg) * glow / 255);
+      out[oi + 1] = clamp(bg + (col[1] - bg) * glow / 255);
+      out[oi + 2] = clamp(bg + (col[2] - bg) * glow / 255);
+      out[oi + 3] = d[oi + 3];
+    }
+  }
+  return new ImageData(out, w, h);
+}
+
+function applyPopArt(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const out = new Uint8ClampedArray(d.length);
+  const levels = Math.max(3, Math.round(8 - strength * 4 / 100));
+  const step = 256 / levels;
+
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const di = i * 4;
+    gray[i] = luminance(d, di);
+  }
+  const edges = sobelEdgeMagnitude(gray, w, h);
+  const edgeThreshold = 40;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const qR = Math.round(d[i] / step) * step;
+      const qG = Math.round(d[i + 1] / step) * step;
+      const qB = Math.round(d[i + 2] / step) * step;
+      const e = edges[y * w + x];
+      if (e > edgeThreshold) {
+        out[i] = Math.round(Math.max(0, qR - e * 0.5));
+        out[i + 1] = Math.round(Math.max(0, qG - e * 0.5));
+        out[i + 2] = Math.round(Math.max(0, qB - e * 0.5));
+      } else {
+        out[i] = qR; out[i + 1] = qG; out[i + 2] = qB;
+      }
+      out[i + 3] = d[i + 3];
+    }
+  }
+
+  if (strength > 30) {
+    for (let y = 0; y < h; y += 5) {
+      for (let x = 0; x < w; x += 5) {
+        const i = (y * w + x) * 4;
+        const bright = (out[i] + out[i + 1] + out[i + 2]) / 3;
+        if (bright > 180) {
+          const dotR = Math.min(2, Math.floor((y % 10) / 3) + 1);
+          const dotC = Math.min(2, Math.floor((x % 10) / 3) + 1);
+          for (let dy = 0; dy < dotR && y + dy < h; dy++) {
+            for (let dx = 0; dx < dotC && x + dx < w; dx++) {
+              const ci = ((y + dy) * w + (x + dx)) * 4;
+              out[ci] = 255; out[ci + 1] = 255; out[ci + 2] = 255;
+            }
+          }
+        }
+      }
+    }
+  }
+  return new ImageData(out, w, h);
+}
+
+function applyPointilism(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  let avgR = 0, avgG = 0, avgB = 0, total = 0;
+  for (let i = 0; i < w * h; i++) {
+    const di = i * 4;
+    avgR += d[di]; avgG += d[di + 1]; avgB += d[di + 2]; total++;
+  }
+  ctx.fillStyle = `rgb(${avgR / total},${avgG / total},${avgB / total})`;
+  ctx.fillRect(0, 0, w, h);
+
+  const dotSize = Math.max(1.5, 4 - strength * 2.5 / 100);
+  const spacing = Math.max(3, Math.round(12 - strength * 7 / 100));
+
+  for (let y = spacing / 2; y < h; y += spacing) {
+    for (let x = spacing / 2; x < w; x += spacing) {
+      const sx = clamp(x + Math.round((((x * 7 + y * 13) % 5) - 2) * spacing * 0.12), 0, w - 1);
+      const sy = clamp(y + Math.round((((x * 11 + y * 3) % 5) - 2) * spacing * 0.12), 0, h - 1);
+      const i = (sy * w + sx) * 4;
+      const lum = luminance(d, i);
+      const r = Math.max(0.5, dotSize * (1 - lum / 255 * 0.3));
+      ctx.beginPath();
+      ctx.arc(sx, sy, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${d[i]},${d[i + 1]},${d[i + 2]},0.85)`;
+      ctx.fill();
+    }
+  }
+  return ctx.getImageData(0, 0, w, h);
+}
+
+function applyCrosshatch(src: ImageData, strength: number): ImageData {
+  const w = src.width, h = src.height, d = src.data;
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const di = i * 4;
+    gray[i] = luminance(d, di);
+  }
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, w, h);
+
+  const spacing = Math.max(5, Math.round(18 - strength * 0.12));
+  const lineWidth = Math.max(0.5, 1.5 - strength / 200);
+
+  function drawHatch(angle: number) {
+    const cosA = Math.cos(angle), sinA = Math.sin(angle);
+    const diag = Math.sqrt(w * w + h * h);
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    ctx.lineWidth = lineWidth;
+    for (let t = -diag; t < diag; t += spacing) {
+      const x1 = w / 2 + cosA * t - sinA * diag;
+      const y1 = h / 2 + sinA * t + cosA * diag;
+      const x2 = w / 2 + cosA * t + sinA * diag;
+      const y2 = h / 2 + sinA * t - cosA * diag;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+  }
+
+  drawHatch(0);
+  drawHatch(Math.PI / 4);
+  drawHatch(Math.PI / 2);
+  drawHatch(3 * Math.PI / 4);
+
+  const hatchData = ctx.getImageData(0, 0, w, h);
+  const hd = hatchData.data;
+  const result = new Uint8ClampedArray(d.length);
+
+  for (let i = 0; i < w * h; i++) {
+    const oi = i * 4;
+    const lum = gray[i];
+    const darkness = 1 - lum / 255;
+    const hatchVal = hd[oi];
+    const whiteAmount = hatchVal / 255;
+    const mix = clamp(255 - darkness * (255 - hatchVal) * 1.2);
+    result[oi] = mix; result[oi + 1] = mix; result[oi + 2] = mix; result[oi + 3] = d[oi + 3];
+  }
+  return new ImageData(result, w, h);
+}
+
+// ====== Core logic ======
+
+function getFilterFn() {
+  const strength = parseInt(strengthSlider?.value || '50', 10);
+  switch (currentFilter) {
+    case 'oil-paint': return (d: ImageData) => applyOilPaint(d, strength);
+    case 'pencil-sketch': return (d: ImageData) => applyPencilSketch(d, strength);
+    case 'watercolor': return (d: ImageData) => applyWatercolor(d, strength);
+    case 'mosaic': return (d: ImageData) => applyMosaic(d, strength);
+    case 'neon-glow': return (d: ImageData) => applyNeonGlow(d, strength);
+    case 'pop-art': return (d: ImageData) => applyPopArt(d, strength);
+    case 'pointilism': return (d: ImageData) => applyPointilism(d, strength);
+    case 'crosshatch': return (d: ImageData) => applyCrosshatch(d, strength);
+    default: return (d: ImageData) => d;
+  }
+}
+
+function runFilter() {
+  if (!sourceData) return;
+  const fn = getFilterFn();
+  overlay?.removeAttribute('hidden');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      filteredData = fn(sourceData!);
+      const blob = dataToBlobSync(filteredData);
+      const url = URL.createObjectURL(blob);
+      resultImg!.src = url;
+      overlay?.setAttribute('hidden', '');
+      resultSize!.textContent = formatSize(blob.size);
+      applyBtn!.disabled = false;
+      downloadSection!.removeAttribute('hidden');
+      const name = sourceFile!.name.replace(/\.[^.]+$/, '') + '-art.png';
+      downloadNameEl!.textContent = name;
+    });
+  });
+}
+
+function dataToBlobSync(data: ImageData): Blob {
+  const c = document.createElement('canvas');
+  c.width = data.width; c.height = data.height;
+  c.getContext('2d')!.putImageData(data, 0, 0);
+  const bin = atob(c.toDataURL('image/png').split(',')[1]);
+  const buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return new Blob([buf], { type: 'image/png' });
+}
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+  return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+}
+
+// ====== Upload handler ======
+
+function onFilesReceived(files: File[]) {
+  const file = files[0];
+  if (!file) return;
+  sourceFile = file;
+  previewArea?.removeAttribute('hidden');
+  downloadSection?.setAttribute('hidden', '');
+  applyBtn!.disabled = true;
+
+  const img = new Image();
+  img.onload = () => {
+    const MAX = 1200;
+    let w = img.naturalWidth, h = img.naturalHeight;
+    if (w > MAX || h > MAX) {
+      const scale = Math.min(MAX / w, MAX / h);
+      w = Math.round(w * scale); h = Math.round(h * scale);
+    }
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d')!;
+    ctx.drawImage(img, 0, 0, w, h);
+    sourceData = ctx.getImageData(0, 0, w, h);
+    origImg!.src = img.src;
+    origSize!.textContent = formatSize(file.size);
+    fileNameEl!.textContent = file.name;
+    applyBtn!.disabled = false;
+    runFilter();
+  };
+  img.src = URL.createObjectURL(file);
+}
+
+// ====== File input interception ======
+
+if (toolFileInput) {
+  toolFileInput.addEventListener('change', () => {
+    const files = Array.from(toolFileInput.files || []);
+    toolFileInput.value = '';
+    if (files.length) onFilesReceived(files);
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+  if (!zone) return;
+  if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  requestAnimationFrame(() => toolFileInput?.click());
+}, { capture: true });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+  if (!zone) return;
+  e.stopImmediatePropagation();
+  e.preventDefault();
+  requestAnimationFrame(() => toolFileInput?.click());
+}, { capture: true });
+
+// ====== Event listeners ======
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.removeAttribute('data-active'));
+    btn.setAttribute('data-active', 'true');
+    currentFilter = btn.getAttribute('data-af-filter') || 'oil-paint';
+    if (sourceData) runFilter();
+  });
+});
+
+strengthSlider?.addEventListener('input', () => {
+  const v = strengthSlider.value;
+  strengthVal!.textContent = v + '%';
+});
+
+applyBtn?.addEventListener('click', runFilter);
+
+downloadBtn?.addEventListener('click', () => {
+  if (!filteredData) return;
+  const blob = dataToBlobSync(filteredData);
+  const name = sourceFile!.name.replace(/\.[^.]+$/, '') + '-art.png';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+
+<style>
+  .af-controls { display: flex; flex-direction: column; gap: var(--space-md); }
+  .af-filter-grid { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .af-filter-btn {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    color: var(--color-body);
+    font-size: var(--text-body-sm);
+    cursor: pointer;
+    transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+  }
+  .af-filter-btn:hover { border-color: var(--color-link); color: var(--color-link); }
+  .af-filter-btn[data-active] {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary);
+  }
+  .af-field { display: flex; flex-direction: column; gap: var(--space-xs); }
+  .af-slider-row { display: flex; align-items: center; gap: var(--space-sm); }
+  .af-slider { flex: 1; }
+  .af-value { min-width: 3em; text-align: right; }
+  .af-actions { margin-top: var(--space-xs); }
+  .af-apply-btn {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-md);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    transition: opacity var(--dur-fast);
+  }
+  .af-apply-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .af-apply-btn:hover:not(:disabled) { opacity: 0.9; }
+
+  .af-workflow { position: relative; }
+  .af-preview-area {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-lg);
+    align-items: start;
+  }
+  .af-preview-fig { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; }
+  .af-preview-frame {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-canvas-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+  }
+  .af-preview-img { max-width: 100%; max-height: 400px; display: block; }
+  .af-preview-arrow { align-self: center; color: var(--color-mute); }
+  .af-preview-size { margin: 0; color: var(--color-mute); }
+
+  .af-download-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+    padding: var(--space-md); background: var(--color-canvas-soft);
+    border-radius: var(--radius-md); border: 1px solid var(--color-hairline);
+  }
+  .af-download-info { display: flex; flex-direction: column; gap: var(--space-2xs); min-width: 0; }
+  .af-download-label { margin: 0; }
+  .af-download-name { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .af-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.4);
+  }
+  .af-overlay-card {
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-md);
+    padding: var(--space-xl); background: var(--color-canvas);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-3);
+  }
+  .af-spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--color-hairline);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: af-spin 0.8s linear infinite;
+  }
+  @keyframes af-spin { to { transform: rotate(360deg); } }
+
+  @media (max-width: 600px) {
+    .af-preview-area { grid-template-columns: 1fr; }
+    .af-preview-arrow { transform: rotate(90deg); }
+  }
+</style>

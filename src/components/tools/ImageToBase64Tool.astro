@@ -1,0 +1,683 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('image-to-base64')!;
+---
+
+<section class="b64-workflow stack stack-lg">
+  <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-b64-file-input hidden aria-hidden="true" />
+
+  <section class="b64-preview-area" data-b64-preview hidden>
+    <figure class="b64-preview-fig">
+      <figcaption class="text-caption-mono b64-preview-label" data-i18n="b64.original">{_('b64.original')}</figcaption>
+      <div class="b64-preview-frame">
+        <img data-b64-original alt="" class="b64-preview-img" />
+      </div>
+      <p class="text-caption b64-preview-size" data-b64-file-info></p>
+    </figure>
+  </section>
+
+  <section class="b64-output" data-b64-output hidden>
+    <div class="b64-output-header">
+      <h3 class="text-caption-mono b64-output-label" data-i18n="b64.output">{_('b64.output')}</h3>
+      <div class="b64-mode-toggle" role="radiogroup" data-b64-mode>
+        <button type="button" class="b64-mode-btn" data-b64-mode-btn="data-url" aria-checked="true" data-i18n="b64.dataUrl">{_('b64.dataUrl')}</button>
+        <button type="button" class="b64-mode-btn" data-b64-mode-btn="raw" aria-checked="false" data-i18n="b64.rawBase64">{_('b64.rawBase64')}</button>
+      </div>
+    </div>
+
+    <div class="b64-output-body">
+      <textarea class="b64-textarea" data-b64-textarea rows="8" readonly spellcheck="false"></textarea>
+      <div class="b64-output-actions">
+        <button type="button" class="results-btn results-btn-primary b64-copy-btn" data-b64-copy>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-b64-copy-label data-i18n="b64.copy">{_('b64.copy')}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="b64-size-comparison" data-b64-size-compare>
+      <table class="b64-size-table">
+        <tr>
+          <td class="text-caption-mono b64-size-label" data-i18n="b64.fileSize">{_('b64.fileSize')}</td>
+          <td class="text-body-sm" data-b64-original-size></td>
+        </tr>
+        <tr>
+          <td class="text-caption-mono b64-size-label" data-i18n="b64.base64Size">{_('b64.base64Size')}</td>
+          <td class="text-body-sm" data-b64-base64-size></td>
+        </tr>
+        <tr>
+          <td class="text-caption-mono b64-size-label" data-i18n="b64.overhead">{_('b64.overhead')}</td>
+          <td class="text-body-sm" data-b64-overhead></td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="b64-snippet" data-b64-snippet hidden>
+      <h4 class="text-caption-mono b64-snippet-label" data-i18n="b64.snippet">{_('b64.snippet')}</h4>
+      <div class="b64-snippet-tabs" role="radiogroup" data-b64-snippet-mode>
+        <button type="button" class="b64-snippet-btn" data-b64-snippet-btn="css" aria-checked="true" data-i18n="b64.cssBg">{_('b64.cssBg')}</button>
+        <button type="button" class="b64-snippet-btn" data-b64-snippet-btn="html" aria-checked="false" data-i18n="b64.htmlImg">{_('b64.htmlImg')}</button>
+      </div>
+      <textarea class="b64-textarea b64-snippet-textarea" data-b64-snippet-textarea rows="3" readonly spellcheck="false"></textarea>
+      <div class="b64-output-actions">
+        <button type="button" class="results-btn results-btn-primary b64-copy-btn" data-b64-snippet-copy>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-b64-snippet-copy-label data-i18n="b64.copy">{_('b64.copy')}</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div data-action="paste" class="b64-paste-zone" data-i18n="b64.pasteHint">{_('b64.pasteHint')}</div>
+
+  <div class="b64-clear-wrap">
+    <button type="button" class="b64-clear-btn" data-b64-clear data-i18n="b64.clear">{_('b64.clear')}</button>
+  </div>
+</section>
+
+<script>
+  const b64FileInput = document.querySelector<HTMLInputElement>('[data-b64-file-input]');
+  const previewArea = document.querySelector<HTMLElement>('[data-b64-preview]');
+  const origImg = document.querySelector<HTMLImageElement>('[data-b64-original]');
+  const fileInfo = document.querySelector<HTMLElement>('[data-b64-file-info]');
+  const outputSection = document.querySelector<HTMLElement>('[data-b64-output]');
+  const textarea = document.querySelector<HTMLTextAreaElement>('[data-b64-textarea]');
+  const origSizeEl = document.querySelector<HTMLElement>('[data-b64-original-size]');
+  const base64SizeEl = document.querySelector<HTMLElement>('[data-b64-base64-size]');
+  const overheadEl = document.querySelector<HTMLElement>('[data-b64-overhead]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-b64-copy]');
+  const copyLabel = document.querySelector<HTMLElement>('[data-b64-copy-label]');
+  const pasteZone = document.querySelector<HTMLElement>('[data-action="paste"]');
+  const clearBtn = document.querySelector<HTMLButtonElement>('[data-b64-clear]');
+  const modeBtns = document.querySelectorAll<HTMLButtonElement>('[data-b64-mode-btn]');
+  const snippetSection = document.querySelector<HTMLElement>('[data-b64-snippet]');
+  const snippetTextarea = document.querySelector<HTMLTextAreaElement>('[data-b64-snippet-textarea]');
+  const snippetModeBtns = document.querySelectorAll<HTMLButtonElement>('[data-b64-snippet-btn]');
+  const snippetCopyBtn = document.querySelector<HTMLButtonElement>('[data-b64-snippet-copy]');
+  const snippetCopyLabel = document.querySelector<HTMLElement>('[data-b64-snippet-copy-label]');
+
+  const i18n = (key: string): string =>
+    document.querySelector(`[data-i18n="${key}"]`)?.textContent ?? key;
+
+  let currentDataUrl = '';
+  let currentRawBase64 = '';
+  let currentMimeType = '';
+  let currentFileName = '';
+
+  const formatBytes = (bytes: number): string => {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  };
+
+  const getBase64FromDataUrl = (dataUrl: string): string => {
+    const comma = dataUrl.indexOf(',');
+    return comma !== -1 ? dataUrl.slice(comma + 1) : dataUrl;
+  };
+
+  const getMimeFromDataUrl = (dataUrl: string): string => {
+    const match = dataUrl.match(/^data:(.*?);/);
+    return match ? match[1] : 'image/png';
+  };
+
+  const updateSnippet = () => {
+    if (!snippetSection || !snippetTextarea || !currentDataUrl) return;
+    snippetSection.hidden = false;
+
+    const activeSnippetBtn = document.querySelector<HTMLButtonElement>('[data-b64-snippet-btn][aria-checked="true"]');
+    const mode = activeSnippetBtn?.dataset.b64SnippetBtn || 'css';
+
+    if (mode === 'css') {
+      snippetTextarea.value = `background-image: url('${currentDataUrl}');`;
+    } else {
+      snippetTextarea.value = `<img src="${currentDataUrl}" alt="" />`;
+    }
+  };
+
+  const onFilesReceived = (files: File[]) => {
+    if (!files.length) return;
+    const file = files[0];
+    currentFileName = file.name;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      currentDataUrl = reader.result as string;
+      currentMimeType = getMimeFromDataUrl(currentDataUrl);
+      currentRawBase64 = getBase64FromDataUrl(currentDataUrl);
+
+      if (origImg) origImg.src = currentDataUrl;
+      if (fileInfo) fileInfo.textContent = `${file.name} · ${formatBytes(file.size)} · ${file.type}`;
+      if (previewArea) previewArea.hidden = false;
+      if (outputSection) outputSection.hidden = false;
+
+      updateOutput();
+      updateSizeComparison(file.size);
+      updateSnippet();
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const updateOutput = () => {
+    if (!textarea) return;
+    const activeBtn = document.querySelector<HTMLButtonElement>('[data-b64-mode-btn][aria-checked="true"]');
+    const mode = activeBtn?.dataset.b64ModeBtn || 'data-url';
+
+    if (mode === 'raw') {
+      textarea.value = currentRawBase64;
+    } else {
+      textarea.value = currentDataUrl;
+    }
+  };
+
+  const updateSizeComparison = (originalSize: number) => {
+    const base64Len = currentDataUrl.length;
+    const overhead = ((base64Len / originalSize) - 1) * 100;
+
+    if (origSizeEl) origSizeEl.textContent = formatBytes(originalSize);
+    if (base64SizeEl) base64SizeEl.textContent = formatBytes(base64Len);
+    if (overheadEl) overheadEl.textContent = `+${overhead.toFixed(1)}%`;
+  };
+
+  const resetAll = () => {
+    currentDataUrl = '';
+    currentRawBase64 = '';
+    currentMimeType = '';
+    currentFileName = '';
+    if (previewArea) previewArea.hidden = true;
+    if (outputSection) outputSection.hidden = true;
+    if (origImg) origImg.src = '';
+    if (textarea) textarea.value = '';
+    if (fileInfo) fileInfo.textContent = '';
+    if (origSizeEl) origSizeEl.textContent = '';
+    if (base64SizeEl) base64SizeEl.textContent = '';
+    if (overheadEl) overheadEl.textContent = '';
+    if (snippetSection) snippetSection.hidden = true;
+    if (snippetTextarea) snippetTextarea.value = '';
+    if (copyLabel) copyLabel.textContent = i18n('b64.copy');
+    if (snippetCopyLabel) snippetCopyLabel.textContent = i18n('b64.copy');
+  };
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modeBtns.forEach((b) => b.ariaChecked = 'false');
+      btn.ariaChecked = 'true';
+      updateOutput();
+    });
+  });
+
+  snippetModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      snippetModeBtns.forEach((b) => b.ariaChecked = 'false');
+      btn.ariaChecked = 'true';
+      updateSnippet();
+    });
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      if (!textarea?.value) return;
+      try {
+        await navigator.clipboard.writeText(textarea.value);
+        if (copyLabel) copyLabel.textContent = i18n('b64.copied');
+        setTimeout(() => {
+          if (copyLabel) copyLabel.textContent = i18n('b64.copy');
+        }, 2000);
+      } catch {
+        textarea.select();
+        document.execCommand('copy');
+        if (copyLabel) copyLabel.textContent = i18n('b64.copied');
+        setTimeout(() => {
+          if (copyLabel) copyLabel.textContent = i18n('b64.copy');
+        }, 2000);
+      }
+    });
+  }
+
+  if (snippetCopyBtn) {
+    snippetCopyBtn.addEventListener('click', async () => {
+      if (!snippetTextarea?.value) return;
+      try {
+        await navigator.clipboard.writeText(snippetTextarea.value);
+        if (snippetCopyLabel) snippetCopyLabel.textContent = i18n('b64.copied');
+        setTimeout(() => {
+          if (snippetCopyLabel) snippetCopyLabel.textContent = i18n('b64.copy');
+        }, 2000);
+      } catch {
+        snippetTextarea.select();
+        document.execCommand('copy');
+        if (snippetCopyLabel) snippetCopyLabel.textContent = i18n('b64.copied');
+        setTimeout(() => {
+          if (snippetCopyLabel) snippetCopyLabel.textContent = i18n('b64.copy');
+        }, 2000);
+      }
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', resetAll);
+  }
+
+  if (pasteZone) {
+    pasteZone.addEventListener('paste', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            onFilesReceived([file]);
+            return;
+          }
+        }
+      }
+    });
+
+    pasteZone.addEventListener('click', () => {
+      b64FileInput?.click();
+    });
+
+    pasteZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        b64FileInput?.click();
+      }
+    });
+  }
+
+  if (b64FileInput) {
+    b64FileInput.addEventListener('change', () => {
+      const files = Array.from(b64FileInput.files || []);
+      b64FileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('paste', (e) => {
+    if (document.activeElement?.closest('[data-action="paste"]')) return;
+    if (document.activeElement?.tagName === 'TEXTAREA') return;
+    if (document.activeElement?.tagName === 'INPUT') return;
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith('image/')) {
+        e.preventDefault();
+        const file = item.getAsFile();
+        if (file) {
+          onFilesReceived([file]);
+          return;
+        }
+      }
+    }
+  });
+
+  window.addEventListener('toolboximage:files', async (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail?.files?.length) {
+      onFilesReceived(detail.files);
+    }
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        onFilesReceived(files);
+      }
+    }
+  })();
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => b64FileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => b64FileInput?.click());
+  }, { capture: true });
+</script>
+
+<style>
+  .b64-preview-area {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .b64-preview-fig {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .b64-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .b64-preview-frame {
+    position: relative;
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .b64-preview-img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .b64-preview-size {
+    margin: 0;
+    color: var(--color-body);
+  }
+
+  .b64-output {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .b64-output-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .b64-output-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+
+  .b64-mode-toggle {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    background: var(--color-canvas-soft);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+  }
+
+  .b64-mode-btn {
+    padding: var(--space-xs) var(--space-md);
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-body);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+    font-family: inherit;
+  }
+
+  .b64-mode-btn[aria-checked="true"] {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-1);
+  }
+
+  .b64-mode-btn:hover:not([aria-checked="true"]) {
+    color: var(--color-ink);
+  }
+
+  .b64-mode-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .b64-output-body {
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .b64-textarea {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-canvas-soft);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.15s ease;
+  }
+
+  .b64-textarea:focus {
+    outline: none;
+    border-color: var(--color-link);
+  }
+
+  .b64-output-actions {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: flex-end;
+  }
+
+  .b64-copy-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 36px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .b64-copy-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+
+  .b64-copy-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .b64-copy-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .b64-size-comparison {
+    padding: var(--space-md) var(--space-lg);
+    border-top: 1px solid var(--color-hairline);
+  }
+
+  .b64-size-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .b64-size-table td {
+    padding: var(--space-xs) 0;
+  }
+
+  .b64-size-table td:last-child {
+    text-align: right;
+    color: var(--color-ink);
+  }
+
+  .b64-size-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .b64-snippet {
+    padding: var(--space-lg);
+    border-top: 1px solid var(--color-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .b64-snippet-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+
+  .b64-snippet-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    background: var(--color-canvas-soft);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+    width: fit-content;
+  }
+
+  .b64-snippet-btn {
+    padding: var(--space-xs) var(--space-md);
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-body);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease;
+    font-family: inherit;
+  }
+
+  .b64-snippet-btn[aria-checked="true"] {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-1);
+  }
+
+  .b64-snippet-btn:hover:not([aria-checked="true"]) {
+    color: var(--color-ink);
+  }
+
+  .b64-snippet-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .b64-snippet-textarea {
+    font-family: var(--font-mono);
+    font-size: var(--text-caption);
+  }
+
+  .b64-paste-zone {
+    padding: var(--space-xl);
+    text-align: center;
+    background: var(--color-canvas);
+    border: 2px dashed var(--color-hairline-strong);
+    border-radius: var(--radius-lg);
+    color: var(--color-body);
+    font-size: var(--text-body-sm);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .b64-paste-zone:hover {
+    border-color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 4%, transparent);
+  }
+
+  .b64-paste-zone:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+    border-color: var(--color-link);
+  }
+
+  .b64-clear-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  .b64-clear-btn {
+    padding: var(--space-sm) var(--space-xl);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline-strong);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .b64-clear-btn:hover {
+    background: var(--color-canvas-soft);
+    border-color: var(--color-hairline-strong);
+  }
+
+  .b64-clear-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  @media (max-width: 600px) {
+    .b64-output-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

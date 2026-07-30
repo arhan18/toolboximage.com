@@ -9121,7 +9121,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 
   'how-to-remove-background-from-image-online': t(
     {
-      en: 'How to Remove Background from Image Without Uploading to Server — Private AI Background Remover Guide',
+      en: 'How to Remove Background from Image Without Uploading — No Upload Background Remover Guide: Private On-Device AI',
       es: 'Cómo Eliminar el Fondo de una Imagen en Línea Gratis — Guía de Eliminación de Fondo con IA',
       fr: "Comment Supprimer l'Arrière-Plan d'une Image en Ligne Gratuitement — Guide de Suppression d'Arrière-Plan par IA",
       de: 'Wie man Online Kostenlos den Hintergrund aus einem Bild Entfernt — AI Hintergrundentferner Leitfaden',
@@ -9136,7 +9136,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
       tr: 'Ücretsiz Olarak Görselden Arka Plan Kaldırma — AI Arka Plan Kaldırma Rehberi',
     },
     {
-      en: 'Learn how to remove background from images without uploading to any server. Our browser-based private AI background remover works entirely on your device — no server processing, no sign-up, no data leaves your computer.',
+      en: 'Learn how to remove background from images without uploading to any server using this private AI background remover. Our browser-based no upload background remover works entirely on your device — local AI, zero server processing, no sign-up, your images never leave your computer.',
       es: 'Aprende a eliminar el fondo de imágenes en línea gratis usando IA. Nuestro eliminador de fondos basado en navegador funciona al instante — sin subidas, sin registro, sin procesamiento en servidor.',
       fr: 'Apprenez à supprimer l\'arrière-plan des images en ligne gratuitement grâce à l\'IA. Notre suppresseur d\'arrière-plan basé sur navigateur fonctionne instantanément — sans téléchargement, sans inscription, sans traitement serveur.',
       de: 'Erfahren Sie, wie Sie mit KI kostenlos online den Hintergrund aus Bildern entfernen. Unser browserbasierter KI-Hintergrundentferner funktioniert sofort — kein Hochladen, keine Anmeldung, keine Serververarbeitung.',
@@ -9151,7 +9151,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
       tr: 'AI kullanarak çevrimiçi ücretsiz görsellerden arka plan kaldırmayı öğrenin. Tarayıcı tabanlı AI arka plan kaldırıcımız anında çalışır — yükleme yok, kayıt yok, sunucu işleme yok.',
     },
     {
-      en: ['remove-background-online', 'ai-background-remover', 'remove-image-background-free', 'background-remover-browser', 'product-photo-editing', 'online-photo-editor', 'privacy'],
+      en: ['remove-background-online', 'ai-background-remover', 'remove-image-background-free', 'background-remover-browser', 'product-photo-editing', 'online-photo-editor', 'privacy', 'no-upload-background-remover', 'private-ai-background-remover', 'on-device-background-removal', 'browser-based-background-remover'],
       es: ['eliminar-fondo-en-línea', 'eliminador-de-fondo-ia', 'eliminar-fondo-imagen-gratis', 'eliminador-de-fondo-navegador', 'edición-fotos-producto', 'editor-fotos-en-línea', 'privacidad'],
       fr: ['supprimer-arrière-plan-en-ligne', 'suppresseur-arrière-plan-ia', 'supprimer-arrière-plan-image-gratuit', 'suppresseur-arrière-plan-navigateur', 'édition-photo-produit', 'éditeur-photo-en-ligne', 'confidentialité'],
       de: ['hintergrund-entfernen-online', 'ki-hintergrundentferner', 'hintergrund-bild-entfernen-kostenlos', 'hintergrundentferner-browser', 'produktfotobearbeitung', 'online-fotoeditor', 'datenschutz'],
@@ -9168,24 +9168,24 @@ export const blogTranslations: Record<string, BlogTranslation> = {
     {
       en: `<h2>Remove Background from Image Without Uploading — No Upload Background Remover</h2>
 
-<p>Removing backgrounds from images used to require expensive photo editing software or tedious manual masking. With ToolBox Image <strong>no upload background remover</strong>, you can <strong>remove background from image without uploading</strong> to any server. Everything runs right in your browser, for free, with no sign-up.</p>
+<p>Removing backgrounds from images used to require expensive photo editing software or tedious manual masking. With ToolBox Image <strong>no upload background remover</strong>, you can <strong>remove background from image without uploading</strong> to any server. Everything runs right in your browser, for free, with no sign-up — the most private browser-based background removal tool available online.</p>
 
-<p>Whether you're creating product photos for your e-commerce store, designing social media graphics, or preparing passport photos, our AI-powered private background remover makes background removal as simple as uploading an image and clicking a button. No data ever leaves your computer.</p>
+<p>Whether you're creating product photos for your e-commerce store, designing social media graphics, or preparing passport photos, our AI-powered <strong>private AI background remover</strong> makes background removal as simple as uploading an image and clicking a button. No data ever leaves your computer — true on-device background removal.</p>
 
 <h3>What Is a Browser Based Background Remover?</h3>
 
-<p>A <strong>browser based background remover</strong> uses machine learning — specifically a deep learning model trained on thousands of images — to automatically identify the foreground subject in a photo and separate it from the background. Unlike cloud-based services that send your images to remote servers, a <strong>private background remover</strong> processes everything locally on your device. And unlike older chroma-key (green screen) or manual selection methods, AI background removal works on any image regardless of the background type.</p>
+<p>A <strong>browser based background remover</strong> uses machine learning — specifically a deep learning model trained on thousands of images — to automatically identify the foreground subject in a photo and separate it from the background. Unlike cloud-based services that send your images to remote servers, a <strong>private background remover</strong> processes everything locally on your device. This <strong>on-device background removal</strong> approach means your images are never transmitted over the internet, making it the most privacy-focused solution available. And unlike older chroma-key (green screen) or manual selection methods, AI background removal works on any image regardless of the background type.</p>
 
-<p>ToolBox Image Background Remover uses the RMBG-1.4 model running locally in your browser via Transformers.js and ONNX Runtime. The model analyzes every pixel of your image to generate a precise mask that separates the subject from the background. All of this happens on your device — no image data ever leaves your computer, making it a true <strong>private background remover</strong> you can trust.</p>
+<p>ToolBox Image Background Remover uses the U²-Netp model (BritishWerewolf/U-2-Netp) running locally in your browser via ONNX Runtime Web. U²-Netp is a lightweight salient object detection network — a distilled version of the popular U²-Net architecture — producing soft alpha mattes that handle edges like hair and fur smoothly. The model analyzes every pixel of your image to generate a precise alpha matte that separates the subject from the background. All of this happens on your device — no image data ever leaves your computer, making it a true <strong>private AI background remover</strong> you can trust.</p>
 
 <h3>How to Remove Background from Image Without Uploading to Server — Step by Step</h3>
 
 <ol>
-<li><strong>Upload your image</strong> — Click the upload area or drag and drop a JPEG, PNG, or WebP image onto the page.</li>
-<li><strong>AI processes your image</strong> — The AI model automatically detects the foreground subject. On first use, the model downloads (~40 MB) — a progress bar shows download status. After that, processing is instant.</li>
+<li><strong>Upload your image</strong> — Click the upload area or drag and drop a JPEG, PNG, or WebP image onto the page. Your file stays on your device.</li>
+<li><strong>AI processes locally</strong> — The AI model automatically detects the foreground subject entirely on your device. On first use, the model downloads (~4.4 MB) — a progress bar shows download status with ETA. After that, processing is instant.</li>
 <li><strong>Choose a background color</strong> — Select from preset colors: Transparent, White, Black, Blue, or Green. You can also enter a custom hex color code for the background replacement.</li>
 <li><strong>Preview the result</strong> — See your original image and the result side by side. The background updates instantly when you change colors.</li>
-<li><strong>Download your image</strong> — Click download to save your image with the background removed or replaced, as a PNG file. All processing stays on your device.</li>
+<li><strong>Download your image</strong> — Click download to save your image with the background removed or replaced, as a PNG file. All processing stays on your device — no server uploads, no data leakage.</li>
 </ol>
 
 <h3>Who Needs a Background Remover?</h3>
@@ -9210,10 +9210,10 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <ul>
 <li><strong>No Upload Background Remover</strong> — Unlike cloud services, ToolBox Image never sends your images to any server. Your data stays on your device.</li>
 <li><strong>100% Free</strong> — No credits, no limits, no watermarks, no sign-up required. Unlike Canva, Remove.bg, or Adobe Express which limit free users.</li>
-<li><strong>Private Background Remover</strong> — The AI model runs entirely in your browser using WebAssembly. Your images never leave your computer.</li>
+<li><strong>Private AI Background Remover</strong> — The AI model runs entirely in your browser using WebAssembly. Your images never leave your computer — true on-device AI.</li>
 <li><strong>Browser Based Background Remover</strong> — Works in any modern browser (Chrome, Firefox, Safari, Edge). No software to download or install.</li>
-<li><strong>Client-Side AI</strong> — Powered by Transformers.js and the RMBG-1.4 model — state-of-the-art AI running on your own hardware.</li>
-<li><strong>Instant Results</strong> — After the initial model download (~40 MB once per browser), background removal takes just seconds.</li>
+<li><strong>Client-Side AI</strong> — Powered by ONNX Runtime Web and the U²-Netp model (BritishWerewolf/U-2-Netp) — Apache 2.0 licensed AI running on your own hardware.</li>
+<li><strong>Instant Results</strong> — After the initial model download (~4.4 MB once per browser, cached in IndexedDB), background removal takes just seconds.</li>
 <li><strong>Multiple Background Options</strong> — Choose from transparent, white, black, blue, green, or any custom hex color.</li>
 </ul>
 
@@ -9225,16 +9225,16 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>FAQ</h3>
 
 <h4>Is the private background remover really free?</h4>
-<p>Yes, this <strong>no upload background remover</strong> is completely free. No hidden charges, no trial periods, no watermark on your downloads. Unlimited use.</p>
+<p>Yes, this <strong>no upload background remover</strong> is completely free. No hidden charges, no trial periods, no watermark on your downloads. Unlimited use — the most generous free background removal online.</p>
 
 <h4>Does the browser based background remover upload my images?</h4>
-<p>No. This is a true <strong>browser based background remover</strong> — the AI model runs entirely in your browser using Transformers.js and ONNX Runtime WebAssembly. Your images never leave your device, making it a genuine <strong>no upload background remover</strong>. The only network request is downloading the AI model from Hugging Face on the very first use (~40 MB, cached afterward).</p>
+<p>No. This is a true <strong>browser based background remover</strong> — the AI model runs entirely in your browser using ONNX Runtime WebAssembly. Your images never leave your device, making it a genuine <strong>no upload background remover</strong>. The only network request is downloading the AI model on the very first use (~4.4 MB, cached in IndexedDB afterward). Your actual images are never transmitted.</p>
 
 <h4>How accurate is the background removal?</h4>
-<p>The RMBG-1.4 model provides excellent results for most subjects including people, products, pets, and objects. It works best with clear subject-background contrast. For complex edges like hair or fur, you may see minor artifacts — but the results are impressive for a fully client-side, no-server <strong>private background remover</strong>.</p>
+<p>The U²-Netp model (BritishWerewolf/U-2-Netp) provides excellent results for most subjects including people, products, pets, and objects. It uses a salient object detection approach that produces soft, natural alpha mattes — handling hair and fur better than traditional binary mask models. It works best with clear subject-background contrast, but results are impressive for a fully client-side, no-server <strong>private background remover</strong> running entirely on-device.</p>
 
 <h4>How to remove background from image without uploading to server?</h4>
-<p>Simply upload your image to ToolBox Image Private Background Remover. The AI processes everything in your browser — no server uploads needed. Choose a background color or transparent, preview the result, and download as PNG. Your image never leaves your device.</p>
+<p>Simply upload your image to ToolBox Image Private Background Remover. The AI processes everything in your browser — no server uploads needed. Choose a background color or transparent, preview the result, and download as PNG. Your image never leaves your device — the most private way to remove backgrounds online.</p>
 
 <h4>What's the best image for background removal?</h4>
 <p>Images with a clear, well-lit subject against a contrasting background produce the most accurate results. Solid-color backgrounds (white, green screen) yield the cleanest masks. Avoid images where the subject has similar colors to the background.</p>
@@ -9253,4 +9253,1116 @@ export const blogTranslations: Record<string, BlogTranslation> = {
     },
   ),
 
+  'how-to-apply-art-filters-to-photos': t(
+    {
+      en: 'How to Apply Artistic Filters to Photos Online Free — Turn Images into Art',
+      es: 'Cómo Aplicar Filtros Artísticos a Fotos en Línea Gratis — Convierte Imágenes en Arte',
+      fr: 'Comment Appliquer des Filtres Artistiques aux Photos en Ligne Gratuitement — Transformez des Images en Œuvres d\'Art',
+      de: 'Kostenlos Online Künstlerische Filter auf Fotos Anwenden — Verwandle Bilder in Kunst',
+      it: 'Come Applicare Filtri Artistici alle Foto Online Gratis — Trasforma le Immagini in Arte',
+      pt: 'Como Aplicar Filtros Artísticos a Fotos Online Grátis — Transforme Imagens em Arte',
+      ru: 'Как Бесплатно Применять Художественные Фильтры к Фото Онлайн — Превращайте Изображения в Искусство',
+      zh: '如何在线免费为照片应用艺术滤镜 — 将图像变成艺术品',
+      ja: 'オンラインで無料で写真にアートフィルターを適用する方法 — 画像をアートに変える',
+      ko: '온라인에서 무료로 사진에 아트 필터 적용하는 방법 — 이미지를 예술로 바꾸기',
+      ar: 'كيفية تطبيق مرشحات فنية على الصور عبر الإنترنت مجانًا — تحويل الصور إلى فن',
+      hi: 'ऑनलाइन मुफ्त में फ़ोटो पर आर्टिस्टिक फ़िल्टर लगाने का तरीका — इमेज को कला में बदलें',
+      tr: 'Çevrimiçi Ücretsiz Olarak Fotoğraflara Sanatsal Filtreler Uygulama — Görselleri Sanata Dönüştürün',
+    },
+    {
+      en: 'Learn how to apply artistic filters to your photos online for free. Transform images into oil paintings, pencil sketches, watercolors, and more with our browser-based art filter tool — no uploads, no sign-up, instant results.',
+      es: 'Aprende a aplicar filtros artísticos a tus fotos en línea gratis. Transforma imágenes en pinturas al óleo, bocetos a lápiz, acuarelas y más — sin subidas, sin registro, resultados instantáneos.',
+      fr: 'Apprenez à appliquer des filtres artistiques à vos photos en ligne gratuitement. Transformez des images en peintures à l\'huile, croquis au crayon, aquarelles et plus encore — sans téléchargement, sans inscription, résultats instantanés.',
+      de: 'Erfahren Sie, wie Sie kostenlos online künstlerische Filter auf Ihre Fotos anwenden. Verwandeln Sie Bilder in Ölgemälde, Bleistiftskizzen, Aquarelle und mehr — kein Hochladen, keine Anmeldung, sofortige Ergebnisse.',
+      it: 'Impara ad applicare filtri artistici alle tue foto online gratis. Trasforma immagini in dipinti a olio, schizzi a matita, acquerelli e altro — senza caricamenti, senza registrazione, risultati istantanei.',
+      pt: 'Aprenda a aplicar filtros artísticos às suas fotos online grátis. Transforme imagens em pinturas a óleo, esboços a lápis, aquarelas e muito mais — sem uploads, sem cadastro, resultados instantâneos.',
+      ru: 'Узнайте, как бесплатно применять художественные фильтры к вашим фотографиям онлайн. Превращайте изображения в масляные картины, карандашные наброски, акварели и другое — без загрузки, без регистрации, мгновенные результаты.',
+      zh: '学习如何在线免费为照片应用艺术滤镜。将图像转换为油画、铅笔素描、水彩画等——无需上传，无需注册，即时获得效果。',
+      ja: 'オンラインで無料で写真にアートフィルターを適用する方法を学びましょう。画像を油絵、鉛筆スケッチ、水彩画などに変換します — アップロード不要、サインアップ不要、即座に結果。',
+      ko: '온라인에서 무료로 사진에 아트 필터를 적용하는 방법을 알아보세요. 이미지를 유화, 연필 스케치, 수채화 등으로 변환합니다 — 업로드 불필요, 가입 불필요, 즉각적인 결과.',
+      ar: 'تعلم كيفية تطبيق المرشحات الفنية على صورك عبر الإنترنت مجانًا. حوّل الصور إلى لوحات زيتية ورسومات بالقلم الرصاص وألوان مائية والمزيد — بدون رفع، بدون تسجيل، نتائج فورية.',
+      hi: 'ऑनलाइन मुफ्त में अपनी फ़ोटो पर आर्टिस्टिक फ़िल्टर लगाना सीखें। इमेज को ऑयल पेंटिंग, पेंसिल स्केच, वॉटरकलर और अन्य में बदलें — कोई अपलोड नहीं, कोई साइन-अप नहीं, तुरंत परिणाम।',
+      tr: 'Çevrimiçi ücretsiz olarak fotoğraflarınıza sanatsal filtreler uygulamayı öğrenin. Görselleri yağlı boya, kalem eskiz, sulu boya ve daha fazlasına dönüştürün — yükleme yok, kayıt yok, anında sonuçlar.',
+    },
+    {
+      en: ['art-filter', 'photo-to-painting', 'pencil-sketch-online', 'oil-painting-effect', 'watercolor-filter', 'pop-art-filter', 'image-art-effects', 'photo-editing', 'privacy'],
+      es: ['filtro-artístico', 'foto-a-pintura', 'boceto-a-lápiz-en-línea', 'efecto-pintura-al-óleo', 'filtro-acuarela', 'filtro-pop-art', 'efectos-arte-imagen', 'edición-de-fotos', 'privacidad'],
+      fr: ['filtre-artistique', 'photo-en-peinture', 'croquis-au-crayon-en-ligne', 'effet-peinture-à-l-huile', 'filtre-aquarelle', 'filtre-pop-art', 'effets-art-image', 'retouche-photo', 'confidentialité'],
+      de: ['kunstfilter', 'foto-zu-gemälde', 'bleistiftskizze-online', 'ölgemälde-effekt', 'aquarell-filter', 'pop-art-filter', 'bild-kunst-effekte', 'fotobearbeitung', 'datenschutz'],
+      it: ['filtro-artistico', 'foto-a-dipinto', 'schizzo-a-matita-online', 'effetto-pittura-a-olio', 'filtro-acquerello', 'filtro-pop-art', 'effetti-arte-immagine', 'fotoritocco', 'privacy'],
+      pt: ['filtro-artístico', 'foto-para-pintura', 'esboço-a-lápis-online', 'efeito-pintura-a-óleo', 'filtro-aquarela', 'filtro-pop-art', 'efeitos-arte-imagem', 'edição-de-fotos', 'privacidade'],
+      ru: ['художественный-фильтр', 'фото-в-картину', 'карандашный-набросок-онлайн', 'эффект-масляной-живописи', 'фильтр-акварели', 'фильтр-поп-арт', 'художественные-эффекты', 'редактирование-фото', 'конфиденциальность'],
+      zh: ['艺术滤镜', '照片变画作', '在线铅笔素描', '油画效果', '水彩滤镜', '波普艺术滤镜', '图像艺术效果', '照片编辑', '隐私'],
+      ja: ['アートフィルター', '写真を絵画に', 'オンライン鉛筆スケッチ', '油絵効果', '水彩フィルター', 'ポップアートフィルター', '画像アート効果', '写真編集', 'プライバシー'],
+      ko: ['아트 필터', '사진을 그림으로', '온라인 연필 스케치', '유화 효과', '수채화 필터', '팝아트 필터', '이미지 아트 효과', '사진 편집', '개인정보'],
+      ar: ['مرشح-فني', 'صورة-إلى-لوحة', 'رسم-بالقلم-الرصاص-عبر-الإنترنت', 'تأثير-الرسم-الزيتي', 'مرشح-الألوان-المائية', 'مرشح-فن-البوب', 'تأثيرات-فنية-للصورة', 'تحرير-الصور', 'الخصوصية'],
+      hi: ['आर्ट-फ़िल्टर', 'फ़ोटो-को-पेंटिंग', 'ऑनलाइन-पेंसिल-स्केच', 'ऑयल-पेंटिंग-इफ़ेक्ट', 'वॉटरकलर-फ़िल्टर', 'पॉप-आर्ट-फ़िल्टर', 'इमेज-आर्ट-इफ़ेक्ट', 'फ़ोटो-एडिटिंग', 'गोपनीयता'],
+      tr: ['sanat-filtresi', 'fotoğraftan-resme', 'çevrimiçi-kalem-eskiz', 'yağlı-boya-efekti', 'suluboya-filtre', 'pop-art-filtre', 'görsel-sanat-etkileri', 'fotoğraf-düzenleme', 'gizlilik'],
+    },
+    {
+      en: `<h2>Browser Based Photo Art Filter — Apply Algorithmic Art Effects Without AI, No Upload</h2>
+
+<p>Most art filter tools for photos rely on AI — sending your images to cloud servers or requiring massive neural network model downloads. ToolBox Image <strong>Art Filter</strong> takes a different approach: it is a <strong>browser based photo art filter</strong> that applies algorithmic art effects directly on your device using the HTML5 Canvas API. Eight distinct artistic styles — oil painting, pencil sketch, watercolor, mosaic, neon glow, pop art, pointillism, and crosshatch — all processed locally with zero uploads and zero model downloads.</p>
+
+<p>This <strong>canvas art filter no upload</strong> architecture means your images never leave your browser. Every effect — from histogram-based oil paint synthesis to median-filter watercolor rendering — is computed using pure JavaScript pixel manipulation. There are no server round-trips, no AI inference costs, and no data privacy concerns. As a <strong>privacy art filter tool</strong>, it processes everything on your device and forgets your images the moment you close the tab.</p>
+
+<h3>Why Choose This Algorithmic Photo Art Filter Over AI Alternatives?</h3>
+
+<p>Most image-to-art converters on the web fall into two categories: AI-powered cloud services (like Picsart, Canva, or Fotor) or AI models that run locally but require 500MB+ downloads (like Stable Diffusion-based tools). ToolBox Image Art Filter is neither — it is an <strong>algorithmic photo art filter</strong> that uses deterministic mathematical methods:</p>
+
+<ul>
+<li><strong>Oil painting effect without AI</strong> — Uses color histogram analysis in pixel neighborhoods to simulate thick brushstrokes. No neural network involved.</li>
+<li><strong>Pencil sketch photo effect no sign up</strong> — Edge detection plus Gaussian blur creates hand-drawn line art. No account required, no limits, no watermarks.</li>
+<li><strong>Free image neon glow effect online</strong> — Gradient-based edge highlighting with vibrant neon tones. Instant, private, no uploads.</li>
+<li><strong>Free photo to mosaic online</strong> — Cell-averaging pixelation with adjustable block sizes. Pure math, processed locally.</li>
+<li><strong>100% local processing</strong> — Every pixel is processed in your browser. Your images never reach a server.</li>
+<li><strong>Instant results</strong> — Canvas algorithms process in milliseconds, unlike AI tools that take 5-30 seconds.</li>
+<li><strong>Zero model downloads</strong> — The tool is a few kilobytes of JavaScript. No 500MB+ model files to download.</li>
+<li><strong>Free and unlimited</strong> — No sign-up, no usage caps, no watermarks.</li>
+</ul>
+
+<h3>How to Use This Browser Based Photo Art Filter — 5 Steps</h3>
+
+<ol>
+<li><strong>Upload your image</strong> — Drag and drop or click to select a JPEG, PNG, WebP, or AVIF file. Images auto-resize to 1200px max.</li>
+<li><strong>Choose an algorithmic art style</strong> — Click one of the eight filter buttons: Oil Painting, Pencil Sketch, Watercolor, Mosaic, Neon Glow, Pop Art, Pointillism, or Crosshatch.</li>
+<li><strong>Adjust the strength</strong> — Use the 0-100% slider to control effect intensity — subtle at low settings, dramatic at high.</li>
+<li><strong>Apply and preview</strong> — Click Apply. The result appears instantly beside the original for comparison.</li>
+<li><strong>Download as PNG</strong> — Save your artwork in high quality. Nothing was uploaded; everything stayed on your device.</li>
+</ol>
+
+<h3>8 Algorithmic Art Filters — Detailed Technical Breakdown</h3>
+
+<h4>Oil Painting — Histogram-Based Brushstroke Synthesis</h4>
+<p>This <strong>oil painting effect without AI</strong> examines each pixel in the context of a circular neighborhood (radius controlled by the strength slider). For each neighborhood, it builds separate histograms for red, green, and blue color intensities across 20 bins. The most frequently occurring intensity bin determines the output color for that pixel. The result simulates impasto brushwork — thick paint applied with visible stroke texture. Low strength values produce fine, detailed strokes; high values create bold, impressionistic blocks of color. This is pure histogram analysis — no machine learning involved.</p>
+
+<h4>Pencil Sketch — Edge Detection with Gaussian Blur</h4>
+<p>A true <strong>pencil sketch photo effect no sign up</strong> required. The algorithm converts the image to grayscale using weighted luminance (standard Rec. 601 luma coefficients: 0.299R + 0.587G + 0.114B), then applies a Gaussian blur kernel (sigma scaled by the strength slider). The final sketch is produced by combining the original grayscale with the blurred version through an inverted blending formula: <code>result = 255 - ((255 - gray) + (255 - blurred) * (1 - gray/255))</code>. This emphasizes edges where the original and blurred versions differ most — creating the characteristic dark-line-on-white-paper appearance of graphite sketches.</p>
+
+<h4>Watercolor — Median Filtering with Color Posterization</h4>
+<p>Multiple passes (1-6 depending on strength) of median filtering smooth out fine details while preserving edge boundaries — a property unique to the median filter compared to Gaussian or mean filters. Each pass replaces every pixel with the median value of its neighbors within a radius-2 window. After median smoothing, color posterization quantizes each RGB channel into 8-20 discrete levels (controlled inversely by strength). The combination creates the soft, flowing appearance and limited palette characteristic of watercolor paint on cold-press paper.</p>
+
+<h4>Mosaic — Free Photo to Mosaic Online</h4>
+<p>This <strong>free photo to mosaic online</strong> effect divides the image into a grid of rectangular cells (size ranges from 4px to 22px based on strength). Each cell is filled with the arithmetic mean of all pixel colors within its boundaries. The result is a classic pixelated mosaic — Byzantine tile work or early digital pixel art. Works especially well on portraits and architectural photography where geometric abstraction creates visual interest.</p>
+
+<h4>Neon Glow — Free Image Neon Glow Effect Online</h4>
+<p>A <strong>free image neon glow effect online</strong> that detects edges using gradient computation. For each pixel, it calculates the horizontal and vertical gradient magnitudes across all three RGB channels, then combines them into a single edge intensity value. Edge strength above the threshold triggers bright neon highlighting — blue, purple, and magenta tones applied proportionally to the original pixel values. The strength slider controls the glow intensity and edge sensitivity. Creates a vibrant cyberpunk aesthetic with instant, local processing.</p>
+
+<h4>Pop Art — Color Quantization with Ben-Day Dots</h4>
+<p>Reduces each RGB channel to 2-6 discrete levels (controlled by strength) through quantization. At high strength settings (>50%), bright areas (luminance > 200) get overlaid with small white ben-day dots — mimicking the halftone screen printing technique used in Andy Warhol's studio. The result transforms photographs into bold, graphic pop art with flat color fields and mechanical dot patterns.</p>
+
+<h4>Pointillism — Stochastic Stippling</h4>
+<p>Samples the source image at regular intervals (spacing controlled by strength) and draws filled circles at each position using the source pixel color. Each dot position includes random jitter (stochastic offset up to 50% of spacing) and random radius variation to simulate the organic hand-painted appearance of Georges Seurat's pointillist technique. Lower strength produces dense, fine stippling; higher strength creates bold, widely spaced dots that emphasize texture over subject recognition.</p>
+
+<h4>Crosshatch — Sobel-Driven Directional Shading</h4>
+<p>Converts the image to grayscale, then applies Sobel edge detection to determine contrast intensity per region. Dark areas receive dense crosshatched shading; light areas remain relatively untouched. A linear gradient overlay adds subtle luminance variation across the image surface. The result simulates the cross-contour hatching technique used in pen-and-ink illustration, where parallel lines build up tonal value through density rather than mixing.</p>
+
+<h3>Privacy Art Filter Tool — Why Canvas Processing Matters</h3>
+<p>This is fundamentally a <strong>privacy art filter tool</strong>. Every artistic effect is computed using the Canvas API <code>getImageData()</code> and <code>putImageData()</code> methods — standard browser APIs that operate entirely on the client. No image data is ever transmitted over the network. Unlike AI art generators that send your photos to cloud GPUs for inference, or tools that require downloading multi-gigabyte model files, this algorithmic filter needs zero network requests after the initial page load. For photographers, designers, and anyone handling sensitive imagery, this zero-trust architecture means your source images remain completely under your control.</p>
+
+<h3>Common Use Cases</h3>
+
+<h4>Privacy-Conscious Content Creation</h4>
+<p>Apply an <strong>oil painting effect without AI</strong> to client assets, confidential design mockups, or personal photos without worrying about cloud processing. This canvas art filter no upload approach is ideal for professionals who cannot risk sending images to third-party servers.</p>
+
+<h4>Social Media Differentiation</h4>
+<p>Stand out with algorithmic art effects that aren't available in standard Instagram or Snapchat filter sets. The eight unique styles — especially Neon Glow, Pointillism, and Crosshatch — produce distinctive visuals that AI filters cannot easily replicate.</p>
+
+<h4>Digital Art Foundations</h4>
+<p>Use Canvas-filtered outputs as underlays for further digital painting in Procreate, Photoshop, or Krita. The algorithmic processing provides a strong structural foundation of color and composition that you can refine manually.</p>
+
+<h4>Print-on-Demand Product Design</h4>
+<p>Create canvas-ready artwork without uploading source images to cloud AI services. The Oil Painting and Watercolor effects are particularly suited for home decor products, wall art prints, and custom merchandise — and since everything is processed locally, you maintain full control over your source material.</p>
+
+<h3>Algorithmic Art vs AI Art — Key Differences</h3>
+
+<p>ToolBox Image Art Filter uses deterministic algorithms, not neural networks. Here is how they compare:</p>
+
+<ul>
+<li><strong>Processing method:</strong> Algorithmic filters use mathematical formulas (histograms, edge detectors, median filters) applied directly to pixel data. AI generators use neural networks trained on millions of images to infer new content.</li>
+<li><strong>Speed:</strong> Canvas filters process in milliseconds regardless of complexity. AI inference takes 5-30 seconds even on dedicated hardware.</li>
+<li><strong>Model footprint:</strong> Algorithmic = zero model downloads (a few KB of JS). AI generators require 500MB to 5GB model files.</li>
+<li><strong>Privacy:</strong> Algorithmic = all local, zero data transfer. AI tools often send images to cloud servers or require large local runtimes.</li>
+<li><strong>Predictability:</strong> Algorithmic = deterministic, same input always produces same output. AI = stochastic, results vary across runs.</li>
+<li><strong>Creative scope:</strong> Algorithmic = transforms existing images into specific stylized outputs. AI = generates novel images from text prompts. They serve different creative purposes.</li>
+</ul>
+
+<h3>FAQ</h3>
+
+<h4>What is a browser based photo art filter?</h4>
+<p>A browser based photo art filter is an image processing tool that applies artistic effects directly in your web browser without sending images to a server or requiring software installation. ToolBox Image Art Filter is a browser based photo art filter that uses Canvas API algorithms — not AI — to render eight artistic styles entirely on your device.</p>
+
+<h4>How do I apply an oil painting effect without AI?</h4>
+<p>Upload your photo, select the Oil Painting filter, adjust the strength slider, and click Apply. The tool uses histogram-based color analysis to simulate brushstrokes — no neural networks, no model downloads, no server processing. This oil painting effect without AI processes entirely in your browser.</p>
+
+<h4>Where can I find a free image neon glow effect online?</h4>
+<p>ToolBox Image Art Filter provides a free image neon glow effect online. The Neon Glow filter detects edges using gradient computation and applies bright neon-colored highlights. It is fully client-side — no uploads, no sign-up, instant results.</p>
+
+<h4>How does this privacy art filter tool work?</h4>
+<p>This privacy art filter tool processes all images locally using the HTML5 Canvas API. Your images are never uploaded, stored, or transmitted. Each filter is implemented as deterministic JavaScript pixel manipulation — histogram analysis, median filtering, edge detection, color quantization — running entirely on your device's CPU.</p>
+
+<h4>Can I create a pencil sketch photo effect with no sign up?</h4>
+<p>Yes. The Pencil Sketch filter uses edge detection and Gaussian blur algorithms entirely in your browser. This pencil sketch photo effect no sign up tool requires no account, no email, and no payment. Unlimited usage with no watermarks.</p>
+
+<h4>What image formats are supported?</h4>
+<p>JPEG, PNG, WebP, and AVIF input. All output is exported as high-quality PNG with full color fidelity.</p>
+
+<h4>Is this free photo to mosaic online tool really private?</h4>
+<p>Yes. This free photo to mosaic online tool processes every pixel in your browser. The mosaic algorithm divides your image into cells and averages colors — all on your device. No uploads, no data transfer, no server processing.</p>
+
+<h3>Related Tools</h3>
+<ul>
+<li><a href="/tools/sharpen/">Image Sharpen</a> — Sharpen blurry photos before applying artistic effects</li>
+<li><a href="/tools/rotator/">Rotate Image</a> — Fix image orientation before filtering</li>
+<li><a href="/tools/flipper/">Image Flipper</a> — Mirror images for creative compositions</li>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize your artwork for any platform</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress your art-filtered images for web sharing</li>
+</ul>`,
+    },
+  ),
+
+  'how-to-generate-ai-images-online': t(
+    {
+      en: 'How to Generate AI Images Online Free — Text to Image Guide',
+      es: 'Cómo Generar Imágenes con IA en Línea Gratis — Guía de Texto a Imagen',
+      fr: 'Comment Générer des Images par IA en Ligne Gratuitement — Guide Texte vers Image',
+      de: 'Kostenlos Online KI-Bilder Generieren — Text-zu-Bild Anleitung',
+      it: 'Come Generare Immagini con IA Online Gratis — Guida da Testo a Immagine',
+      pt: 'Como Gerar Imagens com IA Online Grátis — Guia de Texto para Imagem',
+      ru: 'Как Бесплатно Генерировать Изображения с Помощью ИИ Онлайн — Руководство по Text-to-Image',
+      zh: '如何在线上免费使用AI生成图像 — 文生图完全指南',
+      ja: 'オンラインで無料でAI画像を生成する方法 — テキストから画像へのガイド',
+      ko: '온라인에서 무료로 AI 이미지 생성하는 방법 — 텍스트 투 이미지 가이드',
+      ar: 'كيفية إنشاء صور بالذكاء الاصطناعي عبر الإنترنت مجانًا — دليل تحويل النص إلى صورة',
+      hi: 'ऑनलाइन मुफ्त में AI इमेज कैसे जनरेट करें — टेक्स्ट टू इमेज गाइड',
+      tr: 'Çevrimiçi Ücretsiz AI ile Görsel Oluşturma — Metinden Görsele Rehber',
+    },
+    {
+      en: 'Learn how to generate stunning AI images from text descriptions for free. A complete guide to text-to-image generation with tips for better prompts, model selection, and commercial use.',
+      es: 'Aprende a generar imágenes impresionantes con IA a partir de descripciones de texto gratis. Una guía completa sobre generación de texto a imagen con consejos para mejores prompts, selección de modelos y uso comercial.',
+      fr: 'Apprenez à générer de superbes images par IA à partir de descriptions textuelles gratuitement. Un guide complet sur la génération texte-vers-image avec des conseils pour de meilleurs prompts, la sélection de modèles et l\'utilisation commerciale.',
+      de: 'Erfahren Sie, wie Sie kostenlos beeindruckende KI-Bilder aus Textbeschreibungen generieren. Eine vollständige Anleitung zur Text-zu-Bild-Generierung mit Tipps für bessere Prompts, Modellauswahl und kommerzielle Nutzung.',
+      it: 'Impara a generare splendide immagini con IA da descrizioni testuali gratuitamente. Una guida completa alla generazione testo-immagine con consigli per prompt migliori, selezione del modello e uso commerciale.',
+      pt: 'Aprenda a gerar imagens impressionantes com IA a partir de descrições de texto grátis. Um guia completo para geração de texto para imagem com dicas para melhores prompts, seleção de modelos e uso comercial.',
+      ru: 'Узнайте, как бесплатно генерировать потрясающие изображения с помощью ИИ из текстовых описаний. Полное руководство по генерации изображений из текста с советами по промптам, выбору модели и коммерческому использованию.',
+      zh: '了解如何从文本描述免费生成令人惊叹的AI图像。关于文生图的完整指南，包含更好的提示词技巧、模型选择和商业用途。',
+      ja: 'テキスト説明から無料で素晴らしいAI画像を生成する方法を学びましょう。より良いプロンプト、モデル選択、商用利用のためのヒントを含むテキストから画像への完全ガイド。',
+      ko: '텍스트 설명에서 무료로 놀라운 AI 이미지를 생성하는 방법을 알아보세요. 더 나은 프롬프트, 모델 선택 및 상업적 이용을 위한 팁이 포함된 텍스트 투 이미지 완벽 가이드입니다.',
+      ar: 'تعلم كيفية إنشاء صور مذهلة بالذكاء الاصطناعي من الأوصاف النصية مجانًا. دليل كامل لتوليد الصور من النص مع نصائح لتحسين الاستفسارات واختيار النموذج والاستخدام التجاري.',
+      hi: 'टेक्स्ट विवरण से मुफ्त में AI इमेज जनरेट करना सीखें। बेहतर प्रॉम्प्ट, मॉडल चयन और व्यावसायिक उपयोग के सुझावों के साथ टेक्स्ट टू इमेज जनरेशन की पूरी गाइड।',
+      tr: 'Metin açıklamalarından ücretsiz olarak çarpıcı AI görselleri oluşturmayı öğrenin. Daha iyi ipuçları, model seçimi ve ticari kullanım için ipuçlarıyla metinden görsele oluşturma hakkında eksiksiz bir rehber.',
+    },
+    {
+      en: ['text-to-image', 'ai-image-generation', 'free-ai-tools', 'flux-model', 'prompt-engineering'],
+      es: ['texto-a-imagen', 'generación-de-imágenes-ia', 'herramientas-ia-gratis', 'modelo-flux', 'ingeniería-de-prompts'],
+      fr: ['texte-vers-image', 'génération-d-images-ia', 'outils-ia-gratuits', 'modèle-flux', 'ingénierie-de-prompts'],
+      de: ['text-zu-bild', 'ki-bildgenerierung', 'kostenlose-ki-tools', 'flux-modell', 'prompt-engineering'],
+      it: ['testo-a-immagine', 'generazione-immagini-ia', 'strumenti-ia-gratis', 'modello-flux', 'ingegneria-dei-prompt'],
+      pt: ['texto-para-imagem', 'geração-de-imagens-ia', 'ferramentas-ia-grátis', 'modelo-flux', 'engenharia-de-prompts'],
+      ru: ['текст-в-изображение', 'генерация-изображений-ии', 'бесплатные-инструменты-ии', 'модель-flux', 'промпт-инжиниринг'],
+      zh: ['文生图', 'ai图像生成', '免费ai工具', 'flux模型', '提示词工程'],
+      ja: ['テキストから画像', 'ai画像生成', '無料aiツール', 'fluxモデル', 'プロンプトエンジニアリング'],
+      ko: ['텍스트-투-이미지', 'ai-이미지-생성', '무료-ai-도구', 'flux-모델', '프롬프트-엔지니어링'],
+      ar: ['نص-إلى-صورة', 'توليد-الصور-بالذكاء-الاصطناعي', 'أدوات-ذكاء-اصطناعي-مجانية', 'نموذج-flux', 'هندسة-الاستفسار'],
+      hi: ['टेक्स्ट-टू-इमेज', 'ai-इमेज-जनरेशन', 'मुफ्त-ai-टूल्स', 'flux-मॉडल', 'प्रॉम्प्ट-इंजीनियरिंग'],
+      tr: ['metinden-görsele', 'ai-görsel-oluşturma', 'ücretsiz-ai-araçları', 'flux-modeli', 'istem-mühendisliği'],
+    },
+    {
+      en: `<h2>Free AI Image Generator — Turn Text into Stunning Images Instantly</h2>
+
+<p>AI image generation has transformed how we create visual content. With ToolBox Image <strong>Text to Image Generator</strong>, you can generate stunning AI images from text descriptions completely free, right in your browser. No sign-up, no credit cards, no limits — just describe what you want and watch the AI bring it to life.</p>
+
+<p>Our <strong>free AI image generator</strong> uses state-of-the-art open-source models including FLUX.1-schnell, FLUX.1-dev, and FLUX-Realism to produce high-quality images from your text prompts. All processing runs locally in your browser using WebGPU and ONNX Runtime Web — your prompts and generated images never leave your device.</p>
+
+<h3>How to Generate AI Images Online Free — Step by Step</h3>
+
+<ol>
+<li><strong>Write your prompt</strong> — Describe the image you want to create. Be specific about the subject, style, lighting, colors, and composition.</li>
+<li><strong>Choose an AI model</strong> — Select from FLUX.1-schnell (fastest), FLUX.1-dev (best quality), or FLUX-Realism (photorealistic output). Each model has different strengths.</li>
+<li><strong>Set your preferences</strong> — Choose the image size (512×512, 768×768, or 1024×1024) and the number of inference steps (more steps = higher quality but slower).</li>
+<li><strong>Generate your image</strong> — Click Generate and the AI model processes your prompt locally. Watch the latent diffusion progress in real time.</li>
+<li><strong>Download or refine</strong> — Download your generated image as PNG, or tweak your prompt and generate again for different results.</li>
+</ol>
+
+<h3>What Is Text-to-Image AI Image Generation?</h3>
+
+<p>Text-to-image generation uses machine learning models — specifically diffusion models — to create images from natural language descriptions. A diffusion model starts with random noise and iteratively refines it into a coherent image, guided by your text prompt. The process is called "denoising" — the model learns to reverse the addition of noise, gradually revealing a clear picture that matches your description.</p>
+
+<p>ToolBox Image runs these models entirely in your browser using WebGPU acceleration. Unlike cloud-based AI image generators that send your prompts to remote servers, our on-device approach means your creative ideas stay private. The <strong>local AI image generation model</strong> processes everything on your own hardware — no data ever leaves your computer.</p>
+
+<h3>AI Models Explained — FLUX, FLUX-Realism, and More</h3>
+
+<p>Our <strong>free text to image online</strong> tool supports three powerful open-source models:</p>
+
+<h4>FLUX.1-schnell — Fastest Generation</h4>
+<p>Developed by Black Forest Labs, FLUX.1-schnell is a distilled version of the full FLUX model optimized for speed. It produces high-quality images in as few as 1-4 inference steps — making it the fastest option for rapid prototyping and iteration. Use this model when you want quick results or are experimenting with different prompt ideas. The trade-off is slightly less detail compared to the full model, but for most use cases the quality is excellent.</p>
+
+<h4>FLUX.1-dev — Best Quality</h4>
+<p>The full FLUX.1-dev model offers the highest quality output with superior detail, composition, and prompt adherence. It uses 28 inference steps by default and produces images with rich texture, accurate lighting, and coherent structures. This is the best choice when quality matters most — for portfolio pieces, social media content, or any application where visual impact is critical. The generation takes longer but the results are worth the wait.</p>
+
+<h4>FLUX-Realism — Photorealistic Output</h4>
+<p>FLUX-Realism is a fine-tuned variant specifically trained to produce photorealistic images. It excels at rendering human faces, natural scenes, and real-world textures with remarkable fidelity. If your prompt describes a photographic scene — "a portrait of a woman in natural light," "a street scene in Tokyo at dusk" — this model delivers the most convincing results. It uses the same architecture as FLUX.1-dev but with weights optimized for photorealism.</p>
+
+<h3>Tips for Writing Better AI Image Prompts</h3>
+
+<p>Getting great results from a <strong>text to image generator</strong> starts with good prompts. Here are proven techniques:</p>
+
+<ul>
+<li><strong>Be specific</strong> — Instead of "a dog," try "a golden retriever puppy sitting on a wooden porch in warm afternoon sunlight." Specificity gives the model clear visual direction.</li>
+<li><strong>Include style references</strong> — Mention artistic styles like "digital art," "oil painting," "photorealistic," "anime," "cinematic lighting," or "vintage photograph" to control the aesthetic.</li>
+<li><strong>Describe composition</strong> — Use terms like "close-up," "wide-angle shot," "bird's eye view," or "portrait orientation" to frame your image.</li>
+<li><strong>Set the mood</strong> — Words like "moody," "bright," "dark," "ethereal," "dramatic lighting," or "soft glow" influence the atmosphere.</li>
+<li><strong>Specify colors</strong> — "Warm earth tones," "neon blue and purple," "black and white" — color direction helps the model avoid muddy or unexpected palettes.</li>
+<li><strong>Use negative prompts</strong> — Describe what you don't want: "no text, no watermarks, no people, no blurry elements." This helps the model avoid common artifacts.</li>
+<li><strong>Iterate</strong> — The first result is rarely perfect. Refine your prompt based on what the model produces and try again. Small changes can yield dramatically different results.</li>
+</ul>
+
+<h3>Resolution and Size Options</h3>
+
+<p>Our <strong>AI image generator free</strong> tool supports three output resolutions:</p>
+
+<ul>
+<li><strong>512×512</strong> — Fastest generation, good for thumbnails, social media avatars, and quick mockups. Ideal for rapid iteration.</li>
+<li><strong>768×768</strong> — Balanced quality and speed. Suitable for most web use including social media posts, blog featured images, and presentation graphics.</li>
+<li><strong>1024×1024</strong> — Highest quality with maximum detail. Best for print, portfolio work, and applications where image fidelity is paramount. Takes longer to generate.</li>
+</ul>
+
+<p>All outputs are saved as PNG files with full color fidelity. The resolution you choose affects both generation time and the level of detail in the final image.</p>
+
+<h3>Commercial Use Considerations</h3>
+
+<p>All three models — FLUX.1-schnell, FLUX.1-dev, and FLUX-Realism — are open-source under permissive licenses (Apache 2.0 or similar). Images you generate can be used for commercial purposes including social media content, website graphics, marketing materials, product mockups, and digital art sales. However, we recommend reviewing the specific license terms of each model for your use case. The output belongs to you — ToolBox Image does not claim any rights to your generated images.</p>
+
+<p>Because all generation runs locally in your browser, there are no usage limits, no content filters imposed by a third-party API, and no record of what you create. Your prompts and images are completely private.</p>
+
+<h3>Why Use a Browser-Based AI Image Generator?</h3>
+
+<ul>
+<li><strong>100% free</strong> — No credits, no subscriptions, no hidden fees. Generate as many images as you want.</li>
+<li><strong>Privacy-first</strong> — Your prompts and images never leave your device. No cloud processing, no data collection.</li>
+<li><strong>No sign-up</strong> — Start generating immediately with no accounts, no email, no registration.</li>
+<li><strong>Unlimited generation</strong> — No daily limits or usage caps. The only constraint is your device's hardware.</li>
+<li><strong>Works offline</strong> — After the initial model download, you can generate images without an internet connection.</li>
+<li><strong>Open-source models</strong> — Powered by FLUX, one of the most advanced open-source image generation model families available.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+
+<h4>How do I generate AI images from text for free?</h4>
+<p>Use ToolBox Image Text to Image Generator. Write your prompt, select a model (FLUX.1-schnell, FLUX.1-dev, or FLUX-Realism), choose your image size, and click Generate. All processing happens locally in your browser — completely free with no limits.</p>
+
+<h4>What is the best free text to image generator?</h4>
+<p>ToolBox Image offers one of the best free text to image generators because it runs entirely in your browser using state-of-the-art FLUX models. No sign-up, no usage limits, no watermarks, and your data stays private on your device.</p>
+
+<h4>Can I use AI-generated images for commercial purposes?</h4>
+<p>Yes. Images generated with FLUX models can be used for commercial projects. The models are open-source under permissive licenses. We recommend checking the specific license terms for your use case.</p>
+
+<h4>How long does it take to generate an AI image?</h4>
+<p>Generation time depends on the model and resolution. FLUX.1-schnell produces images in seconds. FLUX.1-dev and FLUX-Realism take longer but deliver higher quality. 512×512 images generate fastest; 1024×1024 takes the longest.</p>
+
+<h4>Do I need a powerful computer to generate AI images?</h4>
+<p>You need a device with WebGPU support (Chrome or Edge on a modern GPU). The models run on your GPU via WebGPU — the more VRAM you have, the faster generation will be. Integrated GPUs work but will be slower.</p>
+
+<h4>What is the difference between FLUX.1-schnell and FLUX.1-dev?</h4>
+<p>FLUX.1-schnell is optimized for speed — it generates images in as few as 1-4 steps. FLUX.1-dev prioritizes quality with up to 28 steps, producing more detailed and coherent images.</p>
+
+<h4>How do I improve my AI image prompts?</h4>
+<p>Be specific about subject, style, lighting, composition, and colors. Include negative prompts to avoid unwanted elements. Iterate — refine your prompt based on results and try again. Practice is the best way to improve.</p>
+
+<h3>Related Tools</h3>
+<ul>
+<li><a href="/tools/resizer/">Image Resizer</a> — Resize your generated images for any platform</li>
+<li><a href="/tools/converter/">Image Converter</a> — Convert between image formats</li>
+<li><a href="/compressor/">Image Compressor</a> — Compress AI-generated images for web sharing</li>
+<li><a href="/tools/cropper/">Image Cropper</a> — Crop your generated images to perfect dimensions</li>
+</ul>`,
+      es: `<h2>Generador de Imágenes con IA Gratis — Convierte Texto en Imágenes Impresionantes al Instante</h2>
+<p>La generación de imágenes por IA ha transformado la creación de contenido visual. Con el Generador de Texto a Imagen de ToolBox Image, puedes generar imágenes impresionantes con IA a partir de descripciones de texto completamente gratis, directamente en tu navegador. Sin registro, sin tarjetas de crédito, sin límites.</p>
+<p>Nuestro generador de imágenes con IA gratuito utiliza modelos de código abierto de última generación incluyendo FLUX.1-schnell, FLUX.1-dev y FLUX-Realism. Todo el procesamiento se ejecuta localmente en tu navegador usando WebGPU — tus indicaciones e imágenes nunca salen de tu dispositivo.</p>
+<p>Para generar una imagen, escribe una descripción detallada, selecciona el modelo AI, elige el tamaño de imagen y haz clic en Generar. El modelo de difusión procesa tu indicación localmente y puedes descargar el resultado como PNG. Las imágenes generadas se pueden usar para fines comerciales y no hay límites de uso.</p>`,
+      fr: `<h2>Générateur d'Images par IA Gratuit — Transformez du Texte en Images Stupéfiantes Instantanément</h2>
+<p>La génération d'images par IA a transformé la création de contenu visuel. Avec le Générateur Texte vers Image de ToolBox Image, vous pouvez générer de superbes images par IA à partir de descriptions textuelles entièrement gratuitement, directement dans votre navigateur. Sans inscription, sans carte de crédit, sans limites.</p>
+<p>Notre générateur d'images par IA gratuit utilise des modèles open-source de pointe, notamment FLUX.1-schnell, FLUX.1-dev et FLUX-Realism. Tout le traitement s'exécute localement dans votre navigateur via WebGPU — vos instructions et images ne quittent jamais votre appareil.</p>
+<p>Pour générer une image, écrivez une description détaillée, sélectionnez le modèle IA, choisissez la taille de l'image et cliquez sur Générer. Le modèle de diffusion traite votre instruction localement et vous pouvez télécharger le résultat au format PNG. Les images générées peuvent être utilisées à des fins commerciales sans limite d'utilisation.</p>`,
+      de: `<h2>Kostenloser KI-Bildgenerator — Verwandeln Sie Text in atemberaubende Bilder</h2>
+<p>Die KI-Bildgenerierung hat die Erstellung visueller Inhalte revolutioniert. Mit dem Text-zu-Bild-Generator von ToolBox Image können Sie völlig kostenlos beeindruckende KI-Bilder aus Textbeschreibungen direkt in Ihrem Browser erstellen. Ohne Anmeldung, ohne Kreditkarte, ohne Limits.</p>
+<p>Unser kostenloser KI-Bildgenerator verwendet modernste Open-Source-Modelle wie FLUX.1-schnell, FLUX.1-dev und FLUX-Realism. Die gesamte Verarbeitung erfolgt lokal in Ihrem Browser per WebGPU — Ihre Eingaben und Bilder verlassen nie Ihr Gerät.</p>
+<p>Um ein Bild zu generieren, schreiben Sie eine detaillierte Beschreibung, wählen Sie das KI-Modell aus, legen Sie die Bildgröße fest und klicken Sie auf Generieren. Das Diffusionsmodell verarbeitet Ihre Eingabe lokal und Sie können das Ergebnis als PNG herunterladen. Die generierten Bilder können kommerziell genutzt werden.</p>`,
+      it: `<h2>Generatore di Immagini con IA Gratuito — Trasforma Testo in Immagini Splendide</h2>
+<p>La generazione di immagini tramite IA ha trasformato la creazione di contenuti visivi. Con il Generatore Testo-Immagine di ToolBox Image, puoi generare splendide immagini con IA da descrizioni testuali completamente gratis, direttamente nel tuo browser. Senza registrazione, senza carta di credito, senza limiti.</p>
+<p>Il nostro generatore di immagini IA gratuito utilizza modelli open-source all'avanguardia tra cui FLUX.1-schnell, FLUX.1-dev e FLUX-Realism. Tutta l'elaborazione avviene localmente nel tuo browser tramite WebGPU — le tue istruzioni e le tue immagini non lasciano mai il tuo dispositivo.</p>
+<p>Per generare un'immagine, scrivi una descrizione dettagliata, seleziona il modello IA, scegli la dimensione dell'immagine e clicca su Genera. Il modello di diffusione elabora localmente la tua richiesta e puoi scaricare il risultato in PNG. Le immagini generate possono essere utilizzate per scopi commerciali.</p>`,
+      pt: `<h2>Gerador de Imagens com IA Grátis — Transforme Texto em Imagens Impressionantes</h2>
+<p>A geração de imagens por IA transformou a criação de conteúdo visual. Com o Gerador de Texto para Imagem do ToolBox Image, você pode gerar imagens impressionantes com IA a partir de descrições de texto completamente grátis, direto no seu navegador. Sem cadastro, sem cartão de crédito, sem limites.</p>
+<p>Nosso gerador de imagens IA gratuito utiliza modelos open-source de última geração incluindo FLUX.1-schnell, FLUX.1-dev e FLUX-Realism. Todo o processamento é executado localmente em seu navegador usando WebGPU — seus prompts e imagens nunca saem do seu dispositivo.</p>
+<p>Para gerar uma imagem, escreva uma descrição detalhada, selecione o modelo de IA, escolha o tamanho da imagem e clique em Gerar. O modelo de difusão processa seu prompt localmente e você pode baixar o resultado como PNG.</p>`,
+      ru: `<h2>Бесплатный Генератор Изображений ИИ — Превращайте Текст в Потрясающие Изображения</h2>
+<p>Генерация изображений с помощью ИИ изменила создание визуального контента. С генератором текста в изображение ToolBox Image вы можете бесплатно создавать потрясающие изображения из текстовых описаний прямо в браузере. Без регистрации, без кредитных карт, без ограничений.</p>
+<p>Наш бесплатный генератор изображений ИИ использует передовые модели с открытым исходным кодом, включая FLUX.1-schnell, FLUX.1-dev и FLUX-Realism. Вся обработка выполняется локально в вашем браузере через WebGPU — ваши запросы и изображения никогда не покидают ваше устройство.</p>
+<p>Чтобы сгенерировать изображение, напишите подробное описание, выберите модель ИИ, укажите размер изображения и нажмите «Сгенерировать». Модель диффузии обрабатывает ваш запрос локально. Сгенерированные изображения можно использовать в коммерческих целях.</p>`,
+      zh: `<h2>免费AI图像生成器 — 将文本即时转换为惊艳图像</h2>
+<p>AI图像生成已经改变了视觉内容的创作方式。使用ToolBox Image文生图生成器，您可以完全免费地在浏览器中从文本描述生成令人惊叹的AI图像。无需注册，无需信用卡，无限制。</p>
+<p>我们的免费AI图像生成器使用最先进的开源模型，包括FLUX.1-schnell、FLUX.1-dev和FLUX-Realism。所有处理都在您的浏览器中使用WebGPU本地运行——您的提示词和生成的图像永远不会离开您的设备。</p>
+<p>生成图像时，只需编写详细的描述，选择AI模型，选择图像大小，然后点击生成。扩散模型在本地处理您的提示词，您可以下载PNG格式的结果。生成的图像可用于商业目的。</p>`,
+      ja: `<h2>無料AI画像生成ツール — テキストを瞬時に美しい画像に変換</h2>
+<p>AI画像生成はビジュアルコンテンツの作成方法を変革しました。ToolBox Imageのテキスト画像生成ツールを使えば、テキスト説明から無料で素晴らしいAI画像をブラウザ上で直接生成できます。サインアップ不要、クレジットカード不要、制限なし。</p>
+<p>当社の無料AI画像生成ツールは、FLUX.1-schnell、FLUX.1-dev、FLUX-Realismなどの最新のオープンソースモデルを使用しています。すべての処理はWebGPUを使用してブラウザ内でローカルに実行されます — プロンプトと生成された画像がデバイスから離れることはありません。</p>
+<p>画像を生成するには、詳細な説明を書き、AIモデルを選択し、画像サイズを選んで「生成」をクリックします。拡散モデルがプロンプトをローカルで処理し、結果をPNGとしてダウンロードできます。</p>`,
+      ko: `<h2>무료 AI 이미지 생성기 — 텍스트를 놀라운 이미지로 즉시 변환</h2>
+<p>AI 이미지 생성은 시각적 콘텐츠 제작 방식을 변화시켰습니다. ToolBox Image 텍스트 투 이미지 생성기를 사용하면 브라우저에서 바로 텍스트 설명으로 무료로 놀라운 AI 이미지를 생성할 수 있습니다. 가입 불필요, 신용카드 불필요, 제한 없음.</p>
+<p>당사의 무료 AI 이미지 생성기는 FLUX.1-schnell, FLUX.1-dev, FLUX-Realism을 포함한 최첨단 오픈소스 모델을 사용합니다. 모든 처리는 WebGPU를 사용하여 브라우저 내에서 로컬로 실행됩니다 — 프롬프트와 생성된 이미지가 기기를 떠나지 않습니다.</p>
+<p>이미지를 생성하려면 상세한 설명을 작성하고, AI 모델을 선택하고, 이미지 크기를 선택한 후 생성 버튼을 클릭하세요. 확산 모델이 프롬프트를 로컬에서 처리하고 결과를 PNG로 다운로드할 수 있습니다.</p>`,
+      ar: `<h2>مولد الصور بالذكاء الاصطناعي المجاني — حوّل النص إلى صور مذهلة فوراً</h2>
+<p>أحدث توليد الصور بالذكاء الاصطناعي تحولاً في إنشاء المحتوى البصري. باستخدام مولد النص إلى صورة من ToolBox Image، يمكنك إنشاء صور مذهلة بالذكاء الاصطناعي من الأوصاف النصية مجاناً تماماً، مباشرة في متصفحك. بدون تسجيل، بدون بطاقة ائتمان، بدون حدود.</p>
+<p>يستخدم مولد الصور بالذكاء الاصطناعي المجاني نماذج مفتوحة المصدر متطورة بما في ذلك FLUX.1-schnell و FLUX.1-dev و FLUX-Realism. تتم جميع المعالجة محلياً في متصفحك باستخدام WebGPU — استفساراتك وصورك لا تغادر جهازك أبداً.</p>
+<p>لتوليد صورة، اكتب وصفاً تفصيلياً، واختر نموذج الذكاء الاصطناعي، وحدد حجم الصورة، وانقر على توليد. يمكن استخدام الصور المولدة للأغراض التجارية دون أي حدود.</p>`,
+      hi: `<h2>मुफ्त AI इमेज जनरेटर — टेक्स्ट को तुरंत शानदार इमेज में बदलें</h2>
+<p>AI इमेज जनरेशन ने विज़ुअल कंटेंट बनाने के तरीके को बदल दिया है। ToolBox Image टेक्स्ट टू इमेज जनरेटर से, आप टेक्स्ट विवरण से पूरी तरह मुफ्त में शानदार AI इमेज जनरेट कर सकते हैं, सीधे अपने ब्राउज़र में। कोई साइन-अप नहीं, कोई क्रेडिट कार्ड नहीं, कोई सीमा नहीं।</p>
+<p>हमारा मुफ्त AI इमेज जनरेटर FLUX.1-schnell, FLUX.1-dev और FLUX-Realism सहित अत्याधुनिक ओपन-सोर्स मॉडल का उपयोग करता है। सभी प्रोसेसिंग WebGPU का उपयोग करके आपके ब्राउज़र में स्थानीय रूप से चलती है — आपके प्रॉम्प्ट और जनरेट की गई इमेज कभी आपके डिवाइस से बाहर नहीं जाती।</p>
+<p>इमेज जनरेट करने के लिए, एक विस्तृत विवरण लिखें, AI मॉडल चुनें, इमेज का आकार चुनें और जनरेट पर क्लिक करें। डिफ़्यूज़न मॉडल आपके प्रॉम्प्ट को स्थानीय रूप से प्रोसेस करता है और आप परिणाम को PNG के रूप में डाउनलोड कर सकते हैं।</p>`,
+      tr: `<h2>Ücretsiz AI Görsel Oluşturucu — Metni Anında Çarpıcı Görsellere Dönüştürün</h2>
+<p>AI görsel oluşturma, görsel içerik oluşturma şeklimizi dönüştürdü. ToolBox Image Metinden Görsele Oluşturucu ile, metin açıklamalarından tamamen ücretsiz olarak, doğrudan tarayıcınızda çarpıcı AI görselleri oluşturabilirsiniz. Kayıt yok, kredi kartı yok, sınır yok.</p>
+<p>Ücretsiz AI görsel oluşturucumuz, FLUX.1-schnell, FLUX.1-dev ve FLUX-Realism dahil olmak üzere son teknoloji açık kaynak modelleri kullanır. Tüm işlemler WebGPU kullanılarak tarayıcınızda yerel olarak çalışır — istemleriniz ve oluşturulan görseller cihazınızdan asla ayrılmaz.</p>
+<p>Görsel oluşturmak için ayrıntılı bir açıklama yazın, AI modelini seçin, görsel boyutunu seçin ve Oluştur'a tıklayın. Difüzyon modeli isteminizi yerel olarak işler ve sonucu PNG olarak indirebilirsiniz.</p>`,
+    },
+  ),
+  'how-to-create-memes-online': t(
+    {
+      en: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      es: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      fr: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      de: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      it: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      pt: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      ru: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      zh: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      ja: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      ko: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      ar: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      hi: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+      tr: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+    },
+    {
+      en: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      es: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      fr: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      de: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      it: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      pt: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      ru: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      zh: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      ja: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      ko: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      ar: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      hi: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+      tr: 'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+    },
+    {
+      en: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      es: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      fr: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      de: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      it: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      pt: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      ru: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      zh: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      ja: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      ko: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      ar: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      hi: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+      tr: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
+    },
+    {
+    en: `<h2>How to Create Memes Online Free — Ultimate Guide to Making Memes Without Sign-Up</h2>
+<p>Memes are the language of the internet. Whether you are making a joke for your group chat, creating content for social media, or just having fun, knowing <strong>how to create memes online free</strong> is an essential skill. This guide shows you exactly how to make custom memes using our free <strong>meme generator online free no sign-up</strong> tool — no registration, no watermarks, and no uploads to any server.</p>
+
+<h3>What Is a Meme Generator?</h3>
+<p>A <strong>meme generator</strong> is a tool that lets you add text to images to create humorous or relatable content. The classic format is top text + bottom text over a recognizable image, using bold white Impact font with a black outline. Our <strong>free meme maker no sign-up</strong> goes further by letting you customize every aspect of your meme — font, size, colors, stroke width — while keeping your images private on your device.</p>
+
+<h3>How to Make a Meme Online Free: Step by Step</h3>
+<ol>
+<li><strong>Choose your image</strong> — Upload any image from your device. You can use a classic meme template (like Drake, Distracted Boyfriend, or any image you have saved) or your own photo. Our tool supports JPG, PNG, WebP, AVIF, and GIF.</li>
+<li><strong>Add top text</strong> — Type your punchline or setup in the Top Text field. The text automatically centers and scales to fit your image width if auto-size is enabled.</li>
+<li><strong>Add bottom text</strong> — Enter your bottom text. Together with the top text, this forms the classic meme structure. Both text fields support multi-line wrapping for long phrases.</li>
+<li><strong>Customize the style</strong> — Choose from 9 fonts (Impact for classic memes, Arial, Comic Sans, and more). Adjust the text color and stroke color using the color pickers. Control the stroke width for bolder or thinner outlines.</li>
+<li><strong>Preview and apply</strong> — See your meme rendered in real time. Click Apply to confirm the result with exact dimensions and file size.</li>
+<li><strong>Download your meme</strong> — Save your creation as a PNG image. No watermarks, no branding, no hidden fees. Your meme is ready to share anywhere.</li>
+</ol>
+
+<h3>Why Choose a Browser-Based Meme Maker?</h3>
+<p>Most <strong>meme makers online</strong> require you to create an account, limit your free usage, add watermarks to your memes, or upload your images to their servers. Our <strong>create meme from image online</strong> tool solves all of these problems:</p>
+<ul>
+<li><strong>No sign-up required</strong> — Start making memes immediately. No accounts, no emails, no passwords.</li>
+<li><strong>No watermark</strong> — Your memes are completely clean. No logos, no branding, no attribution needed.</li>
+<li><strong>Privacy-first</strong> — All processing happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. Zero uploads.</li>
+<li><strong>Unlimited usage</strong> — Create as many memes as you want. No daily limits, no premium tiers.</li>
+<li><strong>Works on any device</strong> — Desktop, tablet, or phone. The tool is fully responsive and works on all modern browsers.</li>
+</ul>
+
+<h3>Meme Text Styling Tips</h3>
+<p>The classic meme look uses specific styling rules. Here is how to get it right:</p>
+<ul>
+<li><strong>Impact font</strong> — Impact is the traditional meme font. Its bold, condensed characters are perfect for short, punchy text that fills the width of the image.</li>
+<li><strong>White text + black stroke</strong> — White text with a thick black outline ensures readability over any background image, whether light or dark.</li>
+<li><strong>All caps</strong> — Traditional memes use ALL CAPS for the text. While our tool auto-sizes text to fit, typing in uppercase gives that authentic meme feel.</li>
+<li><strong>Keep it short</strong> — The best memes have concise text that gets the joke across quickly. Long text gets wrapped to multiple lines, which can make the meme harder to read.</li>
+<li><strong>Contrast matters</strong> — If your image has a busy background, the semi-transparent black bars above and below the text (added automatically) help maintain readability.</li>
+</ul>
+
+<h3>What Can You Use Memes For?</h3>
+<ul>
+<li><strong>Social media</strong> — Share your creations on Twitter/X, Instagram, Reddit, Facebook, and TikTok.</li>
+<li><strong>Group chats</strong> — Create inside jokes for WhatsApp, Telegram, Discord, and iMessage.</li>
+<li><strong>Content marketing</strong> — Brands use memes to connect with younger audiences and increase engagement.</li>
+<li><strong>Presentations</strong> — Add humor to workplace presentations with relevant meme references.</li>
+<li><strong>Personal projects</strong> — Make custom reaction images, birthday memes, and more.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+<h4>Do I need to sign up to use this meme generator?</h4>
+<p>No, there is no sign-up required. Our <strong>meme generator online free no sign-up</strong> tool is ready to use immediately. Just upload an image and start creating.</p>
+<h4>Is there a watermark on my memes?</h4>
+<p>No. Your memes are completely clean with no watermarks, logos, or branding. You get a high-quality PNG download with just your image and text.</p>
+<h4>Can I use my own images?</h4>
+<p>Yes, you can upload any image from your device. The tool supports JPG, PNG, WebP, AVIF, and GIF formats. Use classic meme templates you have saved, personal photos, or any image you have the right to use.</p>
+<h4>Is this meme maker really private?</h4>
+<p>Yes. All processing happens locally in your browser. Your images never leave your device. You can verify this by checking your browser's Network tab while using the tool — there are zero outbound requests during meme creation.</p>
+<h4>What font should I use for memes?</h4>
+<p>Impact is the classic and most popular meme font. It is the default font in our tool and gives your memes that authentic internet look. You can also choose from Arial, Arial Black, Comic Sans MS, and other fonts for different effects.</p>
+<h4>Can I make memes on my phone?</h4>
+<p>Yes, the tool is fully responsive and works on mobile browsers. Upload photos from your phone's gallery, add text, and download memes directly to your device.</p>
+<h4>How do I remove the black bars from my meme?</h4>
+<p>The semi-transparent black bars above the top text and below the bottom text help with readability. They are added automatically. If you prefer no bars, you can achieve this by keeping the image background light-colored or by adjusting the text to fit within the image area.</p>`,
+    es: `<h2>Cómo Crear Memes Online Gratis — Guía Definitiva para Hacer Memes Sin Registro</h2>
+<p>Los memes son el lenguaje de internet. Saber <strong>cómo crear memes online gratis</strong> es una habilidad esencial. Esta guía te muestra exactamente cómo hacer memes personalizados usando nuestro <strong>generador de memes online gratis sin registro</strong> — sin registro, sin marcas de agua y sin subir archivos a ningún servidor.</p>
+<p>Un generador de memes es una herramienta que te permite añadir texto a imágenes para crear contenido humorístico. Nuestro creador de memes gratuito sin registro te permite personalizar cada aspecto de tu meme — fuente, tamaño, colores, grosor del trazo — mientras mantienes tus imágenes privadas en tu dispositivo.</p>
+<p>Para hacer un meme, sube cualquier imagen, añade texto superior e inferior, personaliza el estilo y descarga tu creación como PNG. Sin marcas de agua, sin límites, totalmente privado.</p>`,
+    fr: `<h2>Comment Créer des Mèmes en Ligne Gratuitement — Guide Complet pour Faire des Mèmes Sans Inscription</h2>
+<p>Les mèmes sont le langage d'internet. Savoir <strong>comment créer des mèmes en ligne gratuitement</strong> est une compétence essentielle. Ce guide vous montre exactement comment créer des mèmes personnalisés avec notre <strong>générateur de mèmes en ligne gratuit sans inscription</strong> — sans inscription, sans filigrane et sans téléchargement sur un serveur.</p>
+<p>Un générateur de mèmes est un outil qui permet d'ajouter du texte aux images pour créer du contenu humoristique. Notre créateur de mèmes gratuit sans inscription vous permet de personnaliser chaque aspect de votre mème — police, taille, couleurs, épaisseur du contour — tout en gardant vos images privées sur votre appareil.</p>
+<p>Pour créer un mème, téléchargez une image, ajoutez du texte en haut et en bas, personnalisez le style et téléchargez votre création au format PNG. Sans filigrane, sans limites, entièrement privé.</p>`,
+    de: `<h2>Kostenlos Online Memes Erstellen — Ultimativer Leitfaden zum Erstellen von Memes Ohne Anmeldung</h2>
+<p>Memes sind die Sprache des Internets. Zu wissen, wie man <strong>kostenlos online Memes erstellt</strong>, ist eine wesentliche Fähigkeit. Diese Anleitung zeigt Ihnen genau, wie Sie mit unserem <strong>kostenlosen Meme-Generator online ohne Anmeldung</strong> benutzerdefinierte Memes erstellen — ohne Registrierung, ohne Wasserzeichen und ohne Hochladen auf einen Server.</p>
+<p>Ein Meme-Generator ist ein Werkzeug, mit dem Sie Texten zu Bildern hinzufügen können, um humorvolle Inhalte zu erstellen. Unser kostenloser Meme-Maker ohne Anmeldung ermöglicht es Ihnen, jeden Aspekt Ihres Memes anzupassen — Schriftart, Größe, Farben, Strichstärke — während Ihre Bilder privat auf Ihrem Gerät bleiben.</p>
+<p>Um ein Meme zu erstellen, laden Sie ein Bild hoch, fügen Sie oben und unten Text hinzu, passen Sie den Stil an und laden Sie Ihre Kreation als PNG herunter. Keine Wasserzeichen, keine Grenzen, völlig privat.</p>`,
+    it: `<h2>Come Creare Meme Online Gratis — Guida Definitiva per Fare Meme Senza Registrazione</h2>
+<p>I meme sono il linguaggio di internet. Sapere <strong>come creare meme online gratis</strong> è un'abilità essenziale. Questa guida ti mostra esattamente come creare meme personalizzati usando il nostro <strong>generatore di meme online gratis senza registrazione</strong> — senza iscrizione, senza filigrane e senza caricamenti su server.</p>
+<p>Un generatore di meme è uno strumento che permette di aggiungere testo alle immagini per creare contenuti umoristici. Il nostro creatore di meme gratuito senza registrazione ti permette di personalizzare ogni aspetto del tuo meme — carattere, dimensione, colori, spessore del tratto — mantenendo le tue immagini private sul tuo dispositivo.</p>
+<p>Per creare un meme, carica un'immagine, aggiungi testo in alto e in basso, personalizza lo stile e scarica la tua creazione come PNG. Senza filigrane, senza limiti, completamente privato.</p>`,
+    pt: `<h2>Como Criar Memes Online Grátis — Guia Definitivo para Fazer Memes Sem Cadastro</h2>
+<p>Memes são a linguagem da internet. Saber <strong>como criar memes online grátis</strong> é uma habilidade essencial. Este guia mostra exatamente como criar memes personalizados usando nosso <strong>gerador de memes online grátis sem cadastro</strong> — sem registro, sem marcas d'água e sem upload para servidores.</p>
+<p>Um gerador de memes é uma ferramenta que permite adicionar texto a imagens para criar conteúdo humorístico. Nosso criador de memes gratuito sem cadastro permite personalizar cada aspecto do seu meme — fonte, tamanho, cores, espessura do traço — mantendo suas imagens privadas no seu dispositivo.</p>
+<p>Para criar um meme, carregue uma imagem, adicione texto superior e inferior, personalize o estilo e baixe sua criação como PNG. Sem marcas d'água, sem limites, totalmente privado.</p>`,
+    ru: `<h2>Как Создавать Мемы Онлайн Бесплатно — Полное Руководство по Созданию Мемов Без Регистрации</h2>
+<p>Мемы — это язык интернета. Умение <strong>создавать мемы онлайн бесплатно</strong> — важный навык. Это руководство показывает, как создавать собственные мемы с помощью нашего <strong>генератора мемов онлайн бесплатно без регистрации</strong> — без регистрации, без водяных знаков и без загрузки на сервер.</p>
+<p>Генератор мемов — это инструмент для добавления текста на изображения для создания юмористического контента. Наш бесплатный создатель мемов без регистрации позволяет настроить каждый аспект вашего мема — шрифт, размер, цвета, толщину обводки — сохраняя ваши изображения приватными на вашем устройстве.</p>
+<p>Чтобы создать мем, загрузите изображение, добавьте верхний и нижний текст, настройте стиль и скачайте результат в формате PNG. Без водяных знаков, без ограничений, полностью приватно.</p>`,
+    zh: `<h2>如何免费在线制作梗图 — 无需注册的终极梗图制作指南</h2>
+<p>梗图是互联网的语言。知道如何<strong>免费在线制作梗图</strong>是一项基本技能。本指南将向你展示如何使用我们的<strong>免费在线梗图生成器无需注册</strong>工具制作自定义梗图 — 无需注册，无水印，无需上传到任何服务器。</p>
+<p>梗图生成器是一种工具，可以让你在图像上添加文字以创建幽默内容。我们的免费梗图制作器无需注册即可自定义梗图的每个方面 — 字体、大小、颜色、描边宽度 — 同时将图像私有地保存在你的设备上。</p>
+<p>要制作梗图，上传任何图像，添加上方和下方文字，自定义样式，然后以PNG格式下载你的作品。无水印，无限制，完全隐私。</p>`,
+    ja: `<h2>オンラインで無料でミームを作成する方法 — サインアップ不要の究極のミーム作成ガイド</h2>
+<p>ミームはインターネットの言語です。<strong>オンラインで無料でミームを作成する方法</strong>を知ることは必須のスキルです。このガイドでは、<strong>サインアップ不要の無料オンラインミームジェネレーター</strong>を使ってカスタムミームを作成する方法を説明します — 登録不要、透かしなし、サーバーへのアップロードなし。</p>
+<p>ミームジェネレーターは、画像にテキストを追加してユーモアのあるコンテンツを作成するツールです。サインアップ不要の無料ミームメーカーでは、フォント、サイズ、色、ストローク幅などミームのあらゆる側面をカスタマイズでき、画像はデバイス上でプライベートに保たれます。</p>
+<p>ミームを作成するには、画像をアップロードし、上部と下部にテキストを追加し、スタイルをカスタマイズして、PNGとしてダウンロードします。透かしなし、制限なし、完全にプライベート。</p>`,
+    ko: `<h2>온라인에서 무료로 밈 만드는 방법 — 가입 없는 궁극의 밈 제작 가이드</h2>
+<p>밈은 인터넷의 언어입니다. <strong>온라인에서 무료로 밈을 만드는 방법</strong>을 아는 것은 필수 기술입니다. 이 가이드는 <strong>가입 없는 무료 온라인 밈 생성기</strong> 도구를 사용하여 맞춤 밈을 만드는 방법을 정확히 보여줍니다 — 등록 불필요, 워터마크 없음, 서버 업로드 없음.</p>
+<p>밈 생성기는 이미지에 텍스트를 추가하여 유머러스한 콘텐츠를 만드는 도구입니다. 가입 없는 무료 밈 메이커는 밈의 모든 측면(글꼴, 크기, 색상, 선 두께)을 사용자 정의할 수 있으며 이미지는 기기에서 비공개로 유지됩니다.</p>
+<p>밈을 만들려면 이미지를 업로드하고, 상단과 하단에 텍스트를 추가하고, 스타일을 사용자 정의한 다음 PNG로 다운로드하세요. 워터마크 없음, 제한 없음, 완전한 프라이버시.</p>`,
+    ar: `<h2>كيفية إنشاء ميمات عبر الإنترنت مجاناً — الدليل النهائي لصنع الميمات بدون تسجيل</h2>
+<p>الميمات هي لغة الإنترنت. معرفة <strong>كيفية إنشاء ميمات عبر الإنترنت مجاناً</strong> هي مهارة أساسية. يوضح لك هذا الدليل بالضبط كيفية إنشاء ميمات مخصصة باستخدام <strong>مولد الميمات المجاني عبر الإنترنت بدون تسجيل</strong> — بدون تسجيل، بدون علامات مائية، وبدون رفع إلى أي خادم.</p>
+<p>مولد الميمات هو أداة تتيح لك إضافة نص إلى الصور لإنشاء محتوى فكاهي. يتيح لك صانع الميمات المجاني بدون تسجيل تخصيص كل جانب من جوانب الميم الخاص بك — الخط، الحجم، الألوان، سمك الحد — مع الحفاظ على خصوصية صورك على جهازك.</p>
+<p>لإنشاء ميم، ارفع أي صورة، أضف نصاً علوياً وسفلياً، خصص النمط، وقم بتنزيل إبداعك بصيغة PNG. بدون علامات مائية، بدون حدود، خصوصية تامة.</p>`,
+    hi: `<h2>ऑनलाइन मुफ्त में मीम कैसे बनाएं — बिना साइन-अप के मीम बनाने की अंतिम गाइड</h2>
+<p>मीम इंटरनेट की भाषा है। <strong>ऑनलाइन मुफ्त में मीम बनाने का तरीका</strong> जानना एक ज़रूरी कौशल है। यह गाइड आपको दिखाती है कि हमारे <strong>मुफ्त ऑनलाइन मीम जनरेटर बिना साइन-अप</strong> टूल का उपयोग करके कस्टम मीम कैसे बनाएं — बिना रजिस्ट्रेशन, बिना वॉटरमार्क, और बिना किसी सर्वर पर अपलोड किए।</p>
+<p>मीम जनरेटर एक टूल है जो आपको छवियों पर टेक्स्ट जोड़कर हास्यप्रद कंटेंट बनाने देता है। हमारा मुफ्त मीम मेकर बिना साइन-अप आपको अपने मीम के हर पहलू को कस्टमाइज़ करने देता है — फ़ॉन्ट, आकार, रंग, स्ट्रोक चौड़ाई — जबकि आपकी इमेज आपके डिवाइस पर निजी रहती हैं।</p>
+<p>मीम बनाने के लिए, कोई भी इमेज अपलोड करें, ऊपर और नीचे टेक्स्ट जोड़ें, स्टाइल कस्टमाइज़ करें और अपनी कृति को PNG के रूप में डाउनलोड करें। कोई वॉटरमार्क नहीं, कोई सीमा नहीं, पूरी तरह निजी।</p>`,
+    tr: `<h2>Çevrimiçi Ücretsiz Mem Oluşturma — Kayıt Olmadan Mem Yapmak için Nihai Kılavuz</h2>
+<p>Memler internetin dilidir. <strong>Çevrimiçi ücretsiz mem nasıl oluşturulur</strong> bilmek önemli bir beceridir. Bu kılavuz, <strong>kayıt gerektirmeyen ücretsiz çevrimiçi mem oluşturucu</strong> aracımızı kullanarak özel memlerin nasıl oluşturulacağını gösterir — kayıt yok, filigran yok ve sunucuya yükleme yok.</p>
+<p>Bir mem oluşturucu, görsellere metin ekleyerek mizahi içerik oluşturmanızı sağlayan bir araçtır. Kayıt gerektirmeyen ücretsiz mem yapıcımız, görsellerinizi cihazınızda özel tutarken meminizin her yönünü özelleştirmenize olanak tanır — yazı tipi, boyut, renkler, kontur kalınlığı.</p>
+<p>Mem oluşturmak için bir görsel yükleyin, üst ve alt metin ekleyin, stili özelleştirin ve oluşturduğunuzu PNG olarak indirin. Filigran yok, sınır yok, tamamen gizli.</p>`,
+  }),
+
+
+  'aspect-ratio-calculator-guide': t(
+    {
+      en: 'How to Calculate Aspect Ratio of an Image — Free Online Guide and Calculator',
+      es: 'Calculadora de Relación de Aspecto Gratis Online — Guía Completa de Relaciones de Aspecto para Imágenes y Videos',
+      fr: 'Calculateur de Ratio d\'Aspect Gratuit en Ligne — Guide Complet des Ratios d\'Image et Vidéo',
+      de: 'Kostenloser Online-Seitenverhältnis-Rechner — Vollständiger Leitfaden zu Bild- und Video-Seitenverhältnissen',
+      it: 'Calcolatore di Aspect Ratio Gratuito Online — Guida Completa ai Rapporti d\'Aspetto per Immagini e Video',
+      pt: 'Calculadora de Proporção de Aspecto Grátis Online — Guia Completo de Proporções de Imagem e Vídeo',
+      ru: 'Бесплатный онлайн-калькулятор соотношения сторон — Полное руководство по соотношениям сторон изображений и видео',
+      zh: '免费在线宽高比计算器 — 图像和视频宽高比完整指南',
+      ja: '無料のオンラインアスペクト比計算ツール — 画像と動画のアスペクト比完全ガイド',
+      ko: '무료 온라인 화면비율 계산기 — 이미지 및 비디오 화면비율 완벽 가이드',
+      ar: 'آلة حاسبة مجانية لنسبة العرض إلى الارتفاع عبر الإنترنت — دليل كامل لنسب أبعاد الصور والفيديو',
+      hi: 'मुफ्त ऑनलाइन आस्पेक्ट रेशियो कैलकुलेटर — इमेज और वीडियो आस्पेक्ट रेशियो के लिए पूरी गाइड',
+      tr: 'Ücretsiz Çevrimiçi En Boy Oranı Hesaplayıcı — Görsel ve Video En Boy Oranları için Kapsamlı Kılavuz',
+    },
+    {
+      en: 'Learn how to calculate the aspect ratio of an image step by step. Free online tool to find image aspect ratio instantly from dimensions or upload — 16:9, 4:3, 1:1 and more. Browser-based, private, no sign-up.',
+      es: 'Aprende a calcular relaciones de aspecto para imágenes, videos y pantallas. Guía completa sobre relaciones 16:9, 4:3, 1:1 y otras comunes con nuestra calculadora de relación de aspecto gratuita basada en navegador — sin subidas, sin registro.',
+      fr: 'Apprenez à calculer les ratios d\'aspect pour les images, vidéos et écrans. Guide complet des ratios 16:9, 4:3, 1:1 et courants avec notre calculateur de ratio d\'aspect gratuit dans le navigateur — sans téléchargement, sans inscription.',
+      de: 'Erfahren Sie, wie Sie Seitenverhältnisse für Bilder, Videos und Bildschirme berechnen. Vollständiger Leitfaden zu 16:9, 4:3, 1:1 und gängigen Verhältnissen mit unserem kostenlosen browserbasierten Seitenverhältnis-Rechner — kein Hochladen, keine Anmeldung.',
+      it: 'Impara a calcolare gli aspect ratio per immagini, video e schermi. Guida completa ai rapporti 16:9, 4:3, 1:1 e comuni con il nostro calcolatore di aspect ratio gratuito basato su browser — senza upload, senza registrazione.',
+      pt: 'Aprenda a calcular proporções de aspecto para imagens, vídeos e ecrãs. Guia completo para proporções 16:9, 4:3, 1:1 e comuns com a nossa calculadora de proporção de aspecto gratuita baseada no navegador — sem uploads, sem registo.',
+      ru: 'Научитесь вычислять соотношение сторон для изображений, видео и экранов. Полное руководство по соотношениям 16:9, 4:3, 1:1 и другим распространённым соотношениям с нашим бесплатным браузерным калькулятором — без загрузки, без регистрации.',
+      zh: '学习如何计算图像、视频和屏幕的宽高比。关于16:9、4:3、1:1和常见比例的完整指南，使用我们免费的基于浏览器的宽高比计算器 — 无需上传，无需注册。',
+      ja: '画像、動画、画面のアスペクト比を計算する方法を学びましょう。16:9、4:3、1:1、一般的な比率の完全ガイド。ブラウザベースの無料アスペクト比計算ツール — アップロード不要、サインアップ不要。',
+      ko: '이미지, 비디오 및 화면의 화면비율을 계산하는 방법을 알아보세요. 16:9, 4:3, 1:1 및 일반적인 비율에 대한 완벽한 가이드 — 업로드 불필요, 가입 불필요.',
+      ar: 'تعلم كيفية حساب نسب العرض إلى الارتفاع للصور والفيديو والشاشات. دليل كامل للنسب 16:9 و 4:3 و 1:1 والنسب الشائعة مع آلتنا الحاسبة المجانية القائمة على المتصفح — بدون رفع، بدون تسجيل.',
+      hi: 'इमेज, वीडियो और स्क्रीन के लिए आस्पेक्ट रेशियो की गणना करना सीखें। 16:9, 4:3, 1:1 और सामान्य रेशियो के लिए पूरी गाइड — कोई अपलोड नहीं, कोई साइन-अप नहीं।',
+      tr: 'Görseller, videolar ve ekranlar için en boy oranlarını nasıl hesaplayacağınızı öğrenin. 16:9, 4:3, 1:1 ve yaygın oranlar için kapsamlı kılavuz — yükleme yok, kayıt yok.',
+    },
+    {
+      en: ['how-to-calculate-aspect-ratio', 'calculate-image-aspect-ratio', 'find-aspect-ratio-of-image', 'image-aspect-ratio-online', 'aspect-ratio-calculator-free'],
+      es: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      fr: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      de: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      it: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      pt: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      ru: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      zh: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      ja: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      ko: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      ar: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      hi: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+      tr: ['aspect-ratio-calculator', 'aspect-ratio', 'image-dimensions', 'screen-resolution', 'social-media-sizes', '16-9-aspect-ratio', 'image-resizer'],
+    },
+    {
+      en: `<h2>How to Calculate Aspect Ratio of an Image — Step by Step Guide</h2>
+<p>Knowing <strong>how to calculate the aspect ratio of an image</strong> is essential for designers, photographers, video editors, and content creators. When you resize images for social media, check video dimensions for YouTube, or design responsive websites, getting the aspect ratio right prevents stretching, black bars, and awkward cropping. Our <strong>image aspect ratio calculator</strong> lets you <strong>find the aspect ratio of an image</strong> instantly — either by entering dimensions or uploading a photo. All in your browser, no uploads to any server, no sign-up needed.</p>
+
+<p>This guide covers everything you need to know: what aspect ratios are, how to calculate an image aspect ratio manually, common ratios and their uses, and how to use our free tool to <strong>calculate image aspect ratio online</strong> in seconds.</p>
+
+<h3>What Is an Aspect Ratio?</h3>
+<p>An <strong>aspect ratio</strong> is the proportional relationship between the width and height of an image, video, or screen. It is expressed as two numbers separated by a colon, such as 16:9 or 4:3. The first number represents the width, the second represents the height. For example, a 16:9 aspect ratio means the width is 16 units for every 9 units of height.</p>
+
+<p>The key thing to understand is that aspect ratio describes the <em>shape</em> of an image, not its size. A 1920×1080 image and a 3840×2160 image both have a 16:9 aspect ratio, even though the second has four times as many pixels.</p>
+
+<h3>How to Calculate Aspect Ratio</h3>
+<p>To <strong>calculate aspect ratio</strong> from width and height, you need to find the greatest common divisor (GCD) of both numbers and divide each by it:</p>
+<ol>
+<li>Take the width and height in pixels (e.g., 1920 × 1080)</li>
+<li>Find the GCD (120 for 1920 and 1080)</li>
+<li>Divide both numbers by the GCD: 1920÷120 = 16, 1080÷120 = 9</li>
+<li>The simplified ratio is 16:9</li>
+</ol>
+<p>Alternatively, divide width by height to get the decimal form: 1920÷1080 = 1.78 (16:9). Our <strong>aspect ratio calculator free online</strong> does all of this instantly — just enter your dimensions and get the simplified ratio, decimal value, orientation, and closest standard ratio.</p>
+
+<h3>Common Aspect Ratios and Their Uses</h3>
+<table>
+<thead><tr><th>Ratio</th><th>Decimal</th><th>Common Uses</th></tr></thead>
+<tbody>
+<tr><td>16:9</td><td>1.78</td><td>YouTube, HDTV, monitors, streaming, presentations</td></tr>
+<tr><td>9:16</td><td>0.56</td><td>TikTok, Instagram Reels, YouTube Shorts, mobile video</td></tr>
+<tr><td>4:3</td><td>1.33</td><td>Presentations, tablets, classic TV, photography</td></tr>
+<tr><td>3:2</td><td>1.50</td><td>DSLR photography, 35mm film, photo prints</td></tr>
+<tr><td>1:1</td><td>1.00</td><td>Instagram feed posts, profile pictures, avatars</td></tr>
+<tr><td>21:9</td><td>2.33</td><td>Ultrawide monitors, cinematic video</td></tr>
+<tr><td>4:5</td><td>0.80</td><td>Instagram portrait posts, Pinterest pins</td></tr>
+<tr><td>5:4</td><td>1.25</td><td>8×10 prints, medium format photography</td></tr>
+<tr><td>2:1</td><td>2.00</td><td>Univisium, some cinematic formats</td></tr>
+<tr><td>32:9</td><td>3.56</td><td>Super ultrawide monitors, panoramic</td></tr>
+</tbody>
+</table>
+
+<h3>How to Use the Aspect Ratio Calculator</h3>
+<p>Our <strong>aspect ratio calculator online</strong> has three modes to handle any ratio calculation you need:</p>
+<ol>
+<li><strong>Dimensions → Ratio</strong> — Enter width and height to get the simplified ratio, decimal value, orientation (landscape/portrait/square), closest standard ratio, resolution, and total pixel count. Upload an image to auto-detect its dimensions.</li>
+<li><strong>Ratio → Dimensions</strong> — Pick a preset ratio (16:9, 4:3, 1:1, etc.) or enter a custom ratio, then enter either the target width or height. The calculator instantly computes the missing dimension.</li>
+<li><strong>Resize</strong> — Enter original dimensions and a target width or height. The tool calculates the other dimension while preserving the exact aspect ratio.</li>
+</ol>
+<p>All three modes include a live visual preview that shows the shape of your aspect ratio in real time.</p>
+
+<h3>Why Aspect Ratio Matters for Social Media</h3>
+<p>Every social media platform has specific aspect ratio requirements. Using the wrong ratio causes your images and videos to appear cropped, stretched, or with unwanted black bars:</p>
+<ul>
+<li><strong>Instagram feed posts</strong> — 1:1 (square) or 4:5 (portrait)</li>
+<li><strong>Instagram Stories / Reels</strong> — 9:16 (vertical)</li>
+<li><strong>YouTube videos</strong> — 16:9 (widescreen)</li>
+<li><strong>YouTube Shorts</strong> — 9:16 (vertical)</li>
+<li><strong>TikTok videos</strong> — 9:16 (vertical)</li>
+<li><strong>Facebook feed posts</strong> — 16:9 or 1.91:1</li>
+<li><strong>Twitter/X images</strong> — 16:9 (landscape)</li>
+<li><strong>LinkedIn post images</strong> — 16:9 (1200×627)</li>
+<li><strong>Pinterest pins</strong> — 2:3 or 4:5 (vertical)</li>
+</ul>
+<p>Use our <strong>aspect ratio calculator for social media</strong> to get the exact dimensions for any platform before you create or resize your content.</p>
+
+<h3>Aspect Ratio vs Resolution: What's the Difference?</h3>
+<p>Aspect ratio and resolution are often confused but they measure different things:</p>
+<ul>
+<li><strong>Aspect ratio</strong> describes the proportional <em>shape</em> (e.g., 16:9)</li>
+<li><strong>Resolution</strong> describes the total <em>pixel count</em> (e.g., 1920×1080)</li>
+</ul>
+<p>Multiple resolutions can share the same aspect ratio. For example, 1280×720, 1920×1080, and 3840×2160 are all 16:9. Our <strong>image aspect ratio calculator</strong> shows both the ratio and the total megapixels for any given resolution.</p>
+
+<h3>Tips for Maintaining Aspect Ratio</h3>
+<ul>
+<li><strong>Lock the ratio</strong> — When resizing images in any editor, always maintain the aspect ratio to avoid distortion.</li>
+<li><strong>Crop don't stretch</strong> — If you need to change the aspect ratio of an existing image, crop it rather than stretching it to fill the frame.</li>
+<li><strong>Know your output</strong> — Check the target platform's recommended aspect ratio before creating content to avoid rework.</li>
+<li><strong>Use presets</strong> — Our calculator's 10 presets (16:9, 9:16, 4:3, 3:2, 1:1, 21:9, 4:5, 5:4, 2:1, 32:9) cover the most common scenarios for video, photo, print, and social media.</li>
+<li><strong>Upload to detect</strong> — If you have an image but don't know its dimensions, upload it to our calculator to auto-detect its aspect ratio instantly.</li>
+</ul>
+
+<h3>Frequently Asked Questions</h3>
+<h4>What is the most common aspect ratio?</h4>
+<p>The most common aspect ratio for modern displays and video content is 16:9 (widescreen). It is used by HDTVs, computer monitors, YouTube, and most streaming platforms.</p>
+<h4>How do I find the aspect ratio of an image?</h4>
+<p>You can find the aspect ratio of an image by dividing its width by its height. For example, 1920÷1080 = 1.78, which corresponds to 16:9. Our tool does this instantly — just upload your image or enter its dimensions.</p>
+<h4>What is the best aspect ratio for Instagram?</h4>
+<p>Instagram supports multiple aspect ratios: 1:1 for feed posts, 4:5 for portrait feed posts, 9:16 for Stories and Reels, and 16:9 for landscape feed posts. The most engaging format for Reels is 9:16.</p>
+<h4>How do I calculate aspect ratio for printing?</h4>
+<p>For printing, match your image's aspect ratio to the print size ratio. Common print sizes include 4×6 (2:3), 5×7 (5:7), 8×10 (4:5), and 11×14 (11:14). Crop your image to match the print aspect ratio to avoid unexpected white borders.</p>
+<h4>Can two videos have the same aspect ratio but different resolutions?</h4>
+<p>Yes. Both 1920×1080 (Full HD) and 3840×2160 (4K UHD) have a 16:9 aspect ratio. The aspect ratio describes the shape, while resolution describes the pixel count.</p>
+<h4>Is aspect ratio the same for all screens?</h4>
+<p>No, different devices use different aspect ratios. Most monitors and TVs use 16:9, tablets often use 4:3, smartphones use 19.5:9 or similar tall ratios, and ultrawide monitors use 21:9 or 32:9.</p>
+<h4>How do I resize an image without changing the aspect ratio?</h4>
+<p>Use our Resize mode: enter the original width and height, then enter either your target width or target height. The calculator automatically computes the other dimension to preserve the exact aspect ratio. This ensures your image never appears stretched or squished.</p>`,
+      es: `<h2>Calculadora de Relación de Aspecto Gratis Online — Calcula Relaciones de Imagen y Video al Instante</h2>
+<p>Una <strong>calculadora de relación de aspecto</strong> es una de las herramientas más útiles para diseñadores, fotógrafos, editores de video y creadores de contenido. Ya sea que estés redimensionando imágenes para redes sociales, verificando dimensiones de video para YouTube o trabajando en un diseño web responsive, obtener la relación de aspecto correcta es esencial. Nuestra <strong>calculadora de relación de aspecto gratis online</strong> te permite calcular, convertir y redimensionar cualquier relación de aspecto — todo en tu navegador, sin subidas, sin registro.</p>
+<p>Esta guía cubre todo lo que necesitas saber sobre las relaciones de aspecto: qué son, cómo calcularlas, relaciones comunes y sus usos, y cómo usar nuestra calculadora para obtener proporciones perfectas cada vez. Una relación de aspecto es la relación proporcional entre el ancho y el alto de una imagen, video o pantalla. La relación más común es 16:9 para video moderno y pantallas.</p>
+<p>Nuestra calculadora tiene tres modos: Dimensiones → Relación, Relación → Dimensiones, y Redimensionar. Incluye 10 ajustes preestablecidos, vista previa visual en vivo, y detección de orientación. Todo el procesamiento ocurre localmente en tu navegador — tus imágenes nunca abandonan tu dispositivo.</p>`,
+      fr: `<h2>Calculateur de Ratio d'Aspect Gratuit en Ligne — Calculez Instantanément les Ratios d'Image et Vidéo</h2>
+<p>Un <strong>calculateur de ratio d'aspect</strong> est l'un des outils les plus utiles pour les designers, photographes, monteurs vidéo et créateurs de contenu. Que vous redimensionniez des images pour les réseaux sociaux, vérifiiez les dimensions vidéo pour YouTube ou travailliez sur un design web responsive, obtenir le bon ratio d'aspect est essentiel. Notre <strong>calculateur de ratio d'aspect gratuit en ligne</strong> vous permet de calculer, convertir et redimensionner n'importe quel ratio — tout dans votre navigateur, sans téléchargement, sans inscription.</p>
+<p>Ce guide couvre tout ce que vous devez savoir sur les ratios d'aspect : ce qu'ils sont, comment les calculer, les ratios courants et leurs utilisations, et comment utiliser notre calculateur pour obtenir des proportions parfaites à chaque fois. Un ratio d'aspect est la relation proportionnelle entre la largeur et la hauteur d'une image, vidéo ou écran.</p>
+<p>Notre calculateur dispose de trois modes : Dimensions → Ratio, Ratio → Dimensions, et Redimensionner. Il comprend 10 préréglages, un aperçu visuel en direct et la détection d'orientation. Tout le traitement s'effectue localement dans votre navigateur — vos images ne quittent jamais votre appareil.</p>`,
+      de: `<h2>Kostenloser Online-Seitenverhältnis-Rechner — Berechnen Sie Bild- und Video-Seitenverhältnisse Sofort</h2>
+<p>Ein <strong>Seitenverhältnis-Rechner</strong> ist eines der nützlichsten Werkzeuge für Designer, Fotografen, Videoeditoren und Content-Ersteller. Egal, ob Sie Bilder für soziale Medien skalieren, Videoabmessungen für YouTube überprüfen oder an einem responsiven Webdesign arbeiten — das richtige Seitenverhältnis ist entscheidend. Unser <strong>kostenloser Online-Seitenverhältnis-Rechner</strong> ermöglicht es Ihnen, jedes Seitenverhältnis zu berechnen, umzuwandeln und zu skalieren — alles in Ihrem Browser, ohne Hochladen, ohne Anmeldung.</p>
+<p>Dieser Leitfaden behandelt alles, was Sie über Seitenverhältnisse wissen müssen: was sie sind, wie man sie berechnet, gängige Verhältnisse und ihre Verwendung sowie wie Sie unseren Rechner für perfekte Proportionen nutzen. Ein Seitenverhältnis ist das proportionale Verhältnis zwischen Breite und Höhe eines Bildes, Videos oder Bildschirms.</p>
+<p>Unser Rechner hat drei Modi: Abmessungen → Verhältnis, Verhältnis → Abmessungen und Skalieren. Er enthält 10 Voreinstellungen, eine Live-Visualisierung und Orientierungserkennung. Die gesamte Verarbeitung erfolgt lokal in Ihrem Browser — Ihre Bilder verlassen niemals Ihr Gerät.</p>`,
+      it: `<h2>Calcolatore di Aspect Ratio Gratuito Online — Calcola Rapporti di Immagine e Video Istantaneamente</h2>
+<p>Un <strong>calcolatore di aspect ratio</strong> è uno degli strumenti più utili per designer, fotografi, editor video e creatori di contenuti. Che tu stia ridimensionando immagini per i social media, controllando le dimensioni dei video per YouTube o lavorando a un design web responsive, ottenere l'aspect ratio corretto è essenziale. Il nostro <strong>calcolatore di aspect ratio gratuito online</strong> ti permette di calcolare, convertire e ridimensionare qualsiasi aspect ratio — tutto nel tuo browser, senza upload, senza registrazione.</p>
+<p>Questa guida copre tutto ciò che devi sapere sugli aspect ratio: cosa sono, come calcolarli, i rapporti comuni e i loro usi, e come usare il nostro calcolatore per ottenere proporzioni perfette ogni volta. Un aspect ratio è la relazione proporzionale tra larghezza e altezza di un'immagine, video o schermo.</p>
+<p>Il nostro calcolatore ha tre modalità: Dimensioni → Rapporto, Rapporto → Dimensioni e Ridimensiona. Include 10 preset, anteprima visiva in tempo reale e rilevamento dell'orientamento. Tutta l'elaborazione avviene localmente nel tuo browser — le tue immagini non lasciano mai il tuo dispositivo.</p>`,
+      pt: `<h2>Calculadora de Proporção de Aspecto Grátis Online — Calcule Proporções de Imagem e Vídeo Instantaneamente</h2>
+<p>Uma <strong>calculadora de proporção de aspecto</strong> é uma das ferramentas mais úteis para designers, fotógrafos, editores de vídeo e criadores de conteúdo. Esteja você redimensionando imagens para redes sociais, verificando dimensões de vídeo para o YouTube ou trabalhando num design web responsivo, obter a proporção de aspecto correta é essencial. A nossa <strong>calculadora de proporção de aspecto grátis online</strong> permite calcular, converter e redimensionar qualquer proporção — tudo no seu navegador, sem uploads, sem registo.</p>
+<p>Este guia cobre tudo o que precisa de saber sobre proporções de aspecto: o que são, como calculá-las, proporções comuns e seus usos, e como usar a nossa calculadora para obter proporções perfeitas sempre. Uma proporção de aspecto é a relação proporcional entre a largura e a altura de uma imagem, vídeo ou ecrã.</p>
+<p>A nossa calculadora tem três modos: Dimensões → Proporção, Proporção → Dimensões e Redimensionar. Inclui 10 predefinições, pré-visualização visual em tempo real e deteção de orientação. Todo o processamento ocorre localmente no seu navegador — as suas imagens nunca saem do seu dispositivo.</p>`,
+      ru: `<h2>Бесплатный онлайн-калькулятор соотношения сторон — Мгновенный расчёт соотношений изображений и видео</h2>
+<p><strong>Калькулятор соотношения сторон</strong> — один из самых полезных инструментов для дизайнеров, фотографов, видеооператоров и создателей контента. Изменяете ли вы размеры изображений для социальных сетей, проверяете размеры видео для YouTube или работаете над адаптивным веб-дизайном — правильное соотношение сторон имеет решающее значение. Наш <strong>бесплатный онлайн-калькулятор соотношения сторон</strong> позволяет рассчитывать, конвертировать и изменять размер с любым соотношением — всё в вашем браузере, без загрузки, без регистрации.</p>
+<p>Это руководство охватывает всё, что нужно знать о соотношениях сторон: что это такое, как их вычислять, распространённые соотношения и их использование, а также как использовать наш калькулятор для получения идеальных пропорций. Соотношение сторон — это пропорциональная зависимость между шириной и высотой изображения, видео или экрана.</p>
+<p>Наш калькулятор имеет три режима: Размеры → Соотношение, Соотношение → Размеры и Изменение размера. Он включает 10 пресетов, визуальный предпросмотр в реальном времени и определение ориентации. Вся обработка выполняется локально в вашем браузере — ваши изображения никогда не покидают ваше устройство.</p>`,
+      zh: `<h2>免费在线宽高比计算器 — 即时计算图像和视频比例</h2>
+<p><strong>宽高比计算器</strong>是设计师、摄影师、视频编辑和内容创作者最有用的工具之一。无论您是在调整社交媒体图片大小、检查YouTube视频尺寸，还是进行响应式网页设计，获得正确的宽高比都至关重要。我们的<strong>免费在线宽高比计算器</strong>让您可以计算、转换和调整任何宽高比 — 全部在浏览器中完成，无需上传，无需注册。</p>
+<p>本指南涵盖您需要了解的有关宽高比的所有内容：什么是宽高比、如何计算、常见比例及其用途，以及如何使用我们的计算器每次获得完美比例。宽高比是图像、视频或屏幕宽度与高度之间的比例关系。</p>
+<p>我们的计算器有三种模式：尺寸→比例、比例→尺寸和调整大小。包括10个预设、实时视觉预览和方向检测。所有处理都在您的浏览器中本地进行 — 您的图像永远不会离开您的设备。</p>`,
+      ja: `<h2>無料のオンラインアスペクト比計算ツール — 画像と動画の比率を即座に計算</h2>
+<p><strong>アスペクト比計算ツール</strong>は、デザイナー、写真家、動画編集者、コンテンツクリエイターにとって最も便利なツールの一つです。ソーシャルメディア用の画像サイズ変更、YouTubeの動画サイズ確認、レスポンシブWebデザインの作業など、正しいアスペクト比を得ることは不可欠です。当社の<strong>無料オンラインアスペクト比計算ツール</strong>を使えば、あらゆるアスペクト比の計算、変換、サイズ変更が可能です — すべてブラウザ内で、アップロード不要、サインアップ不要。</p>
+<p>このガイドでは、アスペクト比について知っておくべきすべてをカバーしています：その定義、計算方法、一般的な比率とその用途、そして当社の計算ツールを使って毎回完璧なプロポーションを得る方法。アスペクト比とは、画像、動画、画面の幅と高さの比例関係です。</p>
+<p>当社の計算ツールには3つのモードがあります：寸法→比率、比率→寸法、サイズ変更。10のプリセット、ライブビジュアルプレビュー、向き検出を含みます。すべての処理はブラウザ内でローカルに実行され、画像がデバイスから離れることはありません。</p>`,
+      ko: `<h2>무료 온라인 화면비율 계산기 — 이미지 및 비디오 비율 즉시 계산</h2>
+<p><strong>화면비율 계산기</strong>는 디자이너, 사진작가, 비디오 편집자 및 콘텐츠 제작자에게 가장 유용한 도구 중 하나입니다. 소셜 미디어용 이미지 크기 조정, YouTube 비디오 크기 확인, 반응형 웹 디자인 작업 등 올바른 화면비율을 얻는 것이 필수적입니다. 당사의 <strong>무료 온라인 화면비율 계산기</strong>를 사용하면 모든 화면비율을 계산, 변환 및 크기 조정할 수 있습니다 — 모두 브라우저에서, 업로드 불필요, 가입 불필요.</p>
+<p>이 가이드는 화면비율에 대해 알아야 할 모든 것을 다룹니다: 정의, 계산 방법, 일반적인 비율과 그 용도, 그리고 계산기를 사용하여 매번 완벽한 비율을 얻는 방법. 화면비율은 이미지, 비디오 또는 화면의 너비와 높이 간의 비례 관계입니다.</p>
+<p>당사의 계산기는 세 가지 모드가 있습니다: 크기 → 비율, 비율 → 크기, 크기 조정. 10개의 프리셋, 실시간 시각적 미리보기 및 방향 감지를 포함합니다. 모든 처리는 브라우저 내에서 로컬로 수행되며 이미지는 기기를 떠나지 않습니다.</p>`,
+      ar: `<h2>آلة حاسبة مجانية لنسبة العرض إلى الارتفاع عبر الإنترنت — احسب نسب الصور والفيديو فوراً</h2>
+<p>تعد <strong>آلة حاسبة نسبة العرض إلى الارتفاع</strong> واحدة من أكثر الأدوات فائدة للمصممين والمصورين ومحرري الفيديو ومنشئي المحتوى. سواء كنت تغير حجم الصور لوسائل التواصل الاجتماعي، أو تتحقق من أبعاد الفيديو لليوتيوب، أو تعمل على تصميم ويب متجاوب، فإن الحصول على نسبة العرض إلى الارتفاع الصحيحة أمر ضروري. تتيح لك <strong>آلتنا الحاسبة المجانية لنسبة العرض إلى الارتفاع عبر الإنترنت</strong> حساب وتحويل وتغيير حجم أي نسبة — كل ذلك في متصفحك، بدون رفع، بدون تسجيل.</p>
+<p>يغطي هذا الدليل كل ما تحتاج معرفته عن نسب العرض إلى الارتفاع: ما هي، كيفية حسابها، النسب الشائعة واستخداماتها، وكيفية استخدام الآلة الحاسبة للحصول على نسب مثالية في كل مرة. نسبة العرض إلى الارتفاع هي العلاقة التناسبية بين عرض وارتفاع صورة أو فيديو أو شاشة.</p>
+<p>تحتوي الآلة الحاسبة على ثلاثة أوضاع: الأبعاد → النسبة، النسبة → الأبعاد، وتغيير الحجم. تتضمن 10 إعدادات مسبقة، ومعاينة بصرية مباشرة، واكتشاف الاتجاه. تتم جميع المعالجة محلياً في متصفحك — صورك لا تغادر جهازك أبداً.</p>`,
+      hi: `<h2>मुफ्त ऑनलाइन आस्पेक्ट रेशियो कैलकुलेटर — इमेज और वीडियो रेशियो तुरंत गणना करें</h2>
+<p><strong>आस्पेक्ट रेशियो कैलकुलेटर</strong> डिज़ाइनर, फ़ोटोग्राफ़र, वीडियो एडिटर और कंटेंट क्रिएटर के लिए सबसे उपयोगी टूल में से एक है। चाहे आप सोशल मीडिया के लिए इमेज का आकार बदल रहे हों, YouTube के लिए वीडियो डाइमेंशन चेक कर रहे हों, या रिस्पॉन्सिव वेब डिज़ाइन पर काम कर रहे हों, सही आस्पेक्ट रेशियो प्राप्त करना आवश्यक है। हमारा <strong>मुफ्त ऑनलाइन आस्पेक्ट रेशियो कैलकुलेटर</strong> आपको किसी भी आस्पेक्ट रेशियो की गणना, रूपांतरण और आकार बदलने की सुविधा देता है — सब कुछ आपके ब्राउज़र में, बिना अपलोड, बिना साइन-अप के।</p>
+<p>यह गाइड आस्पेक्ट रेशियो के बारे में आपको जो कुछ जानना चाहिए वह सब कवर करती है: यह क्या है, इसकी गणना कैसे करें, सामान्य रेशियो और उनके उपयोग, और हमारे कैलकुलेटर का उपयोग करके हर बार सही अनुपात कैसे प्राप्त करें। आस्पेक्ट रेशियो किसी इमेज, वीडियो या स्क्रीन की चौड़ाई और ऊंचाई के बीच आनुपातिक संबंध है।</p>
+<p>हमारे कैलकुलेटर में तीन मोड हैं: डाइमेंशन → रेशियो, रेशियो → डाइमेंशन, और रीसाइज़। इसमें 10 प्रीसेट, लाइव विज़ुअल प्रीव्यू और ओरिएंटेशन डिटेक्शन शामिल है। सभी प्रोसेसिंग आपके ब्राउज़र में स्थानीय रूप से होती है — आपकी इमेज कभी आपके डिवाइस से बाहर नहीं जाती।</p>`,
+      tr: `<h2>Ücretsiz Çevrimiçi En Boy Oranı Hesaplayıcı — Görsel ve Video Oranlarını Anında Hesaplayın</h2>
+<p><strong>En boy oranı hesaplayıcı</strong>, tasarımcılar, fotoğrafçılar, video düzenleyiciler ve içerik oluşturucular için en kullanışlı araçlardan biridir. Sosyal medya için görsel boyutlandırma, YouTube için video boyutlarını kontrol etme veya duyarlı web tasarımı üzerinde çalışma — doğru en boy oranını elde etmek çok önemlidir. <strong>Ücretsiz çevrimiçi en boy oranı hesaplayıcımız</strong> ile herhangi bir en boy oranını hesaplayabilir, dönüştürebilir ve yeniden boyutlandırabilirsiniz — tamamen tarayıcınızda, yükleme yok, kayıt yok.</p>
+<p>Bu kılavuz, en boy oranları hakkında bilmeniz gereken her şeyi kapsar: nedir, nasıl hesaplanır, yaygın oranlar ve kullanımları ve mükemmel oranları elde etmek için hesaplayıcımızın nasıl kullanılacağı. En boy oranı, bir görselin, videonun veya ekranın genişliği ile yüksekliği arasındaki oransal ilişkidir.</p>
+<p>Hesaplayıcımızın üç modu vardır: Boyutlar → Oran, Oran → Boyutlar ve Yeniden Boyutlandırma. 10 ön ayar, canlı görsel önizleme ve yön algılama içerir. Tüm işlemler tarayıcınızda yerel olarak gerçekleşir — görselleriniz cihazınızdan asla ayrılmaz.</p>`,
+    },
+  ),
+  'image-to-base64-guide': t(
+    {
+      en: 'How to Convert Images to Base64 Online Free — Complete Guide',
+      es: 'Cómo Convertir Imágenes a Base64 Online Gratis — Guía Completa',
+      fr: 'Comment Convertir des Images en Base64 en Ligne Gratuitement — Guide Complet',
+      de: 'So konvertieren Sie Bilder kostenlos online in Base64 — Vollständiger Leitfaden',
+      it: 'Come Convertire Immagini in Base64 Online Gratuitamente — Guida Completa',
+      pt: 'Como Converter Imagens para Base64 Online Grátis — Guia Completo',
+      ru: 'Как конвертировать изображения в Base64 онлайн бесплатно — Полное руководство',
+      zh: '如何在线免费将图像转换为 Base64 — 完整指南',
+      ja: '画像をBase64にオンラインで無料変換する方法 — 完全ガイド',
+      ko: '이미지를 Base64로 온라인 무료 변환하는 방법 — 완벽 가이드',
+      ar: 'كيفية تحويل الصور إلى Base64 عبر الإنترنت مجاناً — دليل كامل',
+      hi: 'ऑनलाइन मुफ्त में इमेज को Base64 में कैसे बदलें — पूरी गाइड',
+      tr: 'Görselleri Çevrimiçi Ücretsiz Base64\'e Dönüştürme — Kapsamlı Kılavuz',
+    },
+    {
+      en: 'Learn how to convert images to Base64 online free with our complete guide. Encode JPG, PNG, WebP, SVG and more as Base64 strings directly in your browser with zero uploads.',
+      es: 'Aprende a convertir imágenes a Base64 online gratis con nuestra guía completa. Codifica JPG, PNG, WebP, SVG y más como cadenas Base64 directamente en tu navegador sin subir archivos.',
+      fr: 'Apprenez à convertir des images en Base64 en ligne gratuitement avec notre guide complet. Encodez JPG, PNG, WebP, SVG et plus comme chaînes Base64 directement dans votre navigateur sans téléchargement.',
+      de: 'Erfahren Sie, wie Sie Bilder kostenlos online in Base64 konvertieren. Kodieren Sie JPG, PNG, WebP, SVG und mehr als Base64-Strings direkt in Ihrem Browser ohne Uploads.',
+      it: 'Impara a convertire immagini in Base64 online gratuitamente con la nostra guida completa. Codifica JPG, PNG, WebP, SVG e altro come stringhe Base64 direttamente nel tuo browser senza upload.',
+      pt: 'Aprenda a converter imagens para Base64 online grátis com o nosso guia completo. Codifique JPG, PNG, WebP, SVG e mais como strings Base64 diretamente no seu navegador sem uploads.',
+      ru: 'Научитесь конвертировать изображения в Base64 онлайн бесплатно с нашим полным руководством. Кодируйте JPG, PNG, WebP, SVG и другие как строки Base64 прямо в вашем браузере без загрузки.',
+      zh: '通过我们的完整指南，学习如何在线免费将图像转换为 Base64。直接在浏览器中将 JPG、PNG、WebP、SVG 等编码为 Base64 字符串，零上传。',
+      ja: '完全ガイドで画像をBase64にオンラインで無料変換する方法を学びましょう。JPG、PNG、WebP、SVGなどをブラウザで直接Base64文字列にエンコード、アップロード不要。',
+      ko: '완벽 가이드를 통해 온라인에서 무료로 이미지를 Base64로 변환하는 방법을 알아보세요. JPG, PNG, WebP, SVG 등을 브라우저에서 직접 Base64 문자열로 인코딩, 업로드 불필요.',
+      ar: 'تعلم كيفية تحويل الصور إلى Base64 عبر الإنترنت مجاناً مع دليلنا الكامل. قم بتشفير JPG و PNG و WebP و SVG والمزيد كسلاسل Base64 مباشرة في متصفحك بدون رفع.',
+      hi: 'हमारी पूरी गाइड के साथ ऑनलाइन मुफ्त में इमेज को Base64 में बदलना सीखें। JPG, PNG, WebP, SVG और अधिक को सीधे अपने ब्राउज़र में बिना अपलोड किए Base64 स्ट्रिंग के रूप में एनकोड करें।',
+      tr: 'Kapsamlı kılavuzumuzla görselleri çevrimiçi ücretsiz Base64\'e dönüştürmeyi öğrenin. JPG, PNG, WebP, SVG ve daha fazlasını doğrudan tarayıcınızda sıfır yüklemeyle Base64 dizeleri olarak kodlayın.',
+    },
+    {
+      en: ['base64', 'image encoding', 'web development', 'data URIs', 'online tools'],
+      es: ['base64', 'codificación de imágenes', 'desarrollo web', 'URI de datos', 'herramientas online'],
+      fr: ['base64', 'encodage d\'images', 'développement web', 'URI de données', 'outils en ligne'],
+      de: ['base64', 'bildkodierung', 'webentwicklung', 'daten-URIs', 'online-tools'],
+      it: ['base64', 'codifica immagini', 'sviluppo web', 'URI dati', 'strumenti online'],
+      pt: ['base64', 'codificação de imagens', 'desenvolvimento web', 'URIs de dados', 'ferramentas online'],
+      ru: ['base64', 'кодирование изображений', 'веб-разработка', 'URI данных', 'онлайн-инструменты'],
+      zh: ['base64', '图像编码', '网页开发', '数据URI', '在线工具'],
+      ja: ['base64', '画像エンコード', 'ウェブ開発', 'データURI', 'オンラインツール'],
+      ko: ['base64', '이미지 인코딩', '웹 개발', '데이터 URI', '온라인 도구'],
+      ar: ['base64', 'ترميز الصور', 'تطوير الويب', 'URI البيانات', 'أدوات عبر الإنترنت'],
+      hi: ['base64', 'इमेज एन्कोडिंग', 'वेब डेवलपमेंट', 'डेटा URIs', 'ऑनलाइन टूल'],
+      tr: ['base64', 'görüntü kodlama', 'web geliştirme', 'veri URI\'leri', 'çevrimiçi araçlar'],
+    },
+    {
+      en: `<h2>How to Convert Images to Base64 Online — A Complete Guide</h2>
+<p><strong>Base64 encoding</strong> is a way to convert binary data — like images — into a plain text format that can be embedded directly into HTML, CSS, JavaScript, and JSON. Instead of hosting an image file separately and linking to it, you can include the entire image as a string of text inside your code. This is especially useful for small icons, email signatures, data URIs, and scenarios where every HTTP request counts.</p>
+<p>Our <strong>Image to Base64 converter</strong> lets you encode JPG, PNG, WebP, SVG, AVIF, and GIF images as Base64 strings directly in your browser — no uploads, no sign-up, no server processing. All encoding happens locally on your device, keeping your images completely private.</p>
+<p>This guide covers everything you need to know: what Base64 is, why you would convert images to Base64, how to use the tool step by step, the difference between Data URL and Raw Base64 formats, size overhead, practical code examples, and common use cases.</p>
+<h3>What Is Base64 Encoding?</h3>
+<p>Base64 is a binary-to-text encoding scheme that represents binary data in an ASCII string format. It uses 64 different characters (A-Z, a-z, 0-9, +, /) plus the = padding character. When you encode an image to Base64, every 3 bytes of the original file become 4 characters in the encoded string.</p>
+<p>The resulting string can be used as a <strong>Data URL</strong> — a URI scheme that lets you embed data directly in web pages. A typical Base64 Data URL for a PNG image looks like this:</p>
+<pre><code>data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...</code></pre>
+<h3>Why Convert Images to Base64?</h3>
+<p>There are several practical reasons to <strong>encode images as Base64</strong>:</p>
+<ul>
+<li><strong>Reduce HTTP requests</strong> — Small images embedded as Base64 eliminate separate HTTP requests, improving page load speed for assets like icons, sprites, and decorative graphics.</li>
+<li><strong>Email signatures</strong> — HTML emails cannot link to local files. Base64-encoded images can be embedded directly in email HTML, ensuring your signature renders consistently across email clients.</li>
+<li><strong>Single-file distribution</strong> — A self-contained HTML file with embedded Base64 images can be shared as a single file for prototypes, documentation, or offline pages.</li>
+<li><strong>CSS sprites without spriting</strong> — Embed small background images directly in your stylesheet using Base64 data URIs, avoiding the need for sprite sheets.</li>
+<li><strong>JSON APIs</strong> — When transmitting images through JSON APIs, Base64 is the standard format for representing binary data in text-based protocols.</li>
+<li><strong>SVG icons</strong> — SVG files can be embedded as Base64 in CSS <code>background-image</code> or HTML <code>img</code> tags for icon systems.</li>
+</ul>
+<h3>How to Use the Image to Base64 Converter</h3>
+<p>Using our <strong>free online Base64 encoder</strong> takes just a few seconds:</p>
+<ol>
+<li><strong>Upload your image</strong> — Click the upload area or drag and drop an image file. The tool supports JPG, PNG, WebP, AVIF, GIF, SVG, BMP, and TIFF formats.</li>
+<li><strong>Choose output format</strong> — Select either <strong>Data URL</strong> (includes the data:image/...;base64, prefix — ready to use in HTML and CSS) or <strong>Raw Base64</strong> (just the encoded string without the prefix — useful for APIs and custom use).</li>
+<li><strong>Copy the result</strong> — The encoded string appears instantly. Click the copy button to copy it to your clipboard, or download it as a text file.</li>
+</ol>
+<p>The tool shows the original file size alongside the encoded string size so you can see the Base64 size overhead at a glance.</p>
+<h3>Data URL vs Raw Base64 Format</h3>
+<p>Our tool supports two output formats for different use cases:</p>
+<ul>
+<li><strong>Data URL</strong> — Includes the full <code>data:[MIME-type];base64,</code> prefix. This format can be used directly in HTML <code>img</code> src attributes, CSS <code>background-image</code> properties, and JavaScript. Example: <code>data:image/png;base64,iVBOR...</code></li>
+<li><strong>Raw Base64</strong> — Just the encoded string without any prefix. Use this when you need to process the Base64 string programmatically, send it through an API, or store it in a database before reconstructing the data URI later.</li>
+</ul>
+<h3>Base64 Size Overhead Explained</h3>
+<p>Base64 encoding increases file size by approximately 33%. This is because every 3 bytes of binary data become 4 ASCII characters. For example, a 10 KB image becomes roughly 13.3 KB when encoded as Base64. For small images (under 100 KB), this overhead is usually acceptable. For large images (over 500 KB), it is better to serve them as separate files.</p>
+<p>Our tool displays both the original file size and the encoded size so you can make informed decisions about when to use Base64 versus traditional file hosting.</p>
+<h3>Code Examples: Using Base64 Images</h3>
+<p><strong>In HTML (img tag):</strong></p>
+<pre><code>&lt;img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..." alt="Embedded image"&gt;</code></pre>
+<p><strong>In CSS (background-image):</strong></p>
+<pre><code>.icon {
+  width: 32px;
+  height: 32px;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...");
+  background-size: cover;
+}</code></pre>
+<p><strong>In JavaScript:</strong></p>
+<pre><code>const img = new Image();
+img.src = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA...';
+document.body.appendChild(img);</code></pre>
+<h3>Common Use Cases for Base64 Images</h3>
+<ul>
+<li><strong>Email signatures</strong> — Embed your company logo as Base64 in HTML email signatures to ensure it displays correctly across Gmail, Outlook, and Apple Mail without external image blocking.</li>
+<li><strong>Favicons</strong> — Embed a small favicon directly in the HTML &lt;head&gt; using a Base64 data URI for single-file HTML pages.</li>
+<li><strong>CSS background textures</strong> — Small repeating patterns or gradients encoded as Base64 eliminate extra HTTP requests.</li>
+<li><strong>API payloads</strong> — Send images through REST or GraphQL APIs as Base64 strings within JSON payloads.</li>
+<li><strong>Offline web apps</strong> — Embed icons and small assets directly in service workers or HTML files for fully offline web applications.</li>
+<li><strong>QR codes</strong> — Encode small QR code images as Base64 for embedding in documents and emails.</li>
+</ul>
+<h3>Privacy and Security Benefits</h3>
+<p>Because our <strong>Image to Base64 converter</strong> runs entirely in your browser using JavaScript, your images never leave your device. There is no server upload, no temporary storage, and no data transmission. This makes it safe for encoding sensitive images such as identification documents, design mockups, and confidential graphics. The processing is instant, free, and completely private — the same privacy-first approach used across all ToolBox Image tools.</p>
+<h3>Frequently Asked Questions</h3>
+<h4>What image formats are supported for Base64 encoding?</h4>
+<p>Our tool supports JPG, PNG, WebP, AVIF, GIF, SVG, BMP, and TIFF. All formats are processed locally in your browser with no server interaction.</p>
+<h4>Does Base64 increase image file size?</h4>
+<p>Yes, Base64 encoding increases size by about 33%. This is normal for the encoding scheme. The tool shows both original and encoded sizes so you can compare.</p>
+<h4>What is the difference between Data URL and Raw Base64?</h4>
+<p>Data URL includes the format prefix (e.g., <code>data:image/png;base64,</code>) and is ready to use in HTML and CSS. Raw Base64 is just the encoded string without the prefix, useful for APIs and programmatic use.</p>
+<h4>Can I use Base64 images in CSS?</h4>
+<p>Yes, use the Data URL format in the <code>url()</code> function of any CSS property that accepts an image, such as <code>background-image</code> or <code>list-style-image</code>.</p>
+<h4>Is Base64 encoding secure?</h4>
+<p>Base64 is not encryption — it is encoding. It does not hide or protect your data. However, since our tool processes everything locally in your browser, your images never leave your device, providing privacy from third-party servers.</p>
+<h4>What is the maximum file size for Base64 encoding?</h4>
+<p>Our tool handles files up to 100 MB. However, for practical web use, we recommend encoding images under 500 KB as Base64. Larger images should be served as separate files to avoid bloating your HTML, CSS, or JSON payloads.</p>`,
+      es: `<h2>Cómo Convertir Imágenes a Base64 Online — Guía Completa</h2>
+<p>La <strong>codificación Base64</strong> convierte datos binarios como imágenes en texto plano que puede incrustarse directamente en HTML, CSS y JavaScript. Nuestro <strong>convertidor de imágenes a Base64</strong> te permite codificar JPG, PNG, WebP, SVG y más directamente en tu navegador sin subir archivos. Todo el procesamiento ocurre localmente en tu dispositivo, manteniendo tus imágenes completamente privadas.</p>
+<p>Esta guía cubre qué es Base64, por qué convertir imágenes a este formato, cómo usar la herramienta paso a paso y casos de uso comunes.</p>`,
+      fr: `<h2>Comment Convertir des Images en Base64 en Ligne — Guide Complet</h2>
+<p>L'<strong>encodage Base64</strong> convertit les données binaires comme les images en texte brut pouvant être intégré directement dans HTML, CSS et JavaScript. Notre <strong>convertisseur d'images en Base64</strong> vous permet d'encoder JPG, PNG, WebP, SVG et plus directement dans votre navigateur sans téléchargement. Tout le traitement s'effectue localement sur votre appareil, garantissant la confidentialité de vos images.</p>
+<p>Ce guide couvre ce qu'est Base64, pourquoi convertir des images dans ce format, comment utiliser l'outil étape par étape et les cas d'utilisation courants.</p>`,
+      de: `<h2>So konvertieren Sie Bilder kostenlos online in Base64 — Vollständiger Leitfaden</h2>
+<p>Die <strong>Base64-Kodierung</strong> wandelt Binärdaten wie Bilder in Klartext um, der direkt in HTML, CSS und JavaScript eingebettet werden kann. Unser <strong>Image-zu-Base64-Konverter</strong> ermöglicht es Ihnen, JPG, PNG, WebP, SVG und mehr direkt in Ihrem Browser zu kodieren — ohne Uploads. Die gesamte Verarbeitung erfolgt lokal auf Ihrem Gerät und hält Ihre Bilder vollständig privat.</p>
+<p>Dieser Leitfaden erklärt, was Base64 ist, warum Sie Bilder in dieses Format konvertieren sollten, wie Sie das Tool Schritt für Schritt nutzen und welche Anwendungsfälle es gibt.</p>`,
+      hi: `<h2>ऑनलाइन मुफ्त में इमेज को Base64 में कैसे बदलें — पूरी गाइड</h2>
+<p><strong>Base64 एन्कोडिंग</strong> बाइनरी डेटा जैसे इमेज को सादे टेक्स्ट में बदलने का एक तरीका है जिसे सीधे HTML, CSS और JavaScript में एम्बेड किया जा सकता है। हमारा <strong>इमेज टू Base64 कन्वर्टर</strong> आपको JPG, PNG, WebP, SVG और अधिक को सीधे अपने ब्राउज़र में बिना अपलोड किए एनकोड करने देता है। सारी प्रोसेसिंग आपके डिवाइस पर स्थानीय रूप से होती है, जिससे आपकी इमेज पूरी तरह निजी रहती हैं।</p>
+<p>यह गाइड बताती है कि Base64 क्या है, इमेज को इस फ़ॉर्मेट में क्यों बदलें, टूल का उपयोग चरण दर चरण कैसे करें और सामान्य उपयोग के मामले क्या हैं।</p>`,
+    },
+  ),
+  'qr-code-generator-guide': t(
+    {
+      en: 'How to Generate Custom QR Codes Online Free — Complete Guide 2026',
+      es: 'Cómo Generar Códigos QR Personalizados Online Gratis — Guía Completa 2026',
+      fr: 'Comment Générer des Codes QR Personnalisés en Ligne Gratuitement — Guide Complet 2026',
+      de: 'So erstellen Sie benutzerdefinierte QR-Codes kostenlos online — Vollständiger Leitfaden 2026',
+      it: 'Come Generare Codici QR Personalizzati Online Gratuitamente — Guida Completa 2026',
+      pt: 'Como Gerar Códigos QR Personalizados Online Grátis — Guia Completo 2026',
+      ru: 'Как создавать собственные QR-коды онлайн бесплатно — Полное руководство 2026',
+      zh: '如何在线免费生成自定义二维码 — 2026 年完整指南',
+      ja: '2026年、カスタムQRコードをオンラインで無料生成する方法 — 完全ガイド',
+      ko: '2026년 맞춤형 QR 코드 온라인 무료 생성 방법 — 완벽 가이드',
+      ar: 'كيفية إنشاء رموز QR مخصصة عبر الإنترنت مجاناً — الدليل الكامل 2026',
+      hi: 'ऑनलाइन मुफ्त में कस्टम QR कोड कैसे जनरेट करें — पूरी गाइड 2026',
+      tr: 'Çevrimiçi Ücretsiz Özel QR Kod Nasıl Oluşturulur — 2026 Kapsamlı Kılavuz',
+    },
+    {
+      en: 'Learn how to generate custom QR codes online free with ToolBox Image. Create QR codes for URLs, WiFi, vCard, email, SMS and phone numbers with custom colors and sizes.',
+      es: 'Aprende a generar códigos QR personalizados online gratis con ToolBox Image. Crea códigos QR para URLs, WiFi, vCard, email, SMS y números de teléfono con colores y tamaños personalizados.',
+      fr: 'Apprenez à générer des codes QR personnalisés en ligne gratuitement avec ToolBox Image. Créez des codes QR pour URLs, WiFi, vCard, email, SMS et numéros de téléphone avec des couleurs et tailles personnalisées.',
+      de: 'Erfahren Sie, wie Sie mit ToolBox Image kostenlos online benutzerdefinierte QR-Codes erstellen. Erstellen Sie QR-Codes für URLs, WLAN, vCard, E-Mail, SMS und Telefonnummern mit benutzerdefinierten Farben und Größen.',
+      it: 'Impara a generare codici QR personalizzati online gratuitamente con ToolBox Image. Crea codici QR per URL, WiFi, vCard, email, SMS e numeri di telefono con colori e dimensioni personalizzate.',
+      pt: 'Aprenda a gerar códigos QR personalizados online grátis com ToolBox Image. Crie códigos QR para URLs, WiFi, vCard, email, SMS e números de telefone com cores e tamanhos personalizados.',
+      ru: 'Научитесь создавать собственные QR-коды онлайн бесплатно с ToolBox Image. Создавайте QR-коды для URL, WiFi, vCard, email, SMS и номеров телефона с собственными цветами и размерами.',
+      zh: '学习使用 ToolBox Image 在线免费生成自定义二维码。为 URL、WiFi、vCard、电子邮件、SMS 和电话号码创建自定义颜色和大小的二维码。',
+      ja: 'ToolBox Imageを使って、カスタムQRコードをオンラインで無料生成する方法を学びましょう。URL、WiFi、vCard、メール、SMS、電話番号用のQRコードをカスタムカラーとサイズで作成。',
+      ko: 'ToolBox Image로 온라인에서 무료로 맞춤형 QR 코드를 생성하는 방법을 알아보세요. URL, WiFi, vCard, 이메일, SMS 및 전화번호용 QR 코드를 사용자 정의 색상과 크기로 만듭니다.',
+      ar: 'تعلم كيفية إنشاء رموز QR مخصصة عبر الإنترنت مجاناً باستخدام ToolBox Image. أنشئ رموز QR لعناوين URL و WiFi و vCard والبريد الإلكتروني والرسائل النصية وأرقام الهاتف بألوان وأحجام مخصصة.',
+      hi: 'ToolBox Image के साथ ऑनलाइन मुफ्त में कस्टम QR कोड जनरेट करना सीखें। URL, WiFi, vCard, ईमेल, SMS और फ़ोन नंबर के लिए कस्टम रंग और आकार के साथ QR कोड बनाएं।',
+      tr: 'ToolBox Image ile çevrimiçi ücretsiz özel QR kodlar oluşturmayı öğrenin. URL\'ler, WiFi, vCard, e-posta, SMS ve telefon numaraları için özel renkler ve boyutlarla QR kodlar oluşturun.',
+    },
+    {
+      en: ['QR code', 'QR code generator', 'custom QR codes', 'WiFi QR code', 'vCard QR code'],
+      es: ['código QR', 'generador de códigos QR', 'códigos QR personalizados', 'código QR WiFi', 'código QR vCard'],
+      fr: ['code QR', 'générateur de code QR', 'codes QR personnalisés', 'code QR WiFi', 'code QR vCard'],
+      de: ['QR-Code', 'QR-Code-Generator', 'benutzerdefinierte QR-Codes', 'WLAN-QR-Code', 'vCard-QR-Code'],
+      it: ['codice QR', 'generatore di codici QR', 'codici QR personalizzati', 'codice QR WiFi', 'codice QR vCard'],
+      pt: ['código QR', 'gerador de código QR', 'códigos QR personalizados', 'código QR WiFi', 'código QR vCard'],
+      ru: ['QR-код', 'генератор QR-кодов', 'пользовательские QR-коды', 'QR-код WiFi', 'QR-код vCard'],
+      zh: ['二维码', '二维码生成器', '自定义二维码', 'WiFi 二维码', 'vCard 二维码'],
+      ja: ['QRコード', 'QRコード生成ツール', 'カスタムQRコード', 'WiFi QRコード', 'vCard QRコード'],
+      ko: ['QR 코드', 'QR 코드 생성기', '맞춤형 QR 코드', 'WiFi QR 코드', 'vCard QR 코드'],
+      ar: ['رمز QR', 'مولد رمز QR', 'رموز QR مخصصة', 'رمز QR WiFi', 'رمز QR vCard'],
+      hi: ['QR कोड', 'QR कोड जनरेटर', 'कस्टम QR कोड', 'WiFi QR कोड', 'vCard QR कोड'],
+      tr: ['QR kod', 'QR kod oluşturucu', 'özel QR kodlar', 'WiFi QR kodu', 'vCard QR kodu'],
+    },
+    {
+      en: `<h2>How to Generate Custom QR Codes Online — Complete Guide 2026</h2>
+<p><strong>QR codes</strong> (Quick Response codes) are two-dimensional barcodes that can store URLs, text, contact information, WiFi credentials, and more. Unlike traditional barcodes that store data horizontally, QR codes store data both horizontally and vertically, allowing them to hold significantly more information. A single QR code can contain up to 4,296 alphanumeric characters or 2,953 bytes of binary data.</p>
+<p>Our <strong>QR Code Generator</strong> lets you create custom QR codes with your choice of colors, sizes, and error correction levels — all directly in your browser without uploading anything to any server. This guide covers everything from basic QR code generation to advanced features like custom colors, logo overlays, and choosing the right error correction level.</p>
+<h3>Types of QR Codes You Can Generate</h3>
+<p>Our free <strong>QR code generator</strong> supports six types of QR codes for different use cases:</p>
+<ul>
+<li><strong>URL QR Code</strong> — Encodes a web address. When scanned, it opens the URL in the device's browser. Ideal for websites, landing pages, app downloads, and social media profiles.</li>
+<li><strong>WiFi QR Code</strong> — Encodes WiFi network credentials (SSID, password, encryption type). Scanning connects the device to the network instantly without typing passwords. Supports WPA/WPA2, WEP, and open networks.</li>
+<li><strong>vCard QR Code</strong> — Encodes contact information as a vCard (Virtual Contact File). Scanning saves the contact directly to the phone's address book. Includes name, phone, email, organization, and address fields.</li>
+<li><strong>Email QR Code</strong> — Encodes an email address with optional subject and body. Scanning opens the default email app with the fields pre-filled.</li>
+<li><strong>SMS QR Code</strong> — Encodes a phone number with optional message body. Scanning opens the messaging app with the number and text pre-filled.</li>
+<li><strong>Phone QR Code</strong> — Encodes a phone number. Scanning prompts the device to call the number.</li>
+</ul>
+<h3>How to Use the QR Code Generator</h3>
+<p>Creating a <strong>custom QR code</strong> with our tool takes just a few steps:</p>
+<ol>
+<li><strong>Choose QR type</strong> — Select the type of QR code you want to create: URL, WiFi, vCard, Email, SMS, or Phone.</li>
+<li><strong>Enter your data</strong> — Fill in the fields for your chosen type. For URL, enter the web address. For WiFi, enter the network name (SSID), password, and select the encryption type. For vCard, enter name, phone, email, and other contact details.</li>
+<li><strong>Customize appearance</strong> — Choose the foreground color, background color, and size (pixels) for your QR code. The preview updates in real time as you adjust settings.</li>
+<li><strong>Select error correction level</strong> — Choose from L (Low, 7%), M (Medium, 15%), Q (Quartile, 25%), or H (High, 30%). Higher levels allow more damage before the code becomes unscannable but produce denser patterns.</li>
+<li><strong>Download</strong> — Download your QR code as PNG (for web and digital use) or SVG (for print and scalable graphics).</li>
+</ol>
+<h3>Error Correction Levels Explained</h3>
+<p>QR codes include built-in error correction that allows them to be read even when partially damaged or obscured. There are four levels:</p>
+<ul>
+<li><strong>L (Low — 7%)</strong> — Recovers up to 7% of damaged data. Best for controlled environments where the code won't get dirty or damaged. Produces the least dense QR codes, making scanning faster.</li>
+<li><strong>M (Medium — 15%)</strong> — Recovers up to 15% of damaged data. A good balance for most use cases. Suitable for printed materials that might get minor wear.</li>
+<li><strong>Q (Quartile — 25%)</strong> — Recovers up to 25% of damaged data. Recommended for QR codes on products, outdoor signage, or surfaces that may get dirty or scratched.</li>
+<li><strong>H (High — 30%)</strong> — Recovers up to 30% of damaged data. Best for harsh environments where the code may be significantly damaged. Produces the densest patterns but offers maximum reliability.</li>
+</ul>
+<p>Our <strong>QR code maker</strong> defaults to M (15%), which provides reliable scanning for most scenarios while keeping the pattern relatively simple for fast scanning.</p>
+<h3>Customizing Your QR Code</h3>
+<p>Make your QR code stand out with these customization options:</p>
+<ul>
+<li><strong>Foreground color</strong> — Change the color of the QR code modules (the dark squares). Choose any color to match your brand or design.</li>
+<li><strong>Background color</strong> — Set a custom background color. Light backgrounds work best for reliable scanning.</li>
+<li><strong>Size (pixels)</strong> — Adjust the output size from 200×200 to 2000×2000 pixels. Larger sizes are better for print; 500×500 is ideal for most digital use cases.</li>
+<li><strong>PNG or SVG download</strong> — PNG is best for digital use and social media. SVG is ideal for print, as it scales to any size without losing quality.</li>
+</ul>
+<h3>Use Cases for Custom QR Codes</h3>
+<ul>
+<li><strong>Restaurant menus</strong> — Generate a URL QR code linking to your digital menu. Print it on table tents, stickers, or signage.</li>
+<li><strong>WiFi sharing</strong> — Create a WiFi QR code and print it on a card for guests. Scanning connects them to your network without sharing the password verbally.</li>
+<li><strong>Digital business cards</strong> — Generate a vCard QR code and add it to your email signature or print it on your business card. Recipients scan to save your contact instantly.</li>
+<li><strong>Event check-in</strong> — Use QR codes on tickets for fast, contactless event check-in.</li>
+<li><strong>Marketing materials</strong> — Add QR codes to flyers, brochures, posters, and product packaging linking to landing pages, promotions, or video demos.</li>
+<li><strong>Contactless payments</strong> — Generate a phone or URL QR code for payment links.</li>
+</ul>
+<h3>Privacy and Security Benefits</h3>
+<p>Our <strong>QR code maker online</strong> generates codes entirely in your browser. The data you enter — whether it is a URL, WiFi password, or contact information — never leaves your device. There is no server-side processing, no data logging, and no third-party access to your QR code content. This is especially important for WiFi QR codes containing network passwords and vCard QR codes containing personal contact details. All processing happens locally using client-side JavaScript, following the same privacy-first approach as all ToolBox Image tools.</p>
+<h3>Frequently Asked Questions</h3>
+<h4>What is the best error correction level for QR codes?</h4>
+<p>The default M (15%) level works well for most use cases. Use L (7%) for simple, clean environments. Use Q (25%) or H (30%) for outdoor signage, product labels, or any situation where the QR code may get dirty, scratched, or partially obscured.</p>
+<h4>Can I change the color of a QR code?</h4>
+<p>Yes, our QR code generator lets you set custom foreground and background colors. For reliable scanning, ensure sufficient contrast between foreground and background — dark foreground on a light background works best.</p>
+<h4>What is the difference between PNG and SVG QR codes?</h4>
+<p>PNG is a raster format best for digital use — social media, websites, and email. SVG is a vector format that scales to any size without quality loss, making it ideal for print. Our tool generates clean SVGs that print crisply at any size.</p>
+<h4>Can I scan a QR code from a screenshot?</h4>
+<p>Yes, most modern phones can scan QR codes from screenshots using the default camera app or photo gallery. This is useful for sharing QR codes through messaging apps or saving them for later use.</p>
+<h4>How much data can a QR code store?</h4>
+<p>A standard QR code (version 40, error correction L) can store up to 4,296 alphanumeric characters or 2,953 bytes of binary data. Higher error correction levels reduce the maximum capacity. For most practical purposes — URLs, short text, and contact info — the capacity is more than sufficient.</p>
+<h4>Do QR codes expire?</h4>
+<p>QR codes themselves do not expire. They contain static data encoded in the pattern. However, URL QR codes can become invalid if the linked website changes or goes offline. Our QR code generator creates static QR codes with permanent patterns.</p>
+<h4>Is it safe to generate QR codes with sensitive information?</h4>
+<p>Yes, because our tool processes everything in your browser. Your data never reaches a server, so WiFi passwords, contact details, and other sensitive information stay on your device. However, once generated, anyone who can scan the QR code can read its contents — treat QR codes like printed text.</p>`,
+      es: `<h2>Cómo Generar Códigos QR Personalizados Online — Guía Completa 2026</h2>
+<p>Los <strong>códigos QR</strong> son códigos de barras bidimensionales que pueden almacenar URLs, texto, información de contacto y credenciales WiFi. Nuestro <strong>generador de códigos QR</strong> te permite crear códigos QR personalizados con colores, tamaños y niveles de corrección de error a tu elección — todo directamente en tu navegador sin subir nada a ningún servidor.</p>
+<p>Esta guía cubre los tipos de códigos QR, cómo usar el generador paso a paso, cómo personalizar colores y tamaños, niveles de corrección de error, y casos de uso comunes.</p>`,
+      fr: `<h2>Comment Générer des Codes QR Personnalisés en Ligne — Guide Complet 2026</h2>
+<p>Les <strong>codes QR</strong> sont des codes-barres bidimensionnels qui peuvent stocker des URLs, du texte, des informations de contact et des identifiants WiFi. Notre <strong>générateur de codes QR</strong> vous permet de créer des codes QR personnalisés avec vos couleurs, tailles et niveaux de correction d'erreur — tout directement dans votre navigateur sans rien télécharger sur un serveur.</p>
+<p>Ce guide couvre les types de codes QR, comment utiliser le générateur étape par étape, la personnalisation des couleurs et tailles, les niveaux de correction d'erreur et les cas d'utilisation courants.</p>`,
+      de: `<h2>So erstellen Sie benutzerdefinierte QR-Codes online — Vollständiger Leitfaden 2026</h2>
+<p><strong>QR-Codes</strong> sind zweidimensionale Barcodes, die URLs, Text, Kontaktinformationen und WLAN-Zugangsdaten speichern können. Unser <strong>QR-Code-Generator</strong> ermöglicht es Ihnen, benutzerdefinierte QR-Codes mit Ihren Farben, Größen und Fehlerkorrekturstufen zu erstellen — alles direkt in Ihrem Browser, ohne etwas auf einen Server hochzuladen.</p>
+<p>Dieser Leitfaden behandelt die QR-Code-Typen, die schrittweise Nutzung des Generators, die Anpassung von Farben und Größen, Fehlerkorrekturstufen und häufige Anwendungsfälle.</p>`,
+      hi: `<h2>ऑनलाइन कस्टम QR कोड कैसे जनरेट करें — पूरी गाइड 2026</h2>
+<p><strong>QR कोड</strong> द्वि-आयामी बारकोड हैं जो URL, टेक्स्ट, संपर्क जानकारी और WiFi क्रेडेंशियल स्टोर कर सकते हैं। हमारा <strong>QR कोड जनरेटर</strong> आपको अपने रंग, आकार और त्रुटि सुधार स्तर के साथ कस्टम QR कोड बनाने देता है — सब कुछ सीधे आपके ब्राउज़र में बिना किसी सर्वर पर कुछ अपलोड किए।</p>
+<p>यह गाइड QR कोड के प्रकार, जनरेटर का चरण दर चरण उपयोग, रंग और आकार अनुकूलन, त्रुटि सुधार स्तर और सामान्य उपयोग के मामलों को कवर करती है।</p>`,
+    },
+  ),
+  'image-dimension-checker-guide': t(
+    {
+      en: 'How to Check Image Dimensions Online Free — Find Image Size & Resolution',
+      es: 'Cómo Verificar las Dimensiones de una Imagen Online Gratis — Encuentra el Tamaño y la Resolución',
+      fr: 'Comment Vérifier les Dimensions d\'une Image en Ligne Gratuitement — Trouver la Taille et la Résolution',
+      de: 'So überprüfen Sie Bildmaße kostenlos online — Finden Sie Bildgröße und Auflösung',
+      it: 'Come Controllare le Dimensioni di un\'Immagine Online Gratis — Trova Dimensioni e Risoluzione',
+      pt: 'Como Verificar as Dimensões de uma Imagem Online Grátis — Encontre o Tamanho e a Resolução',
+      ru: 'Как проверить размеры изображения онлайн бесплатно — Узнать размер и разрешение',
+      zh: '如何在线免费检查图片尺寸 — 查找图片大小和分辨率',
+      ja: '画像サイズをオンラインで無料チェックする方法 — 画像寸法と解像度を確認',
+      ko: '온라인에서 무료로 이미지 크기 확인하는 방법 — 이미지 크기 및 해상도 찾기',
+      ar: 'كيفية التحقق من أبعاد الصورة عبر الإنترنت مجاناً — العثور على حجم الصورة ودقتها',
+      hi: 'ऑनलाइन मुफ्त में इमेज डाइमेंशन कैसे चेक करें — इमेज साइज़ और रिज़ॉल्यूशन खोजें',
+      tr: 'Çevrimiçi Ücretsiz Görsel Boyutları Nasıl Kontrol Edilir — Görsel Boyutu ve Çözünürlüğü Bulun',
+    },
+    {
+      en: 'Learn how to check image dimensions online free with ToolBox Image. Instantly find image width, height, aspect ratio, megapixels, and resolution class — all in your browser with zero uploads.',
+      es: 'Aprende a verificar las dimensiones de imágenes online gratis con ToolBox Image. Encuentra instantáneamente el ancho, alto, relación de aspecto, megapíxeles y clase de resolución — todo en tu navegador sin subidas.',
+      fr: 'Apprenez à vérifier les dimensions d\'une image en ligne gratuitement avec ToolBox Image. Trouvez instantanément la largeur, la hauteur, le rapport hauteur/largeur, les mégapixels et la classe de résolution — tout dans votre navigateur sans téléchargement.',
+      de: 'Erfahren Sie, wie Sie mit ToolBox Image kostenlos online Bildmaße überprüfen. Finden Sie sofort Bildbreite, -höhe, Seitenverhältnis, Megapixel und Auflösungsklasse — alles in Ihrem Browser ohne Uploads.',
+      it: 'Impara a controllare le dimensioni di un\'immagine online gratuitamente con ToolBox Image. Trova istantaneamente larghezza, altezza, rapporto d\'aspetto, megapixel e classe di risoluzione — tutto nel tuo browser senza caricamenti.',
+      pt: 'Aprenda a verificar as dimensões de uma imagem online grátis com ToolBox Image. Encontre instantaneamente largura, altura, proporção, megapixels e classe de resolução — tudo no seu navegador sem uploads.',
+      ru: 'Узнайте, как проверить размеры изображения онлайн бесплатно с ToolBox Image. Мгновенно узнайте ширину, высоту, соотношение сторон, мегапиксели и класс разрешения — всё в вашем браузере без загрузок.',
+      zh: '学习使用 ToolBox Image 在线免费检查图片尺寸。立即找到图片的宽度、高度、宽高比、百万像素和分辨率等级 — 全部在浏览器中完成，无需上传。',
+      ja: 'ToolBox Imageを使って、オンラインで無料で画像サイズをチェックする方法を学びましょう。画像の幅、高さ、アスペクト比、メガピクセル、解像度クラスを即座に確認 — すべてブラウザ内で、アップロード不要。',
+      ko: 'ToolBox Image로 온라인에서 무료로 이미지 크기를 확인하는 방법을 알아보세요. 이미지의 너비, 높이, 종횡비, 메가픽셀 및 해상도 등급을 즉시 확인 — 모두 브라우저에서 업로드 없이 가능합니다.',
+      ar: 'تعلم كيفية التحقق من أبعاد الصورة عبر الإنترنت مجاناً باستخدام ToolBox Image. اعثر فوراً على عرض الصورة وارتفاعها ونسبة العرض إلى الارتفاع والميغابكسل وفئة الدقة — كل ذلك في متصفحك دون تحميل.',
+      hi: 'ToolBox Image के साथ ऑनलाइन मुफ्त में इमेज डाइमेंशन चेक करना सीखें। इमेज की चौड़ाई, ऊंचाई, आस्पेक्ट रेश्यो, मेगापिक्सल और रिज़ॉल्यूशन क्लास तुरंत खोजें — सब आपके ब्राउज़र में बिना अपलोड के।',
+      tr: 'ToolBox Image ile çevrimiçi ücretsiz görsel boyutlarını nasıl kontrol edeceğinizi öğrenin. Görsel genişliğini, yüksekliğini, en boy oranını, megapikseli ve çözünürlük sınıfını anında bulun — hepsi tarayıcınızda, hiçbir yükleme olmadan.',
+    },
+    {
+      en: ['image dimensions', 'image size checker', 'check image dimensions online', 'image resolution', 'aspect ratio calculator'],
+      es: ['dimensiones de imagen', 'verificador de tamaño de imagen', 'verificar dimensiones de imagen online', 'resolución de imagen', 'calculadora de relación de aspecto'],
+      fr: ['dimensions d\'image', 'vérificateur de taille d\'image', 'vérifier dimensions image en ligne', 'résolution d\'image', 'calculateur de rapport hauteur/largeur'],
+      de: ['Bildmaße', 'Bildgrößenprüfer', 'Bildmaße online prüfen', 'Bildauflösung', 'Seitenverhältnis-Rechner'],
+      it: ['dimensioni immagine', 'controllo dimensioni immagine', 'controllare dimensioni immagine online', 'risoluzione immagine', 'calcolatore proporzioni'],
+      pt: ['dimensões de imagem', 'verificador de tamanho de imagem', 'verificar dimensões de imagem online', 'resolução de imagem', 'calculadora de proporção'],
+      ru: ['размеры изображения', 'проверка размера изображения', 'проверить размеры изображения онлайн', 'разрешение изображения', 'калькулятор соотношения сторон'],
+      zh: ['图片尺寸', '图片大小检查器', '在线检查图片尺寸', '图片分辨率', '宽高比计算器'],
+      ja: ['画像サイズ', '画像サイズチェッカー', 'オンラインで画像サイズを確認', '画像解像度', 'アスペクト比計算機'],
+      ko: ['이미지 크기', '이미지 크기 확인', '온라인 이미지 크기 확인', '이미지 해상도', '종횡비 계산기'],
+      ar: ['أبعاد الصورة', 'مدقق حجم الصورة', 'التحقق من أبعاد الصورة عبر الإنترنت', 'دقة الصورة', 'حاسبة نسبة العرض إلى الارتفاع'],
+      hi: ['इमेज डाइमेंशन', 'इमेज साइज़ चेकर', 'ऑनलाइन इमेज डाइमेंशन चेक करें', 'इमेज रिज़ॉल्यूशन', 'आस्पेक्ट रेश्यो कैलकुलेटर'],
+      tr: ['görsel boyutları', 'görsel boyut denetleyici', 'çevrimiçi görsel boyutlarını kontrol et', 'görsel çözünürlüğü', 'en boy oranı hesaplayıcı'],
+    },
+    {
+      en: `<h2>How to Check Image Dimensions Online — Complete Guide 2026</h2>
+<p>Knowing the exact <strong>dimensions of an image</strong> — its width, height, aspect ratio, and resolution — is essential for web development, graphic design, photography, social media, and print preparation. Whether you are a web developer checking responsive image sizes, a designer preparing assets for a client, or a photographer verifying resolution before printing, having a reliable way to <strong>check image dimensions online</strong> saves time and prevents costly mistakes.</p>
+<p>Our <strong>Image Dimension Checker</strong> gives you instant access to all the information you need about any image — pixel dimensions, file size, format, aspect ratio, orientation, megapixels, and resolution class — all processed locally in your browser with zero uploads.</p>
+
+<h3>Why You Need to Check Image Dimensions</h3>
+<p>Using images with incorrect dimensions can cause a variety of problems across different mediums:</p>
+<ul>
+<li><strong>Websites:</strong> Oversized images slow down page loading and hurt SEO. Images with wrong dimensions appear stretched or pixelated on different screen sizes. Checking dimensions ensures your images match your layout requirements.</li>
+<li><strong>Social Media:</strong> Each platform has specific dimension requirements. Instagram prefers 1:1 (1080×1080) for feed posts and 4:5 for portrait posts. YouTube thumbnails should be 1280×720 (16:9). Twitter cards display best at 1200×675. Using wrong dimensions leads to awkward cropping.</li>
+<li><strong>Print:</strong> Print requires high-resolution images — typically 300 DPI. A 1920×1080 image at 300 DPI prints at just 6.4×3.6 inches. Checking dimensions beforehand prevents blurry or pixelated prints.</li>
+<li><strong>Email Newsletters:</strong> Most email clients display images at specific maximum widths (600px is standard). Checking image dimensions before embedding ensures they render correctly across all email clients.</li>
+<li><strong>E-commerce:</strong> Product images on Amazon, Shopify, and other platforms must meet specific dimension requirements (Amazon recommends 1000×1000 for zoom functionality).</li>
+</ul>
+
+<h3>How to Check Image Dimensions Online Using ToolBox Image</h3>
+<p>Checking image dimensions with our free tool is quick and straightforward:</p>
+<ol>
+<li><strong>Upload Your Image</strong> — Click the upload area or drag and drop any image file from your computer. The tool supports JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC formats.</li>
+<li><strong>View Immediate Results</strong> — The tool instantly reads and displays the pixel width and height, file size, and file type using the browser's native Image API. No server processing, no waiting.</li>
+<li><strong>Check Aspect Ratio</strong> — The simplified aspect ratio is automatically calculated (e.g., 16:9, 4:3, 1:1), along with the orientation — landscape, portrait, or square.</li>
+<li><strong>Review Resolution Class</strong> — Based on the pixel dimensions, the tool classifies your image into a resolution category: Thumbnail, SD, HD, Full HD, 4K UHD, or 8K UHD.</li>
+<li><strong>Compare with Standards</strong> — Review the 18-row resolution standards table to see which common display standard your image matches or is closest to.</li>
+</ol>
+
+<h3>Understanding Image Resolution Classes</h3>
+<p>Our tool classifies images into resolution categories to help you understand their quality and use case:</p>
+<table>
+<thead><tr><th>Class</th><th>Dimensions (approx.)</th><th>Typical Use</th></tr></thead>
+<tbody>
+<tr><td>Thumbnail</td><td>Below 480×320</td><td>Icons, small previews, favicons</td></tr>
+<tr><td>SD (Standard)</td><td>480×320 to 1280×720</td><td>Email images, web thumbnails</td></tr>
+<tr><td>HD</td><td>1280×720 (720p)</td><td>Web content, social media</td></tr>
+<tr><td>Full HD</td><td>1920×1080 (1080p)</td><td>Modern web, YouTube, photography</td></tr>
+<tr><td>4K UHD</td><td>3840×2160</td><td>High-end displays, print, professional</td></tr>
+<tr><td>8K UHD</td><td>7680×4320</td><td>Ultra-high resolution, cinema</td></tr>
+</tbody>
+</table>
+
+<h3>Common Use Cases for Image Dimension Checking</h3>
+<ul>
+<li><strong>Web Development:</strong> Before adding images to a website, verify their dimensions match your CSS layout, responsive breakpoints, and srcset attributes. Ensure hero images, thumbnails, and background images are the correct sizes.</li>
+<li><strong>Social Media Content Creation:</strong> Check that your images meet the specific dimension requirements for each platform before posting. Save time by verifying dimensions in advance rather than uploading and discovering issues later.</li>
+<li><strong>Print Preparation:</strong> For printing, your image needs sufficient resolution. Check the dimensions and use our resolution guide to determine if the image has enough pixels for your desired print size at 300 DPI.</li>
+<li><strong>Photography Workflow:</strong> Quickly review camera output dimensions, check aspect ratios of your photos, and organize your library by resolution class.</li>
+<li><strong>Quality Assurance:</strong> When receiving images from clients or team members, verify they meet your dimension requirements before using them in your projects.</li>
+</ul>
+
+<h3>Why Choose ToolBox Image Dimension Checker?</h3>
+<ul>
+<li><strong>100% Private:</strong> All image processing happens in your browser. Your images never leave your device — no servers, no uploads, no data collection.</li>
+<li><strong>Zero Sign-up:</strong> No accounts, no email required, no paywalls. Just upload and check instantly.</li>
+<li><strong>All Major Formats:</strong> Supports JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC — any format your browser can render.</li>
+<li><strong>Detailed Analysis:</strong> Get width, height, file size, file type, aspect ratio, orientation, megapixels, resolution class, and standard resolution comparison in one place.</li>
+<li><strong>Standard Resolution Table:</strong> Compare against 18 common display standards (QQVGA to 8K) to understand where your image fits.</li>
+<li><strong>Works Everywhere:</strong> Fully responsive on desktop, tablet, and mobile devices.</li>
+</ul>
+<p>Whether you are preparing images for a website, creating social media content, or verifying print quality, our <strong>free image dimension checker</strong> gives you all the information you need instantly and privately.</p>`,
+      es: `<h2>Cómo Verificar las Dimensiones de una Imagen Online — Guía Completa 2026</h2>
+<p>Conocer las <strong>dimensiones exactas de una imagen</strong> — su ancho, alto, relación de aspecto y resolución — es esencial para el desarrollo web, diseño gráfico, fotografía, redes sociales y preparación de impresión. Nuestro <strong>Comprobador de Dimensiones de Imagen</strong> le brinda acceso instantáneo a toda la información que necesita sobre cualquier imagen, todo procesado localmente en su navegador sin necesidad de subir archivos.</p>
+<p>Ya sea que sea un desarrollador web que verifica tamaños de imagen responsivos, un diseñador preparando activos para un cliente o un fotógrafo verificando la resolución antes de imprimir, nuestra herramienta le ofrece toda la información necesaria al instante.</p>`,
+      fr: `<h2>Comment Vérifier les Dimensions d'une Image en Ligne — Guide Complet 2026</h2>
+<p>Connaître les <strong>dimensions exactes d'une image</strong> — sa largeur, hauteur, rapport hauteur/largeur et résolution — est essentiel pour le développement web, le design graphique, la photographie, les réseaux sociaux et la préparation d'impression. Notre <strong>Vérificateur de Dimensions d'Image</strong> vous donne un accès instantané à toutes les informations dont vous avez besoin sur n'importe quelle image, le tout traité localement dans votre navigateur sans téléchargement.</p>`,
+      de: `<h2>So überprüfen Sie Bildmaße online — Vollständiger Leitfaden 2026</h2>
+<p>Die genauen <strong>Maße eines Bildes</strong> zu kennen — Breite, Höhe, Seitenverhältnis und Auflösung — ist entscheidend für Webentwicklung, Grafikdesign, Fotografie, soziale Medien und Druckvorbereitung. Unser <strong>Bildmaß-Prüfer</strong> gibt Ihnen sofortigen Zugriff auf alle Informationen, die Sie über jedes Bild benötigen, alles lokal in Ihrem Browser verarbeitet ohne Uploads.</p>`,
+      it: `<h2>Come Controllare le Dimensioni di un'Immagine Online — Guida Completa 2026</h2>
+<p>Conoscere le <strong>dimensioni esatte di un'immagine</strong> — larghezza, altezza, rapporto d'aspetto e risoluzione — è essenziale per lo sviluppo web, il design grafico, la fotografia, i social media e la preparazione per la stampa. Il nostro <strong>Controllo Dimensioni Immagine</strong> ti dà accesso istantaneo a tutte le informazioni necessarie su qualsiasi immagine, tutto elaborato localmente nel tuo browser senza caricamenti.</p>`,
+      pt: `<h2>Como Verificar as Dimensões de uma Imagem Online — Guia Completo 2026</h2>
+<p>Conhecer as <strong>dimensões exatas de uma imagem</strong> — largura, altura, proporção e resolução — é essencial para desenvolvimento web, design gráfico, fotografia, redes sociais e preparação para impressão. Nosso <strong>Verificador de Dimensões de Imagem</strong> dá acesso instantâneo a todas as informações necessárias sobre qualquer imagem, tudo processado localmente no seu navegador sem uploads.</p>`,
+      ru: `<h2>Как проверить размеры изображения онлайн — Полное руководство 2026</h2>
+<p>Знание точных <strong>размеров изображения</strong> — его ширины, высоты, соотношения сторон и разрешения — необходимо для веб-разработки, графического дизайна, фотографии, социальных сетей и подготовки к печати. Наш <strong>Инструмент проверки размеров изображения</strong> дает мгновенный доступ ко всей информации о любом изображении, обрабатывая всё локально в вашем браузере без загрузок.</p>`,
+      zh: `<h2>如何在线检查图片尺寸 — 2026 年完整指南</h2>
+<p>了解图片的精确<strong>尺寸</strong> — 宽度、高度、宽高比和分辨率 — 对于网页开发、平面设计、摄影、社交媒体和打印准备至关重要。我们的<strong>图片尺寸检测器</strong>让您即时获取任何图片的所有信息，全部在浏览器中本地处理，无需上传。</p>`,
+      ja: `<h2>画像サイズをオンラインで確認する方法 — 完全ガイド 2026</h2>
+<p>画像の正確な<strong>寸法</strong>（幅、高さ、アスペクト比、解像度）を知ることは、ウェブ開発、グラフィックデザイン、写真、ソーシャルメディア、印刷準備に不可欠です。当社の<strong>画像サイズチェッカー</strong>を使用すると、あらゆる画像に関する必要な情報すべてに即座にアクセスでき、すべてブラウザ内でローカル処理され、アップロードは不要です。</p>`,
+      ko: `<h2>온라인에서 이미지 크기 확인하는 방법 — 2026 완벽 가이드</h2>
+<p>이미지의 정확한 <strong>크기</strong>(너비, 높이, 종횡비, 해상도)를 아는 것은 웹 개발, 그래픽 디자인, 사진, 소셜 미디어 및 인쇄 준비에 필수적입니다. 당사의 <strong>이미지 크기 확인 도구</strong>는 모든 이미지에 필요한 모든 정보에 즉시 액세스할 수 있도록 하며, 모든 처리는 브라우저에서 로컬로 이루어집니다.</p>`,
+      ar: `<h2>كيفية التحقق من أبعاد الصورة عبر الإنترنت — الدليل الكامل 2026</h2>
+<p>معرفة <strong>الأبعاد الدقيقة للصورة</strong> — عرضها وارتفاعها ونسبة العرض إلى الارتفاع والدقة — أمر ضروري لتطوير الويب والتصميم الجرافيكي والتصوير ووسائل التواصل الاجتماعي والتحضير للطباعة. يمنحك <strong>مدقق أبعاد الصورة</strong> لدينا وصولاً فورياً إلى جميع المعلومات التي تحتاجها عن أي صورة، وكلها تُعالج محلياً في متصفحك دون تحميل.</p>`,
+      hi: `<h2>ऑनलाइन इमेज डाइमेंशन कैसे चेक करें — पूरी गाइड 2026</h2>
+<p>किसी इमेज के सटीक <strong>डाइमेंशन</strong> — चौड़ाई, ऊंचाई, आस्पेक्ट रेश्यो और रिज़ॉल्यूशन — जानना वेब डेवलपमेंट, ग्राफिक डिज़ाइन, फ़ोटोग्राफ़ी, सोशल मीडिया और प्रिंट तैयारी के लिए ज़रूरी है। हमारा <strong>इमेज डाइमेंशन चेकर</strong> आपको किसी भी इमेज के बारे में सभी जानकारी तुरंत देता है, सब कुछ आपके ब्राउज़र में स्थानीय रूप से प्रोसेस होता है बिना किसी अपलोड के।</p>`,
+      tr: `<h2>Çevrimiçi Görsel Boyutları Nasıl Kontrol Edilir — 2026 Kapsamlı Kılavuz</h2>
+<p>Bir görselin tam <strong>boyutlarını</strong> (genişlik, yükseklik, en boy oranı ve çözünürlük) bilmek, web geliştirme, grafik tasarım, fotoğrafçılık, sosyal medya ve baskı hazırlığı için çok önemlidir. <strong>Görsel Boyut Denetleyicimiz</strong>, herhangi bir görsel hakkında ihtiyacınız olan tüm bilgilere anında erişmenizi sağlar, tümü tarayıcınızda yerel olarak işlenir ve hiçbir yükleme gerektirmez.</p>`,
+    },
+  ),
 };

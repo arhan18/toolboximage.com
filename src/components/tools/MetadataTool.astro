@@ -14,6 +14,7 @@ const tool = getTool('metadata')!;
 
 <section class="metadata-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-metadata-file-input hidden aria-hidden="true" />
 
   <section class="metadata-results" data-md-results hidden>
     <div class="metadata-card" data-md-camera hidden>
@@ -256,6 +257,34 @@ const tool = getTool('metadata')!;
     resultsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     await displayMetadata(currentFile);
   };
+
+  const metadataFileInput = document.querySelector<HTMLInputElement>('[data-metadata-file-input]');
+
+  if (metadataFileInput) {
+    metadataFileInput.addEventListener('change', () => {
+      const files = Array.from(metadataFileInput.files || []);
+      metadataFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => metadataFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => metadataFileInput?.click());
+  }, { capture: true });
 
   window.addEventListener('toolboximage:files', async (e: Event) => {
     const detail = (e as CustomEvent).detail;

@@ -62,21 +62,21 @@ const faqItems = [
 const toolCatFromId: Record<string, string> = {
   converter: 'Convert', 'heic-converter': 'Convert', 'avif-to-jpg': 'Convert',
   resizer: 'Resize', cropper: 'Resize',
-  rotator: 'Edit', flipper: 'Edit', 'background-remover': 'Edit', blur: 'Edit', 'watermark-remover': 'Edit',
+  rotator: 'Edit', flipper: 'Edit', 'background-remover': 'Edit', blur: 'Edit', 'watermark-remover': 'Edit', 'art-filter': 'Edit',
   'format-viewer': 'Analyze', metadata: 'Analyze',
-  passport: 'Edit', signature: 'Edit', 'image-to-pdf': 'Convert', 'circle-crop': 'Edit', 'image-redactor': 'Edit', sharpen: 'Edit', 'blur-image': 'Edit', 'color-picker': 'Analyze', 'dominant-color-extractor': 'Analyze',   'svg-optimizer': 'Edit', 'ico-converter': 'Convert', 'batch-renamer': 'Edit', denoiser: 'Edit', 'color-correction': 'Edit',
+  passport: 'Edit', signature: 'Edit', 'image-to-pdf': 'Convert', 'circle-crop': 'Edit', 'image-redactor': 'Edit', sharpen: 'Edit', 'blur-image': 'Edit', watermark: 'Edit', 'color-picker': 'Analyze', 'dominant-color-extractor': 'Analyze',   'svg-optimizer': 'Edit', 'ico-converter': 'Convert', 'batch-renamer': 'Edit', denoiser: 'Edit', 'color-correction': 'Edit', 'text-to-image': 'Create', 'meme-generator': 'Create', 'aspect-ratio-calculator': 'Analyze',   'image-to-base64': 'Convert', 'qr-code-generator': 'Create', 'image-dimension-checker': 'Analyze',
 };
 const toolKeyFromId: Record<string, string> = {
   converter: 'tools.converter', resizer: 'tools.resizer', cropper: 'tools.cropper', rotator: 'tools.rotator',
-  flipper: 'tools.flipper', 'heic-converter': 'tools.heicConverter', 'avif-to-jpg': 'tools.avifToJpg', 'background-remover': 'tools.backgroundRemover',
+  flipper: 'tools.flipper', 'heic-converter': 'tools.heicConverter', 'avif-to-jpg': 'avifToJpg', 'background-remover': 'tools.backgroundRemover', 'art-filter': 'tools.artFilter',
   blur: 'tools.blur', 'format-viewer': 'tools.formatViewer', metadata: 'tools.metadata', 'watermark-remover': 'tools.watermarkRemover',
-  passport: 'tools.passport', signature: 'tools.signature', 'image-to-pdf': 'tools.imageToPdf', 'circle-crop': 'tools.circleCrop', 'image-redactor': 'tools.imageRedactor', sharpen: 'tools.sharpen', 'blur-image': 'tools.blurImage', 'color-picker': 'tools.colorPicker', 'dominant-color-extractor': 'tools.dominantColorExtractor', 'svg-optimizer': 'tools.svgOptimizer', 'ico-converter': 'tools.icoConverter',   'batch-renamer': 'tools.batchRenamer', denoiser: 'tools.denoiser', 'color-correction': 'tools.colorCorrection',
+  passport: 'tools.passport', signature: 'tools.signature', 'image-to-pdf': 'tools.imageToPdf', 'circle-crop': 'tools.circleCrop', 'image-redactor': 'tools.imageRedactor', sharpen: 'tools.sharpen', 'blur-image': 'tools.blurImage', watermark: 'tools.watermark', 'color-picker': 'tools.colorPicker', 'dominant-color-extractor': 'tools.dominantColorExtractor', 'svg-optimizer': 'tools.svgOptimizer', 'ico-converter': 'tools.icoConverter',   'batch-renamer': 'tools.batchRenamer', denoiser: 'tools.denoiser', 'color-correction': 'tools.colorCorrection', 'text-to-image': 'tools.textToImage', 'meme-generator': 'tools.memeGenerator', 'aspect-ratio-calculator': 'tools.aspectRatio',   'image-to-base64': 'tools.imageToBase64', 'qr-code-generator': 'tools.qrCodeGenerator', 'image-dimension-checker': 'tools.imageDimensionChecker',
 };
 const toolDescFromId: Record<string, string> = {
   converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
-  flipper: 'tools.flipperDesc', 'heic-converter': 'tools.heicConverterDesc', 'avif-to-jpg': 'tools.avifToJpgDesc', 'background-remover': 'tools.backgroundRemoverDesc',
+  flipper: 'tools.flipperDesc', 'heic-converter': 'tools.heicConverterDesc', 'avif-to-jpg': 'avifToJpgDesc', 'background-remover': 'tools.backgroundRemoverDesc', 'art-filter': 'tools.artFilterDesc',
   blur: 'tools.blurDesc', 'format-viewer': 'tools.formatViewerDesc', metadata: 'tools.metadataDesc', 'watermark-remover': 'tools.watermarkRemoverDesc',
-  passport: 'tools.passportDesc', signature: 'tools.signatureDesc', 'image-to-pdf': 'tools.imageToPdfDesc', 'circle-crop': 'tools.circleCropDesc', 'image-redactor': 'tools.imageRedactorDesc', sharpen: 'tools.sharpenDesc', 'blur-image': 'tools.blurImageDesc', 'color-picker': 'tools.colorPickerDesc', 'dominant-color-extractor': 'tools.dominantColorExtractorDesc', 'svg-optimizer': 'tools.svgOptimizerDesc', 'ico-converter': 'tools.icoConverterDesc',   'batch-renamer': 'tools.batchRenamerDesc', denoiser: 'tools.denoiserDesc', 'color-correction': 'tools.colorCorrectionDesc',
+  passport: 'tools.passportDesc', signature: 'tools.signatureDesc', 'image-to-pdf': 'tools.imageToPdfDesc', 'circle-crop': 'tools.circleCropDesc', 'image-redactor': 'tools.imageRedactorDesc', sharpen: 'tools.sharpenDesc', 'blur-image': 'tools.blurImageDesc', watermark: 'tools.watermarkDesc', 'color-picker': 'tools.colorPickerDesc', 'dominant-color-extractor': 'tools.dominantColorExtractorDesc', 'svg-optimizer': 'tools.svgOptimizerDesc', 'ico-converter': 'tools.icoConverterDesc',   'batch-renamer': 'tools.batchRenamerDesc', denoiser: 'tools.denoiserDesc', 'color-correction': 'tools.colorCorrectionDesc', 'text-to-image': 'tools.textToImageDesc', 'meme-generator': 'tools.memeGeneratorDesc', 'aspect-ratio-calculator': 'tools.aspectRatioDesc',   'image-to-base64': 'tools.imageToBase64Desc', 'qr-code-generator': 'tools.qrCodeGeneratorDesc', 'image-dimension-checker': 'tools.imageDimensionCheckerDesc',
 };
 
 const staticTools = [
@@ -105,6 +105,13 @@ const pickerTools = [
   { href: isEn ? '/tools/color-picker/' : `/${lang}/tools/color-picker/`, label: p('tools.colorPicker'), desc: p('tools.colorPickerDesc'), icon: 'picker' },
   { href: isEn ? '/tools/dominant-color-extractor/' : `/${lang}/tools/dominant-color-extractor/`, label: p('tools.dominantColorExtractor'), desc: p('tools.dominantColorExtractorDesc'), icon: 'colors' },
   { href: isEn ? '/tools/svg-optimizer/' : `/${lang}/tools/svg-optimizer/`, label: p('tools.svgOptimizer'), desc: p('tools.svgOptimizerDesc'), icon: 'compress' },
+  { href: isEn ? '/tools/art-filter/' : `/${lang}/tools/art-filter/`, label: p('tools.artFilter'), desc: p('tools.artFilterDesc'), icon: 'sparkles' },
+  { href: isEn ? '/tools/text-to-image/' : `/${lang}/tools/text-to-image/`, label: p('tools.textToImage'), desc: p('tools.textToImageDesc'), icon: 'sparkles' },
+  { href: isEn ? '/tools/meme-generator/' : `/${lang}/tools/meme-generator/`, label: p('tools.memeGenerator'), desc: p('tools.memeGeneratorDesc'), icon: 'image' },
+  { href: isEn ? '/tools/aspect-ratio-calculator/' : `/${lang}/tools/aspect-ratio-calculator/`, label: p('tools.aspectRatio'), desc: p('tools.aspectRatioDesc'), icon: 'image' },
+  { href: isEn ? '/tools/image-to-base64/' : `/${lang}/tools/image-to-base64/`, label: p('tools.imageToBase64'), desc: p('tools.imageToBase64Desc'), icon: 'image' },
+  { href: isEn ? '/tools/qr-code-generator/' : `/${lang}/tools/qr-code-generator/`, label: p('tools.qrCodeGenerator'), desc: p('tools.qrCodeGeneratorDesc'), icon: 'image' },
+  { href: isEn ? '/tools/image-dimension-checker/' : `/${lang}/tools/image-dimension-checker/`, label: p('tools.imageDimensionChecker'), desc: p('tools.imageDimensionCheckerDesc'), icon: 'image' },
   { href: isEn ? '/image-tools/' : `/${lang}/image-tools/`, label: isEn ? 'All Tools' : p('nav.allTools'), desc: isEn ? 'Browse all image tools' : p('home.picker.allTools'), icon: 'grid' },
 ];
 
@@ -219,6 +226,7 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
             {tool.icon === 'email' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>}
             {tool.icon === 'picker' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/><path d="M17 14a7 7 0 1 0-4-4l-5 5a2 2 0 0 0 0 2.83 2 2 0 0 0 2.83 0z"/></svg>}
             {tool.icon === 'grid' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>}
+            {tool.icon === 'sparkles' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M18 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>}
           </div>
           <p class="text-body-sm-strong tool-picker-card-label">{tool.label}</p>
           <p class="text-caption tool-picker-card-desc">{tool.desc}</p>

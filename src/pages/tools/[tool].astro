@@ -28,6 +28,13 @@ import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BatchRenamerTool from '../../components/tools/BatchRenamerTool.astro';
 import ColorCorrectionTool from '../../components/tools/ColorCorrectionTool.astro';
 import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
+import ArtFilterTool from '../../components/tools/ArtFilterTool.astro';
+import TextToImageTool from '../../components/tools/TextToImageTool.astro';
+import MemeGeneratorTool from '../../components/tools/MemeGeneratorTool.astro';
+import AspectRatioTool from '../../components/tools/AspectRatioTool.astro';
+import ImageToBase64Tool from '../../components/tools/ImageToBase64Tool.astro';
+import QrCodeGeneratorTool from '../../components/tools/QrCodeGeneratorTool.astro';
+import ImageDimensionCheckerTool from '../../components/tools/ImageDimensionCheckerTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import type { ToolId } from '../../types';
@@ -137,6 +144,20 @@ if (!tool) {
           <><ConverterTool /><ToolSeoContent toolId="avif-to-jpg" lang="en" /></>
         ) : tool.id === 'background-remover' ? (
           <><BackgroundRemoverTool /><ToolSeoContent toolId="background-remover" lang="en" /></>
+        ) : tool.id === 'art-filter' ? (
+          <><ArtFilterTool /><ToolSeoContent toolId="art-filter" lang="en" /></>
+        ) : tool.id === 'text-to-image' ? (
+          <><TextToImageTool /><ToolSeoContent toolId="text-to-image" lang="en" /></>
+        ) : tool.id === 'meme-generator' ? (
+          <><MemeGeneratorTool /><ToolSeoContent toolId="meme-generator" lang="en" /></>
+        ) : tool.id === 'aspect-ratio-calculator' ? (
+          <><AspectRatioTool /><ToolSeoContent toolId="aspect-ratio-calculator" lang="en" /></>
+        ) : tool.id === 'image-to-base64' ? (
+          <><ImageToBase64Tool /><ToolSeoContent toolId="image-to-base64" lang="en" /></>
+        ) : tool.id === 'qr-code-generator' ? (
+          <><QrCodeGeneratorTool /><ToolSeoContent toolId="qr-code-generator" lang="en" /></>
+        ) : tool.id === 'image-dimension-checker' ? (
+          <><ImageDimensionCheckerTool /><ToolSeoContent toolId="image-dimension-checker" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

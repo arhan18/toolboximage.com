@@ -14,6 +14,7 @@ const tool = getTool('converter')!;
 ---
 <section class="converter-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-converter-file-input hidden aria-hidden="true" />
 
   <ToolSettingsPanel {tool} {lang}>
     <div slot="settings-actions">
@@ -258,6 +259,34 @@ const tool = getTool('converter')!;
     previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     await updatePreview();
   };
+
+  const converterFileInput = document.querySelector<HTMLInputElement>('[data-converter-file-input]');
+
+  if (converterFileInput) {
+    converterFileInput.addEventListener('change', () => {
+      const files = Array.from(converterFileInput.files || []);
+      converterFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => converterFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => converterFileInput?.click());
+  }, { capture: true });
 
   window.addEventListener('toolboximage:files', async (e: Event) => {
     const detail = (e as CustomEvent).detail;

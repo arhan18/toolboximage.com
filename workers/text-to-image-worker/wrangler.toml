@@ -1,0 +1,11 @@
+name = "text-to-image-worker"
+main = "index.js"
+compatibility_date = "2026-07-08"
+
+# Fill in the ID after running: npx wrangler kv namespace create "RATE_LIMIT_KV"
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "d135dba57f7742f0bebd5653e9799a71"
+
+[ai]
+binding = "AI"

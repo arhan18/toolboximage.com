@@ -119,7 +119,14 @@ export type ToolId =
   | 'batch-renamer'
   | 'color-correction'
   | 'blur-image'
-  | 'avif-to-jpg';
+  | 'avif-to-jpg'
+  | 'art-filter'
+  | 'text-to-image'
+  | 'meme-generator'
+  | 'image-to-base64'
+  | 'qr-code-generator'
+  | 'aspect-ratio-calculator'
+  | 'image-dimension-checker';
 
 /** High-level grouping for navigation / marketing */
 export type ToolCategory = 'convert' | 'transform' | 'enhance' | 'analyze' | 'create';

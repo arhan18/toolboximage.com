@@ -144,9 +144,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'heic-to-jpg-guide',
-    title: 'How to convert HEIC photos to JPG on any device',
+    title: 'How to Open Apple HEIC Photos on Windows or Android — Convert HEIC to JPG Without Uploading',
     description:
-      'Apple devices save photos in HEIC format, but not every platform supports it. Here is how to convert HEIC to JPG on Windows, Mac, iPhone, and online — all for free.',
+      'Apple devices save photos in HEIC format that Windows and Android can\u2019t open. Learn how to convert HEIC to JPG without uploading to any server — free browser-based guide for any device.',
     date: '2026-07-04',
     author: 'ToolBox Image team',
     category: 'tutorials',
@@ -200,9 +200,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'remove-exif-data-online',
-    title: 'Remove hidden EXIF data from photos before sharing online',
+    title: 'Remove Hidden EXIF Data and GPS Location from Photos Without Uploading — Browser-Based Privacy Guide',
     description:
-      'Your photos contain hidden metadata — location, camera model, timestamp. Here is how to strip EXIF data from images before sharing them online, protecting your privacy.',
+      'Your photos contain hidden metadata including GPS location, camera model, and timestamp. Learn how to strip EXIF data without uploading to any server — protect your privacy with browser-based tools.',
     date: '2026-07-09',
     author: 'ToolBox Image team',
     category: 'privacy',
@@ -245,9 +245,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-convert-images-online',
-    title: 'How to Convert Images Online Free — Convert JPG, PNG, WebP & AVIF',
+    title: 'Convert Images to JPG, PNG, WebP & AVIF Without Uploading — Free Browser Image Converter Guide',
     description:
-      'Learn how to convert images between JPG, PNG, WebP, and AVIF formats for free online. No uploads needed — everything runs in your browser.',
+      'Learn how to convert images between JPG, PNG, WebP, and AVIF formats without uploading to any server. Complete guide to privacy-first browser-based image conversion.',
     date: '2026-07-12',
     author: 'ToolBox Image team',
     category: 'tutorials',
@@ -256,9 +256,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-resize-images-for-social-media',
-    title: 'How to Resize Images for Social Media in 2026 — Complete Size Guide',
+    title: 'How to Resize Images for Social Media Without Uploading — Free Browser-Based Photo Resizer Guide 2026',
     description:
-      'A complete guide to social media image sizes for Instagram, Facebook, X/Twitter, LinkedIn, and YouTube in 2026. Free online resizer included.',
+      'Complete guide to social media image sizes for Instagram, Facebook, X/Twitter, LinkedIn, and YouTube. Resize photos in your browser without uploading — free and private.',
     date: '2026-07-13',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -267,9 +267,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'image-to-pdf-guide',
-    title: 'How to Convert Images to PDF Online Free — JPG, PNG, WebP to PDF',
+    title: 'How to Convert Images to PDF Without Uploading — Free Browser-Based JPG, PNG, WebP to PDF Guide',
     description:
-      'Learn how to convert images to PDF online for free. Combine JPG, PNG, WebP, and more into a single PDF — all processed locally in your browser with no uploads.',
+      'Learn how to convert images to PDF without uploading to any server. Combine multiple JPG, PNG, WebP files into a single PDF — free browser-based tool with custom page size and orientation.',
     date: '2026-07-15',
     author: 'ToolBox Image team',
     category: 'tutorials',
@@ -278,9 +278,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'crop-image-online',
-    title: 'How to Crop Images Online — The Complete Guide to Free Image Cropping',
+    title: 'How to Crop Images Without Uploading — Free Browser-Based Image Cropper Guide with Aspect Ratios',
     description:
-      'Learn how to crop images online for free with our browser-based image cropper. Square, 16:9, 4:5, and custom aspect ratios — all processed locally in your browser.',
+      'Learn how to crop images without uploading to any server. Browser-based image cropper with square, 16:9, 4:5, and custom aspect ratios — free and private.',
     date: '2026-07-14',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -289,9 +289,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'circle-crop-image-online',
-    title: 'How to Crop an Image Into a Circle Online — Circular Avatar Guide',
+    title: 'How to Crop an Image Into a Circle Without Uploading — Free Browser-Based Circular Avatar Guide',
     description:
-      'Learn how to crop an image into a perfect circle online with our free browser-based circle crop tool. Circular avatars, profile pictures, and round thumbnails — no uploads, no sign-up.',
+      'Learn how to crop images into perfect circles without uploading to any server. Create circular avatars, round profile pictures, and circular thumbnails — all processing stays in your browser.',
     date: '2026-07-05',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -301,9 +301,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-redact-an-image-online',
-    title: 'How to Redact an Image Online — Blur, Pixelate & Blackout Sensitive Information',
+    title: 'How to Blur Faces and Pixelate Text in Screenshots Without Uploading — Browser-Based Image Redaction Guide',
     description:
-      'Learn how to redact images online for free. Blur faces, pixelate license plates, black out text — all processed locally in your browser with no uploads.',
+      'Learn how to redact sensitive information in screenshots and photos without uploading to any server. Blur faces, pixelate license plates, black out text — free and private browser tool.',
     date: '2026-07-16',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -313,13 +313,24 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-sharpen-images-online',
-    title: 'How to Sharpen Images Online Free — Fix Blurry Photos in Your Browser',
+    title: 'Fix Blurry Photos Without Uploading — Free Browser-Based Image Sharpening Guide',
     description:
-      'Learn how to sharpen blurry images online for free with our browser-based image sharpener. No uploads, no sign-up, no watermarks — just a simple strength slider and instant preview.',
+      'Learn how to fix blurry photos without uploading to any server. Free browser-based image sharpening with adjustable strength slider — private and instant.',
     date: '2026-07-06',
     author: 'ToolBox Image team',
     category: 'guides',
     tags: ['image-sharpen', 'sharpen-image', 'fix-blurry-photos', 'photo-editing', 'privacy', 'browser-based'],
+    readMinutes: 5,
+  },
+  {
+    slug: 'how-to-create-memes-online',
+    title: 'How to Create Memes Online Free — No Sign-Up, No Watermark Meme Maker Guide',
+    description:
+      'Learn how to create memes online for free with no sign-up required. Our guide covers classic meme formatting, text styling, and tips for making viral memes — all in your browser without uploading to any server.',
+    date: '2026-07-10',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['meme-generator', 'create-meme', 'meme-maker', 'free-meme-generator', 'no-sign-up', 'privacy', 'browser-based'],
     readMinutes: 5,
   },
   {
@@ -346,9 +357,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-denoise-images-online',
-    title: 'How to Remove Noise from Images Online Free — Guide to Denoising Photos',
+    title: 'Fix Grainy Photos Without Uploading — Free Browser-Based Image Denoising Guide with Median Filter',
     description:
-      'Learn how to remove noise from images online for free with this browser-based image denoiser guide. Median filter for salt-and-pepper noise, Gaussian blur for grain — no uploads, no sign-up.',
+      'Learn how to fix grainy photos without uploading to any server. Free browser-based image denoiser guide with median filter for salt-and-pepper noise and Gaussian blur for high-ISO grain.',
     date: '2026-07-06',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -357,9 +368,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-create-favicon-online',
-    title: 'How to Create a Favicon: Free Online PNG to ICO Converter Guide',
+    title: 'How to Create a Website Favicon Without Uploading — Free Browser-Based PNG to ICO Converter Guide',
     description:
-      'Learn how to create a favicon for your website using a free online ICO converter. Convert PNG, JPG, and WebP images to favicon.ico with multiple sizes — no uploads, no sign-up, no software needed.',
+      'Learn how to create a website favicon without uploading to any server. Free browser-based PNG to ICO converter with multi-size output (16×16 to 256×256) — private and instant.',
     date: '2026-07-07',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -368,9 +379,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-rename-multiple-images-at-once',
-    title: 'How to Rename Multiple Images at Once: Free Online Batch Image Renamer Guide',
+    title: 'Rename Multiple Photos at Once Without Uploading — Free Browser-Based Batch Image Renamer for SEO Guide',
     description:
-      'Learn how to rename multiple images at once using a free online batch image renamer. Add prefixes, suffixes, sequential numbering, find & replace — no software install, no uploads, no sign-up.',
+      'Learn how to rename multiple images at once without uploading to any server. Free browser-based batch image renamer with prefix, suffix, sequential numbering, and find & replace for SEO-friendly filenames.',
     date: '2026-07-07',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -379,9 +390,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-rotate-images-online',
-    title: 'How to Rotate Images Online: Free Photo Rotator & Flipper Guide',
+    title: 'How to Rotate and Flip Photos Without Uploading — Free Browser-Based Image Rotator Guide',
     description:
-      'Learn how to rotate images online for free. Flip photos horizontally or vertically, rotate by 90°/180°/custom angle — no uploads, no sign-up, no software needed.',
+      'Learn how to rotate and flip photos without uploading to any server. Free browser-based image rotator with 90°/180°/custom angle and horizontal/vertical flip — private and unlimited.',
     date: '2026-07-08',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -390,9 +401,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-watermark-images-online',
-    title: 'How to Watermark Images Online: Free Photo Watermark Guide',
+    title: 'How to Add Watermark to Photos Without Uploading — Free Browser-Based Image Watermark Guide',
     description:
-      'Learn how to add a watermark to images online for free. Protect your photos with text or image watermarks — no uploads, no sign-up, no software needed.',
+      'Learn how to add text watermarks to photos without uploading to any server. Free browser-based image watermark tool with custom opacity, font, and position — protect your images privately.',
     date: '2026-07-08',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -401,9 +412,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-create-passport-photos-online',
-    title: 'How to Create Passport Photos Online: Free ID Photo Maker Guide',
+    title: 'How to Create Passport Photos for US, UK, and India Without Uploading — Free Browser-Based ID Photo Maker Guide',
     description:
-      'Learn how to create passport photos online for free. Generate ID photos in correct sizes for US, UK, India, and more — no uploads, no sign-up, no software needed.',
+      'Learn how to create passport photos for US, UK, India, and EU without uploading to any server. Free browser-based ID photo maker with correct government dimensions and print-ready layouts.',
     date: '2026-07-08',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -412,9 +423,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-resize-signature-for-email',
-    title: 'How to Resize a Signature for Email: Free Email Signature Resizer Guide',
+    title: 'How to Resize Email Signature for Gmail and Outlook Without Uploading — Free Browser-Based Signature Resizer Guide',
     description:
-      'Learn how to resize a signature image for email. Create perfectly sized email signatures for Gmail, Outlook, and more — no uploads, no sign-up, no software.',
+      'Learn how to resize your email signature for Gmail and Outlook without uploading to any server. Free browser-based signature resizer with preset dimensions and transparent background.',
     date: '2026-07-08',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -423,9 +434,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-optimize-svg-files-online',
-    title: 'How to Optimize SVG Files Online: Free SVG Compressor & Minifier Guide',
+    title: 'How to Reduce SVG File Size Without Uploading — Free Browser-Based SVG Optimizer & Minifier Guide',
     description:
-      'Learn how to optimize SVG files online for free. Compress and minify SVG files for faster website loading — no uploads, no sign-up, no software needed.',
+      'Learn how to reduce SVG file size without uploading to any server. Free browser-based SVG optimizer to remove metadata, editor data, and redundant code — private and instant.',
     date: '2026-07-08',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -434,9 +445,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-flip-images-online',
-    title: 'How to Flip Images Online Free — Mirror Photos Horizontally or Vertically',
+    title: 'How to Mirror Selfies and Flip Photos Without Uploading — Free Browser-Based Image Flipper Guide',
     description:
-      'Learn how to flip images online for free with our browser-based image flipper. Mirror selfies, create reflection effects, and fix photo orientation — no uploads, no sign-up, no software needed.',
+      'Learn how to flip and mirror photos without uploading to any server. Free browser-based image flipper for horizontal and vertical mirror effects — private, instant, and unlimited.',
     date: '2026-07-08',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -445,8 +456,8 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-adjust-brightness-contrast-online',
-    title: 'How to Adjust Image Brightness and Contrast Online — Color Correction Guide',
-    description: 'Learn how to adjust image brightness and contrast online for free with our browser-based color correction tool. Fix dark, washed-out, or overexposed photos in your browser — no uploads, no sign-up.',
+    title: 'Fix Dark or Washed-Out Photos Without Uploading — Free Browser-Based Color Correction Guide',
+    description: 'Learn how to fix dark, washed-out, or overexposed photos without uploading to any server. Free browser-based color correction tool with brightness, contrast, saturation, and exposure controls.',
     date: '2026-07-09',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -455,8 +466,8 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-blur-image-online-free',
-    title: 'How to Blur Image Online Free — Privacy Guide for Screenshots and Photos',
-    description: 'Learn how to blur images online for free to protect your privacy. Blur faces, license plates, and sensitive information in screenshots and photos — no uploads, no sign-up, all browser-based.',
+    title: 'How to Blur Faces and Private Information in Photos Without Uploading — Free Browser-Based Privacy Blur Guide',
+    description: 'Learn how to blur sensitive information in photos and screenshots without uploading to any server. Free browser-based privacy blur tool for faces, license plates, and personal data — all processing stays on your device.',
     date: '2026-07-09',
     author: 'ToolBox Image team',
     category: 'guides',
@@ -465,12 +476,77 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'how-to-remove-background-from-image-online',
-    title: 'How to Remove Background from Image Without Uploading to Server — Private AI Background Remover Guide',
+    title: 'How to Remove Background from Image Without Uploading — No Upload Background Remover Guide: Private On-Device AI',
     description: 'Learn how to remove background from images without uploading to any server. Our browser-based private AI background remover works entirely on your device — no server processing, no sign-up, no data leaves your computer.',
     date: '2026-07-09',
     author: 'ToolBox Image team',
     category: 'tutorials',
     tags: ['remove-background-online', 'ai-background-remover', 'remove-image-background-free', 'background-remover-browser', 'product-photo-editing', 'online-photo-editor', 'privacy'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'how-to-apply-art-filters-to-photos',
+    title: 'How to Apply Artistic Filters to Photos Online Free — Turn Images into Art',
+    description: 'Learn how to apply artistic filters to your photos online for free. Transform images into oil paintings, pencil sketches, watercolors, and more — all in your browser, no uploads, no sign-up.',
+    date: '2026-07-09',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['art-filter', 'photo-to-painting', 'pencil-sketch-online', 'oil-painting-effect', 'watercolor-filter', 'pop-art-filter', 'image-art-effects', 'photo-editing', 'privacy'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'how-to-generate-ai-images-online',
+    title: 'How to Generate AI Images Online Free — Text to Image Guide',
+    description: 'Learn how to generate stunning AI images from text descriptions for free. A complete guide to text-to-image generation with tips for better prompts, model selection, and commercial use.',
+    date: '2026-07-10',
+    author: 'ToolBox Image Team',
+    category: 'tutorials',
+    tags: ['text-to-image', 'ai-image-generation', 'free-ai-tools', 'flux-model', 'prompt-engineering'],
+    readMinutes: 6,
+    featured: true,
+  },
+  {
+    slug: 'aspect-ratio-calculator-guide',
+    title: 'How to Calculate Aspect Ratio of an Image — Free Online Guide and Calculator',
+    description:
+      'Learn how to calculate the aspect ratio of an image step by step. Free online tool to find image aspect ratio instantly from dimensions or upload — 16:9, 4:3, 1:1 and more. Browser-based, private, no sign-up.',
+    date: '2026-07-10',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['how-to-calculate-aspect-ratio', 'calculate-image-aspect-ratio', 'find-aspect-ratio-of-image', 'image-aspect-ratio-online', 'aspect-ratio-calculator-free'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'image-to-base64-guide',
+    title: 'How to Convert Images to Base64 Online Free — Complete Guide',
+    description:
+      'Learn how to convert images to Base64 online free with our complete guide. Encode JPG, PNG, WebP, SVG and more as Base64 strings directly in your browser with zero uploads.',
+    date: '2026-07-11',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['base64', 'image encoding', 'web development', 'data URIs', 'online tools'],
+    readMinutes: 6,
+  },
+  {
+    slug: 'qr-code-generator-guide',
+    title: 'How to Generate Custom QR Codes Online Free — Complete Guide 2026',
+    description:
+      'Learn how to generate custom QR codes online free with ToolBox Image. Create QR codes for URLs, WiFi, vCard, email, SMS and phone numbers with custom colors and sizes.',
+    date: '2026-07-11',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['QR code', 'QR code generator', 'custom QR codes', 'WiFi QR code', 'vCard QR code'],
+    readMinutes: 7,
+  },
+  {
+    slug: 'image-dimension-checker-guide',
+    title: 'How to Check Image Dimensions Online Free — Find Image Size & Resolution',
+    description:
+      'Learn how to check image dimensions online free with ToolBox Image. Instantly find image width, height, aspect ratio, megapixels, and resolution class — all in your browser with zero uploads.',
+    date: '2026-07-11',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['image dimensions', 'image size checker', 'check image dimensions online', 'image resolution', 'aspect ratio calculator'],
     readMinutes: 6,
   },
 ];

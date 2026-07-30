@@ -1,0 +1,815 @@
+---
+import ToolSettingsPanel from './ToolSettingsPanel.astro';
+import { getTool } from '../../lib/tools';
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('qr-code-generator')!;
+
+const ERROR_CORRECTION_LEVELS = [
+  { value: 'L', label: 'L (7%)' },
+  { value: 'M', label: 'M (15%)' },
+  { value: 'Q', label: 'Q (25%)' },
+  { value: 'H', label: 'H (30%)' },
+];
+---
+
+<section class="qr-workflow stack stack-lg">
+  <div class="qr-header">
+    <h2 class="text-display-sm" style="margin:0;">{_('qr.title')}</h2>
+  </div>
+
+  <div class="qr-card">
+    <div class="qr-input-section">
+      <div class="qr-row">
+        <label class="qr-field qr-field-grow">
+          <span class="text-caption-mono qr-label" data-i18n="qr.typeLabel">{_('qr.typeLabel')}</span>
+          <select class="qr-select" data-qr-type>
+            <option value="text" data-i18n="qr.typeText">{_('qr.typeText')}</option>
+            <option value="wifi" data-i18n="qr.typeWifi">{_('qr.typeWifi')}</option>
+            <option value="vcard" data-i18n="qr.typeVcard">{_('qr.typeVcard')}</option>
+            <option value="email" data-i18n="qr.typeEmail">{_('qr.typeEmail')}</option>
+            <option value="sms" data-i18n="qr.typeSms">{_('qr.typeSms')}</option>
+            <option value="phone" data-i18n="qr.typePhone">{_('qr.typePhone')}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="qr-type-fields" data-qr-type-fields="text">
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.inputLabel">{_('qr.inputLabel')}</span>
+          <textarea
+            class="qr-textarea"
+            data-qr-text
+            rows="4"
+            placeholder="https://example.com"
+          ></textarea>
+        </label>
+      </div>
+
+      <div class="qr-type-fields" data-qr-type-fields="wifi" hidden>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.ssid">{_('qr.ssid')}</span>
+          <input type="text" class="qr-input" data-qr-wifi-ssid placeholder="My WiFi" />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.password">{_('qr.password')}</span>
+          <input type="text" class="qr-input" data-qr-wifi-password />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.encryption">{_('qr.encryption')}</span>
+          <select class="qr-select" data-qr-wifi-encryption>
+            <option value="WPA">WPA</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">None</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="qr-type-fields" data-qr-type-fields="vcard" hidden>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.vcardName">{_('qr.vcardName')}</span>
+          <input type="text" class="qr-input" data-qr-vcard-name />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.vcardPhone">{_('qr.vcardPhone')}</span>
+          <input type="tel" class="qr-input" data-qr-vcard-phone />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.vcardEmail">{_('qr.vcardEmail')}</span>
+          <input type="email" class="qr-input" data-qr-vcard-email />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.vcardOrg">{_('qr.vcardOrg')}</span>
+          <input type="text" class="qr-input" data-qr-vcard-org />
+        </label>
+      </div>
+
+      <div class="qr-type-fields" data-qr-type-fields="email" hidden>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.emailTo">{_('qr.emailTo')}</span>
+          <input type="email" class="qr-input" data-qr-email-to placeholder="user@example.com" />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.emailSubject">{_('qr.emailSubject')}</span>
+          <input type="text" class="qr-input" data-qr-email-subject />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.emailBody">{_('qr.emailBody')}</span>
+          <textarea class="qr-textarea" data-qr-email-body rows="3"></textarea>
+        </label>
+      </div>
+
+      <div class="qr-type-fields" data-qr-type-fields="sms" hidden>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.smsPhone">{_('qr.smsPhone')}</span>
+          <input type="tel" class="qr-input" data-qr-sms-phone />
+        </label>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.smsMessage">{_('qr.smsMessage')}</span>
+          <textarea class="qr-textarea" data-qr-sms-message rows="3"></textarea>
+        </label>
+      </div>
+
+      <div class="qr-type-fields" data-qr-type-fields="phone" hidden>
+        <label class="qr-field">
+          <span class="text-caption-mono qr-label" data-i18n="qr.phoneNumber">{_('qr.phoneNumber')}</span>
+          <input type="tel" class="qr-input" data-qr-phone-number placeholder="+1234567890" />
+        </label>
+      </div>
+
+      <div class="qr-actions">
+        <button type="button" class="qr-generate-btn" data-qr-generate>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          {_('qr.generate')}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <ToolSettingsPanel {tool} {lang}>
+    <div slot="settings-controls">
+      <label class="qr-field">
+        <span class="text-caption-mono qr-label" data-i18n="qr.size">{_('qr.size')}</span>
+        <div class="qr-slider-row">
+          <input type="range" class="qr-slider" data-qr-size min="128" max="500" value="256" />
+          <span class="text-body-sm-strong qr-value" data-qr-size-val>256px</span>
+        </div>
+      </label>
+
+      <label class="qr-field">
+        <span class="text-caption-mono qr-label" data-i18n="qr.errorCorrection">{_('qr.errorCorrection')}</span>
+        <select class="qr-select" data-qr-ec>
+          {ERROR_CORRECTION_LEVELS.map((ec) => (
+            <option value={ec.value} selected={ec.value === 'M'}>{ec.label}</option>
+          ))}
+        </select>
+      </label>
+
+      <div class="qr-color-row">
+        <label class="qr-field qr-field-sm">
+          <span class="text-caption-mono qr-label" data-i18n="qr.fgColor">{_('qr.fgColor')}</span>
+          <input type="color" class="qr-color-input" data-qr-fg-color value="#000000" />
+        </label>
+        <label class="qr-field qr-field-sm">
+          <span class="text-caption-mono qr-label" data-i18n="qr.bgColor">{_('qr.bgColor')}</span>
+          <input type="color" class="qr-color-input" data-qr-bg-color value="#FFFFFF" />
+        </label>
+      </div>
+
+      <fieldset class="qr-format-group">
+        <legend class="text-caption-mono qr-label" data-i18n="qr.download">{_('qr.download')}</legend>
+        <div class="qr-format-options">
+          <label class="qr-format-chip" data-checked="true">
+            <input type="radio" name="qr-format" class="qr-format-radio" data-qr-format="png" checked />
+            <span class="qr-format-label" data-i18n="qr.downloadPng">{_('qr.downloadPng')}</span>
+          </label>
+          <label class="qr-format-chip">
+            <input type="radio" name="qr-format" class="qr-format-radio" data-qr-format="svg" />
+            <span class="qr-format-label" data-i18n="qr.downloadSvg">{_('qr.downloadSvg')}</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+  </ToolSettingsPanel>
+
+  <section class="qr-preview-section" data-qr-preview hidden>
+    <div class="qr-preview-header">
+      <span class="text-caption-mono qr-preview-label" data-i18n="qr.preview">{_('qr.preview')}</span>
+    </div>
+    <div class="qr-preview-frame">
+      <canvas data-qr-canvas></canvas>
+      <div class="qr-preview-spinner" data-qr-spinner hidden>
+        <div class="qr-spinner-icon"></div>
+      </div>
+    </div>
+    <div class="qr-download-bar">
+      <button type="button" class="results-btn results-btn-primary" data-qr-download-btn data-i18n="qr.download">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        {_('qr.download')}
+      </button>
+      <button type="button" class="results-btn results-btn-secondary" data-qr-copy-btn data-i18n="qr.copyImage">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        {_('qr.copyImage')}
+      </button>
+    </div>
+  </section>
+</section>
+
+<script>
+  import QRCode from 'qrcode';
+
+  const qrCanvas = document.querySelector<HTMLCanvasElement>('[data-qr-canvas]');
+  const qrPreview = document.querySelector<HTMLElement>('[data-qr-preview]');
+  const qrSpinner = document.querySelector<HTMLElement>('[data-qr-spinner]');
+  const generateBtn = document.querySelector<HTMLButtonElement>('[data-qr-generate]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-qr-download-btn]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-qr-copy-btn]');
+  const typeSelect = document.querySelector<HTMLSelectElement>('[data-qr-type]');
+  const sizeSlider = document.querySelector<HTMLInputElement>('[data-qr-size]');
+  const sizeVal = document.querySelector<HTMLElement>('[data-qr-size-val]');
+  const ecSelect = document.querySelector<HTMLSelectElement>('[data-qr-ec]');
+  const fgColorInput = document.querySelector<HTMLInputElement>('[data-qr-fg-color]');
+  const bgColorInput = document.querySelector<HTMLInputElement>('[data-qr-bg-color]');
+  const formatRadios = document.querySelectorAll<HTMLInputElement>('[data-qr-format]');
+  const formatChips = document.querySelectorAll<HTMLElement>('[data-qr-format]');
+
+  let currentDataUrl: string | null = null;
+
+  const getQRContent = (): string => {
+    const type = typeSelect?.value || 'text';
+    switch (type) {
+      case 'wifi': {
+        const ssid = (document.querySelector<HTMLInputElement>('[data-qr-wifi-ssid]')?.value || '').trim();
+        const password = (document.querySelector<HTMLInputElement>('[data-qr-wifi-password]')?.value || '').trim();
+        const enc = (document.querySelector<HTMLSelectElement>('[data-qr-wifi-encryption]')?.value || 'WPA');
+        if (!ssid) return '';
+        if (enc === 'nopass') return `WIFI:S:${ssid};T:nopass;;`;
+        return `WIFI:T:${enc};S:${ssid};P:${password};;`;
+      }
+      case 'vcard': {
+        const name = (document.querySelector<HTMLInputElement>('[data-qr-vcard-name]')?.value || '').trim();
+        const phone = (document.querySelector<HTMLInputElement>('[data-qr-vcard-phone]')?.value || '').trim();
+        const email = (document.querySelector<HTMLInputElement>('[data-qr-vcard-email]')?.value || '').trim();
+        const org = (document.querySelector<HTMLInputElement>('[data-qr-vcard-org]')?.value || '').trim();
+        if (!name && !phone && !email && !org) return '';
+        let vcard = 'BEGIN:VCARD\nVERSION:3.0\n';
+        if (name) vcard += `FN:${name}\nN:${name};;;\n`;
+        if (phone) vcard += `TEL:${phone}\n`;
+        if (email) vcard += `EMAIL:${email}\n`;
+        if (org) vcard += `ORG:${org}\n`;
+        vcard += 'END:VCARD';
+        return vcard;
+      }
+      case 'email': {
+        const to = (document.querySelector<HTMLInputElement>('[data-qr-email-to]')?.value || '').trim();
+        const subject = (document.querySelector<HTMLInputElement>('[data-qr-email-subject]')?.value || '').trim();
+        const body = (document.querySelector<HTMLTextAreaElement>('[data-qr-email-body]')?.value || '').trim();
+        if (!to) return '';
+        let mailto = `mailto:${encodeURIComponent(to)}`;
+        const params: string[] = [];
+        if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+        if (body) params.push(`body=${encodeURIComponent(body)}`);
+        if (params.length) mailto += `?${params.join('&')}`;
+        return mailto;
+      }
+      case 'sms': {
+        const phone = (document.querySelector<HTMLInputElement>('[data-qr-sms-phone]')?.value || '').trim();
+        const message = (document.querySelector<HTMLTextAreaElement>('[data-qr-sms-message]')?.value || '').trim();
+        if (!phone) return '';
+        return `SMSTO:${phone}:${message}`;
+      }
+      case 'phone': {
+        const number = (document.querySelector<HTMLInputElement>('[data-qr-phone-number]')?.value || '').trim();
+        if (!number) return '';
+        return `tel:${number}`;
+      }
+      default: {
+        return (document.querySelector<HTMLTextAreaElement>('[data-qr-text]')?.value || '').trim();
+      }
+    }
+  };
+
+  const getOptions = () => ({
+    width: Number(sizeSlider?.value || 256),
+    errorCorrectionLevel: ecSelect?.value || 'M',
+    color: {
+      dark: fgColorInput?.value || '#000000',
+      light: bgColorInput?.value || '#FFFFFF',
+    },
+  });
+
+  const generateQR = async () => {
+    const content = getQRContent();
+    if (!content) {
+      if (qrPreview) qrPreview.hidden = true;
+      return;
+    }
+
+    if (qrSpinner) qrSpinner.hidden = false;
+
+    try {
+      const options = getOptions();
+      await QRCode.toCanvas(qrCanvas, content, options);
+      currentDataUrl = qrCanvas?.toDataURL('image/png') || null;
+      if (qrPreview) qrPreview.hidden = false;
+    } catch (err) {
+      console.error('QR generation failed:', err);
+    } finally {
+      if (qrSpinner) qrSpinner.hidden = true;
+    }
+  };
+
+  const getSelectedFormat = (): 'png' | 'svg' => {
+    for (const radio of formatRadios) {
+      if ((radio as HTMLInputElement).checked) {
+        return (radio as HTMLInputElement).dataset.qrFormat as 'png' | 'svg';
+      }
+    }
+    return 'png';
+  };
+
+  const getFileName = (): string => {
+    const now = new Date();
+    const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
+    const type = typeSelect?.value || 'qr';
+    return `qrcode_${type}_${ts}`;
+  };
+
+  const downloadPng = () => {
+    if (!qrCanvas) return;
+    const dataUrl = qrCanvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `${getFileName()}.png`;
+    a.click();
+  };
+
+  const downloadSvg = async () => {
+    const content = getQRContent();
+    if (!content) return;
+    try {
+      const options = getOptions();
+      const svgStr = await QRCode.toString(content, { ...options, type: 'svg' });
+      const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${getFileName()}.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('SVG download failed:', err);
+    }
+  };
+
+  const download = () => {
+    const format = getSelectedFormat();
+    if (format === 'svg') {
+      downloadSvg();
+    } else {
+      downloadPng();
+    }
+  };
+
+  const copyImage = async () => {
+    if (!qrCanvas) return;
+    try {
+      const blob = await new Promise<Blob | null>((resolve) => qrCanvas!.toBlob(resolve, 'image/png'));
+      if (!blob) return;
+      await navigator.clipboard.write([
+        new ClipboardItem({ 'image/png': blob }),
+      ]);
+    } catch (err) {
+      console.error('Copy failed:', err);
+    }
+  };
+
+  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const scheduleGenerate = () => {
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(generateQR, 300);
+  };
+
+  const onTypeChange = () => {
+    const type = typeSelect?.value || 'text';
+    document.querySelectorAll<HTMLElement>('[data-qr-type-fields]').forEach((el) => {
+      el.hidden = el.dataset.qrTypeFields !== type;
+    });
+    scheduleGenerate();
+  };
+
+  const onSizeChange = () => {
+    if (sizeVal && sizeSlider) {
+      sizeVal.textContent = `${sizeSlider.value}px`;
+    }
+    scheduleGenerate();
+  };
+
+  const onFormatChange = () => {
+    formatChips.forEach((radio) => {
+      const label = (radio as HTMLInputElement).closest('[data-checked]') as HTMLElement;
+      if (label) label.dataset.checked = String((radio as HTMLInputElement).checked);
+    });
+  };
+
+  const onColorChange = () => {
+    scheduleGenerate();
+  };
+
+  const onKeyUp = () => {
+    scheduleGenerate();
+  };
+
+  const onPaste = () => {
+    scheduleGenerate();
+  };
+
+  typeSelect?.addEventListener('change', onTypeChange);
+  sizeSlider?.addEventListener('input', onSizeChange);
+  ecSelect?.addEventListener('change', scheduleGenerate);
+  fgColorInput?.addEventListener('input', onColorChange);
+  bgColorInput?.addEventListener('input', onColorChange);
+  formatRadios.forEach((r) => r.addEventListener('change', onFormatChange));
+  generateBtn?.addEventListener('click', generateQR);
+  downloadBtn?.addEventListener('click', download);
+  copyBtn?.addEventListener('click', copyImage);
+
+  document.querySelectorAll<HTMLElement>('[data-qr-text], [data-qr-wifi-ssid], [data-qr-wifi-password], [data-qr-wifi-encryption], [data-qr-vcard-name], [data-qr-vcard-phone], [data-qr-vcard-email], [data-qr-vcard-org], [data-qr-email-to], [data-qr-email-subject], [data-qr-email-body], [data-qr-sms-phone], [data-qr-sms-message], [data-qr-phone-number]').forEach((el) => {
+    el.addEventListener('input', onKeyUp);
+    el.addEventListener('paste', onPaste);
+  });
+
+  (async () => {
+    if (sessionStorage.getItem('toolboximage:transfer') === '1') {
+      sessionStorage.removeItem('toolboximage:transfer');
+      const { retrieveFiles } = await import('../../lib/file-transfer');
+      const files = await retrieveFiles();
+      if (files.length) {
+        const text = await files[0].text();
+        const textArea = document.querySelector<HTMLTextAreaElement>('[data-qr-text]');
+        if (textArea) {
+          textArea.value = text.substring(0, 2000);
+          scheduleGenerate();
+        }
+      }
+    }
+  })();
+</script>
+
+<style>
+  .qr-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .qr-card {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+    padding: var(--space-lg);
+  }
+
+  .qr-input-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .qr-row {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .qr-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    width: 100%;
+  }
+
+  .qr-field-grow {
+    flex: 1;
+  }
+
+  .qr-field-sm {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .qr-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .qr-textarea {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas-soft);
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: var(--text-body-md);
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+  }
+
+  .qr-textarea:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .qr-input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas-soft);
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: var(--text-body-md);
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+  }
+
+  .qr-input:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .qr-select {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas-soft);
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: var(--text-body-md);
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.15s ease;
+    appearance: auto;
+  }
+
+  .qr-select:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .qr-actions {
+    display: flex;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+  }
+
+  .qr-generate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 44px;
+    padding: 0 var(--space-lg);
+    border-radius: var(--radius-pill);
+    border: none;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .qr-generate-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+
+  .qr-generate-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .qr-generate-btn:active {
+    transform: scale(0.985);
+  }
+
+  .qr-slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .qr-slider {
+    flex: 1;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .qr-value {
+    min-width: 48px;
+    text-align: right;
+    color: var(--color-ink);
+  }
+
+  .qr-color-row {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+  }
+
+  .qr-color-input {
+    width: 100%;
+    height: 40px;
+    padding: 2px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas-soft);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+
+  .qr-color-input:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .qr-format-group {
+    border: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .qr-format-options {
+    display: flex;
+    gap: var(--space-xs);
+  }
+
+  .qr-format-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .qr-format-chip:hover {
+    background: var(--color-canvas-soft);
+    border-color: var(--color-hairline-strong);
+  }
+
+  .qr-format-chip[data-checked="true"] {
+    border-color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 10%, transparent);
+  }
+
+  .qr-format-radio {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--color-hairline-strong);
+    border-radius: 50%;
+    background: var(--color-canvas);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .qr-format-radio:checked {
+    background: var(--color-link);
+    border-color: var(--color-link);
+    box-shadow: inset 0 0 0 3px var(--color-canvas);
+  }
+
+  .qr-format-label {
+    font-size: var(--text-body-sm);
+    color: var(--color-ink);
+  }
+
+  .qr-preview-section {
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+    overflow: hidden;
+  }
+
+  .qr-preview-header {
+    padding: var(--space-lg) var(--space-lg) 0;
+  }
+
+  .qr-preview-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .qr-preview-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-lg);
+    background: repeating-conic-gradient(var(--color-hairline) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px;
+    border-radius: var(--radius-sm);
+    margin: var(--space-md) var(--space-lg);
+    min-height: 200px;
+  }
+
+  .qr-preview-frame canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    image-rendering: auto;
+  }
+
+  .qr-preview-spinner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.6);
+  }
+
+  .qr-spinner-icon {
+    width: 28px;
+    height: 28px;
+    border: 3px solid var(--color-hairline-strong);
+    border-top-color: var(--color-link);
+    border-radius: 50%;
+    animation: qr-spin 0.7s linear infinite;
+  }
+
+  @keyframes qr-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .qr-download-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0 var(--space-lg) var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .qr-download-bar .results-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    height: 40px;
+    padding: 0 var(--space-md);
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    transition: background-color var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), box-shadow var(--dur-fast) var(--ease-out-quart);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .qr-download-bar .results-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-tight);
+  }
+
+  .qr-download-bar .results-btn:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .qr-download-bar .results-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .qr-download-bar .results-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.28);
+  }
+
+  .qr-download-bar .results-btn-secondary {
+    background-color: var(--color-canvas-soft);
+    color: var(--color-ink);
+    border-color: var(--color-hairline);
+  }
+
+  .qr-download-bar .results-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-canvas-soft2);
+    border-color: var(--color-hairline-strong);
+  }
+
+  .qr-type-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+</style>

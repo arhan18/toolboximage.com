@@ -17,7 +17,30 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      {
+        name: 'external-wasm',
+        enforce: 'pre',
+        resolveId(id) {
+          if (id.endsWith('.wasm')) {
+            return { id, external: true };
+          }
+          return null;
+        },
+      },
+      {
+        name: 'remove-wasm',
+        enforce: 'post',
+        generateBundle(_, bundle) {
+          for (const key of Object.keys(bundle)) {
+            if (key.endsWith('.wasm')) {
+              delete bundle[key];
+            }
+          }
+        },
+      },
+    ],
     build: {
       cssMinify: 'lightningcss',
       rollupOptions: {

@@ -24,12 +24,13 @@ const isEn = lang === 'en';
     <div class="br-model-loading-card">
       <div class="br-model-loading-text">
         <span class="text-body-sm-strong" data-i18n="bgRemover.loading" data-br-loading-text>{isEn ? 'Loading AI model…' : _('bgRemover.loading')}</span>
-        <span class="text-caption" data-br-loading-sub>{isEn ? 'Downloading the background removal model (~40 MB). This happens once per browser.' : ''}</span>
+        <span class="text-caption" data-br-loading-sub>{isEn ? 'Downloading AI model (~4.4 MB). First use may take 10-60s depending on your connection. Cached for future visits.' : ''}</span>
       </div>
       <div class="br-progress-track">
         <div class="br-progress-bar" data-br-progress></div>
       </div>
       <span class="text-caption br-progress-pct" data-br-progress-pct>0%</span>
+      <span class="text-caption" data-br-eta hidden></span>
     </div>
   </div>
 
@@ -122,7 +123,6 @@ const isEn = lang === 'en';
   const container = document.querySelector<HTMLElement>('[data-bg-remover]');
   if (!container) throw new Error('Missing [data-bg-remover]');
 
-  // Elements
   const modelLoading = document.querySelector<HTMLElement>('[data-br-model-loading]');
   const loadingText = document.querySelector<HTMLElement>('[data-br-loading-text]');
   const loadingSub = document.querySelector<HTMLElement>('[data-br-loading-sub]');
@@ -133,7 +133,6 @@ const isEn = lang === 'en';
   const resultImg = document.querySelector<HTMLImageElement>('[data-br-result]');
   const originalSize = document.querySelector<HTMLElement>('[data-br-original-size]');
   const resultSize = document.querySelector<HTMLElement>('[data-br-result-size]');
-  const resultFrame = document.querySelector<HTMLElement>('[data-br-result-frame]');
   const downloadBtn = document.querySelector<HTMLButtonElement>('[data-br-download]');
   const colorBtns = document.querySelectorAll<HTMLButtonElement>('[data-br-color]');
   const customColor = document.querySelector<HTMLElement>('[data-br-custom-color]');
@@ -141,16 +140,15 @@ const isEn = lang === 'en';
   const customSwatch = document.querySelector<HTMLElement>('[data-br-custom-swatch]');
   const toolFileInput = document.querySelector<HTMLInputElement>('[data-br-file-input]');
   const figure = document.querySelector<HTMLElement>('[data-br-figure]');
+  const etaEl = document.querySelector<HTMLElement>('[data-br-eta]');
 
   let currentBgColor = 'transparent';
   let currentFile: File | null = null;
   let currentBlobUrl: string | null = null;
-  let currentMask: ImageData | null = null;
+  let currentResultBlob: Blob | null = null;
+  let currentResultImg: HTMLImageElement | null = null;
   let currentOrigData: { width: number; height: number; data: ImageData } | null = null;
-  let modelPipeline: any = null;
-  let modelLoading_ = false;
 
-  // ── Color picker ──────────────────────────────────────────────
   colorBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       colorBtns.forEach((b) => b.dataset.active = 'false');
@@ -168,137 +166,118 @@ const isEn = lang === 'en';
     applyBackground();
   });
 
-  // ── Apply selected background color to result ─────────────
   function applyBackground() {
-    if (!resultImg || !currentMask || !currentOrigData) return;
-    const { width, height, data: origData } = currentOrigData;
+    if (!resultImg || !currentResultImg || !currentOrigData) return;
+    const { width, height } = currentOrigData;
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext('2d')!;
-    const imageData = ctx.createImageData(width, height);
-    const pixels = imageData.data;
-    const mask = currentMask.data;
 
-    // Parse colors
-    let bgR = 0, bgG = 0, bgB = 0, bgA = 0;
-    if (currentBgColor === 'transparent') {
-      bgA = 0;
-    } else if (currentBgColor === 'white') {
-      bgR = 255; bgG = 255; bgB = 255; bgA = 255;
-    } else if (currentBgColor === 'black') {
-      bgR = 0; bgG = 0; bgB = 0; bgA = 255;
-    } else if (currentBgColor === 'blue') {
-      bgR = 59; bgG = 130; bgB = 246; bgA = 255;
-    } else if (currentBgColor === 'green') {
-      bgR = 16; bgG = 185; bgB = 129; bgA = 255;
-    } else {
-      // Custom hex
-      const hex = currentBgColor.replace('#', '');
-      bgR = parseInt(hex.substring(0, 2), 16);
-      bgG = parseInt(hex.substring(2, 4), 16);
-      bgB = parseInt(hex.substring(4, 6), 16);
-      bgA = 255;
+    if (currentBgColor !== 'transparent') {
+      let r = 0, g = 0, b = 0;
+      if (currentBgColor === 'white') { r = 255; g = 255; b = 255; }
+      else if (currentBgColor === 'black') { r = 0; g = 0; b = 0; }
+      else if (currentBgColor === 'blue') { r = 59; g = 130; b = 246; }
+      else if (currentBgColor === 'green') { r = 16; g = 185; b = 129; }
+      else {
+        const hex = currentBgColor.replace('#', '');
+        r = parseInt(hex.substring(0, 2), 16);
+        g = parseInt(hex.substring(2, 4), 16);
+        b = parseInt(hex.substring(4, 6), 16);
+      }
+      ctx.fillStyle = `rgb(${r},${g},${b})`;
+      ctx.fillRect(0, 0, width, height);
     }
 
-    for (let i = 0; i < pixels.length; i += 4) {
-      const alpha = mask[i] / 255;
-      pixels[i] = origData[i] * alpha + bgR * (1 - alpha);
-      pixels[i + 1] = origData[i + 1] * alpha + bgG * (1 - alpha);
-      pixels[i + 2] = origData[i + 2] * alpha + bgB * (1 - alpha);
-      pixels[i + 3] = currentBgColor === 'transparent' ? Math.round(alpha * 255) : 255;
-    }
+    ctx.drawImage(currentResultImg, 0, 0, width, height);
 
-    ctx.putImageData(imageData, 0, 0);
     const blobUrl = canvas.toDataURL('image/png');
-
     if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
     currentBlobUrl = blobUrl;
     resultImg.src = blobUrl;
 
     canvas.toBlob((blob) => {
-      if (blob && resultSize) {
-        resultSize.textContent = formatBytes(blob.size);
-      }
+      if (blob && resultSize) resultSize.textContent = formatBytes(blob.size);
     });
   }
 
-  // ── Format bytes ──────────────────────────────────────────
   function formatBytes(bytes: number): string {
     if (bytes < 1024) return bytes + ' B';
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
     return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
   }
 
-  // ── Load model ────────────────────────────────────────────
-  async function loadModel() {
-    if (modelPipeline) return modelPipeline;
-    if (modelLoading_) return;
-    modelLoading_ = true;
-
-    if (modelLoading) modelLoading.hidden = false;
-
+  // ── Process image using @bunnio/rembg-web ─────────────
+  async function processImage(file: File) {
     try {
-      const { AutoModel, AutoProcessor, RawImage } = await import('@xenova/transformers');
+      if (loadingText) loadingText.textContent = i18n('bgRemover.processing');
+      if (modelLoading) modelLoading.hidden = false;
+      if (progressBar) progressBar.style.width = '5%';
+      if (progressPct) progressPct.textContent = '5%';
+      if (etaEl) etaEl.hidden = true;
 
-      if (loadingText) loadingText.textContent = i18n('bgRemover.loading');
-      if (loadingSub) loadingSub.textContent = '';
+      const origUrl = URL.createObjectURL(file);
+      const img = await loadImage(origUrl);
 
-      const model = await AutoModel.from_pretrained('Xenova/modnet', {
-        dtype: 'fp32',
-        progress_callback: (progress: any) => {
-          if (progress && typeof progress.progress === 'number') {
-            const pct = Math.round(progress.progress * 100);
-            if (progressBar) progressBar.style.width = pct + '%';
-            if (progressPct) progressPct.textContent = pct + '%';
-            if (loadingSub && progress.status) {
-              loadingSub.textContent = progress.status;
+      const ort = await import('onnxruntime-web');
+      ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/';
+
+      const { remove, newSession } = await import('@bunnio/rembg-web');
+
+      if (progressBar) progressBar.style.width = '10%';
+      if (progressPct) progressPct.textContent = '10%';
+      if (loadingSub) loadingSub.textContent = 'Loading model...';
+
+      // Phase 1: Download model (with ETA)
+      const modelStart = Date.now();
+      let dlStart = 0;
+
+      const session = await newSession('u2netp', null, {
+        bypassSessionCache: true,
+        onProgress: (info: any) => {
+          if (info.step === 'initializing' || info.step === 'downloading') {
+            const pct = info.progress;
+            const mapped = 10 + (pct / 100) * 50;
+            if (progressBar) progressBar.style.width = mapped + '%';
+            if (progressPct) progressPct.textContent = Math.round(mapped) + '%';
+            if (loadingSub) loadingSub.textContent = info.message || 'Loading model...';
+
+            // ETA during streaming download (progress 30-90)
+            if (info.step === 'downloading' && info.progress >= 30 && info.progress <= 90) {
+              const fwd = (info.progress - 30) / 60;
+              if (fwd > 0.05 && etaEl) {
+                if (dlStart === 0) dlStart = Date.now();
+                const elapsed = (Date.now() - dlStart) / 1000;
+                const speed = (4.4 * fwd) / elapsed;
+                const eta = (4.4 * (1 - fwd)) / speed;
+                etaEl.hidden = false;
+                etaEl.textContent = `${speed.toFixed(1)} MB/s · ${Math.round(eta)}s left`;
+              }
+            } else {
+              if (etaEl && pct >= 100) etaEl.hidden = true;
             }
           }
         },
       });
-      const processor = await AutoProcessor.from_pretrained('Xenova/modnet');
 
-      modelPipeline = { model, processor, RawImage };
+      await session.initialize();
 
-      if (modelLoading) modelLoading.hidden = true;
-      return modelPipeline;
-    } catch (err) {
-      console.error('Model loading failed:', err);
-      if (loadingText) loadingText.textContent = i18n('bgRemover.error');
-      if (loadingSub) loadingSub.textContent = 'Model download failed. Please check your internet connection and try again.';
-      modelLoading_ = false;
-      throw err;
-    }
-  }
+      if (progressBar) progressBar.style.width = '60%';
+      if (progressPct) progressPct.textContent = '60%';
+      if (loadingSub) loadingSub.textContent = 'Processing image...';
+      if (etaEl) etaEl.hidden = true;
+      dlStart = 0;
 
-  // ── Process image ─────────────────────────────────────────
-  async function processImage(file: File) {
-    try {
-      const { model, processor, RawImage } = await loadModel();
+      // Phase 2: Remove background with pre-loaded session
+      const resultBlob = await remove(file, { session });
 
-      if (loadingText) loadingText.textContent = i18n('bgRemover.processing');
-      if (modelLoading) modelLoading.hidden = false;
-      if (progressBar) progressBar.style.width = '50%';
-      if (progressPct) progressPct.textContent = '50%';
+      currentResultBlob = resultBlob;
 
-      // Load image for display
-      const origUrl = URL.createObjectURL(file);
-      const img = await loadImage(origUrl);
+      const resultUrl = URL.createObjectURL(resultBlob);
+      const resultImg_ = await loadImage(resultUrl);
+      currentResultImg = resultImg_;
 
-      // Read image for model processing via RawImage
-      const rawImage = await RawImage.read(file);
-
-      // Pre-process and run MODNet
-      const { pixel_values } = await processor(rawImage);
-      const { output } = await model({ input: pixel_values });
-
-      // Convert output tensor to mask image resized to original dimensions
-      const maskRaw = await RawImage.fromTensor(
-        output[0].mul(255).to('uint8')
-      ).resize(img.width, img.height);
-
-      // Get original pixel data for compositing
       const origCanvas = document.createElement('canvas');
       origCanvas.width = img.width;
       origCanvas.height = img.height;
@@ -307,22 +286,13 @@ const isEn = lang === 'en';
       const origData = origCtx.getImageData(0, 0, img.width, img.height);
       currentOrigData = { width: img.width, height: img.height, data: origData };
 
-      // Create ImageData from the alpha matte
-      const maskImageData = origCtx.createImageData(img.width, img.height);
-      const maskPixels = maskImageData.data;
-      for (let i = 0; i < img.width * img.height; i++) {
-        const val = maskRaw.data[i];
-        maskPixels[i * 4] = val;
-        maskPixels[i * 4 + 1] = val;
-        maskPixels[i * 4 + 2] = val;
-        maskPixels[i * 4 + 3] = 255;
-      }
-      currentMask = maskImageData;
-
-      if (progressBar) progressBar.style.width = '90%';
-      if (progressPct) progressPct.textContent = '90%';
+      if (progressBar) progressBar.style.width = '95%';
+      if (progressPct) progressPct.textContent = '95%';
       if (loadingText) loadingText.textContent = i18n('bgRemover.done');
       if (modelLoading) modelLoading.hidden = true;
+
+      const totalSec = ((Date.now() - modelStart) / 1000).toFixed(1);
+      if (loadingSub) loadingSub.textContent = `Done (${totalSec}s)`;
 
       if (originalImg) originalImg.src = origUrl;
       if (originalSize) originalSize.textContent = `${img.width} × ${img.height} · ${formatBytes(file.size)}`;
@@ -335,7 +305,7 @@ const isEn = lang === 'en';
     } catch (err) {
       console.error('Processing failed:', err);
       if (loadingText) loadingText.textContent = i18n('bgRemover.error');
-      if (loadingSub) loadingSub.textContent = 'Processing failed. Please try a different image.';
+      if (loadingSub) loadingSub.textContent = 'Error: ' + (err instanceof Error ? err.message : 'Processing failed');
       if (modelLoading) modelLoading.hidden = false;
     }
   }
@@ -349,15 +319,12 @@ const isEn = lang === 'en';
     });
   }
 
-  // ── Upload handler ────────────────────────────────────────
   function onFilesReceived(files: File[]) {
     if (!files.length) return;
-    const file = files[0];
-    currentFile = file;
-    processImage(file);
+    currentFile = files[0];
+    processImage(files[0]);
   }
 
-  // ── Hidden file input interceptor ──────────────────────────
   document.addEventListener('click', (e) => {
     const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
     if (!zone) return;
@@ -384,7 +351,6 @@ const isEn = lang === 'en';
     });
   }
 
-  // ── Toolbox file transfer ────────────────────────────────
   window.addEventListener('toolboximage:files', async (e: Event) => {
     const detail = (e as CustomEvent).detail;
     if (detail?.files?.length) onFilesReceived(detail.files);
@@ -399,12 +365,11 @@ const isEn = lang === 'en';
     }
   })();
 
-  // ── Download ─────────────────────────────────────────────
   downloadBtn?.addEventListener('click', () => {
-    if (!currentBlobUrl || !currentFile) return;
+    if (!currentResultBlob || !currentFile) return;
     const name = currentFile.name.replace(/\.[^.]+$/, '') + '_no-bg.png';
     const a = document.createElement('a');
-    a.href = currentBlobUrl;
+    a.href = URL.createObjectURL(currentResultBlob);
     a.download = name;
     a.click();
   });

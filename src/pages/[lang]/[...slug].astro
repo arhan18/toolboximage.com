@@ -32,6 +32,13 @@ import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BatchRenamerTool from '../../components/tools/BatchRenamerTool.astro';
 import ColorCorrectionTool from '../../components/tools/ColorCorrectionTool.astro';
 import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
+import ArtFilterTool from '../../components/tools/ArtFilterTool.astro';
+import TextToImageTool from '../../components/tools/TextToImageTool.astro';
+import MemeGeneratorTool from '../../components/tools/MemeGeneratorTool.astro';
+import AspectRatioTool from '../../components/tools/AspectRatioTool.astro';
+import ImageToBase64Tool from '../../components/tools/ImageToBase64Tool.astro';
+import QrCodeGeneratorTool from '../../components/tools/QrCodeGeneratorTool.astro';
+import ImageDimensionCheckerTool from '../../components/tools/ImageDimensionCheckerTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import CompressorSeoContent from '../../components/seo/CompressorSeoContent.astro';
 import { tools } from '../../lib/tools';
@@ -55,7 +62,7 @@ export async function getStaticPaths() {
     'blog/privacy-first-image-tools', 'blog/optimize-images-wordpress',
     'blog/remove-exif-data-online',     'blog/webp-vs-avif-comparison',
     'blog/reduce-image-size-without-losing-quality', 'blog/why-client-side',
-    'blog/how-to-convert-images-online', 'blog/how-to-resize-images-for-social-media',
+    'blog/how-to-convert-images-online', 'blog/how-to-generate-ai-images-online', 'blog/how-to-resize-images-for-social-media',
     'blog/image-compression-basics', 'blog/designing-the-compressor',
     'blog/introducing-toolboximage', 'blog/choose-image-format',
     'blog/batch-compression-guide', 'blog/image-size-limits-social-email',
@@ -79,15 +86,26 @@ export async function getStaticPaths() {
     'blog/how-to-flip-images-online',
     'blog/how-to-adjust-brightness-contrast-online',
     'blog/how-to-blur-image-online-free',
+    'blog/image-to-base64-guide',
+    'blog/qr-code-generator-guide',
+    'blog/image-dimension-checker-guide',
     'best-image-format-websites', 'best-image-format-wordpress', 'best-image-format-seo',
     'toolbox-vs-squoosh',
     'toolbox-vs-tinycompressor',
     'toolbox-vs-coolors',
+    'toolbox-vs-removebg',
     'faq', 'about', 'contact', 'support', 'troubleshooting',
     'legal/privacy', 'legal/terms',
     'tools/rotator', 'tools/converter', 'tools/resizer',
     'tools/cropper', 'tools/watermark', 'tools/passport', 'tools/flipper', 'tools/heic-converter', 'tools/signature',
-    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/blur-image', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer',     'tools/ico-converter', 'tools/denoiser', 'tools/batch-renamer', 'tools/color-correction', 'tools/avif-to-jpg',
+    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/blur-image', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer',     'tools/ico-converter', 'tools/denoiser', 'tools/batch-renamer', 'tools/color-correction',     'tools/avif-to-jpg',
+    'tools/art-filter',
+    'tools/text-to-image',
+    'tools/meme-generator',
+    'tools/aspect-ratio-calculator',
+    'tools/image-to-base64',
+    'tools/qr-code-generator',
+    'tools/image-dimension-checker',
   ];
   const paths: { params: { lang: string; slug: string } }[] = [];
   for (const lang of langs) {
@@ -139,6 +157,7 @@ function pageTitle(slug: string): string {
     'toolbox-vs-squoosh': _('tools.toolboxVsSquoosh'),
     'toolbox-vs-tinycompressor': _('tools.toolboxVsTinycompressor'),
     'toolbox-vs-coolors': _('tools.toolboxVsCoolors'),
+    'toolbox-vs-removebg': _('tools.toolboxVsRemovebg'),
     'image-tools': _('nav.allTools'),
     blog: _('nav.blog'),
     faq: _('nav.faq'),
@@ -164,7 +183,14 @@ function pageTitle(slug: string): string {
     'tools/svg-optimizer': _('tools.svgOptimizer'),
     'tools/batch-renamer': _('tools.batchRenamer'),
     'tools/blur-image': _('tools.blurImage'),
-    'tools/avif-to-jpg': _('tools.avifToJpg'),
+    'tools/avif-to-jpg': _('avifToJpg'),
+    'tools/art-filter': _('tools.artFilter'),
+    'tools/text-to-image': _('tools.textToImage'),
+    'tools/meme-generator': _('tools.memeGenerator'),
+    'tools/aspect-ratio-calculator': _('tools.aspectRatio'),
+    'tools/image-to-base64': _('tools.imageToBase64'),
+    'tools/qr-code-generator': _('tools.qrCodeGenerator'),
+    'tools/image-dimension-checker': _('tools.imageDimensionChecker'),
   };
   return map[slug] || map[last] || titleCase(last);
 }
@@ -201,12 +227,19 @@ function pageDesc(slug: string): string {
     'tools/flipper': 'page.desc.flipper',
     'tools/color-correction': 'page.desc.colorCorrection',
     'tools/blur-image': 'page.desc.blurImage',
-    'tools/avif-to-jpg': 'tools.avifToJpgDesc',
+    'tools/avif-to-jpg': 'avifToJpgDesc',
+    'tools/background-remover': 'page.desc.backgroundRemover',
+    'tools/art-filter': 'page.desc.artFilter',
+    'tools/text-to-image': 'page.desc.textToImage',
+    'tools/meme-generator': 'page.desc.memeGenerator',
     support: 'page.desc.support',
     faq: 'page.desc.faq',
     about: 'page.desc.about',
     contact: 'page.desc.contact',
     troubleshooting: 'page.desc.troubleshooting',
+    'tools/image-to-base64': 'page.desc.imageToBase64',
+    'tools/qr-code-generator': 'page.desc.qrCodeGenerator',
+    'tools/image-dimension-checker': 'page.desc.imageDimensionChecker',
   };
   const key = slugToKey[slug];
   if (key) return _(key);
@@ -254,6 +287,12 @@ const toolKeyFromId: Record<string, string> = {
   'batch-renamer': 'tools.batchRenamer',
   'color-correction': 'tools.colorCorrection',
   'blur-image': 'tools.blurImage',
+  'text-to-image': 'tools.textToImage',
+  'meme-generator': 'tools.memeGenerator',
+  'aspect-ratio-calculator': 'tools.aspectRatio',
+  'image-to-base64': 'tools.imageToBase64',
+  'qr-code-generator': 'tools.qrCodeGenerator',
+  'image-dimension-checker': 'tools.imageDimensionChecker',
 };
 const toolDescFromId: Record<string, string> = {
   converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
@@ -273,6 +312,12 @@ const toolDescFromId: Record<string, string> = {
   'batch-renamer': 'tools.batchRenamerDesc',
   'color-correction': 'tools.colorCorrectionDesc',
   'blur-image': 'tools.blurImageDesc',
+  'text-to-image': 'tools.textToImageDesc',
+  'meme-generator': 'tools.memeGeneratorDesc',
+  'aspect-ratio-calculator': 'tools.aspectRatioDesc',
+  'image-to-base64': 'tools.imageToBase64Desc',
+  'qr-code-generator': 'tools.qrCodeGeneratorDesc',
+  'image-dimension-checker': 'tools.imageDimensionCheckerDesc',
 };
 const getName = (id: string) => _(toolKeyFromId[id] || `tools.${id}`);
 const getDesc = (id: string) => _(toolDescFromId[id] || `${toolKeyFromId[id] || `tools.${id}`}Desc`);
@@ -302,13 +347,21 @@ const isColorCorrectionPage = slug === 'tools/color-correction';
 const isFlipperPage = slug === 'tools/flipper';
 const isAvifToJpgPage = slug === 'tools/avif-to-jpg';
 const isBackgroundRemoverPage = slug === 'tools/background-remover';
-const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isResizerPage || isCropperPage || isWatermarkPage || isMetadataPage || isPassportPage || isHeicConverterPage || isSignaturePage || isImageToPdfPage || isCircleCropPage || isImageRedactorPage || isSharpenPage || isColorPickerPage || isDominantColorExtractorPage || isSvgOptimizerPage || isDenoiserPage || isIcoConverterPage || isBatchRenamerPage || isColorCorrectionPage || isFlipperPage || isBlurImagePage || isAvifToJpgPage || isBackgroundRemoverPage;
+const isArtFilterPage = slug === 'tools/art-filter';
+const isTextToImagePage = slug === 'tools/text-to-image';
+const isMemeGeneratorPage = slug === 'tools/meme-generator';
+const isAspectRatioPage = slug === 'tools/aspect-ratio-calculator';
+const isImageToBase64Page = slug === 'tools/image-to-base64';
+const isQrCodeGeneratorPage = slug === 'tools/qr-code-generator';
+const isImageDimensionCheckerPage = slug === 'tools/image-dimension-checker';
+const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isResizerPage || isCropperPage || isWatermarkPage || isMetadataPage || isPassportPage || isHeicConverterPage || isSignaturePage || isImageToPdfPage || isCircleCropPage || isImageRedactorPage || isSharpenPage || isColorPickerPage || isDominantColorExtractorPage || isSvgOptimizerPage || isDenoiserPage || isIcoConverterPage || isBatchRenamerPage || isColorCorrectionPage || isFlipperPage || isBlurImagePage || isAvifToJpgPage || isBackgroundRemoverPage || isArtFilterPage || isTextToImagePage || isMemeGeneratorPage || isAspectRatioPage || isImageToBase64Page || isQrCodeGeneratorPage || isImageDimensionCheckerPage;
 const isBlogSlug = slug?.startsWith('blog/');
 const isBlogIndex = slug === 'blog';
 const isFaq = slug === 'faq';
 const nonLiveToolSlugs = ['tools/blur', 'tools/format-viewer', 'tools/watermark-remover'];
 const isNonLiveTool = nonLiveToolSlugs.includes(slug);
 const isLegalStub = slug === 'legal/privacy' || slug === 'legal/terms';
+const isFallbackPage = !!(slug && slug !== 'faq' && slug !== 'about' && slug !== 'contact' && slug !== 'support' && slug !== 'troubleshooting' && slug !== 'image-tools' && !isBlogIndex && !isBlogSlug && !isLiveTool && !isNonLiveTool && !isLegalStub);
 
 const imageToolsBreadcrumbs = [
   { name: 'Home', href: `/${lang === 'en' ? '' : lang + '/'}` },
@@ -345,17 +398,25 @@ const ogImageMap: Record<string, string> = {
   'compress-for-web': '/og-image.png',
   'compress-for-ecommerce': '/og-image.png',
   'tools/image-to-pdf': '/og-image-to-pdf.png',
-  'tools/circle-crop': '/og-image.png',
-  'tools/image-redactor': '/og-image.png',
-  'tools/color-picker': '/og-image.png',
-  'tools/dominant-color-extractor': '/og-image.png',
-  'tools/svg-optimizer': '/og-image.png',
-  'tools/denoiser': '/og-image.png',
-  'tools/ico-converter': '/og-image.png',
-  'tools/batch-renamer': '/og-image.png',
-  'tools/color-correction': '/og-image.png',
-  'tools/blur-image': '/og-image.png',
-  'tools/background-remover': '/og-image.png',
+  'tools/circle-crop': '/og-circle-crop.png',
+  'tools/image-redactor': '/og-image-redactor.png',
+  'tools/color-picker': '/og-color-picker.png',
+  'tools/dominant-color-extractor': '/og-dominant-color.png',
+  'tools/svg-optimizer': '/og-svg-optimizer.png',
+  'tools/denoiser': '/og-denoiser.png',
+  'tools/ico-converter': '/og-ico-converter.png',
+  'tools/batch-renamer': '/og-batch-renamer.png',
+  'tools/color-correction': '/og-color-correction.png',
+  'tools/blur-image': '/og-blur-image.png',
+  'tools/sharpen': '/og-image-sharpen.png',
+  'tools/background-remover': '/og-background-remover.png',
+  'tools/art-filter': '/og-image.png',
+  'tools/text-to-image': '/og-text-to-image.png',
+  'tools/meme-generator': '/og-image.png',
+  'tools/aspect-ratio-calculator': '/og-image.png',
+  'tools/image-to-base64': '/og-image.png',
+  'tools/qr-code-generator': '/og-image.png',
+  'tools/image-dimension-checker': '/og-image.png',
 };
 const pageOgImage = ogImageMap[slug] || '/og-image.png';
 
@@ -387,7 +448,7 @@ const faqItems = [
   publishedTime={blogPost?.date}
   author={blogPost?.author}
   tags={blogTags ?? undefined}
-  noIndex={isNonLiveTool || isLegalStub}
+  noIndex={isNonLiveTool || isLegalStub || isFallbackPage || slug === 'support'}
   schemas={blogPost ? [articleSchema({ slug: blogPost.slug, title: blogTitle!, description: blogDesc!, date: blogPost.date, author: blogPost.author }), breadcrumbSchema([{ name: 'Home', href: `/${lang === 'en' ? '' : lang + '/'}` }, { name: _('nav.blog'), href: `/${lang === 'en' ? '' : lang + '/'}blog/` }, { name: blogTitle!, href: `/${lang === 'en' ? '' : lang + '/'}${slug}/` }])] : slug === 'image-tools' ? [softwareAppSchema(), breadcrumbSchema(imageToolsBreadcrumbs)] : isFaq ? [faqSchema(faqItems), breadcrumbSchema(faqBreadcrumbs)] : undefined}
 >
   <AppShell>
@@ -507,7 +568,7 @@ const faqItems = [
       <section class="band band-canvas">
         <div class="container stack stack-3xl">
           <nav class="tabs" role="tablist" aria-label="Tool categories">
-            {['all', 'compress', 'transform', 'convert', 'analyze'].map((cat) => (
+            {['all', 'compress', 'transform', 'convert', 'analyze', 'create'].map((cat) => (
               <button type="button" class="tab" role="tab" aria-selected={cat === 'all'} data-tab={cat}>
                 {_(`tabs.${cat}`)}
               </button>
@@ -537,7 +598,7 @@ const faqItems = [
               ))}
             </div>
           </div>
-          {['transform', 'convert', 'analyze'].map((cat) => (
+          {['transform', 'convert', 'analyze', 'create', 'enhance'].map((cat) => (
             <div class="tab-panel" data-panel={cat} hidden>
               <div class="tools-grid">
                 {getToolsByCategory(cat, tools, getName, getDesc).map((tool, i) => (
@@ -554,7 +615,7 @@ const faqItems = [
         </div>
       </section>
     ) : isLiveTool ? (
-      isCompressorPage ? <><CompressorTool lang={langCode} /><CompressorSeoContent variant={slug} lang={langCode} /></> : isRotatorPage ? <><RotatorTool lang={langCode} /><ToolSeoContent toolId="rotator" lang={langCode} /></> : isConverterPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="converter" lang={langCode} /></> : isResizerPage ? <><ResizerTool lang={langCode} /><ToolSeoContent toolId="resizer" lang={langCode} /></> : isCropperPage ? <><CropperTool lang={langCode} /><ToolSeoContent toolId="cropper" lang={langCode} /></> : isWatermarkPage ? <><WatermarkTool lang={langCode} /><ToolSeoContent toolId="watermark" lang={langCode} /></> : isMetadataPage ? <><MetadataTool lang={langCode} /><ToolSeoContent toolId="metadata" lang={langCode} /></> : isPassportPage ? <><PassportTool lang={langCode} /><ToolSeoContent toolId="passport" lang={langCode} /></> : isHeicConverterPage ? <><HeicConverterTool lang={langCode} /><ToolSeoContent toolId="heic-converter" lang={langCode} /></> :   isSignaturePage ? <><SignatureTool lang={langCode} /><ToolSeoContent toolId="signature" lang={langCode} /></> : isImageToPdfPage ? <><ImageToPdfTool lang={langCode} /><ToolSeoContent toolId="image-to-pdf" lang={langCode} /></> : isCircleCropPage ? <><CircleCropTool lang={langCode} /><ToolSeoContent toolId="circle-crop" lang={langCode} /></> : isImageRedactorPage ? <><ImageRedactorTool lang={langCode} /><ToolSeoContent toolId="image-redactor" lang={langCode} /></> : isSharpenPage ? <><SharpenTool lang={langCode} /><ToolSeoContent toolId="sharpen" lang={langCode} /></> : isBlurImagePage ? <><BlurImageTool lang={langCode} /><ToolSeoContent toolId="blur-image" lang={langCode} /></> : isColorPickerPage ? <><ColorPickerTool lang={langCode} /><ToolSeoContent toolId="color-picker" lang={langCode} /></> : isDominantColorExtractorPage ? <><DominantColorExtractorTool lang={langCode} /><ToolSeoContent toolId="dominant-color-extractor" lang={langCode} /></> : isSvgOptimizerPage ? <><SVGOptimizerTool lang={langCode} /><ToolSeoContent toolId="svg-optimizer" lang={langCode} /></> : isIcoConverterPage ? <><IcoConverterTool lang={langCode} /><ToolSeoContent toolId="ico-converter" lang={langCode} /></> : isDenoiserPage ? <><DenoiseImageTool lang={langCode} /><ToolSeoContent toolId="denoiser" lang={langCode} /></> : isBatchRenamerPage ? <><BatchRenamerTool lang={langCode} /><ToolSeoContent toolId="batch-renamer" lang={langCode} /></> : isColorCorrectionPage ? <><ColorCorrectionTool lang={langCode} /><ToolSeoContent toolId="color-correction" lang={langCode} /></> : isFlipperPage ? <><FlipperTool lang={langCode} /><ToolSeoContent toolId="flipper" lang={langCode} /></> : isAvifToJpgPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="avif-to-jpg" lang={langCode} /></> : isBackgroundRemoverPage ? <><BackgroundRemoverTool lang={langCode} /><ToolSeoContent toolId="background-remover" lang={langCode} /></> : null
+      isCompressorPage ? <><CompressorTool lang={langCode} /><CompressorSeoContent variant={slug} lang={langCode} /></> : isRotatorPage ? <><RotatorTool lang={langCode} /><ToolSeoContent toolId="rotator" lang={langCode} /></> : isConverterPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="converter" lang={langCode} /></> : isResizerPage ? <><ResizerTool lang={langCode} /><ToolSeoContent toolId="resizer" lang={langCode} /></> : isCropperPage ? <><CropperTool lang={langCode} /><ToolSeoContent toolId="cropper" lang={langCode} /></> : isWatermarkPage ? <><WatermarkTool lang={langCode} /><ToolSeoContent toolId="watermark" lang={langCode} /></> : isMetadataPage ? <><MetadataTool lang={langCode} /><ToolSeoContent toolId="metadata" lang={langCode} /></> : isPassportPage ? <><PassportTool lang={langCode} /><ToolSeoContent toolId="passport" lang={langCode} /></> : isHeicConverterPage ? <><HeicConverterTool lang={langCode} /><ToolSeoContent toolId="heic-converter" lang={langCode} /></> :   isSignaturePage ? <><SignatureTool lang={langCode} /><ToolSeoContent toolId="signature" lang={langCode} /></> : isImageToPdfPage ? <><ImageToPdfTool lang={langCode} /><ToolSeoContent toolId="image-to-pdf" lang={langCode} /></> : isCircleCropPage ? <><CircleCropTool lang={langCode} /><ToolSeoContent toolId="circle-crop" lang={langCode} /></> : isImageRedactorPage ? <><ImageRedactorTool lang={langCode} /><ToolSeoContent toolId="image-redactor" lang={langCode} /></> : isSharpenPage ? <><SharpenTool lang={langCode} /><ToolSeoContent toolId="sharpen" lang={langCode} /></> : isBlurImagePage ? <><BlurImageTool lang={langCode} /><ToolSeoContent toolId="blur-image" lang={langCode} /></> : isColorPickerPage ? <><ColorPickerTool lang={langCode} /><ToolSeoContent toolId="color-picker" lang={langCode} /></> : isDominantColorExtractorPage ? <><DominantColorExtractorTool lang={langCode} /><ToolSeoContent toolId="dominant-color-extractor" lang={langCode} /></> : isSvgOptimizerPage ? <><SVGOptimizerTool lang={langCode} /><ToolSeoContent toolId="svg-optimizer" lang={langCode} /></> : isIcoConverterPage ? <><IcoConverterTool lang={langCode} /><ToolSeoContent toolId="ico-converter" lang={langCode} /></> : isDenoiserPage ? <><DenoiseImageTool lang={langCode} /><ToolSeoContent toolId="denoiser" lang={langCode} /></> : isBatchRenamerPage ? <><BatchRenamerTool lang={langCode} /><ToolSeoContent toolId="batch-renamer" lang={langCode} /></> : isColorCorrectionPage ? <><ColorCorrectionTool lang={langCode} /><ToolSeoContent toolId="color-correction" lang={langCode} /></> : isFlipperPage ? <><FlipperTool lang={langCode} /><ToolSeoContent toolId="flipper" lang={langCode} /></> : isAvifToJpgPage ? <><ConverterTool lang={langCode} /><ToolSeoContent toolId="avif-to-jpg" lang={langCode} /></> : isBackgroundRemoverPage ? <><BackgroundRemoverTool lang={langCode} /><ToolSeoContent toolId="background-remover" lang={langCode} /></> : isArtFilterPage ? <><ArtFilterTool lang={langCode} /><ToolSeoContent toolId="art-filter" lang={langCode} /></> : isTextToImagePage ? <><TextToImageTool lang={langCode} /><ToolSeoContent toolId="text-to-image" lang={langCode} /></> : isMemeGeneratorPage ? <><MemeGeneratorTool lang={langCode} /><ToolSeoContent toolId="meme-generator" lang={langCode} /></> : isAspectRatioPage ? <><AspectRatioTool lang={langCode} /><ToolSeoContent toolId="aspect-ratio-calculator" lang={langCode} /></> : isImageToBase64Page ? <><ImageToBase64Tool lang={langCode} /><ToolSeoContent toolId="image-to-base64" lang={langCode} /></> : isQrCodeGeneratorPage ? <><QrCodeGeneratorTool lang={langCode} /><ToolSeoContent toolId="qr-code-generator" lang={langCode} /></> : isImageDimensionCheckerPage ? <><ImageDimensionCheckerTool lang={langCode} /><ToolSeoContent toolId="image-dimension-checker" lang={langCode} /></> : null
     ) : isNonLiveTool ? (
       <section class="band band-canvas">
         <div class="container" style="padding-top: var(--space-5xl); max-width: 640px; text-align: center;">

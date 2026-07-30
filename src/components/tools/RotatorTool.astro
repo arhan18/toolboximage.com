@@ -14,6 +14,7 @@ const tool = getTool('rotator')!;
 ---
 <section class="rotator-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-rotator-file-input hidden aria-hidden="true" />
 
   <section class="rotator-preview-area" data-rotator-preview hidden>
     <figure class="rotator-preview-fig">
@@ -229,6 +230,34 @@ const tool = getTool('rotator')!;
     if (downloadSection) downloadSection.hidden = true;
     previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
+
+  const rotatorFileInput = document.querySelector<HTMLInputElement>('[data-rotator-file-input]');
+
+  if (rotatorFileInput) {
+    rotatorFileInput.addEventListener('change', () => {
+      const files = Array.from(rotatorFileInput.files || []);
+      rotatorFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => rotatorFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => rotatorFileInput?.click());
+  }, { capture: true });
 
   window.addEventListener('toolboximage:files', async (e: Event) => {
     const detail = (e as CustomEvent).detail;

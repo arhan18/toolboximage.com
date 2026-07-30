@@ -1,0 +1,328 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'ToolBox Image vs Remove.bg', href: '/toolbox-vs-removebg' },
+];
+
+const faqs = [
+  {
+    q: 'Is Remove.bg better than ToolBox Image Background Remover?',
+    a: 'Remove.bg is a cloud-based service that sends your images to remote servers for processing. It offers high accuracy and works with many platforms via API. ToolBox Image Background Remover processes everything locally in your browser — your images never leave your device. If privacy is your priority and you do not want your images uploaded to any server, ToolBox Image is the better choice. If you need API integration or batch processing via subscription, Remove.bg may suit your workflow better.',
+  },
+  {
+    q: 'Does ToolBox Image upload my images to a server for background removal?',
+    a: 'No. ToolBox Image Background Remover is a truly private background remover that runs entirely in your browser using ONNX Runtime WebAssembly. Your images never leave your device. The only network request is the initial AI model download (~4.4 MB, cached after first use). Unlike Remove.bg, Adobe Express, and Canva, there are zero server uploads.',
+  },
+  {
+    q: 'Which is cheaper: Remove.bg or ToolBox Image?',
+    a: 'ToolBox Image Background Remover is completely free with no limits, no watermarks, and no sign-up. Remove.bg offers 1 free preview per month (low-res, watermarked) and then charges per image ($0.25/image for HD, or $0.79/image for full resolution) or via subscription (from $9/month for 50 HD images). For unlimited free use with no upsells, ToolBox Image is the clear winner.',
+  },
+  {
+    q: 'How accurate is ToolBox Image compared to Remove.bg?',
+    a: 'ToolBox Image uses the U²-Netp model (Apache-2.0 licensed), which provides excellent results for most subjects including people, products, pets, and objects. Remove.bg uses proprietary models trained on a larger dataset and may have a slight edge on very challenging images (complex hair, fur, fine details). However, for typical use cases like product photos, portraits, and ID photos, the difference is minimal — and ToolBox Image achieves this entirely on-device with no server uploads.',
+  },
+  {
+    q: 'Can I use ToolBox Image Background Remover for e-commerce product photos?',
+    a: 'Yes. ToolBox Image Background Remover is excellent for e-commerce product photos on Amazon, eBay, Shopify, and Etsy. Remove backgrounds and replace them with white, black, or any solid color for clean, professional listings. All processing happens locally — your product images are never uploaded to any server. For batch product photo processing, pair it with our Image Compressor and Image Resizer tools.',
+  },
+  {
+    q: 'Does Remove.bg work in the browser without uploading?',
+    a: 'No. Remove.bg is a cloud-based service — your images are uploaded to their servers for processing. This is clearly stated in their privacy policy. ToolBox Image is the only true no-upload background remover that processes everything locally in your browser. If you work with sensitive or confidential images, ToolBox Image provides complete privacy protection.',
+  },
+  {
+    q: 'Can I remove backgrounds from multiple images at once?',
+    a: 'ToolBox Image processes one image at a time for background removal. Remove.bg offers batch processing via API for paid subscribers. However, since ToolBox Image is completely free with no limits, you can process as many images as you need one at a time without any cost.',
+  },
+  {
+    q: 'Is ToolBox Image Background Remover as private as Remove.bg?',
+    a: 'ToolBox Image is significantly more private. Remove.bg uploads your images to their cloud servers for processing — they store them temporarily and may use them to improve their AI model. ToolBox Image processes everything locally in your browser — your images never leave your device. This makes it the most private background remover available online.',
+  },
+];
+
+const comparisonTable = [
+  { feature: 'Processing location', toolbox: '100% browser — no uploads', competitor: 'Cloud servers — images uploaded' },
+  { feature: 'Price', toolbox: 'Free — unlimited', competitor: '1 free/mo (watermarked), then $0.25–0.79/image' },
+  { feature: 'Watermark on free tier', toolbox: 'No watermark', competitor: 'Watermark on free previews' },
+  { feature: 'Sign-up required', toolbox: 'No sign-up', competitor: 'Account needed' },
+  { feature: 'AI model type', toolbox: 'U²-Netp (Apache 2.0, open-source)', competitor: 'Proprietary model' },
+  { feature: 'Batch processing', toolbox: 'One at a time (unlimited free)', competitor: 'API batch (paid subscribers)' },
+  { feature: 'Max resolution', toolbox: 'No limit', competitor: 'HD (0.25 credit) or full res (0.79 credit)' },
+  { feature: 'Output format', toolbox: 'PNG with transparency', competitor: 'PNG with transparency' },
+  { feature: 'Background color options', toolbox: 'Transparent, White, Black, Blue, Green, Custom hex', competitor: 'Transparent, custom colors' },
+  { feature: 'First-time setup', toolbox: 'Model download (~4.4 MB, one-time)', competitor: 'None (cloud-based)' },
+  { feature: 'API available', toolbox: 'No API', competitor: 'REST API + SDKs' },
+  { feature: 'Model download/Cache', toolbox: '4.4 MB, cached in browser', competitor: 'N/A (server-side)' },
+  { feature: 'Data privacy', toolbox: 'Images never leave your device', competitor: 'Images uploaded to cloud servers' },
+  { feature: 'Ads', toolbox: 'Google AdSense on page', competitor: 'Free tier has ads' },
+];
+---
+
+<Layout
+  title="ToolBox Image vs Remove.bg — Private Browser Background Remover Comparison | ToolBox Image"
+  description="Compare ToolBox Image vs Remove.bg for AI background removal. ToolBox Image is a free no-upload private background remover that runs in your browser. Remove.bg uploads images to cloud servers and charges per image. See how they stack up."
+  canonical="https://toolboximage.com/toolbox-vs-removebg/"
+  ogImage="/og-image.png"
+  schemas={[
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+  ]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal>
+          <Badge eyebrow="Comparison" tone="info">Tool showdown</Badge>
+        </Reveal>
+        <Reveal delay={80}>
+          <h1 class="text-display-xl page-title">ToolBox Image vs Remove.bg.</h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Remove.bg is the most popular cloud-based background remover — and ToolBox Image is
+            the leading private browser-based alternative. Both remove backgrounds from images
+            using AI, but they work fundamentally differently: one uploads your images to the cloud,
+            the other processes everything on your device. Here is how they compare.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-md">Quick comparison</h2>
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>ToolBox Image</th>
+                  <th>Remove.bg</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonTable.map((row) => (
+                  <tr>
+                    <td class="compare-feature">{row.feature}</td>
+                    <td class="compare-toolbox">{row.toolbox}</td>
+                    <td class="compare-squoosh">{row.competitor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h2 class="text-display-md">What Remove.bg does well</h2>
+          <p class="text-body-md cp-body-text">
+            Remove.bg is the market leader in AI background removal. It processes images on powerful
+            cloud GPUs, which can handle very high resolutions and complex edge cases (fine hair, fur,
+            translucent objects) with impressive accuracy. The API ecosystem is mature — Remove.bg
+            integrates with Shopify, Figma, Photoshop, and many other platforms via plugins and SDKs.
+            For developers needing automated background removal at scale, the REST API with batch
+            processing is a solid solution. The web interface is clean and simple: upload, wait, download.
+          </p>
+
+          <h2 class="text-display-md">Where Remove.bg falls short</h2>
+          <p class="text-body-md cp-body-text">
+            Remove.bg uploads your images to cloud servers for processing. This means your images
+            leave your device — a dealbreaker for anyone working with sensitive or confidential photos.
+            The pricing model is restrictive: one free preview per month (heavily watermarked), then
+            $0.25 per HD image or $0.79 per full-resolution image. A subscription starts at $9/month
+            for 50 HD images. For frequent use, costs add up quickly. And despite the price, free
+            previews include a watermark — you cannot even test the full quality without paying.
+          </p>
+
+          <h2 class="text-display-md">What ToolBox Image offers</h2>
+          <p class="text-body-md cp-body-text">
+            ToolBox Image Background Remover is a <a href="/tools/background-remover/" class="cp-inline-link">private no-upload background remover</a>
+            that processes everything locally in your browser using ONNX Runtime WebAssembly. The
+            U²-Netp AI model (Apache-2.0, open-source) runs entirely on your device — your images
+            never leave your computer. It is completely free with unlimited use, no watermarks, and
+            no sign-up. You can remove backgrounds from as many images as you want, in any resolution.
+          </p>
+          <p class="text-body-md cp-body-text">
+            Beyond background removal, ToolBox Image provides a full suite of image editing tools:
+            <a href="/compressor/" class="cp-inline-link">compressor</a>,
+            <a href="/tools/resizer/" class="cp-inline-link">resizer</a>,
+            <a href="/tools/cropper/" class="cp-inline-link">cropper</a>,
+            <a href="/tools/converter/" class="cp-inline-link">format converter</a>,
+            <a href="/tools/sharpen/" class="cp-inline-link">image sharpener</a>,
+            <a href="/tools/circle-crop/" class="cp-inline-link">circle crop tool</a>,
+            and more. All tools run entirely in your browser with zero server uploads.
+          </p>
+
+          <h2 class="text-display-md">Feature comparison deep-dive</h2>
+          <p class="text-body-md cp-body-text">
+            The fundamental difference between these tools is where processing happens. Remove.bg sends
+            your images to remote servers — they state in their privacy policy that images are processed
+            on cloud infrastructure and may be retained temporarily. ToolBox Image never sends your
+            images anywhere. The AI model downloads once (~4.4 MB) and then all processing happens
+            locally. This makes ToolBox Image the first truly private background remover.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The second big difference is cost. At $0.79 per full-resolution image, removing backgrounds
+            from 100 product photos would cost $79 with Remove.bg. With ToolBox Image, it is free
+            with no limits. For e-commerce sellers, content creators, and small businesses processing
+            dozens of images regularly, the savings are substantial.
+          </p>
+          <p class="text-body-md cp-body-text">
+            The trade-off is convenience: Remove.bg has API integrations and works with very large
+            files via cloud GPUs. ToolBox Image processes everything on your device, so very large
+            images (4000+ px) may take a few seconds longer on older hardware. But for most users
+            processing typical web-resolution images, ToolBox Image is faster (instant after model
+            cache) and completely free. Both tools produce excellent quality for common use cases
+            like product photos, portraits, and ID photos. For extremely complex edges (fine hair
+            against busy backgrounds), Remove.bg may have a slight accuracy edge from its larger
+            proprietary training dataset, but the gap narrows with every model update.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-soft">
+      <div class="container container-narrow stack stack-lg">
+        <Reveal>
+          <h2 class="text-display-lg">Frequently asked questions</h2>
+        </Reveal>
+        <Reveal delay={80}>
+          <FAQ items={faqs} tone="light" />
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band cta-band">
+      <div class="container cta-inner">
+        <Reveal>
+          <p class="text-caption-mono cta-eyebrow">Get started</p>
+          <h2 class="text-display-xl cta-title">Ready to remove backgrounds privately?</h2>
+          <p class="text-body-lg cta-sub">Free. Unlimited. Your images never leave your device.</p>
+        </Reveal>
+      </div>
+    </section>
+  </AppShell>
+</Layout>
+
+<style>
+  .band {
+    position: relative;
+    padding: var(--space-5xl) 0;
+  }
+
+  .hero-band {
+    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
+    background-color: var(--color-canvas);
+  }
+
+  .band-canvas { background-color: var(--color-canvas); }
+  .band-soft { background-color: var(--color-canvas-soft); }
+
+  .page-title {
+    margin: 0;
+    max-width: 24ch;
+  }
+
+  .page-lead {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 56ch;
+  }
+
+  .cp-body-text {
+    color: var(--color-body);
+    max-width: 68ch;
+  }
+
+  .cp-inline-link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 35%, transparent);
+    transition: color var(--dur-fast) var(--ease-out-quart), text-decoration-color var(--dur-fast) var(--ease-out-quart);
+  }
+
+  .cp-inline-link:hover {
+    color: var(--color-link-deep);
+    text-decoration-color: var(--color-link-deep);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body-md);
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-weight: var(--weight-semibold);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 2px solid var(--color-hairline-strong);
+    color: var(--color-ink);
+  }
+
+  .compare-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    color: var(--color-body);
+  }
+
+  .compare-table tbody tr:hover {
+    background-color: var(--color-canvas-soft);
+  }
+
+  .compare-feature {
+    font-weight: var(--weight-medium);
+    color: var(--color-ink) !important;
+    white-space: nowrap;
+  }
+
+  .cta-band {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-eyebrow {
+    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+
+  .cta-title { margin: 0; color: var(--color-on-primary); }
+
+  .cta-sub {
+    margin: 0;
+    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
+    .band { padding: var(--space-4xl) 0; }
+  }
+</style>

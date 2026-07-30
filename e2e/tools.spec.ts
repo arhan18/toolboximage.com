@@ -1459,6 +1459,7 @@ test.describe('Image Flipper tool', () => {
   test('downloads flipped image', async ({ page }) => {
     await page.goto('/tools/flipper/', { waitUntil: 'load' });
     await page.locator('[data-flip-file-input]').setInputFiles([TEST_IMAGE]);
+    await page.locator('[data-flip-h]').click();
     await expect(page.locator('[data-flip-download]')).not.toBeHidden({ timeout: 10000 });
     const { suggestedName, buffer } = await captureDownload(
       page,
@@ -1611,5 +1612,205 @@ test.describe('Background Remover', () => {
     await page.locator('[data-br-file-input]').setInputFiles([TEST_IMAGE]);
     // Verify file input was used (value reset after processing)
     await page.waitForTimeout(500);
+  });
+});
+
+test.describe('Art Filter tool', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/art-filter/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('filter buttons exist', async ({ page }) => {
+    await page.goto('/tools/art-filter/', { waitUntil: 'load' });
+    const filterBtns = page.locator('[data-af-filter]');
+    await expect(filterBtns).toHaveCount(8);
+  });
+
+  test('strength slider exists', async ({ page }) => {
+    await page.goto('/tools/art-filter/', { waitUntil: 'load' });
+    const slider = page.locator('[data-af-strength]');
+    await expect(slider).toBeAttached();
+    await expect(slider).toHaveValue('50');
+  });
+
+  test('hidden file input exists', async ({ page }) => {
+    await page.goto('/tools/art-filter/', { waitUntil: 'load' });
+    await expect(page.locator('[data-af-file-input]')).toBeHidden();
+  });
+
+  test('upload triggers preview area', async ({ page }) => {
+    await page.goto('/tools/art-filter/', { waitUntil: 'load' });
+    await page.locator('[data-af-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-af-preview]')).not.toBeHidden({ timeout: 10000 });
+  });
+});
+
+test.describe('Text to Image Generator', () => {
+  test('prompt textarea is visible', async ({ page }) => {
+    await page.goto('/tools/text-to-image/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tti-prompt]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('generate button is visible', async ({ page }) => {
+    await page.goto('/tools/text-to-image/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tti-generate]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/text-to-image/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('Meme Generator', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/meme-generator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('top text input is visible', async ({ page }) => {
+    await page.goto('/tools/meme-generator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-meme-top-text]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('bottom text input is visible', async ({ page }) => {
+    await page.goto('/tools/meme-generator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-meme-bottom-text]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/meme-generator/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows preview', async ({ page }) => {
+    await page.goto('/tools/meme-generator/', { waitUntil: 'load' });
+    await page.locator('[data-meme-file-input]').setInputFiles(['e2e/fixtures/demo-before.png']);
+    await expect(page.locator('[data-meme-preview]')).not.toBeHidden({ timeout: 10000 });
+  });
+});
+
+test.describe('Aspect Ratio Calculator', () => {
+  test('page loads with tab buttons', async ({ page }) => {
+    await page.goto('/tools/aspect-ratio-calculator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-arc-tab]')).toHaveCount(3, { timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/aspect-ratio-calculator/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('preset buttons are visible', async ({ page }) => {
+    await page.goto('/tools/aspect-ratio-calculator/', { waitUntil: 'load' });
+    const presets = page.locator('[data-arc-preset]');
+    await expect(presets).toHaveCount(10, { timeout: 10000 });
+  });
+
+  test('tabs switch content', async ({ page }) => {
+    await page.goto('/tools/aspect-ratio-calculator/', { waitUntil: 'load' });
+    const tabs = page.locator('[data-arc-tab]');
+
+    // Click Dimensions → Ratio tab
+    await tabs.nth(0).click();
+    await expect(page.locator('[data-arc-panel="dimensions-to-ratio"]')).toBeVisible({ timeout: 5000 });
+
+    // Click Ratio → Dimensions tab
+    await tabs.nth(1).click();
+    await expect(page.locator('[data-arc-panel="ratio-to-dimensions"]')).toBeVisible({ timeout: 5000 });
+  });
+
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/aspect-ratio-calculator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+});
+
+test.describe('Image to Base64', () => {
+  test('upload zone is visible', async ({ page }) => {
+    await page.goto('/tools/image-to-base64/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('mode toggle buttons are visible', async ({ page }) => {
+    await page.goto('/tools/image-to-base64/', { waitUntil: 'load' });
+    await expect(page.locator('[data-b64-mode-btn]')).toHaveCount(2, { timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/image-to-base64/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows output', async ({ page }) => {
+    await page.goto('/tools/image-to-base64/', { waitUntil: 'load' });
+    await page.locator('[data-b64-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-b64-output]')).not.toBeHidden({ timeout: 10000 });
+    await expect(page.locator('[data-b64-textarea]')).not.toHaveValue('', { timeout: 10000 });
+  });
+});
+
+test.describe('QR Code Generator', () => {
+  test('QR type select is visible', async ({ page }) => {
+    await page.goto('/tools/qr-code-generator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-qr-type]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('generate button is visible', async ({ page }) => {
+    await page.goto('/tools/qr-code-generator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-qr-generate]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('size slider is visible', async ({ page }) => {
+    await page.goto('/tools/qr-code-generator/', { waitUntil: 'load' });
+    await expect(page.locator('[data-qr-size]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/qr-code-generator/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('generates QR code from text input', async ({ page }) => {
+    await page.goto('/tools/qr-code-generator/', { waitUntil: 'load' });
+    await page.locator('[data-qr-text]').fill('https://example.com');
+    await page.locator('[data-qr-generate]').click();
+    await expect(page.locator('[data-qr-preview]')).not.toBeHidden({ timeout: 10000 });
+    await expect(page.locator('[data-qr-canvas]')).toBeVisible({ timeout: 5000 });
+  });
+});
+
+test.describe('Image Dimension Checker', () => {
+  test('upload area is visible', async ({ page }) => {
+    await page.goto('/tools/image-dimension-checker/', { waitUntil: 'load' });
+    await expect(page.locator('[data-tool-upload]')).toBeVisible({ timeout: 10000 });
+  });
+
+  test('no console errors on load', async ({ page }) => {
+    const errors = await collectErrors(page);
+    await page.goto('/tools/image-dimension-checker/', { waitUntil: 'load' });
+    expect(errors).toEqual([]);
+  });
+
+  test('uploads image and shows dimensions', async ({ page }) => {
+    await page.goto('/tools/image-dimension-checker/', { waitUntil: 'load' });
+    await page.locator('[data-dimc-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-dimc-results]')).not.toBeHidden({ timeout: 10000 });
+    await expect(page.locator('[data-dimc-dims]')).not.toHaveText('—', { timeout: 5000 });
+    await expect(page.locator('[data-dimc-standards]')).not.toBeHidden({ timeout: 5000 });
+  });
+
+  test('clear button hides results', async ({ page }) => {
+    await page.goto('/tools/image-dimension-checker/', { waitUntil: 'load' });
+    await page.locator('[data-dimc-file-input]').setInputFiles([TEST_IMAGE]);
+    await expect(page.locator('[data-dimc-results]')).not.toBeHidden({ timeout: 10000 });
+    await page.locator('[data-dimc-clear]').click();
+    await expect(page.locator('[data-dimc-results]')).toBeHidden({ timeout: 5000 });
   });
 });

@@ -45,6 +45,7 @@ const colors = [
 
 <section class="passport-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-passport-file-input hidden aria-hidden="true" />
 
   <ToolSettingsPanel {tool} {lang}>
     <div slot="settings-controls">
@@ -500,6 +501,34 @@ const colors = [
   };
 
   const validMimes = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
+
+  const passportFileInput = document.querySelector<HTMLInputElement>('[data-passport-file-input]');
+
+  if (passportFileInput) {
+    passportFileInput.addEventListener('change', () => {
+      const files = Array.from(passportFileInput.files || []);
+      passportFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => passportFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => passportFileInput?.click());
+  }, { capture: true });
 
   window.addEventListener('toolboximage:files', (e: Event) => {
     const detail = (e as CustomEvent).detail;

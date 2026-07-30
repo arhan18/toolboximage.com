@@ -1,0 +1,452 @@
+---
+import ToolUpload from './ToolUpload.astro';
+import { useTranslations, type LangCode } from '../../i18n';
+import { getTool } from '../../lib/tools';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+const tool = getTool('aspect-ratio-calculator')!;
+
+const presets = [
+  { w: 16, h: 9, label: '16:9' },
+  { w: 9, h: 16, label: '9:16' },
+  { w: 4, h: 3, label: '4:3' },
+  { w: 3, h: 2, label: '3:2' },
+  { w: 1, h: 1, label: '1:1' },
+  { w: 21, h: 9, label: '21:9' },
+  { w: 4, h: 5, label: '4:5' },
+  { w: 5, h: 4, label: '5:4' },
+  { w: 2, h: 1, label: '2:1' },
+  { w: 32, h: 9, label: '32:9' },
+];
+---
+
+<section class="ar-workflow stack stack-lg">
+  <div class="ar-header">
+    <p class="text-body-md" style="color:var(--color-body);">{_('aspectRatio.subtitle')}</p>
+  </div>
+
+  <div class="ar-upload-card" data-ar-upload hidden>
+    <ToolUpload {tool} {lang} />
+    <input type="file" accept="image/*" data-ar-file-input hidden aria-hidden="true" />
+  </div>
+
+  <div class="ar-tabs" role="tablist" data-ar-tabs>
+    <button type="button" class="ar-tab" data-ar-tab="dimensions" role="tab" aria-selected="true">{_('aspectRatio.tabDimensions')}</button>
+    <button type="button" class="ar-tab" data-ar-tab="ratio" role="tab" aria-selected="false">{_('aspectRatio.tabRatio')}</button>
+    <button type="button" class="ar-tab" data-ar-tab="resize" role="tab" aria-selected="false">{_('aspectRatio.tabResize')}</button>
+  </div>
+
+  <div class="ar-cards stack stack-lg">
+    <div class="ar-card" data-ar-panel="dimensions">
+      <h3 class="text-caption-mono ar-card-title">{_('aspectRatio.dimensionsTitle')}</h3>
+      <div class="ar-input-row">
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.width')}</span>
+          <input type="number" class="ar-input" data-ar-dims-w min="1" value="1920" placeholder="1920" />
+        </label>
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.height')}</span>
+          <input type="number" class="ar-input" data-ar-dims-h min="1" value="1080" placeholder="1080" />
+        </label>
+      </div>
+      <div class="ar-results-box" data-ar-dims-results>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.simplified')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-dims-simplified>16:9</span>
+        </div>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.decimal')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-dims-decimal>1.78:1</span>
+        </div>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.orientation')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-dims-orientation>{_('aspectRatio.landscape')}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ar-card" data-ar-panel="ratio" hidden>
+      <h3 class="text-caption-mono ar-card-title">{_('aspectRatio.ratioTitle')}</h3>
+      <fieldset class="ar-presets">
+        <legend class="text-caption ar-field-label">{_('aspectRatio.presets')}</legend>
+        <div class="ar-preset-grid">
+          {presets.map((p) => (
+            <button type="button" class="ar-preset-btn" data-ar-preset-w={p.w} data-ar-preset-h={p.h} data-active={p.w === 16 && p.h === 9 ? 'true' : 'false'}>{p.label}</button>
+          ))}
+        </div>
+      </fieldset>
+      <div class="ar-input-row">
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.ratioW')}</span>
+          <input type="number" class="ar-input" data-ar-ratio-w min="1" value="16" />
+        </label>
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.ratioH')}</span>
+          <input type="number" class="ar-input" data-ar-ratio-h min="1" value="9" />
+        </label>
+      </div>
+      <div class="ar-input-row">
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.targetDim')}</span>
+          <input type="number" class="ar-input" data-ar-ratio-target min="1" value="1920" placeholder={_('aspectRatio.widthOrHeight')} />
+        </label>
+        <label class="ar-field ar-field-switch">
+          <span class="text-caption ar-field-label">{_('aspectRatio.calculate')}</span>
+          <div class="ar-switch-row">
+            <button type="button" class="ar-switch-btn" data-ar-ratio-mode="width" data-active="true">{_('aspectRatio.width')}</button>
+            <button type="button" class="ar-switch-btn" data-ar-ratio-mode="height" data-active="false">{_('aspectRatio.height')}</button>
+          </div>
+        </label>
+      </div>
+      <div class="ar-results-box" data-ar-ratio-results>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.missingDim')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-ratio-missing>1080px</span>
+        </div>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.resolution')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-ratio-resolution>1920 × 1080</span>
+        </div>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.totalPixels')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-ratio-pixels>2.07 MP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ar-card" data-ar-panel="resize" hidden>
+      <h3 class="text-caption-mono ar-card-title">{_('aspectRatio.resizeTitle')}</h3>
+      <div class="ar-input-row">
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.originalW')}</span>
+          <input type="number" class="ar-input" data-ar-resize-ow min="1" value="1920" placeholder="1920" />
+        </label>
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.originalH')}</span>
+          <input type="number" class="ar-input" data-ar-resize-oh min="1" value="1080" placeholder="1080" />
+        </label>
+      </div>
+      <div class="ar-input-row">
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.targetW')}</span>
+          <input type="number" class="ar-input" data-ar-resize-tw min="1" value="640" placeholder="640" />
+        </label>
+        <label class="ar-field">
+          <span class="text-caption ar-field-label">{_('aspectRatio.targetH')}</span>
+          <input type="number" class="ar-input" data-ar-resize-th min="1" value="" placeholder={_('aspectRatio.autoCalc')} />
+        </label>
+      </div>
+      <div class="ar-results-box" data-ar-resize-results>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.newDimensions')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-resize-dims>640 × 360</span>
+        </div>
+        <div class="ar-result-row">
+          <span class="text-caption-mono ar-result-label">{_('aspectRatio.aspectKept')}</span>
+          <span class="text-body-sm-strong ar-result-value" data-ar-resize-ratio>16:9</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-visual" data-ar-visual>
+    <div class="ar-visual-frame" data-ar-visual-frame>
+      <div class="ar-visual-bar" data-ar-visual-bar style="aspect-ratio: 16/9"></div>
+    </div>
+    <p class="text-caption-mono ar-visual-label" data-ar-visual-label>16:9 (1.78:1)</p>
+  </div>
+</section>
+
+<script>
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+  const simplifyRatio = (w: number, h: number): [number, number] => {
+    const g = gcd(w, h);
+    return [w / g, h / g];
+  };
+
+  const closestStandard = (w: number, h: number): string => {
+    const ratio = w / h;
+    const standards: [string, number][] = [
+      ['16:9', 16 / 9],
+      ['9:16', 9 / 16],
+      ['4:3', 4 / 3],
+      ['3:4', 3 / 4],
+      ['3:2', 3 / 2],
+      ['2:3', 2 / 3],
+      ['21:9', 21 / 9],
+      ['9:21', 9 / 21],
+      ['1:1', 1],
+      ['4:5', 4 / 5],
+      ['5:4', 5 / 4],
+      ['2:1', 2],
+      ['1:2', 1 / 2],
+      ['32:9', 32 / 9],
+      ['9:32', 9 / 32],
+    ];
+    let closest = standards[0][0];
+    let closestDiff = Math.abs(ratio - standards[0][1]);
+    for (const [name, val] of standards) {
+      const diff = Math.abs(ratio - val);
+      if (diff < closestDiff) { closest = name; closestDiff = diff; }
+    }
+    return closestDiff < 0.05 ? closest : '';
+  };
+
+  const i18n = (key: string): string => {
+    const el = document.querySelector<HTMLElement>(`[data-i18n="${key}"]`);
+    return el?.textContent ?? key;
+  };
+
+  const formatPixels = (px: number): string => {
+    if (px >= 1_000_000) return (px / 1_000_000).toFixed(2) + ' MP';
+    if (px >= 1_000) return (px / 1_000).toFixed(1) + ' K';
+    return String(px);
+  };
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
+
+  // Elements
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-ar-tab]');
+  const panels = {
+    dimensions: $<HTMLElement>('[data-ar-panel="dimensions"]'),
+    ratio: $<HTMLElement>('[data-ar-panel="ratio"]'),
+    resize: $<HTMLElement>('[data-ar-panel="resize"]'),
+  };
+  const dimsW = $<HTMLInputElement>('[data-ar-dims-w]');
+  const dimsH = $<HTMLInputElement>('[data-ar-dims-h]');
+  const dimsSimplified = $<HTMLElement>('[data-ar-dims-simplified]');
+  const dimsDecimal = $<HTMLElement>('[data-ar-dims-decimal]');
+  const dimsOrientation = $<HTMLElement>('[data-ar-dims-orientation]');
+
+  const presetBtns = document.querySelectorAll<HTMLButtonElement>('[data-ar-preset-w]');
+  const ratioW = $<HTMLInputElement>('[data-ar-ratio-w]');
+  const ratioH = $<HTMLInputElement>('[data-ar-ratio-h]');
+  const ratioTarget = $<HTMLInputElement>('[data-ar-ratio-target]');
+  const ratioModeBtns = document.querySelectorAll<HTMLButtonElement>('[data-ar-ratio-mode]');
+  const ratioMissing = $<HTMLElement>('[data-ar-ratio-missing]');
+  const ratioResolution = $<HTMLElement>('[data-ar-ratio-resolution]');
+  const ratioPixels = $<HTMLElement>('[data-ar-ratio-pixels]');
+
+  const resizeOW = $<HTMLInputElement>('[data-ar-resize-ow]');
+  const resizeOH = $<HTMLInputElement>('[data-ar-resize-oh]');
+  const resizeTW = $<HTMLInputElement>('[data-ar-resize-tw]');
+  const resizeTH = $<HTMLInputElement>('[data-ar-resize-th]');
+  const resizeDims = $<HTMLElement>('[data-ar-resize-dims]');
+  const resizeRatio = $<HTMLElement>('[data-ar-resize-ratio]');
+
+  const visualBar = $<HTMLElement>('[data-ar-visual-bar]');
+  const visualLabel = $<HTMLElement>('[data-ar-visual-label]');
+  const uploadSection = $<HTMLElement>('[data-ar-upload]');
+  const fileInput = $<HTMLInputElement>('[data-ar-file-input]');
+
+  const uploadEl = document.querySelector<HTMLElement>('[data-tool-upload]');
+
+  const updateVisual = (w: number, h: number) => {
+    if (visualBar) visualBar.style.aspectRatio = `${w}/${h}`;
+    const [sw, sh] = simplifyRatio(w, h);
+    const dec = (w / h).toFixed(2);
+    if (visualLabel) visualLabel.textContent = `${sw}:${sh} (${dec}:1)`;
+  };
+
+  // Tab switching
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const mode = tab.dataset.arTab;
+      tabs.forEach((t) => {
+        t.dataset.active = 'false';
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.dataset.active = 'true';
+      tab.setAttribute('aria-selected', 'true');
+      Object.entries(panels).forEach(([key, el]) => {
+        if (el) el.hidden = key !== mode;
+      });
+    });
+  });
+
+  // Mode 1: Dimensions → Ratio
+  const updateDims = () => {
+    const w = parseInt(dimsW?.value || '0', 10);
+    const h = parseInt(dimsH?.value || '0', 10);
+    if (w < 1 || h < 1) return;
+    const [sw, sh] = simplifyRatio(w, h);
+    if (dimsSimplified) dimsSimplified.textContent = `${sw}:${sh}`;
+    if (dimsDecimal) dimsDecimal.textContent = `${(w / h).toFixed(2)}:1`;
+    const std = closestStandard(w, h);
+    const orient = w > h ? i18n('aspectRatio.landscape') : w < h ? i18n('aspectRatio.portrait') : i18n('aspectRatio.square');
+    const extra = std ? ` · ${std}` : '';
+    if (dimsOrientation) dimsOrientation.textContent = orient + extra;
+    updateVisual(w, h);
+  };
+
+  dimsW?.addEventListener('input', updateDims);
+  dimsH?.addEventListener('input', updateDims);
+
+  // Preset selection
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const w = Number(btn.dataset.arPresetW);
+      const h = Number(btn.dataset.arPresetH);
+      presetBtns.forEach((b) => b.dataset.active = 'false');
+      btn.dataset.active = 'true';
+      if (ratioW) ratioW.value = String(w);
+      if (ratioH) ratioH.value = String(h);
+      updateRatio();
+    });
+  });
+
+  // Ratio mode toggle
+  let ratioCalcMode: 'width' | 'height' = 'width';
+  ratioModeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ratioCalcMode = btn.dataset.arRatioMode as 'width' | 'height';
+      ratioModeBtns.forEach((b) => b.dataset.active = 'false');
+      btn.dataset.active = 'true';
+      updateRatio();
+    });
+  });
+
+  // Mode 2: Ratio → Dimensions
+  const updateRatio = () => {
+    const rw = parseInt(ratioW?.value || '0', 10);
+    const rh = parseInt(ratioH?.value || '0', 10);
+    const target = parseInt(ratioTarget?.value || '0', 10);
+    if (rw < 1 || rh < 1 || target < 1) return;
+    let other: number;
+    if (ratioCalcMode === 'width') {
+      other = Math.round(target * rh / rw);
+      if (ratioMissing) ratioMissing.textContent = `${other}px`;
+      if (ratioResolution) ratioResolution.textContent = `${target} × ${other}`;
+    } else {
+      other = Math.round(target * rw / rh);
+      if (ratioMissing) ratioMissing.textContent = `${other}px`;
+      if (ratioResolution) ratioResolution.textContent = `${other} × ${target}`;
+    }
+    if (ratioPixels) ratioPixels.textContent = formatPixels(target * other);
+    updateVisual(rw, rh);
+  };
+
+  ratioW?.addEventListener('input', updateRatio);
+  ratioH?.addEventListener('input', updateRatio);
+  ratioTarget?.addEventListener('input', updateRatio);
+
+  // Mode 3: Resize
+  let resizeActive = '';
+  const updateResize = () => {
+    const ow = parseInt(resizeOW?.value || '0', 10);
+    const oh = parseInt(resizeOH?.value || '0', 10);
+    const tw = parseInt(resizeTW?.value || '0', 10);
+    const th = parseInt(resizeTH?.value || '0', 10);
+    if (ow < 1 || oh < 1) return;
+
+    if (resizeActive === 'tw' && tw > 0) {
+      const nh = Math.round(tw * oh / ow);
+      if (resizeTH) resizeTH.value = String(nh);
+      if (resizeDims) resizeDims.textContent = `${tw} × ${nh}`;
+      const [sw, sh] = simplifyRatio(ow, oh);
+      if (resizeRatio) resizeRatio.textContent = `${sw}:${sh}`;
+      updateVisual(ow, oh);
+    } else if (resizeActive === 'th' && th > 0) {
+      const nw = Math.round(th * ow / oh);
+      if (resizeTW) resizeTW.value = String(nw);
+      if (resizeDims) resizeDims.textContent = `${nw} × ${th}`;
+      const [sw, sh] = simplifyRatio(ow, oh);
+      if (resizeRatio) resizeRatio.textContent = `${sw}:${sh}`;
+      updateVisual(ow, oh);
+    }
+  };
+
+  resizeOW?.addEventListener('input', () => { resizeActive = 'tw'; updateResize(); });
+  resizeOH?.addEventListener('input', () => { resizeActive = 'th'; updateResize(); });
+  resizeTW?.addEventListener('input', () => { resizeActive = 'tw'; updateResize(); });
+  resizeTH?.addEventListener('input', () => { resizeActive = 'th'; updateResize(); });
+
+  // File upload to detect dimensions
+  if (uploadEl) {
+    uploadEl.addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      requestAnimationFrame(() => fileInput?.click());
+    });
+  }
+
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      const files = Array.from(fileInput.files || []);
+      fileInput.value = '';
+      if (!files.length) return;
+      const file = files[0];
+      const img = new Image();
+      img.onload = () => {
+        if (dimsW) dimsW.value = String(img.naturalWidth);
+        if (dimsH) dimsH.value = String(img.naturalHeight);
+        updateDims();
+        // Switch to dimensions tab
+        tabs.forEach((t) => {
+          t.dataset.active = t.dataset.arTab === 'dimensions' ? 'true' : 'false';
+          t.setAttribute('aria-selected', t.dataset.arTab === 'dimensions' ? 'true' : 'false');
+        });
+        Object.entries(panels).forEach(([key, el]) => {
+          if (el) el.hidden = key !== 'dimensions';
+        });
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  // Init
+  updateDims();
+  updateRatio();
+</script>
+
+<style>
+  .ar-workflow { display: flex; flex-direction: column; gap: var(--space-xl); }
+  .ar-header { max-width: 640px; }
+  .ar-upload-card { display: contents; }
+  .ar-upload-card[hidden] { display: none; }
+  .ar-tabs { display: flex; gap: 2px; background: var(--color-canvas); padding: 4px; border-radius: var(--radius-pill); box-shadow: var(--shadow-1); width: fit-content; }
+  .ar-tab { appearance: none; border: none; background: transparent; color: var(--color-body); font: inherit; font-size: var(--text-body-sm); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-pill); cursor: pointer; transition: background 0.15s ease, color 0.15s ease; white-space: nowrap; }
+  .ar-tab:hover { color: var(--color-ink); }
+  .ar-tab[data-active="true"], .ar-tab[aria-selected="true"] { background: var(--color-primary); color: var(--color-on-primary); }
+  .ar-tab:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .ar-cards { display: flex; flex-direction: column; gap: var(--space-lg); }
+  .ar-card { background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg); }
+  .ar-card-title { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; margin: 0; }
+  .ar-input-row { display: flex; gap: var(--space-md); flex-wrap: wrap; }
+  .ar-field { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1; min-width: 140px; }
+  .ar-field-switch { min-width: 180px; }
+  .ar-field-label { color: var(--color-body); }
+  .ar-input { width: 100%; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-md); border: 1px solid var(--color-hairline); background: var(--color-canvas-soft); color: var(--color-ink); font-size: var(--text-body-sm); font-family: var(--font-mono); }
+  .ar-input:focus { outline: none; border-color: var(--color-link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent); }
+  .ar-presets { border: none; margin: 0; padding: 0; }
+  .ar-preset-grid { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-sm); }
+  .ar-preset-btn { appearance: none; border: 1px solid var(--color-hairline); background: var(--color-canvas); color: var(--color-body); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); cursor: pointer; font: inherit; font-size: var(--text-body-sm); font-family: var(--font-mono); transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+  .ar-preset-btn:hover { border-color: var(--color-hairline-strong); color: var(--color-ink); }
+  .ar-preset-btn[data-active="true"] { border-color: var(--color-link); background: color-mix(in srgb, var(--color-link) 10%, transparent); color: var(--color-link-deep); }
+  .ar-preset-btn:focus-visible { outline: none; box-shadow: var(--focus-ring-tight); }
+  .ar-switch-row { display: flex; gap: 2px; background: var(--color-canvas-soft); border-radius: var(--radius-pill); padding: 2px; }
+  .ar-switch-btn { appearance: none; border: none; background: transparent; color: var(--color-body); padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); cursor: pointer; font: inherit; font-size: var(--text-body-sm); transition: background 0.15s ease, color 0.15s ease; }
+  .ar-switch-btn[data-active="true"] { background: var(--color-canvas); color: var(--color-ink); box-shadow: var(--shadow-1); }
+  .ar-switch-btn:hover { color: var(--color-ink); }
+  .ar-results-box { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); background: var(--color-canvas-soft); border-radius: var(--radius-md); }
+  .ar-result-row { display: flex; align-items: baseline; gap: var(--space-md); }
+  .ar-result-label { color: var(--color-mute); min-width: 110px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .ar-result-value { color: var(--color-ink); font-feature-settings: 'tnum'; }
+  .ar-visual { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); padding: var(--space-xl); background: var(--color-canvas); border-radius: var(--radius-lg); box-shadow: var(--shadow-2); }
+  .ar-visual-frame { width: 100%; max-width: 400px; }
+  .ar-visual-bar { width: 100%; height: auto; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--color-link-deep), var(--color-primary)); opacity: 0.7; min-height: 20px; }
+  .ar-visual-label { color: var(--color-mute); text-transform: uppercase; letter-spacing: 0.06em; }
+  @media (max-width: 600px) {
+    .ar-tabs { width: 100%; }
+    .ar-tab { flex: 1; text-align: center; padding: var(--space-sm) var(--space-md); font-size: 12px; }
+    .ar-input-row { flex-direction: column; }
+    .ar-result-row { flex-direction: column; gap: 2px; }
+    .ar-result-label { min-width: auto; }
+  }
+</style>

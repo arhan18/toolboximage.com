@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg' | 'background-remover';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg' | 'background-remover' | 'art-filter' | 'text-to-image' | 'meme-generator' | 'aspect-ratio-calculator' | 'image-to-base64' | 'qr-code-generator' | 'image-dimension-checker';
   lang?: string;
 }
 
@@ -46,9 +46,16 @@ const isColorCorrection = toolId === 'color-correction';
 const isBlurImage = toolId === 'blur-image';
 const isAvifToJpg = toolId === 'avif-to-jpg';
 const isBackgroundRemover = toolId === 'background-remover';
+const isArtFilter = toolId === 'art-filter';
+const isTextToImage = toolId === 'text-to-image';
+const isMemeGenerator = toolId === 'meme-generator';
+const isAspectRatio = toolId === 'aspect-ratio-calculator';
+const isImageToBase64 = toolId === 'image-to-base64';
+const isQrCodeGenerator = toolId === 'qr-code-generator';
+const isImageDimensionChecker = toolId === 'image-dimension-checker';
 
-const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload' : 'Rotate Image';
-const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : isAvifToJpg ? 'tools/avif-to-jpg' : isBackgroundRemover ? 'tools/background-remover' : 'tools/flipper';
+const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload, Browser-Based' : isTextToImage ? 'Text to Image Generator — Create AI Images from Text' : isArtFilter ? 'Art Filter — Apply Artistic Effects to Photos' : isMemeGenerator ? 'Meme Generator — Create Custom Memes Online Free' : isAspectRatio ? 'Calculate Image Aspect Ratio Online Free — Aspect Ratio Calculator' : isImageToBase64 ? 'Image to Base64 Converter — Encode Images Online Free' : isQrCodeGenerator ? 'QR Code Generator — Create Custom QR Codes Online Free' : isImageDimensionChecker ? 'Image Dimension Checker — Check Image Size &amp; Resolution Online Free' : 'Rotate Image';
+const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : isAvifToJpg ? 'tools/avif-to-jpg' : isBackgroundRemover ? 'tools/background-remover' : isTextToImage ? 'tools/text-to-image' : isArtFilter ? 'tools/art-filter' : isMemeGenerator ? 'tools/meme-generator' : isAspectRatio ? 'tools/aspect-ratio-calculator' : isImageToBase64 ? 'tools/image-to-base64' : isQrCodeGenerator ? 'tools/qr-code-generator' : isImageDimensionChecker ? 'tools/image-dimension-checker' : 'tools/flipper';
 const toolPath = `/${lang === 'en' ? '' : lang + '/'}${toolSlug}/`;
 
 const breadcrumbItems = [
@@ -60,44 +67,66 @@ const breadcrumbItems = [
 const appSchema = softwareAppSchema({
   name: `ToolBox Image ${toolName}`,
   description    : isConverter
-    ? 'Free online image converter — convert JPG to PNG, WebP to JPEG, and more in your browser. Batch convert multiple images at once. No uploads, no sign-up.'
+    ? 'Convert images without uploading to any server — free browser-based image format converter for JPG, PNG, WebP, and AVIF. Privacy-first, no sign-up, unlimited conversions.'
     : isResizer
-    ? 'Free online photo resizer — resize image dimensions for Instagram, Twitter, and LinkedIn. Preset social media sizes, fit and fill modes. Browser-based, no uploads.'
+    ? 'Resize photos for social media without uploading — resize images for Instagram, Twitter, and LinkedIn in your browser. Privacy-first photo resizer with preset social media sizes.'
     : isRotator
-    ? 'Free online image rotator — rotate JPG, PNG, WebP photos. 90° CW/CCW, 180°, custom angle, and flip. Fix upside-down photos instantly. Browser-based, no uploads, no sign-up.'
+    ? 'Rotate and flip photos without uploading — free browser-based image rotator for JPG, PNG, WebP with 90° CW/CCW, 180°, custom angles, and mirror flip. Privacy-first, no sign-up.'
     : isCropper
-    ? 'Free online photo cropper — crop images to 4x5 for Instagram, 16x9 for YouTube, and 1x1 for profile pictures. Preset aspect ratios, freeform crop. Browser-based, no uploads.'
+    ? 'Crop images to exact aspect ratios without uploading — free browser-based photo cropper for Instagram, YouTube, and profile pictures. Privacy-first, no sign-up, unlimited.'
     : isWatermark
-    ? 'Free online image watermark tool — add text watermark to photos with custom opacity, position, font, and color. Protect your images before sharing. Browser-based, no uploads.'
+    ? 'Add text watermark to photos without uploading — protect your images before sharing with custom opacity, position, and font. Privacy-first browser-based watermark tool, no sign-up.'
     : isMetadata
-    ? 'Free online EXIF viewer — view and remove metadata from photos. Strip GPS location, camera info, and private EXIF data before sharing. Browser-based, no uploads.'
+    ? 'View and remove EXIF data from photos without uploading — strip GPS location, camera info, and private metadata before sharing. Privacy-first browser-based EXIF viewer, no sign-up.'
     : isHeicConverter
-    ? 'Free online HEIC to JPEG converter — convert Apple HEIC/HEIF photos to JPG, PNG, or WebP in your browser. No uploads, works offline. Best free HEIC to JPG converter online.'
+    ? 'Open Apple HEIC photos on Windows and Android without uploading — free browser-based HEIC to JPG, PNG, and WebP converter. Works offline, privacy-first, no sign-up, unlimited.'
     : isSignature
-    ? 'Free online signature resizer — resize your signature for Gmail, Outlook, and documents. Preset email signature dimensions, white or transparent background. Browser-based, no uploads, no sign-up.'
+    ? 'Resize signature for email without uploading — free browser-based signature resizer for Gmail and Outlook with preset dimensions and transparent background. Privacy-first, no sign-up.'
     : isImageToPdf
-    ? 'Free online image to PDF converter — merge multiple JPG, PNG, and WebP into a single PDF in your browser. Custom page size, orientation. No uploads, no sign-up.'
+    ? 'Convert images to PDF without uploading — merge multiple JPG, PNG, and WebP into a single PDF in your browser. Custom page size, orientation, and margins. Privacy-first, no sign-up.'
     : isCircleCrop
-    ? 'Free online circle crop tool — crop images into perfect circles for profile pictures, avatars, and logos. Drag-and-drop, transparent PNG output, custom size. Browser-based, no uploads.'
+    ? 'Crop images into circles without uploading — free browser-based circle crop tool for profile pictures, avatars, and logos with transparent PNG output. Privacy-first, no sign-up.'
     : isImageRedactor
     ? 'Free online image redactor — blur faces, pixelate text, or blackout sensitive info in screenshots. Anonymize images before sharing online. Browser-based, no uploads.'
     : isSharpen
-    ? 'Free online image sharpener — fix blurry photos and enhance details with a strength slider. Perfect for fixing slightly soft photos and preparing images for print. Browser-based, no uploads.'
+    ? 'Fix blurry photos without uploading — free browser-based image sharpening tool with adjustable strength slider. Enhance details and prepare images for print. Privacy-first, no sign-up.'
     : isColorPicker
-    ? 'Free online color picker from image — pick HEX, RGB, HSL colors. Magnifier zoom, color history, one-click copy. No uploads, browser-based. The fastest way to sample colors from photos.'
+    ? 'Pick colors from images without uploading — free browser-based color picker with magnifier zoom, HEX/RGB/HSL values, and color history. Privacy-first tool for designers, no sign-up.'
     : isDominantColorExtractor
-    ? 'Free online color palette generator from image — extract dominant colors and HEX codes instantly. Perfect for designers, brand color matching, and web design. Browser-based, no uploads.'
+    ? 'Extract dominant colors from images without uploading — free browser-based color palette generator with HEX codes and percentage coverage. Privacy-first tool for designers, no sign-up.'
     : isSvgOptimizer
-    ? 'Free online SVG optimizer — minify SVG files using SVGO. Reduce file size 40-80%, remove metadata and editor cruft. Perfect for web performance. Browser-based, no uploads, no sign-up.'
+    ? 'Reduce SVG file size without uploading — free browser-based SVG optimizer using SVGO. Remove metadata, editor data, and redundant code. Privacy-first, no sign-up, unlimited.'
     : isIcoConverter
-    ? 'Free online ICO converter and favicon generator — convert PNG, JPG, and WebP to favicon.ico with multiple sizes (16×16 to 256×256). Browser-based, no uploads, no sign-up. The fastest way to create favicons for your website.'
+    ? 'Create favicon for website without uploading — free browser-based ICO converter from PNG, JPG, and WebP with multi-size output (16×16 to 256×256). Privacy-first, no sign-up.'
     : isDenoiser
-    ? 'Remove noise from photos online free — fix grainy images, scanned document speckles, and low-light photo noise in your browser. No uploads, no sign-up.'
-    : isAvifToJpg
-    ? 'Free online AVIF to JPG converter — convert AVIF images to JPEG format instantly in your browser. No uploads, no sign-up, no limits. The best free AVIF to JPG converter online.'
-    : isBackgroundRemover
-    ? 'Private AI background remover — remove image backgrounds without uploading to any server. Runs entirely in your browser using Transformers.js. No sign-up, no limits — the most private browser-based background removal tool online.'
-    : 'Free online ID photo maker — create US passport, UK visa, India, and EU ID photos with correct dimensions. Print-ready 4x6 layout with multiple copies. Browser-based, no uploads.',
+    ? 'Fix grainy photos without uploading — free browser-based image denoiser with median filter and Gaussian blur mode. Remove salt-and-pepper noise and high-ISO grain. Privacy-first, no sign-up.'
+     : isAvifToJpg
+     ? 'Convert AVIF to JPG without uploading — free browser-based AVIF to JPEG converter for compatibility with Windows, Android, and legacy platforms. Privacy-first, no sign-up, unlimited.'
+     : isFlipper
+     ? 'Mirror images horizontally or vertically in your browser — flip photos without uploading. Perfect for correcting selfie mirror reversal and creating symmetrical compositions. Free, no sign-up, all processing is local.'
+     : isColorCorrection
+     ? 'Fix dark, washed-out, or overexposed photos in your browser — adjust brightness, contrast, saturation, and exposure locally. No upload image color correction tool that keeps your photos private. Free, no sign-up.'
+     : isBlurImage
+     ? 'Blur faces, license plates, and private information in screenshots without uploading — browser-based privacy blur tool. Adjustable strength with real-time preview. Free, no sign-up, all processing stays on your device.'
+     : isBatchRenamer
+     ? 'Rename multiple images at once in your browser — batch image renamer with prefix, suffix, sequential numbering, find and replace. SEO-friendly filenames without uploading. Free, no sign-up, unlimited.'
+     : isBackgroundRemover
+      ? 'Private AI background remover — remove backgrounds from images without uploading to any server. This no upload background remover runs entirely on your device using ONNX Runtime WebAssembly. The most private browser-based background removal tool online — free, no sign-up.'
+      : isTextToImage
+      ? 'Generate images from text descriptions using AI — free, no sign-up needed. Type any prompt and get a unique AI-generated image in your browser using the FLUX model. No API keys, no accounts, no limits.'
+      : isArtFilter
+      ? 'Apply artistic effects to photos without AI or uploads — free browser-based algorithmic art filter with oil painting, pencil sketch, watercolor, mosaic, and more. Privacy-first Canvas effects, no sign-up.'
+      : isMemeGenerator
+      ? 'Create custom memes online free without sign-up — add classic top and bottom text to any image with Impact font and custom styling. Browser-based meme maker with no watermark, no uploads to server.'
+      : isAspectRatio
+      ? 'Calculate image aspect ratio online free — enter any width and height to find the simplified ratio, decimal value, and orientation. Upload an image to instantly detect its aspect ratio. Browser-based calculator, no sign-up or server uploads needed.'
+      : isImageToBase64
+      ? 'Convert images to Base64 online free — encode any image as a Data URL or Raw Base64 string. One-click copy, instant preview, and size comparison. All processing is local and private — no uploads, no servers.'
+      : isQrCodeGenerator
+      ? 'Generate custom QR codes online free — create QR codes for URLs, WiFi networks, vCards, email, SMS, and phone numbers. Customize colors, size, and error correction. Download as PNG or SVG with no sign-up.'
+      : isImageDimensionChecker
+      ? 'Check image dimensions online free — upload any image to instantly see its width, height, aspect ratio, orientation, megapixels, and resolution class. Compare against 18 standard resolutions. All processing is local and private — no uploads, no servers.'
+      : 'Free online ID photo maker — create US passport, UK visa, India, and EU ID photos with correct dimensions. Print-ready 4x6 layout with multiple copies. Browser-based, no uploads.',
   url: `${SITE_URL}${toolSlug}`,
 });
 
@@ -356,7 +385,7 @@ const howTo = isCropper
       : isBackgroundRemover
       ? {
       name: 'How to Remove Background from Image Without Uploading to Server',
-      description: 'A step-by-step guide to using ToolBox Image Private AI Background Remover — a no upload background remover that runs entirely in your browser.',
+      description: 'Learn how to remove backgrounds from images without uploading to any server using this private on-device AI background remover — a true no upload background remover that runs entirely in your browser.',
       steps: [
         { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file. Supports JPG, PNG, and WebP.' },
         { name: 'AI processes the image', text: 'The AI model analyzes your image and automatically detects the foreground subject. A loading bar shows the model download progress on first use.' },
@@ -374,8 +403,91 @@ const howTo = isCropper
         { name: 'Choose JPG output', text: 'Select JPG as your target format from the dropdown.' },
         { name: 'Download your JPG', text: 'Click download to save your converted image.' },
       ],
-    }
-      : {
+      }
+        : isMemeGenerator
+      ? {
+        name: 'How to Create a Meme Online Free',
+        description: 'Make custom memes in your browser with top and bottom text — no sign-up, no watermark, no uploads to server.',
+        steps: [
+          { name: 'Upload your image', text: 'Click the upload area or drag and drop any image file. Supports JPG, PNG, WebP, AVIF, and GIF.' },
+          { name: 'Enter your text', text: 'Type your top text and bottom text in the input fields. The text auto-sizes to fit your image width.' },
+          { name: 'Customize style', text: 'Choose a font, adjust text size (or keep auto-size on), pick text and stroke colors, and set stroke width for the classic meme look.' },
+          { name: 'Preview the meme', text: 'See your meme rendered in real time. Click Apply to confirm and see the full preview with dimensions.' },
+          { name: 'Download', text: 'Click download to save your meme as a PNG image. All processing stays on your device — nothing is uploaded.' },
+        ],
+      }
+        : isAspectRatio
+      ? {
+        name: 'How to Calculate Aspect Ratio of an Image Online Free',
+        description: 'A step-by-step guide to finding and calculating image aspect ratios using ToolBox Image Aspect Ratio Calculator.',
+        steps: [
+          { name: 'Enter dimensions or upload an image to find its aspect ratio', text: 'Type in your width and height values, or upload any image to auto-detect its dimensions and calculate its aspect ratio instantly. Supports JPG, PNG, WebP, and AVIF.' },
+          { name: 'Choose a calculation mode', text: 'Use "Dimensions → Ratio" to find the simplified ratio, "Ratio → Dimensions" to find missing values from a preset ratio, or "Resize" to scale while keeping proportions.' },
+          { name: 'Select a preset ratio', text: 'Pick from 10 common presets — 16:9, 9:16, 4:3, 3:2, 1:1, 21:9, 4:5, 5:4, 2:1, 32:9 — or enter a custom ratio.' },
+          { name: 'Read your results', text: 'View the simplified ratio, decimal value, orientation (landscape/portrait/square), closest standard ratio, resolution, and total pixel count.' },
+          { name: 'Use the visual preview', text: 'See a live shape visualization of your aspect ratio that updates in real time as you change values.' },
+        ],
+      }
+        : isImageToBase64
+      ? {
+        name: 'How to Convert an Image to Base64 Online',
+        description: 'A step-by-step guide to encoding images as Base64 strings using ToolBox Image to Base64 Converter.',
+        steps: [
+          { name: 'Upload your image', text: 'Click the upload area or drag and drop an image file, or paste an image from your clipboard. Supports JPG, PNG, WebP, AVIF, GIF, and SVG.' },
+          { name: 'Choose output mode', text: 'Toggle between Data URL (includes MIME type prefix) and Raw Base64 (just the encoded string) based on your use case.' },
+          { name: 'Copy Base64 string', text: 'Click the copy button to copy the Base64 output to your clipboard. See the file size comparison with the overhead percentage.' },
+          { name: 'Use the code snippets', text: 'Copy ready-to-use HTML/CSS code snippets for embedding the Base64 image inline.' },
+          { name: 'Done', text: 'Paste the copied Base64 string into your HTML, CSS, JavaScript, or wherever you need it. No data is uploaded — everything stays in your browser.' },
+        ],
+      }
+        : isQrCodeGenerator
+      ? {
+        name: 'How to Generate a QR Code Online Free',
+        description: 'A step-by-step guide to creating custom QR codes using ToolBox Image QR Code Generator.',
+        steps: [
+          { name: 'Choose QR code type', text: 'Select from 6 types — URL/Text, WiFi, vCard, Email, SMS, or Phone. Each type shows relevant input fields.' },
+          { name: 'Enter your content', text: 'Fill in the fields based on your selected type. For URLs, paste the link. For WiFi, enter SSID and password.' },
+          { name: 'Customize design', text: 'Pick foreground and background colors. Adjust the QR code size (100-1000px) and error correction level (L/M/Q/H).' },
+          { name: 'Preview live', text: 'See your QR code update in real time as you change content and customization options.' },
+          { name: 'Download or copy', text: 'Download as PNG or SVG, or copy the QR code image to your clipboard. All processing stays on your device.' },
+        ],
+      }
+        : isImageDimensionChecker
+      ? {
+        name: 'How to Check Image Dimensions Online',
+        description: 'A step-by-step guide to checking image dimensions and resolution using ToolBox Image Dimension Checker.',
+        steps: [
+          { name: 'Upload your image', text: 'Click the upload area or drag and drop any image file. Supports JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC.' },
+          { name: 'View dimensions', text: 'Instantly see the exact pixel width and height, file size, and file type displayed in detailed information cards.' },
+          { name: 'Check aspect ratio and orientation', text: 'The tool automatically calculates the simplified aspect ratio and detects whether the image is landscape, portrait, or square.' },
+          { name: 'Check resolution class', text: 'See the megapixel count and resolution classification — from Thumbnail to 8K UHD — to understand image quality.' },
+          { name: 'Compare with standards', text: 'Review the 18 standard resolution table to see which display standard your image matches or is closest to.' },
+        ],
+      }
+        : isArtFilter
+      ? {
+        name: 'How to Apply Artistic Effects to Photos Online',
+        description: 'A step-by-step guide to applying artistic filters to images using ToolBox Image Art Filter.',
+        steps: [
+          { name: 'Upload your image', text: 'Click the upload area or drag and drop any image file. Supports JPG, PNG, WebP, and AVIF up to 1200px max dimension.' },
+          { name: 'Choose an art style', text: 'Select from 8 artistic filters: Oil Painting, Pencil Sketch, Watercolor, Mosaic, Neon Glow, Pop Art, Pointillism, or Crosshatch.' },
+          { name: 'Adjust strength', text: 'Use the strength slider (0-100%) to control the intensity of the artistic effect on your image.' },
+          { name: 'Preview the result', text: 'See a live before/after preview of your image with the selected filter applied.' },
+          { name: 'Download your artwork', text: 'Click download to save your artistic image as a high-quality PNG. All processing stays on your device.' },
+        ],
+      }
+      : isTextToImage
+      ? {
+        name: 'How to Generate Images from Text Online Free',
+        description: 'Create stunning AI images from text descriptions using our free text-to-image generator. No sign-up required.',
+        steps: [
+          { name: 'Enter your prompt', text: 'Type a detailed description of the image you want to generate in the text area.' },
+          { name: 'Choose settings', text: 'Select image size (square, landscape, portrait, or wide), model, and optional seed for reproducible results.' },
+          { name: 'Generate the image', text: 'Click the Generate button and wait a few seconds for the AI to create your image.' },
+          { name: 'Download or regenerate', text: 'Download your image as PNG, or modify the prompt and generate again for different results.' },
+        ],
+      }
+        : {
       name: 'How to Rotate an Image Online',
       description: 'A step-by-step guide to rotating and flipping images using ToolBox Image Rotator.',
       steps: [
@@ -400,6 +512,58 @@ if (isHeicConverter) {
     { q: 'Does converting HEIC to JPEG lose quality?', a: 'JPEG is a lossy format, so some quality loss occurs during the conversion from HEIC. However, at higher quality settings (92% or above), the difference is visually imperceptible. The HEIC file itself was already compressed using HEVC, so the conversion adds JPEG compression on top of that.' },
   ];
 }
+
+const textToImageFaq = [
+  { q: 'What is a text-to-image generator?', a: 'A text-to-image generator is an AI-powered tool that creates images from written descriptions. You type a prompt describing what you want to see, and the AI generates a unique image matching your description.' },
+  { q: 'Is this text-to-image generator really free?', a: 'Yes, completely free. No sign-up, no credit card, no API keys required. We use the Pollinations.ai free API to generate images.' },
+  { q: 'What model does this tool use?', a: 'The default model is FLUX, which produces high-quality images from text descriptions. Other available models include FLUX-Realism for photorealistic outputs, FLUX-Anime for anime-style images, and Any-Dark for moody dark scenes.' },
+  { q: 'Can I use the generated images commercially?', a: 'Images generated through this tool are free to use for personal and commercial purposes. However, we recommend reviewing Pollinations.ai\'s terms of service for the most up-to-date information on commercial usage rights.' },
+  { q: 'Why does it say "Rate limited" when I generate?', a: 'The free Pollinations.ai API has a rate limit of approximately 1 request per 15 seconds for anonymous users. If you see a rate limit warning, simply wait a few seconds before generating again.' },
+  { q: 'Can I control the image size?', a: 'Yes, you can choose from four preset sizes: Square (1024×1024), Landscape (1280×720), Portrait (720×1280), and Wide (1920×1080).' },
+  { q: 'How do I get the same image again?', a: 'Use the "Seed" option. Set a specific seed number (e.g., 42) instead of "Random", and the same prompt with the same seed will produce the same image every time.' },
+  { q: 'Is my privacy protected when using this tool?', a: 'Your text prompt is sent to Pollinations.ai\'s servers to generate the image. The generated image is displayed in your browser and is not stored on our servers. We recommend not including sensitive personal information in your prompts.' },
+];
+
+const memeFaq = [
+  { q: 'What is a meme generator online free no sign-up?', a: 'A meme generator online free no sign-up is a web-based tool that lets you create custom memes by adding text to images without requiring registration or payment. ToolBox Image Meme Generator is fully free, has no sign-up, no watermarks, and processes everything locally in your browser.' },
+  { q: 'Can I make memes without uploading to a server?', a: 'Yes! ToolBox Image Meme Generator processes everything locally using the HTML5 Canvas API. Your images never leave your computer. You can verify this by opening your browser\'s Network tab — zero outbound requests during meme creation.' },
+  { q: 'What font does this meme maker use?', a: 'The default font is Impact — the classic meme font used in traditional internet memes. You can also choose from Arial, Arial Black, Comic Sans MS, Courier New, Georgia, Times New Roman, Trebuchet MS, and Verdana.' },
+  { q: 'How do I add text to a meme?', a: 'Upload your image, then type your text in the Top Text and Bottom Text input fields. The text is automatically centered and styled with white fill and black stroke for the classic meme look. Toggle auto-size on or off to control font size manually.' },
+  { q: 'Can I customize the text style?', a: 'Yes. You can change the font family, font size, text color, stroke color, and stroke width. Toggle auto-size on for automatic text fitting, or off for manual size control.' },
+  { q: 'Is there a watermark on the generated memes?', a: 'No. ToolBox Image Meme Generator is completely watermark-free. There are no watermarks, logos, or branding added to your images. You get a clean PNG download with just your image and text.' },
+  { q: 'What image formats are supported?', a: 'You can upload JPEG, PNG, WebP, AVIF, and GIF images. The output is always a high-quality PNG file with your meme text applied.' },
+  { q: 'Can I make memes on my phone?', a: 'Yes, the tool is fully responsive and works on mobile browsers. Upload photos from your phone\'s gallery, add text, and download memes directly to your device.' },
+];
+
+const imageToBase64Faq = [
+  { q: 'What is a Base64 data URI?', a: 'A Base64 data URI is a way to embed image data directly in HTML or CSS without requiring a separate file. It follows the format <code>data:image/png;base64,iVBORw0KGgo...</code>. The string includes the MIME type prefix (<code>data:image/png;base64,</code>) followed by the actual Base64-encoded image data. Data URIs are supported by all modern browsers and eliminate the need for extra HTTP requests for small images.' },
+  { q: 'Does this Base64 converter work offline?', a: 'Yes. Once the page has loaded, it works entirely in your browser using the HTML5 Canvas API and File API. No data is sent to any server. If you have already visited the page, it will work fully offline.' },
+  { q: 'What image formats are supported for Base64 conversion?', a: 'ToolBox Image to Base64 Converter supports all formats the browser can render: JPEG, PNG, WebP, AVIF, GIF, and SVG. The output prefix automatically adjusts to the correct MIME type based on your image format.' },
+  { q: 'What is the difference between Data URL and Raw Base64?', a: 'A Data URL includes the MIME type prefix (<code>data:image/png;base64,...</code>) and can be used directly in HTML <code>src</code> attributes or CSS <code>url()</code> values. Raw Base64 is just the encoded string without any prefix — useful when you need to add your own prefix or send the data to an API that expects raw base64 input.' },
+  { q: 'Is my image uploaded to any server?', a: 'No. Everything stays in your browser. The image is read using the File API and converted to Base64 using the Canvas API. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests during conversion.' },
+  { q: 'Does Base64 encoding increase file size?', a: 'Yes, Base64 encoding increases the file size by approximately 33% due to the encoding overhead. The tool shows you a size comparison (original vs Base64) with the exact overhead percentage so you can decide if inline embedding is appropriate for your use case.' },
+];
+
+const qrCodeFaq = [
+  { q: 'Can I change the QR code colors?', a: 'Yes. You can customize both the foreground color and background color using the color pickers. Change the foreground (dots) to match your brand colors and the background to contrast with where the QR code will be displayed.' },
+  { q: 'What error correction level should I use?', a: 'Level M (Medium — 15% recovery) is recommended for general use. L (Low — 7%) works for clean, high-contrast prints. Q (Quartile — 25%) is better for codes on curved surfaces or with minor obstructions. H (High — 30%) provides maximum durability and works on damaged or dirty surfaces.' },
+  { q: 'Can I download as SVG?', a: 'Yes. ToolBox Image QR Code Generator supports both PNG and SVG download formats. SVG is ideal for print materials, large formats, and any use case requiring vector scalability without quality loss.' },
+  { q: 'Do QR codes expire?', a: 'Static QR codes (generated from this tool) never expire — they encode the data directly into the QR pattern and will work indefinitely. Dynamic QR codes (from third-party services) can expire or be modified because they redirect through a server. Our tool generates only static, permanent QR codes.' },
+  { q: 'Can I generate a QR code for WiFi?', a: 'Yes. Select the WiFi type, enter your network SSID (name), password, and choose the security type (WPA/WPA2/WEP/None). The generated QR code can be scanned by any smartphone to automatically connect to your WiFi network without typing the password.' },
+  { q: 'What is a vCard QR code?', a: 'A vCard QR code encodes contact information — name, phone number, email, organization, and website — into a QR pattern. When scanned, it allows the user to save your contact details directly to their phone\'s address book with a single tap. Perfect for business cards, event badges, and networking.' },
+  { q: 'Can I generate QR codes on my phone?', a: 'Yes. The tool is fully responsive and works on any modern mobile browser. Generate and download QR codes directly from your smartphone or tablet.' },
+];
+
+const dimensionCheckerFaq = [
+  { q: 'How do I check the dimensions of an image?', a: 'Upload the image to our free Image Dimension Checker tool. It instantly reads the pixel width and height using the browser\'s native Image API. You will see the exact dimensions in pixels (e.g., 1920 × 1080), file size, aspect ratio, orientation, megapixels, and resolution class — all without uploading your image to any server.' },
+  { q: 'What image formats are supported?', a: 'The Image Dimension Checker supports all formats the browser can render: JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC. Simply upload any image file and the tool reads the dimensions using the browser\'s built-in image decoding.' },
+  { q: 'Is my image uploaded to a server?', a: 'No. Everything is processed locally in your browser using the HTML5 File API and Image API. Your image never leaves your device. You can verify this by checking the Network tab in your browser\'s developer tools — there are zero outbound requests.' },
+  { q: 'What is a resolution class?', a: 'Based on the total pixel count and dimensions, the tool classifies your image into a resolution category: Thumbnail (under 0.15 MP), SD (Standard Definition), HD (720p+), Full HD (1080p+), 4K UHD, or 8K UHD. This helps you understand the quality and usability of your image for different purposes like printing, web display, or social media.' },
+  { q: 'How does the standard resolution comparison work?', a: 'The tool compares your image against 18 common display standards — from QQVGA (160×120) all the way up to 8K UHD (7680×4320). When your image matches a known standard exactly, that row is highlighted. If there is no exact match, the tool identifies the closest standard by pixel count, making it easy to understand what resolution tier your image belongs to.' },
+  { q: 'Can I check multiple images at once?', a: 'Currently, the tool processes one image at a time. Upload a new image to replace the previous one, or use the Clear button to reset and upload a different image.' },
+  { q: 'What does the aspect ratio tell me?', a: 'The aspect ratio is the proportional relationship between width and height (e.g., 16:9, 4:3, 1:1). It helps you understand how your image will look on different screens and whether it matches standard display formats. Our tool automatically calculates and displays the simplified ratio along with the orientation (landscape, portrait, or square).' },
+  { q: 'Can I use this tool on mobile?', a: 'Yes. The Image Dimension Checker is fully responsive and works on any device with a modern browser including smartphones, tablets, and desktops.' },
+];
 
 const faqItems = isConverter
   ? [
@@ -594,13 +758,13 @@ const faqItems = isConverter
     ]
       : isBackgroundRemover
       ? [
-      { q: 'How to remove background from image without uploading to server?', a: 'Upload your image to ToolBox Image Private Background Remover — the best <strong>no upload background remover</strong> available online. The AI model (RMBG-1.4) runs entirely in your browser using Transformers.js — your image never leaves your device. The AI detects the foreground subject and removes the background locally. Choose from preset colors or custom hex, preview the result, and download as PNG. No sign-up, no server uploads.' },
-      { q: 'Is there a private AI background remover that does not upload images?', a: 'Yes. ToolBox Image Background Remover is a fully <strong>private background remover</strong> that processes everything in your browser using ONNX Runtime WebAssembly. Unlike Remove.bg, Adobe Express, or Canva which send images to their servers, our tool never uploads your image anywhere. The only network request is the initial AI model download from Hugging Face (~40MB, cached after first use) — making it the most <strong>private background remover</strong> for sensitive images.' },
-      { q: 'How accurate is a browser based background remover compared to cloud services?', a: 'The RMBG-1.4 model used in this <strong>browser based background remover</strong> is highly accurate for most subjects including people, products, pets, and objects. It performs especially well with clear subject-background contrast. Complex edges like hair or fur may show minor artifacts, but results are impressive for a fully client-side solution running via WebAssembly — no server needed.' },
+      { q: 'How to remove background from image without uploading to server?', a: 'Upload your image to ToolBox Image Private Background Remover — the best <strong>no upload background remover</strong> available online. The AI model (BritishWerewolf/U-2-Netp — Apache-2.0) runs entirely in your browser using ONNX Runtime Web — your image never leaves your device. The AI detects the foreground subject and removes the background locally. Choose from preset colors or custom hex, preview the result, and download as PNG. No sign-up, no server uploads — this is the most private browser-based background removal online.' },
+      { q: 'Is there a private AI background remover that does not upload images?', a: 'Yes. ToolBox Image Background Remover is a fully <strong>private background remover</strong> that processes everything in your browser using ONNX Runtime WebAssembly. Unlike Remove.bg, Adobe Express, or Canva which send images to their servers, our tool never uploads your image anywhere. The only network request is the initial AI model download (~4.4MB, cached after first use) — making it the most <strong>private background remover</strong> for sensitive images.' },
+      { q: 'How accurate is a browser based background remover compared to cloud services?', a: 'This <strong>browser based background remover</strong> uses the U²-Netp model which is highly accurate for most subjects including people, products, pets, and objects. It produces soft alpha mattes that handle edges like hair and fur smoothly — rivaling cloud services. Results are impressive for a fully <strong>on-device background removal</strong> solution running via WebAssembly — no server needed, true privacy.' },
       { q: 'What image formats are supported for background removal?', a: 'You can upload JPEG, PNG, and WebP images. The result is always downloaded as PNG to preserve transparency or the selected background color.' },
-      { q: 'Why does the browser based background remover show a loading bar on first use?', a: 'The AI model (RMBG-1.4, ~40MB) downloads once before processing your first image. It is cached by your browser for subsequent visits, so the loading bar only appears on the very first use. After that, this <strong>browser based background remover</strong> processes images instantly.' },
+      { q: 'Why does the browser based background remover show a loading bar on first use?', a: 'The AI model (~4.4MB) downloads once before processing your first image. It is cached by your browser for subsequent visits, so the loading bar only appears on the very first use. After that, this <strong>browser based background remover</strong> processes images instantly — true local AI background removal.' },
       { q: 'Can I set a custom background color?', a: 'Yes. In addition to the preset colors (Transparent, White, Black, Blue, Green), you can enter any hex color code to set a custom background. The preview updates instantly when you change the color.' },
-      { q: 'What is the best image for background removal without uploading?', a: 'Images with a clear, well-lit subject against a contrasting background work best. Solid color backgrounds (like green screen or white studio backgrounds) produce the most accurate results. Avoid busy backgrounds with similar colors to the subject — the <strong>no upload background remover</strong> works best with clear subject separation.' },
+      { q: 'What is the best image for background removal without uploading?', a: 'Images with a clear, well-lit subject against a contrasting background work best. Solid color backgrounds (like green screen or white studio backgrounds) produce the most accurate results. Avoid busy backgrounds with similar colors to the subject — this <strong>no upload background remover</strong> works best with clear subject separation.' },
     ]
       : isAvifToJpg
       ? [
@@ -613,7 +777,37 @@ const faqItems = isConverter
       { q: 'Can I convert multiple AVIF files at once?', a: 'This tool converts one file at a time. For batch conversion, try our Image Converter tool which supports AVIF to JPG batch processing.' },
       { q: 'Which browsers support this tool?', a: 'Any modern browser that supports Canvas and AVIF decoding, including Chrome, Firefox, Safari, and Edge.' },
     ]
-      : [
+      : isArtFilter
+      ? [
+        { q: 'What is the best browser based photo art filter that runs locally?', a: 'ToolBox Image Art Filter is a browser based photo art filter that runs entirely on your device using HTML5 Canvas algorithms, not AI. All eight artistic effects — oil painting, pencil sketch, watercolor, mosaic, neon glow, pop art, pointillism, and crosshatch — process your images locally with zero server uploads and zero model downloads, making it the most private algorithmic photo art filter available online.' },
+        { q: 'How do I apply an oil painting effect without AI?', a: 'Upload your photo, select the Oil Painting filter, and adjust the strength slider. The Canvas-based algorithm creates brushstroke effects by analyzing color histograms in local pixel regions — no neural networks, no AI models, no server processing. This algorithmic oil painting effect without AI delivers instant results entirely in your browser.' },
+        { q: 'Can I create a pencil sketch photo effect with no sign up?', a: 'Yes, absolutely. The Pencil Sketch filter uses edge detection and Gaussian blur to create a hand-drawn pencil effect. This pencil sketch photo effect no sign up tool runs entirely in your browser — no account creation, no email required, no watermarks, unlimited usage.' },
+        { q: 'Where can I find a free image neon glow effect online?', a: 'ToolBox Image Art Filter provides a free image neon glow effect online. The Neon Glow filter detects edges using gradient computation and applies bright neon-colored highlights. Unlike AI-based alternatives, this Canvas-powered effect renders instantly with no model downloads and no server uploads.' },
+        { q: 'How does this privacy art filter tool differ from AI art generators?', a: 'This privacy art filter tool processes everything on-device using deterministic Canvas algorithms — histogram analysis, median filtering, edge detection, color quantization. No images leave your device, no data is collected, and no AI models are required. AI art generators typically need cloud servers or 500MB+ model downloads; this algorithmic tool works with zero network requests after the initial page load.' },
+        { q: 'Can I make a free photo to mosaic online without uploading?', a: 'Yes. The Mosaic filter divides your image into grid cells and fills each with the average pixel color — all processed locally in your browser. This free photo to mosaic online tool keeps your images on your device, works with no sign-up, and adjusts tile size from fine detail to chunky pixel blocks.' },
+      ]
+      : isTextToImage
+      ? textToImageFaq
+        : isMemeGenerator
+      ? memeFaq
+        : isAspectRatio
+      ? [
+        { q: 'How do I calculate the aspect ratio of an image?', a: 'To calculate the aspect ratio of an image, divide the width by the height, then simplify the fraction to its lowest terms by dividing both numbers by their greatest common divisor (GCD). For example, an image that is 1920×1080: divide 1920 and 1080 by 120 to get 16:9. Our calculator does this automatically — just enter your width and height or upload an image to find its aspect ratio instantly.' },
+        { q: 'How to find aspect ratio of an image without a calculator?', a: 'Open the image properties on your computer to find its pixel dimensions (width × height). Divide the width by the height to get the decimal ratio. For example, 1920 ÷ 1080 = 1.78. Then find the closest standard ratio: 1.78 correlates to 16:9, 1.33 is 4:3, 1.50 is 3:2, and 1.00 is 1:1 square.' },
+        { q: 'What is 16:9 aspect ratio used for?', a: '16:9 is the widescreen standard for HDTV, YouTube videos, modern monitors, and streaming content. Common 16:9 resolutions include 1920×1080 (Full HD), 1280×720 (HD), and 3840×2160 (4K UHD). It is the most widely used image aspect ratio for video content.' },
+        { q: 'What is 9:16 aspect ratio?', a: '9:16 is a vertical aspect ratio (portrait mode) used for TikTok, Instagram Reels, YouTube Shorts, and mobile-first video. Common 9:16 resolutions include 1080×1920. It is the standard for vertical video content on social media platforms.' },
+        { q: 'How do I find the aspect ratio of an image online?', a: 'Upload the image to our free tool and it will automatically detect the pixel dimensions and calculate the aspect ratio for you. All processing is done locally in your browser — your image never leaves your device. You can also enter width and height manually to get the simplified ratio.' },
+        { q: 'What is the difference between aspect ratio and resolution?', a: 'Aspect ratio describes the proportional shape of an image (width-to-height ratio like 16:9), while resolution describes the total pixel dimensions (like 1920×1080). Multiple resolutions can share the same aspect ratio — for example, 1920×1080, 1280×720, and 3840×2160 all have a 16:9 image aspect ratio.' },
+        { q: 'How to resize an image without changing aspect ratio?', a: 'Use the Resize mode in our tool. Enter your original width and height, then enter either your target width OR target height. The calculator automatically computes the other dimension to maintain the exact same aspect ratio. This prevents stretching, squishing, or black bars.' },
+        { q: 'What aspect ratio should I use for social media posts?', a: 'Each platform has different requirements: 1:1 square for Instagram feed posts, 4:5 portrait for Instagram feed (fills more screen), 9:16 for Instagram Stories, TikTok and Reels, 16:9 for YouTube and Facebook videos, and 1.91:1 for Facebook link previews. Use our aspect ratio checker to find the right dimensions.' },
+      ]
+        : isImageToBase64
+      ? imageToBase64Faq
+        : isQrCodeGenerator
+      ? qrCodeFaq
+        : isImageDimensionChecker
+      ? dimensionCheckerFaq
+        : [
       { q: _('rotator.faq.q1'), a: _('rotator.faq.a1') },
       { q: _('rotator.faq.q2'), a: _('rotator.faq.a2') },
       { q: _('rotator.faq.q3'), a: _('rotator.faq.a3') },
@@ -646,7 +840,7 @@ const howToLd = howToSchema(howTo.steps);
     <!-- Main SEO Content -->
     <Prose>
       {isConverter && <>
-        <h2>Free Online Image Converter — Convert PNG, JPG, WebP & AVIF</h2>
+        <h2>Convert Images Without Uploading — Privacy-First Browser Image Converter for PNG, JPG, WebP & AVIF</h2>
         <p>
           ToolBox Image Converter is a fast, browser-based tool for converting images
           between the most popular web formats. Whether you need to convert PNG to JPG,
@@ -706,7 +900,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isRotator && <>
-        <h2>Free Online Image Rotator — Rotate & Flip Images Online</h2>
+        <h2>Rotate Images in Your Browser Without Uploading — Free Privacy-First Photo Rotator & Flipper</h2>
         <p>
           ToolBox Image Rotator is a fast browser-based tool for rotating and flipping
           images. Whether you need to rotate a photo 90 degrees, flip an image horizontally,
@@ -763,7 +957,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isResizer && <>
-        <h2>Free Online Image Resizer — Resize for Social Media & More</h2>
+        <h2>Resize Photos for Social Media Without Uploading — Browser-Based Privacy-First Image Resizer</h2>
         <p>
           ToolBox Image Resizer is a powerful, browser-based tool for resizing images
           to any dimensions. Whether you need to resize images for Instagram, Facebook, X/Twitter,
@@ -819,7 +1013,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isWatermark && <>
-        <h2>Free Online Image Watermark Tool — Add Watermarks to Images</h2>
+        <h2>Add Text Watermark to Photos Without Uploading — Browser-Based Privacy-First Image Watermark Tool</h2>
         <p>
           ToolBox Image Watermark is a fast, browser-based tool for adding <strong>text
           watermarks</strong> to your images. Whether you need to protect your photography portfolio,
@@ -881,7 +1075,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isMetadata && <>
-        <h2>Free Online Image Metadata Viewer — View & Strip EXIF Data</h2>
+        <h2>View and Remove EXIF Data Without Uploading — Strip GPS and Camera Metadata in Browser for Privacy</h2>
         <p>
           ToolBox Image Metadata Viewer is a fast browser-based tool for viewing and
           removing <strong>EXIF metadata</strong> from your images. Whether you need to inspect
@@ -943,7 +1137,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isPassport && <>
-        <h2>Free Online Passport Photo Maker — Create Passport Size Photos for Any Country</h2>
+        <h2>Create Passport Photos Online Without Uploading — Browser-Based ID Photo Maker for US, UK, India & More</h2>
         <p>
           ToolBox Image <strong>Passport Photo Maker</strong> is a fast browser-based
           tool for creating <strong>passport size photos</strong> and ID photos that meet official
@@ -1036,7 +1230,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isCropper && <>
-        <h2>Free Online Image Cropper — Crop Images with Aspect Ratio Presets</h2>
+        <h2>Crop Photos to Exact Aspect Ratios Without Uploading — Privacy-First Browser Image Cropper</h2>
         <p>
           ToolBox Image Cropper is a fast browser-based tool for cropping images to any
           aspect ratio or dimension. Whether you need to <strong>crop images online</strong> for
@@ -1098,7 +1292,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isHeicConverter && <>
-        <h2>Free Online HEIC Converter — Convert HEIC/HEIF to JPG, PNG & WebP</h2>
+        <h2>Open Apple HEIC Photos on Windows or Android — Convert HEIC to JPG Without Uploading</h2>
         <p>
           ToolBox Image <strong>HEIC Converter</strong> is a fast browser-based tool for converting
           <strong>Apple HEIC/HEIF photos to JPEG, PNG, or WebP</strong>. If you have an iPhone or iPad,
@@ -1175,7 +1369,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isSignature && <>
-        <h2>Free Online Signature Resizer — Resize Your Signature for Any Use</h2>
+        <h2>Resize Email Signature Without Uploading — Browser-Based Signature Resizer for Gmail & Outlook</h2>
         <p>
           Your signature is one of your most personal and frequently used digital assets. Whether you
           need a professional email signature, a clean document signature for PDF contracts, or a
@@ -1249,7 +1443,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isImageToPdf && <>
-        <h2>Free Online Image to PDF Converter — Combine Images into a Single PDF</h2>
+        <h2>Convert Images to PDF Without Uploading — Merge JPG, PNG & WebP into a Single PDF in Browser</h2>
         <p>
           ToolBox Image <strong>to PDF</strong> is a fast browser-based tool for <strong>converting images to PDF</strong>
           and <strong>combining multiple images into a single PDF document</strong>. Whether you need to <strong>convert JPG to PDF</strong>,
@@ -1321,7 +1515,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
       </>}
       {isCircleCrop && <>
-        <h2>Free Online Circle Crop Tool — Crop Images into Perfect Circles</h2>
+        <h2>Crop Images into Circles Without Uploading — Browser-Based Circular Avatar & Profile Picture Maker</h2>
         <p>
           ToolBox Image <strong>Circle Crop</strong> is a fast browser-based tool for <strong>cropping images into perfect circles</strong>
           with a drag-and-drop overlay. Whether you need <strong>circular profile pictures</strong>, <strong>round avatars</strong>,
@@ -1376,7 +1570,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
       </>}
       {isSharpen && <>
-        <h2>Free Online Image Sharpener — Enhance Photo Clarity Instantly</h2>
+        <h2>Fix Blurry Photos Without Uploading — Browser-Based Privacy-First Image Sharpening Tool</h2>
         <p>
           ToolBox Image <strong>Sharpen</strong> is a fast browser-based tool for <strong>sharpening blurry images</strong>
           and enhancing photo details using a simple strength slider. Whether you need to <strong>fix soft focus</strong>,
@@ -1419,7 +1613,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
       </>}
       {isDominantColorExtractor && <>
-        <h2>Free Online Dominant Color Extractor — Extract Color Palettes from Any Image</h2>
+        <h2>Extract Color Palette from Image Without Uploading — Browser-Based Dominant Color Extractor for Designers</h2>
         <p>
           ToolBox Image <strong>Dominant Color Extractor</strong> is a fast browser-based tool for <strong>extracting dominant colors from any image</strong>
           using intelligent color quantization. Whether you need to <strong>find the most prominent colors in a photo</strong>,
@@ -1464,7 +1658,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
       </>}
       {isColorPicker && <>
-        <h2>Free Online Color Picker from Image — Pick HEX, RGB & HSL Colors Instantly</h2>
+        <h2>Pick Colors from Images Without Uploading — Browser-Based Color Picker with HEX, RGB & HSL Values</h2>
         <p>
           ToolBox Image <strong>Color Picker from Image</strong> is a fast browser-based tool for <strong>picking colors from any image</strong>
           with pixel-perfect precision. Whether you need to <strong>extract colors from a photo</strong>, <strong>find the HEX code of a specific pixel</strong>,
@@ -1517,7 +1711,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
       </>}
       {isImageRedactor && <>
-        <h2>Free Online Image Redactor — Blur, Pixelate & Blackout Sensitive Information</h2>
+        <h2>Blur Faces and Pixelate Text in Screenshots Without Uploading — Browser-Based Privacy Redaction Tool</h2>
         <p>
           ToolBox Image <strong>Redactor</strong> is a fast browser-based tool for <strong>redacting sensitive information from images</strong>
           by applying blur, pixelation, or blackout effects. Whether you need to <strong>blur faces in photos</strong>,
@@ -1568,7 +1762,7 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
       </>}
       {isSvgOptimizer && <>
-        <h2>Free Online SVG Optimizer — Minify & Compress SVG Files</h2>
+        <h2>Reduce SVG File Size Without Uploading — Browser-Based Privacy-First SVG Optimizer & Minifier</h2>
         <p>Our free <strong>SVG optimizer</strong> is a browser-based tool that <strong>optimizes SVG</strong> files by removing metadata, comments, editor data, and redundant code. Whether you need to <strong>compress SVG</strong> files for faster page loads or <strong>minify SVG</strong> code before deployment, this tool handles it all. Powered by <strong>SVGO</strong> (the industry-standard SVG compression tool), it processes everything locally — your files never leave your device. This <strong>free SVG optimizer</strong> is perfect for developers and designers who want to <strong>optimize SVG for web</strong> performance without losing visual quality. <strong>How to optimize SVG files?</strong> Just upload, configure, optimize, and download — it's that simple.</p>
 
         <h3>Why Optimize SVG Files?</h3>
@@ -1631,7 +1825,7 @@ const howToLd = howToSchema(howTo.steps);
         </nav>
       </>}
       {isIcoConverter && <>
-        <h2>ICO Converter & Favicon Generator — Create favicon.ico from Any Image</h2>
+        <h2>Create Website Favicon Without Uploading — Browser-Based ICO Converter & Multi-Size Favicon Generator</h2>
         <p>
           ToolBox Image <strong>ICO Converter</strong> is a free online <strong>favicon generator</strong> that lets you convert any image to
           <strong>ICO format</strong> — the standard format for website favicons, Windows desktop icons, and application icons.
@@ -1705,7 +1899,7 @@ const howToLd = howToSchema(howTo.steps);
       </>}
 
       {isDenoiser && <>
-        <h2>Remove Noise from Image Online Free — Median Filter Image Denoiser & Grain Reducer</h2>
+        <h2>Fix Grainy Photos Without Uploading — Browser-Based Image Denoiser with Median Filter & Grain Reduction</h2>
         <p>
           ToolBox Image <strong>Image Denoiser</strong> is a free online tool to <strong>remove noise from images</strong> right in your browser —
           no uploads, no servers, no sign-up. Whether you need to <strong>remove salt-and-pepper noise from scanned documents</strong>,
@@ -1775,7 +1969,7 @@ const howToLd = howToSchema(howTo.steps);
         </nav>
       </>}
       {isFlipper && <>
-        <h2>Image Flipper — Flip Images Horizontally or Vertically Online Free</h2>
+        <h2>Mirror Selfies and Flip Photos Without Uploading — Browser-Based Privacy-First Image Flipper</h2>
         <p>
           ToolBox Image <strong>Image Flipper</strong> is a free online tool that lets you <strong>flip images horizontally or vertically</strong>
           directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
@@ -1826,7 +2020,7 @@ const howToLd = howToSchema(howTo.steps);
         </nav>
       </>}
       {isColorCorrection && <>
-        <h2>Color Correction — Adjust Brightness, Contrast & Saturation of Photos Online Free</h2>
+        <h2>Fix Dark or Washed-Out Photos Without Uploading — Browser-Based Color Correction for Brightness & Contrast</h2>
         <p>
           ToolBox Image <strong>Color Correction</strong> is a free online tool to <strong>adjust brightness, contrast, saturation, and exposure</strong>
           of your photos directly in your browser. Fix underexposed shots, boost faded colors, correct flat contrast, or create a specific
@@ -1878,7 +2072,7 @@ const howToLd = howToSchema(howTo.steps);
         </nav>
       </>}
       {isBlurImage && <>
-        <h2>Blur Image Online Free — Protect Privacy with Adjustable Blur Effect</h2>
+        <h2>Blur Faces and Private Info in Photos Without Uploading — Browser-Based Privacy Blur Tool</h2>
         <p>
           ToolBox Image <strong>Blur Image</strong> is a free online tool to <strong>blur photos with adjustable strength</strong> directly in your browser.
           Protect privacy by blurring faces, license plates, phone numbers, email addresses, and other sensitive information before sharing images
@@ -1929,7 +2123,7 @@ const howToLd = howToSchema(howTo.steps);
         </nav>
       </>}
       {isBatchRenamer && <>
-        <h2>Batch Image Renamer — Rename Multiple Images Instantly in Your Browser</h2>
+        <h2>Rename Multiple Photos at Once Without Uploading — Browser-Based Batch Image Renamer for SEO Filenames</h2>
         <p>
           ToolBox Image <strong>Batch Image Renamer</strong> is a free online tool that lets you <strong>rename multiple images at once</strong>
           using customizable naming patterns. Add <strong>prefixes, suffixes, sequential numbering</strong> with zero-padding,
@@ -2031,17 +2225,17 @@ const howToLd = howToSchema(howTo.steps);
         <h2>Private AI Background Remover — Remove Image Backgrounds Without Uploading to Any Server</h2>
         <p>
           ToolBox Image <strong>Private AI Background Remover</strong> is a free <strong>no upload background remover</strong> that lets you <strong>remove backgrounds from images without uploading</strong>
-          to any server. Powered by a client-side AI model (RMBG-1.4) running via Transformers.js, this tool detects the foreground subject
-          and removes the background entirely on your device. No uploads, no sign-up, no limits.
+          to any server. Powered by a client-side U²-Netp AI model (BritishWerewolf/U-2-Netp) running via ONNX Runtime Web, this on-device background removal tool detects the foreground subject
+          and removes the background entirely on your device. No uploads, no sign-up, no limits — the most private browser-based background remover online.
         </p>
         <p>
           Unlike cloud-based background removers such as Remove.bg or Adobe Express that send your images to remote servers for processing,
           ToolBox Image is a true <strong>browser based background remover</strong> — it runs everything locally on your device using ONNX Runtime WebAssembly. The AI model
-          downloads once (~40MB on first use) and processes entirely in your browser thereafter. Your images never leave your computer,
-          making this the most <strong>private background remover</strong> available online.
+          downloads once (~4.4MB on first use, cached by your browser) and processes entirely in your browser thereafter. Your images never leave your computer,
+          making this the most <strong>private AI background remover</strong> available online.
         </p>
 
-        <h3>Why Use a Private AI Background Remover?</h3>
+        <h3>Why Use a No Upload Background Remover with On-Device AI?</h3>
         <ul>
           <li><strong>E-commerce product photos:</strong> Remove backgrounds from product images to create clean, professional listings on Amazon, eBay, Shopify, and Etsy.</li>
           <li><strong>Portrait and profile pictures:</strong> Replace distracting backgrounds with solid colors for LinkedIn, resume photos, or social media profiles.</li>
@@ -2052,21 +2246,21 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>How to Remove Background from Image Without Uploading to Server</h3>
         <ol>
-          <li><strong>Upload your image</strong> — Click the upload area or drag and drop a JPEG, PNG, or WebP image onto the page. Your file stays on your device.</li>
-          <li><strong>AI processes automatically</strong> — The AI model analyzes your image and detects the foreground subject locally. A loading bar shows model download progress on first use.</li>
-          <li><strong>Choose background color</strong> — Select from preset colors (Transparent, White, Black, Blue, Green) or enter a custom hex color code.</li>
-          <li><strong>Preview the result</strong> — See the original and result side by side. The background updates instantly when you change colors.</li>
-          <li><strong>Download</strong> — Click download to save your image with the background removed as PNG. All processing is done locally with zero server uploads.</li>
+          <li><strong>Upload your image</strong> — Click the upload area or drag and drop a JPEG, PNG, or WebP image onto the page. Your file stays on your device — no server uploads needed.</li>
+          <li><strong>AI processes locally</strong> — The AI model analyzes your image and detects the foreground subject entirely on your device. A loading bar shows model download progress on first use of this private AI background remover.</li>
+          <li><strong>Choose background color</strong> — Select from preset colors (Transparent, White, Black, Blue, Green) or enter a custom hex color code for the replacement background.</li>
+          <li><strong>Preview the result</strong> — See the original and result side by side. The background updates instantly when you change colors — all local AI processing.</li>
+          <li><strong>Download</strong> — Click download to save your image with the background removed as PNG. All processing is done locally with zero server uploads — the most private browser-based background removal.</li>
         </ol>
 
-        <h3>Supported Image Formats</h3>
-        <p>The AI Background Remover supports JPEG, PNG, and WebP input formats. The output is always saved as PNG to preserve transparency or the selected background color. PNG ensures lossless quality so your subject remains sharp and detailed.</p>
+        <h3>Supported Image Formats for Browser Background Removal</h3>
+        <p>This browser based background remover supports JPEG, PNG, and WebP input formats. The output is always saved as PNG to preserve transparency or the selected background color. PNG ensures lossless quality so your subject remains sharp and detailed.</p>
 
-        <h3>How the AI Background Removal Works</h3>
-        <p>The tool uses the RMBG-1.4 model, a deep learning model trained on thousands of images to identify foreground subjects. When you upload an image, the model generates a binary mask that separates the subject from the background. The mask is then applied to the original image, replacing the background with your chosen color or transparency.</p>
-        <p>All of this happens in your browser using the Transformers.js library, which runs the ONNX-exported model through WebAssembly. No GPU required — the model works on any modern device including laptops, tablets, and phones.</p>
+        <h3>How the Local AI Background Removal Works</h3>
+        <p>The tool uses the U²-Netp model (BritishWerewolf/U-2-Netp), a lightweight salient object detection network designed for efficient subject-background separation. U²-Netp is a distilled version of the popular U²-Net architecture, producing high-quality alpha mattes that handle edges around hair, fur, and detailed outlines smoothly. When you upload an image, the model generates an alpha matte that separates the subject from the background with natural edges. The matte is then applied to the original image, compositing the subject onto your chosen background color or transparency.</p>
+        <p>All of this happens in your browser using ONNX Runtime Web, which runs the ONNX-exported model through WebAssembly. No GPU required — the model works on any modern device including laptops, tablets, and phones.</p>
 
-        <h3>Tips for Best Results</h3>
+        <h3>Tips for Best Results with On-Device Background Removal</h3>
         <ul>
           <li><strong>Use high-contrast backgrounds:</strong> Images with clear subject-background separation produce the most accurate results.</li>
           <li><strong>Good lighting:</strong> Well-lit subjects with even lighting are easier for the AI to segment accurately.</li>
@@ -2076,12 +2270,16 @@ const howToLd = howToSchema(howTo.steps);
         </ul>
 
         <h3>Privacy & Security</h3>
-        <p>Your images are processed entirely in your browser. The AI model runs locally using Transformers.js and ONNX Runtime — no image data is ever sent to any server. This means your images are never stored, analyzed, or accessible to anyone but you. For sensitive or confidential images, this zero-server approach provides complete privacy protection.</p>
-        <p><em>ToolBox Image runs Google AdSense ads to keep the service free. Your image processing stays 100% on your device — no uploads, no servers. Ads appear on the page only, never touch your images.</em></p>
+        <p>Your images are processed entirely in your browser using this <strong>on-device background remover</strong>. The AI model runs locally using ONNX Runtime Web — no image data is ever sent to any server. This means your images are never stored, analyzed, or accessible to anyone but you. For sensitive or confidential images, this zero-server approach provides complete privacy protection — the most secure local background removal available online.</p>
+        <p><em>ToolBox Image runs Google AdSense ads to keep the service free. Your image processing stays 100% on your device — no uploads, no servers. Ads appear on the page only, never touch your images. This is a true private AI background remover with zero data leakage.</em></p>
+
+        <nav class="related-tools" style="margin-bottom: var(--space-lg);">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}toolbox-vs-removebg/`}>ToolBox Image vs Remove.bg — Comparison</a>
+        </nav>
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
-          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`}>Image Cropper</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/circle-crop/`}>Circle Crop</a>
@@ -2089,7 +2287,7 @@ const howToLd = howToSchema(howTo.steps);
         </nav>
       </>}
       {isAvifToJpg && <>
-        <h2>Free Online AVIF to JPG Converter — Convert AVIF Images to JPEG</h2>
+        <h2>Convert AVIF Images to JPG Without Uploading — Browser-Based AVIF to JPEG Converter for Compatibility</h2>
         <p>
           ToolBox Image <strong>AVIF to JPG Converter</strong> is a free online tool that lets you <strong>convert AVIF images to JPEG format</strong>
           instantly in your browser. AVIF is a next-generation image format that offers excellent compression, but not all
@@ -2133,11 +2331,438 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
         </nav>
       </>}
+      {isArtFilter && <>
+        <h2>Browser Based Photo Art Filter — Free Algorithmic Art Effects Without AI</h2>
+        <p>
+          ToolBox Image <strong>Art Filter</strong> is a <strong>browser based photo art filter</strong> that transforms your images using
+          <strong>algorithmic photo art filter</strong> techniques — not AI. Eight artistic effects including oil painting, pencil sketch,
+          watercolor, mosaic, neon glow, pop art, pointillism, and crosshatch are rendered entirely on your device using Canvas pixel
+          manipulation. No AI models, no uploads, no sign-up.
+        </p>
+        <p>
+          Most photo-to-art tools rely on cloud AI processing that sends your images to remote servers or requires downloading
+          500MB+ neural network models. This <strong>canvas art filter no upload</strong> approach uses pure JavaScript algorithms —
+          histogram-based color quantization for oil paint effects, edge detection with Gaussian blur for pencil sketching, median
+          filtering for watercolor — all running on your device's CPU. The result: instant processing, zero data transfer, and
+          completely private image transformation. As a <strong>privacy art filter tool</strong>, your files never leave your browser.
+        </p>
+
+        <h3>Why Choose This Algorithmic Photo Art Filter?</h3>
+        <ul>
+          <li><strong>Canvas art filter no upload:</strong> Every pixel is processed locally. Your images never touch a server.</li>
+          <li><strong>Oil painting effect without AI:</strong> Histogram-based brushstroke synthesis creates realistic textures using pure math, not neural networks.</li>
+          <li><strong>Pencil sketch photo effect no sign up:</strong> Edge-detection sketching with no account required, no limits, no watermarks.</li>
+          <li><strong>Free image neon glow effect online:</strong> Gradient-based edge highlighting with vibrant colors — instant and private.</li>
+          <li><strong>Free photo to mosaic online:</strong> Cell-averaging pixelation with adjustable block sizes, all processed locally.</li>
+          <li><strong>Instant algorithmic processing:</strong> Unlike AI tools that take 5-30 seconds per image, Canvas filters render in milliseconds.</li>
+          <li><strong>8 adjustable artistic styles:</strong> Each with 0-100% strength control for fine-tuned results.</li>
+        </ul>
+
+        <h3>How to Use This Browser Based Photo Art Filter</h3>
+        <ol>
+          <li><strong>Upload your image</strong> — Drag and drop or click to select a JPEG, PNG, WebP, or AVIF file.</li>
+          <li><strong>Choose an algorithmic art style</strong> — Click one of the eight filter buttons to select the desired effect.</li>
+          <li><strong>Adjust the strength</strong> — Use the slider to control effect intensity.</li>
+          <li><strong>Apply and preview</strong> — Click Apply. The result appears instantly alongside the original.</li>
+          <li><strong>Download as PNG</strong> — Save your artwork. All processing stayed on your device.</li>
+        </ol>
+
+        <h3>8 Algorithmic Art Filters — How They Work</h3>
+        <ul>
+          <li><strong>Oil Painting:</strong> An algorithmic oil painting effect without AI — builds color histograms per pixel neighborhood and selects the dominant frequency. Adjustable stroke radius creates impressionistic or fine-detail results.</li>
+          <li><strong>Pencil Sketch:</strong> A pencil sketch photo effect no sign up required — converts to grayscale, applies Gaussian blur, then uses inverted edge blending to simulate graphite density on paper.</li>
+          <li><strong>Watercolor:</strong> Multiple median filter passes soften edges while preserving boundaries, followed by color posterization for a limited-palette washed appearance.</li>
+          <li><strong>Mosaic:</strong> Free photo to mosaic online with adjustable cell size. Each tile is filled with the average color of its source pixels.</li>
+          <li><strong>Neon Glow:</strong> A free image neon glow effect online — computes gradient magnitude across RGB channels and applies bright highlighting along detected edges.</li>
+          <li><strong>Pop Art:</strong> Color channel quantization with ben-day dot overlay on bright regions. Inspired by Warhol's silkscreen technique.</li>
+          <li><strong>Pointillism:</strong> Stochastic stippling — sampled dots with random jitter in position and radius, rendered at source pixel colors.</li>
+          <li><strong>Crosshatch:</strong> Sobel edge detection drives directional shading intensity, simulating pen-and-ink cross-contour hatching.</li>
+        </ul>
+
+        <h3>Privacy Art Filter Tool — Why Local Processing Matters</h3>
+        <p>This is a genuine <strong>privacy art filter tool</strong>. Every artistic effect is computed using the Canvas API in your browser. No image data leaves your device at any point. Unlike AI art generators that send photos to cloud servers or require large model downloads, this tool requires zero network requests after the initial page load. For photographers working with sensitive content, designers handling client assets, or anyone concerned about privacy, this zero-trust architecture means your images remain completely under your control.</p>
+
+        <h3>Common Uses for Algorithmic Photo Art Filters</h3>
+        <ul>
+          <li><strong>Privacy-conscious content creation:</strong> Apply oil painting effect without AI — keep client photos and sensitive images off third-party servers.</li>
+          <li><strong>Social media differentiation:</strong> Stand out with algorithmic art effects that aren't available in standard Instagram or Snapchat filter sets.</li>
+          <li><strong>Digital art foundations:</strong> Use Canvas-filtered outputs as underlays for further digital painting in Procreate, Photoshop, or Krita.</li>
+          <li><strong>Print-on-demand product design:</strong> Create canvas-ready artwork without uploading source images to cloud AI services.</li>
+          <li><strong>Browser-based creative workflows:</strong> Process images entirely in-browser for environments where software installation isn't possible.</li>
+        </ul>
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`}>Rotate Image</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/flipper/`}>Image Flipper</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
+      {isTextToImage && <>
+        <h2>Free Text to Image Generator — Create AI Images Online</h2>
+        <p>Our free text-to-image generator transforms your words into stunning AI-generated images in seconds. Powered by the FLUX model via Pollinations.ai, this tool lets you create unique images from any text description without signing up, installing software, or providing API keys.</p>
+
+        <h3>How It Works</h3>
+        <ol>
+          <li><strong>Describe your image</strong> — Type a detailed description of what you want to see. Be specific about subjects, styles, colors, lighting, and composition for the best results.</li>
+          <li><strong>Choose settings</strong> — Select your preferred image size (square, landscape, portrait, or wide), choose from multiple AI models, and optionally set a seed for reproducible results.</li>
+          <li><strong>Generate</strong> — Click the Generate button and the AI creates your image in seconds. The more detailed your prompt, the better the results.</li>
+          <li><strong>Download or refine</strong> — Download your image as PNG, or tweak your prompt and generate again until you get the perfect result.</li>
+        </ol>
+
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Multiple AI models</strong> — Choose from FLUX, FLUX-Realism, FLUX-Anime, and more for different artistic styles.</li>
+          <li><strong>Adjustable sizes</strong> — Generate images in Square (1024×1024), Landscape (1280×720), Portrait (720×1280), or Wide (1920×1080).</li>
+          <li><strong>Seed control</strong> — Use a specific seed value to get reproducible results. The same prompt + same seed = same image every time.</li>
+          <li><strong>No sign-up required</strong> — Start generating immediately. No accounts, no API keys, no hidden costs.</li>
+          <li><strong>Download as PNG</strong> — Save your generated images in high-quality PNG format.</li>
+        </ul>
+
+        <h3>Tips for Better Prompts</h3>
+        <ul>
+          <li><strong>Be specific</strong> — Instead of "a cat", try "a fluffy orange cat sitting on a windowsill with sunlight streaming in"</li>
+          <li><strong>Include style cues</strong> — Add words like "photorealistic", "oil painting", "digital art", "cinematic lighting" to guide the AI</li>
+          <li><strong>Describe composition</strong> — Mention camera angles, perspective, foreground/background elements</li>
+          <li><strong>Add mood and atmosphere</strong> — Words like "serene", "dramatic", "misty", "vibrant" help set the tone</li>
+          <li><strong>Experiment</strong> — Try different variations of the same prompt to explore creative possibilities</li>
+        </ul>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Social media content</strong> — Create unique images for Instagram, Twitter, and other platforms</li>
+          <li><strong>Blog illustrations</strong> — Generate custom visuals for blog posts and articles</li>
+          <li><strong>Concept art</strong> — Visualize ideas for design projects, marketing campaigns, or creative work</li>
+          <li><strong>Presentation visuals</strong> — Create eye-catching slides and presentation backgrounds</li>
+          <li><strong>Personal projects</strong> — Generate artwork, wallpapers, and creative images for personal use</li>
+        </ul>
+
+        <h3>Supported Formats</h3>
+        <ul>
+          <li><strong>Output:</strong> PNG format with high-quality image generation</li>
+          <li><strong>Sizes:</strong> 1024×1024, 1280×720, 720×1280, 1920×1080</li>
+        </ul>
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/art-filter/`}>AI Art Filter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-correction/`}>Color Correction</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
+      {isMemeGenerator && <>
+        <h2>Meme Generator Online Free — Create Custom Memes Without Sign-Up</h2>
+        <p>Our <strong>meme generator online free no sign-up</strong> lets you create hilarious custom memes in seconds. Upload any image, add classic top and bottom text with the iconic Impact font, and download your creation as a high-quality PNG — all without uploading to any server, creating an account, or dealing with watermarks.</p>
+
+        <p>Unlike other <strong>free meme makers</strong> that require registration, limit usage, or slap watermarks on your creations, ToolBox Image Meme Generator is completely free, unlimited, and private. Everything runs locally in your browser using the HTML5 Canvas API. Your images never leave your device.</p>
+
+        <h3>How to Make a Meme Online Free</h3>
+        <ol>
+          <li><strong>Upload an image</strong> — Click the upload area or drag and drop any image file onto this page. Supports JPG, PNG, WebP, AVIF, and GIF.</li>
+          <li><strong>Type your meme text</strong> — Enter your top text and bottom text in the input fields. The text automatically centers and adjusts to fit your image.</li>
+          <li><strong>Customize the style</strong> — Choose from 9 fonts including Impact (the classic meme font), adjust text size, pick text and stroke colors, and control stroke width.</li>
+          <li><strong>Preview your meme</strong> — See your meme rendered in real time with full dimensions and file size. Click Apply to confirm the result.</li>
+          <li><strong>Download</strong> — Save your meme as a PNG image. No watermarks, no branding, no hidden fees. Your files stay private on your device.</li>
+        </ol>
+
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Top & bottom text</strong> — Classic meme format with separate top and bottom text inputs that auto-center on your image.</li>
+          <li><strong>Auto-size text</strong> — Text automatically scales to fit your image width so your meme text never overflows. Toggle off for manual size control.</li>
+          <li><strong>9 fonts</strong> — Impact (default), Arial, Arial Black, Comic Sans MS, Courier New, Georgia, Times New Roman, Trebuchet MS, and Verdana.</li>
+          <li><strong>Custom colors</strong> — Choose text color (default white) and stroke color (default black) with color pickers for the classic meme look.</li>
+          <li><strong>Adjustable stroke width</strong> — Control the thickness of your text outline from 1px to 12px for different visual effects.</li>
+          <li><strong>No watermark</strong> — Your memes are completely clean. No logos, no branding, no attribution required.</li>
+          <li><strong>Privacy-first</strong> — All processing happens locally. Your images never leave your device. Zero uploads.</li>
+          <li><strong>Free forever</strong> — No sign-up, no paywall, no usage limits. Create unlimited memes.</li>
+        </ul>
+
+        <h3>Why Use ToolBox Image Meme Generator?</h3>
+        <p>Most <strong>meme makers online</strong> either require sign-up, add watermarks, limit free usage, or upload your images to their servers. ToolBox Image is different. Every meme you create stays on your device — we never see your images. This makes it the most private <strong>browser meme generator</strong> available. Combined with zero cost, no watermarks, and unlimited usage, it is the best <strong>free meme maker no sign-up</strong> tool on the web.</p>
+
+        <p>Whether you need to create a quick joke for your group chat, prepare a meme for social media, or batch-create meme content without giving away your privacy, this tool delivers what you need in one clean interface.</p>
+
+        <h3>Supported Formats</h3>
+        <ul>
+          <li><strong>Input:</strong> JPEG, PNG, WebP, AVIF, GIF</li>
+          <li><strong>Output:</strong> PNG with meme text applied</li>
+        </ul>
+
+        <h3>Related Tools</h3>
+        <nav class="related-tools">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/text-to-image/`}>Text to Image Generator</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/art-filter/`}>AI Art Filter</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/watermark/`}>Image Watermark</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
+      {isImageToBase64 && <>
+        <h2>Convert Images to Base64 Online Free — Data URI &amp; Raw Base64 Encoder</h2>
+        <p>
+          ToolBox Image <strong>to Base64</strong> is a fast browser-based tool for <strong>converting images to Base64</strong>
+          strings. Whether you need a <strong>Data URL</strong> to embed an image directly in HTML or CSS, or a
+          <strong>Raw Base64</strong> string for APIs and data transmission, this free online tool handles it instantly
+          — with no uploads, no sign-up, and no file size limits.
+        </p>
+        <p>
+          Unlike online Base64 encoders that send your files to a remote server, ToolBox Image to Base64 processes
+          everything locally using the <strong>HTML5 Canvas API</strong> and <strong>File API</strong>. Your images
+          stay on your device, making this one of the most secure image encoding tools available. The tool shows
+          a <strong>size comparison</strong> between your original file and the Base64 output so you can see the
+          encoding overhead (typically ~33%) before deciding to use inline embedding.
+        </p>
+
+        <h3>Data URL &amp; Raw Base64 — Two Output Modes</h3>
+        <ul>
+          <li><strong>Data URL:</strong> Includes the MIME type prefix (<code>data:image/png;base64,...</code>). Ready to use in HTML <code>img</code> <code>src</code> attributes, CSS <code>background-image</code> <code>url()</code>, and JavaScript. One-click copy gets you a fully usable data URI.</li>
+          <li><strong>Raw Base64:</strong> Just the encoded string without any prefix. Perfect for when you need to add your own data URI prefix, send Base64 data to REST APIs, or store encoded image data in databases.</li>
+        </ul>
+
+        <h3>Why Use ToolBox Image to Base64 Converter?</h3>
+        <ul>
+          <li><strong>100% Private:</strong> No uploads, no servers. All encoding happens in your browser.</li>
+          <li><strong>Two Output Modes:</strong> Data URL and Raw Base64 toggle — use whichever fits your use case.</li>
+          <li><strong>One-Click Copy:</strong> Copy the Base64 string or ready-to-use code snippets instantly.</li>
+          <li><strong>Size Comparison:</strong> See original file size vs Base64 size with exact overhead percentage.</li>
+          <li><strong>Paste Support:</strong> Paste images directly from your clipboard for instant encoding.</li>
+          <li><strong>Code Snippets:</strong> Copy ready-to-use HTML <code>&lt;img&gt;</code> and CSS <code>background-image</code> snippets.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no credit card. Unlimited conversions.</li>
+        </ul>
+
+        <h3>How to Convert an Image to Base64 Online</h3>
+        <p>Converting images to Base64 with ToolBox Image is quick and easy:</p>
+        <ol>
+          <li><strong>Upload or Paste</strong> — Click the upload area, drag and drop an image, or paste from clipboard (Ctrl+V / Cmd+V).</li>
+          <li><strong>Choose Output Mode</strong> — Toggle between Data URL and Raw Base64 depending on your needs.</li>
+          <li><strong>Copy Base64</strong> — Click the copy button next to the Base64 output to copy it to your clipboard.</li>
+          <li><strong>Use It</strong> — Paste the Base64 string into your HTML, CSS, JavaScript, or API request.</li>
+        </ol>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Embedding images in HTML emails:</strong> Many email clients block external image downloads. Embedding images as Base64 data URIs ensures they display immediately without relying on external hosting.</li>
+          <li><strong>Inline images in CSS:</strong> Use Base64 data URIs in CSS <code>background-image</code> to eliminate HTTP requests for small icons, patterns, and decorative elements.</li>
+          <li><strong>Data URIs for small icons:</strong> For icons under 10KB, Base64 inline embedding can reduce HTTP requests and improve page load performance.</li>
+          <li><strong>Embedding images in JavaScript/JSON:</strong> Pass image data as Base64 strings in API responses, embed in JavaScript modules, or store in databases without file storage systems.</li>
+          <li><strong>Base64 encoding for APIs:</strong> Many REST APIs accept image data as Base64-encoded strings. Encode images locally before sending to APIs without needing server-side encoding.</li>
+        </ul>
+      </>}
+      {isQrCodeGenerator && <>
+        <h2>Generate Custom QR Codes Online Free — Create QR Codes for URLs, WiFi, vCards &amp; More</h2>
+        <p>
+          ToolBox Image <strong>QR Code Generator</strong> is a free online tool for <strong>creating custom QR codes</strong>
+          with full design control. Generate QR codes for <strong>URLs, WiFi networks, vCards, emails, SMS messages,
+          and phone numbers</strong> — all with customizable colors, sizes, and error correction levels. Download as
+          <strong>PNG or SVG</strong>, or copy to clipboard.
+        </p>
+        <p>
+          Unlike online QR code generators that track your data or limit features to paid plans, ToolBox Image QR Code
+          Generator processes everything locally in your browser using the <strong>Canvas API</strong>. Your data never
+          leaves your device. Generate unlimited static QR codes with custom branding colors, choose from 4 error correction
+          levels, and get vector SVG output for print materials — all free and without sign-up.
+        </p>
+
+        <h3>6 QR Code Types</h3>
+        <ul>
+          <li><strong>URL / Text:</strong> Encode any website link or plain text. Perfect for marketing materials, product packaging, and restaurant menus.</li>
+          <li><strong>WiFi:</strong> Encode network credentials (SSID, password, security type). Scan to connect instantly — no password typing needed. Supports WPA/WPA2/WEP/None.</li>
+          <li><strong>vCard:</strong> Encode contact details — name, phone, email, organization, website. Scan to save directly to phone's address book.</li>
+          <li><strong>Email:</strong> Encode recipient email address with optional subject line. Opens the device's default email app with pre-filled fields.</li>
+          <li><strong>SMS:</strong> Encode a phone number with optional message body. Opens the messaging app ready to send.</li>
+          <li><strong>Phone:</strong> Encode a phone number. Scan to immediately start a call — great for business cards and contact stickers.</li>
+        </ul>
+
+        <h3>Customization Options</h3>
+        <ul>
+          <li><strong>Foreground Color:</strong> Change the QR code dot color to match your brand. Dark colors on light backgrounds scan best.</li>
+          <li><strong>Background Color:</strong> Set a custom background color. Light or white colors work best for reliable scanning.</li>
+          <li><strong>Size:</strong> Adjust from 100px to 1000px for any use case — small for business cards, large for posters and banners.</li>
+          <li><strong>Error Correction:</strong> Choose from 4 levels — L (7%), M (15%), Q (25%), H (30%). Higher levels allow more damage before the code becomes unreadable.</li>
+        </ul>
+
+        <h3>Why Use ToolBox Image QR Code Generator?</h3>
+        <ul>
+          <li><strong>100% Private:</strong> Your data never leaves your browser. No tracking, no server logs, no data collection.</li>
+          <li><strong>Static, Permanent Codes:</strong> The generated QR codes encode data directly — they never expire and require no third-party service to work.</li>
+          <li><strong>Vector SVG Output:</strong> Download as SVG for print-quality QR codes at any size without pixelation.</li>
+          <li><strong>Color Customization:</strong> Match QR codes to your brand colors for professional marketing materials.</li>
+          <li><strong>Free Forever:</strong> No sign-up, no paywall, no usage limits. Generate unlimited QR codes.</li>
+        </ul>
+
+        <h3>How to Generate a QR Code Online</h3>
+        <p>Creating QR codes with ToolBox Image is quick and easy:</p>
+        <ol>
+          <li><strong>Select Type</strong> — Choose the QR code type (URL, WiFi, vCard, Email, SMS, or Phone) from the type selector.</li>
+          <li><strong>Enter Data</strong> — Fill in the fields for your selected type. Each type shows the relevant input fields.</li>
+          <li><strong>Customize</strong> — Pick your foreground and background colors, adjust size, and choose error correction level.</li>
+          <li><strong>Preview</strong> — See your QR code update in real time as you make changes.</li>
+          <li><strong>Download / Copy</strong> — Download as PNG or SVG, or copy the QR code image to your clipboard.</li>
+        </ol>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Sharing WiFi credentials:</strong> Print a QR code for your guest WiFi and place it in your office, cafe, or waiting room. Guests scan and connect without asking for the password.</li>
+          <li><strong>Digital business cards (vCard):</strong> Add a vCard QR code to your printed business cards, email signature, or LinkedIn profile. Recipients scan to save your contact details instantly.</li>
+          <li><strong>Marketing materials:</strong> Add QR codes to flyers, brochures, posters, and billboards linking to your website, landing page, or promotional video.</li>
+          <li><strong>Event tickets:</strong> Generate unique QR codes for event tickets, registration confirmations, and digital passes.</li>
+          <li><strong>Restaurant menus:</strong> Create contactless menu QR codes that diners scan with their phones to view your menu online.</li>
+          <li><strong>Contactless payments:</strong> Generate QR codes linked to payment links or UPI IDs for quick, contactless transactions.</li>
+        </ul>
+      </>}
+      {isImageDimensionChecker && <>
+        <h2>Image Dimension Checker — Check Image Size, Resolution &amp; Aspect Ratio Online Free</h2>
+        <p>
+          ToolBox Image <strong>Image Dimension Checker</strong> is a free online tool for <strong>checking image dimensions,
+          resolution, and properties</strong> instantly in your browser. Upload any image to see its <strong>exact pixel
+          width and height</strong>, file size, aspect ratio, orientation, megapixels, and resolution class. Compare your
+          image against <strong>18 standard display resolutions</strong> — from QQVGA to 8K UHD — to understand its quality
+          tier.
+        </p>
+        <p>
+          Whether you are a <strong>web developer</strong> verifying image dimensions for responsive layouts,
+          a <strong>photographer</strong> checking resolution before printing, a <strong>designer</strong> ensuring
+          images meet platform requirements, or a <strong>content creator</strong> preparing social media assets,
+          this <strong>image size checker</strong> gives you all the information you need in one place. All processing
+          happens locally in your browser — your images never leave your device.
+        </p>
+
+        <h3>How to Check Image Dimensions Online</h3>
+        <ol>
+          <li><strong>Upload your image</strong> — Click the upload area or drag and drop any image file. The tool supports all common formats including JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC.</li>
+          <li><strong>View image details</strong> — Instantly see the width and height in pixels, file size, file type, simplified aspect ratio, orientation (landscape/portrait/square), and megapixel count.</li>
+          <li><strong>Check resolution class</strong> — The tool automatically classifies your image as Thumbnail, SD, HD, Full HD, 4K, or 8K based on its pixel dimensions.</li>
+          <li><strong>Compare with standards</strong> — Review the 18-row resolution standard table to see which display standard your image matches or is closest to.</li>
+        </ol>
+
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Instant dimension detection</strong> — Upload any image and see width, height, and file size in milliseconds using the browser's native Image API.</li>
+          <li><strong>Automatic aspect ratio calculation</strong> — The simplified ratio (e.g., 16:9, 4:3, 1:1) is calculated automatically with the greatest common divisor algorithm.</li>
+          <li><strong>Orientation detection</strong> — Automatically detects landscape, portrait, or square orientation from the width-to-height relationship.</li>
+          <li><strong>Resolution classification</strong> — Images are classified into quality tiers: Thumbnail, SD, HD, Full HD, 4K UHD, and 8K UHD based on pixel count.</li>
+          <li><strong>Standard resolution comparison</strong> — Compare against 18 known display standards from QQVGA (160×120) to 8K UHD (7680×4320) with exact-match highlighting.</li>
+          <li><strong>Image preview</strong> — See a real preview of your uploaded image within the tool.</li>
+          <li><strong>Copy dimensions</strong> — One-click copy of the pixel dimensions to your clipboard.</li>
+          <li><strong>Megapixel count</strong> — See the total pixel count formatted as megapixels for easy understanding.</li>
+          <li><strong>100% local processing</strong> — Everything runs in your browser. No uploads, no servers, no data collection.</li>
+        </ul>
+
+        <h3>Why Use ToolBox Image Dimension Checker?</h3>
+        <ul>
+          <li><strong>100% Free:</strong> No sign-up, no paywall, no usage limits. Check unlimited images.</li>
+          <li><strong>100% Private:</strong> Your images never leave your browser. No server processing, no data storage, no tracking.</li>
+          <li><strong>All Formats Supported:</strong> Works with JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, SVG, and HEIC — any format your browser can render.</li>
+          <li><strong>Detailed Information:</strong> More than just dimension — get aspect ratio, orientation, megapixels, resolution class, and standard comparison in one place.</li>
+          <li><strong>Instant Results:</strong> No waiting for uploads. The tool reads dimensions from the file instantly using browser-native APIs.</li>
+          <li><strong>Works Everywhere:</strong> Fully responsive across desktop, tablet, and mobile devices.</li>
+        </ul>
+
+        <h3>Common Use Cases</h3>
+        <ul>
+          <li><strong>Web development:</strong> Verify image dimensions before adding them to responsive layouts. Ensure images match CSS breakpoints and srcset requirements.</li>
+          <li><strong>Social media content:</strong> Check if your images meet platform-specific dimension requirements for Instagram, Facebook, Twitter, LinkedIn, and YouTube.</li>
+          <li><strong>Print preparation:</strong> Verify image resolution before sending to print. Images below 300 DPI equivalent (typically Full HD+) may appear pixelated in print.</li>
+          <li><strong>Photography:</strong> Quickly check camera output dimensions, aspect ratios, and megapixel counts to organize and categorize your photo library.</li>
+          <li><strong>Quality control:</strong> Ensure all images in a batch, gallery, or upload have consistent dimensions and aspect ratios before publishing.</li>
+          <li><strong>Design workflow:</strong> Check exported asset dimensions from design tools like Figma, Photoshop, or Sketch to confirm they match specifications.</li>
+        </ul>
+
+        <h3>Understanding Image Resolution Standards</h3>
+        <p>The tool compares your image against these common display standards to help you understand its resolution class:</p>
+        <table>
+          <thead><tr><th>Standard</th><th>Dimensions</th><th>Aspect Ratio</th><th>Typical Use</th></tr></thead>
+          <tbody>
+            <tr><td>QQVGA</td><td>160×120</td><td>4:3</td><td>Very small thumbnails</td></tr>
+            <tr><td>QVGA</td><td>320×240</td><td>4:3</td><td>Mobile phone screens (early)</td></tr>
+            <tr><td>VGA</td><td>640×480</td><td>4:3</td><td>Legacy displays, thumbnails</td></tr>
+            <tr><td>SVGA</td><td>800×600</td><td>4:3</td><td>Older monitors</td></tr>
+            <tr><td>XGA</td><td>1024×768</td><td>4:3</td><td>Standard monitors, presentations</td></tr>
+            <tr><td>HD</td><td>1280×720</td><td>16:9</td><td>720p video, entry-level HD</td></tr>
+            <tr><td>Full HD</td><td>1920×1080</td><td>16:9</td><td>1080p video, modern displays</td></tr>
+            <tr><td>QHD</td><td>2560×1440</td><td>16:9</td><td>1440p monitors, high-end phones</td></tr>
+            <tr><td>4K UHD</td><td>3840×2160</td><td>16:9</td><td>4K TVs and monitors</td></tr>
+            <tr><td>8K UHD</td><td>7680×4320</td><td>16:9</td><td>Ultra-high resolution displays</td></tr>
+          </tbody>
+        </table>
+
+        <p>Images below <strong>480×320 pixels</strong> are considered thumbnail resolution and are suitable for icons, small previews, and mobile app graphics. <strong>HD (1280×720)</strong> is the minimum for modern web use. <strong>Full HD (1920×1080)</strong> is recommended for most website content and social media. <strong>4K and above</strong> are ideal for print, high-end displays, and professional photography.</p>
+
+        <nav class="related-tools">
+          <a href={lang === 'en' ? '/tools/metadata/' : `/${lang}/tools/metadata/`}>Metadata Viewer</a>
+          <a href={lang === 'en' ? '/tools/aspect-ratio-calculator/' : `/${lang}/tools/aspect-ratio-calculator/`}>Aspect Ratio Calculator</a>
+          <a href={lang === 'en' ? '/tools/color-picker/' : `/${lang}/tools/color-picker/`}>Color Picker</a>
+          <a href={lang === 'en' ? '/tools/resizer/' : `/${lang}/tools/resizer/`}>Image Resizer</a>
+          <a href={lang === 'en' ? '/image-tools/' : `/${lang}/image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
+      {isAspectRatio && <>
+        <h2>Calculate Image Aspect Ratio Online Free — Find Any Ratio Instantly</h2>
+        <p>Need to <strong>calculate the aspect ratio of an image</strong> but do not want to do the math yourself? Our free tool lets you <strong>find image aspect ratio online</strong> in seconds. Whether you are resizing photos for social media, checking video dimensions for YouTube, or preparing print layouts, this <strong>image aspect ratio checker</strong> gives you instant results with a live visual preview.</p>
+
+        <p>You can either enter width and height values to get the simplified ratio, or upload an image to auto-detect its dimensions. All processing happens locally in your browser — nothing is uploaded to any server. Use it to <strong>calculate aspect ratio from width and height</strong>, find the missing dimension from a preset ratio, or resize an image while keeping perfect proportions.</p>
+
+        <h3>How to Find the Aspect Ratio of an Image</h3>
+        <ol>
+          <li><strong>Dimensions → Ratio</strong> — Enter width and height values to get the simplified ratio, decimal value (e.g., 1.78:1), orientation (landscape/portrait/square), and closest standard aspect ratio.</li>
+          <li><strong>Ratio → Dimensions</strong> — Pick a preset ratio like 16:9, 4:3, or 1:1, then enter either the target width or height. The calculator instantly computes the missing dimension and shows the total resolution.</li>
+          <li><strong>Resize</strong> — Enter original dimensions and a target width or height. The tool automatically calculates the other dimension to preserve the exact aspect ratio.</li>
+          <li><strong>Upload an image</strong> — Upload any image file (JPG, PNG, WebP, AVIF) to auto-detect its pixel dimensions and calculate its aspect ratio instantly.</li>
+        </ol>
+
+        <h3>Features</h3>
+        <ul>
+          <li><strong>10 common presets</strong> — 16:9, 9:16, 4:3, 3:2, 1:1, 21:9, 4:5, 5:4, 2:1, 32:9 for instant access to popular ratios.</li>
+          <li><strong>Custom ratio support</strong> — Enter any width and height to calculate the exact aspect ratio.</li>
+          <li><strong>Image upload</strong> — Upload any image to auto-detect its dimensions and calculate its aspect ratio.</li>
+          <li><strong>Live visual preview</strong> — See a real-time shape visualization of your aspect ratio that updates as you change values.</li>
+          <li><strong>Orientation detection</strong> — Automatically detects whether your dimensions are landscape, portrait, or square.</li>
+          <li><strong>Closest standard ratio</strong> — Shows the nearest common aspect ratio when your dimensions don't exactly match a standard preset.</li>
+          <li><strong>Three calculation modes</strong> — Dimensions to ratio, ratio to dimensions, and resize while preserving proportions.</li>
+          <li><strong>Pixel count</strong> — Displays total megapixels for any calculated resolution.</li>
+        </ul>
+
+        <h3>Common Aspect Ratios Reference</h3>
+        <table>
+          <thead><tr><th>Ratio</th><th>Decimal</th><th>Common Uses</th></tr></thead>
+          <tbody>
+            <tr><td>16:9</td><td>1.78</td><td>YouTube, HDTV, monitors, streaming</td></tr>
+            <tr><td>9:16</td><td>0.56</td><td>TikTok, Instagram Reels, YouTube Shorts</td></tr>
+            <tr><td>4:3</td><td>1.33</td><td>Presentations, tablets, classic TV</td></tr>
+            <tr><td>3:2</td><td>1.50</td><td>DSLR photography, 35mm film</td></tr>
+            <tr><td>1:1</td><td>1.00</td><td>Instagram feed, profile pictures</td></tr>
+            <tr><td>21:9</td><td>2.33</td><td>Ultrawide monitors, cinematic video</td></tr>
+            <tr><td>4:5</td><td>0.80</td><td>Instagram portrait posts</td></tr>
+            <tr><td>5:4</td><td>1.25</td><td>8×10 prints, medium format</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Why You Need to Calculate Image Aspect Ratio Correctly</h3>
+        <p>Whether you are creating YouTube thumbnails, Instagram posts, TikTok videos, or print layouts, using the correct aspect ratio is essential. A wrong ratio causes stretched images, black bars, or awkward cropping. Our tool helps you <strong>find the aspect ratio of any image</strong> and resize it while keeping perfect proportions — whether you need 16:9 for YouTube, 9:16 for TikTok, 4:5 for Instagram portrait, or 1:1 for social media profiles.</p>
+
+        <h3>Aspect Ratio Best Practices</h3>
+        <ul>
+          <li><strong>Consistency</strong> — Use the same aspect ratio for all images in a gallery or website to maintain visual harmony.</li>
+          <li><strong>Platform specs</strong> — Always check each platform's recommended aspect ratio before creating content.</li>
+          <li><strong>Cropping vs padding</strong> — Crop images to fill the frame when the center content is most important; use padding (black bars) when you cannot lose any content.</li>
+          <li><strong>Print preparation</strong> — Match the aspect ratio to your print size to avoid awkward cropping or borders.</li>
+        </ul>
+
+        <nav class="related-tools">
+          <a href={lang === 'en' ? '/tools/resizer/' : `/${lang}/tools/resizer/`}>Image Resizer</a>
+          <a href={lang === 'en' ? '/tools/cropper/' : `/${lang}/tools/cropper/`}>Image Cropper</a>
+          <a href={lang === 'en' ? '/tools/color-picker/' : `/${lang}/tools/color-picker/`}>Color Picker</a>
+          <a href={lang === 'en' ? '/tools/dominant-color-extractor/' : `/${lang}/tools/dominant-color-extractor/`}>Color Extractor</a>
+          <a href={lang === 'en' ? '/image-tools/' : `/${lang}/image-tools/`}>All Image Tools</a>
+        </nav>
+      </>}
     </Prose>
 
     <!-- FAQ -->
     <section class="seo-faq">
-      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload' : 'Rotate Image'}>
+      <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload, Browser-Based' : isTextToImage ? 'Text to Image Generator' : isArtFilter ? 'Art Filter — Apply Artistic Effects' : isMemeGenerator ? 'Meme Generator' : isAspectRatio ? 'Aspect Ratio Calculator' : isImageToBase64 ? 'Image to Base64 Converter' : isQrCodeGenerator ? 'QR Code Generator' : isImageDimensionChecker ? 'Image Dimension Checker' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>
       </SectionHeader>
       <FAQ items={faqItems} />
@@ -2421,6 +3046,10 @@ const howToLd = howToSchema(howTo.steps);
             <strong>Image Sharpen</strong>
             <span>Sharpen blurry images</span>
           </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
         </> : isAvifToJpg ? <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
             <strong>Image Converter</strong>
@@ -2437,6 +3066,125 @@ const howToLd = howToSchema(howTo.steps);
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
             <strong>Image Compressor</strong>
             <span>Compress images without losing quality</span>
+          </a>
+        </> : isArtFilter ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`} class="seo-related-card">
+            <strong>Image Sharpen</strong>
+            <span>Sharpen blurry photos</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
+            <strong>Rotate Image</strong>
+            <span>Rotate and flip images</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/flipper/`} class="seo-related-card">
+            <strong>Image Flipper</strong>
+            <span>Flip images horizontally or vertically</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+        </> : isTextToImage ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/art-filter/`} class="seo-related-card">
+            <strong>AI Art Filter</strong>
+            <span>Apply artistic effects to photos</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`} class="seo-related-card">
+            <strong>Image Sharpen</strong>
+            <span>Enhance image details and clarity</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`} class="seo-related-card">
+            <strong>All Image Tools</strong>
+            <span>Browse our complete toolkit</span>
+          </a>
+        </> : isMemeGenerator ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/text-to-image/`} class="seo-related-card">
+            <strong>Text to Image Generator</strong>
+            <span>Create AI images from text</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/art-filter/`} class="seo-related-card">
+            <strong>AI Art Filter</strong>
+            <span>Apply artistic effects to photos</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/watermark/`} class="seo-related-card">
+            <strong>Image Watermark</strong>
+            <span>Add text watermarks to images</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`} class="seo-related-card">
+            <strong>All Image Tools</strong>
+            <span>Browse our complete toolkit</span>
+          </a>
+        </> : isAspectRatio ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
+            <strong>Image Cropper</strong>
+            <span>Crop images with preset ratios</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-picker/`} class="seo-related-card">
+            <strong>Color Picker</strong>
+            <span>Pick colors from any image</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`} class="seo-related-card">
+            <strong>All Image Tools</strong>
+            <span>Browse our complete toolkit</span>
+          </a>
+        </> : isImageToBase64 ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`} class="seo-related-card">
+            <strong>Image Cropper</strong>
+            <span>Crop images with preset ratios</span>
+          </a>
+        </> : isQrCodeGenerator ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress images without losing quality</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`} class="seo-related-card">
+            <strong>Image Converter</strong>
+            <span>Convert between image formats</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`} class="seo-related-card">
+            <strong>Rotate Image</strong>
+            <span>Rotate and flip images</span>
+          </a>
+        </> : isImageDimensionChecker ? <>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/metadata/`} class="seo-related-card">
+            <strong>Metadata Viewer</strong>
+            <span>View and strip EXIF metadata</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/aspect-ratio-calculator/`} class="seo-related-card">
+            <strong>Aspect Ratio Calculator</strong>
+            <span>Calculate aspect ratios instantly</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-picker/`} class="seo-related-card">
+            <strong>Color Picker</strong>
+            <span>Pick colors from any image</span>
+          </a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`} class="seo-related-card">
+            <strong>Image Resizer</strong>
+            <span>Resize images for any platform</span>
           </a>
         </> : <>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`} class="seo-related-card">

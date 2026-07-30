@@ -23,6 +23,7 @@ const presets = [
 ---
 <section class="sig-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-signature-file-input hidden aria-hidden="true" />
 
   <ToolSettingsPanel {tool} {lang}>
     <div slot="settings-actions">
@@ -314,6 +315,34 @@ const presets = [
     };
     img.src = URL.createObjectURL(file);
   };
+
+  const sigFileInput = document.querySelector<HTMLInputElement>('[data-signature-file-input]');
+
+  if (sigFileInput) {
+    sigFileInput.addEventListener('change', () => {
+      const files = Array.from(sigFileInput.files || []);
+      sigFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => sigFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => sigFileInput?.click());
+  }, { capture: true });
 
   window.addEventListener('toolboximage:files', async (e: Event) => {
     const detail = (e as CustomEvent).detail;

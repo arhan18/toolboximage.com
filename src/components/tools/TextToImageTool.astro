@@ -1,0 +1,775 @@
+---
+import { useTranslations, type LangCode } from '../../i18n';
+
+interface Props {
+  lang?: LangCode;
+}
+
+const { lang = 'en' } = Astro.props;
+const _ = useTranslations(lang);
+
+const sizes = [
+  { id: 'square', w: 1024, h: 1024, label: _('textToImage.square') },
+  { id: 'landscape', w: 1280, h: 720, label: _('textToImage.landscape') },
+  { id: 'portrait', w: 720, h: 1280, label: _('textToImage.portrait') },
+  { id: 'wide', w: 1920, h: 1080, label: _('textToImage.wide') },
+];
+
+const models = [
+  { id: 'flux', name: 'FLUX' },
+  { id: 'flux-realism', name: 'FLUX-Realism' },
+  { id: 'flux-anime', name: 'FLUX-Anime' },
+  { id: 'any-dark', name: 'Any-Dark' },
+];
+---
+
+<section class="tt-workflow stack stack-lg" data-tt>
+  <div class="tt-header">
+    <h2 class="text-display-sm" style="margin:0;">{_('tools.textToImage')}</h2>
+    <p class="text-body-md" style="color:var(--color-body);margin:0;">{_('textToImage.subtitle')}</p>
+  </div>
+
+  <div class="tt-card">
+    <div class="tt-input-area">
+      <textarea
+        class="tt-textarea"
+        data-tt-prompt
+        rows="4"
+        placeholder={_('textToImage.prompt')}
+      ></textarea>
+    </div>
+
+    <div class="tt-options">
+      <label class="tt-field">
+        <span class="text-caption-mono tt-label">{_('textToImage.model')}</span>
+        <select class="tt-select" data-tt-model>
+          {models.map(m => (
+            <option value={m.id}>{m.name}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="tt-field">
+        <span class="text-caption-mono tt-label">{_('textToImage.size')}</span>
+        <select class="tt-select" data-tt-size>
+          {sizes.map(s => (
+            <option value={s.id}>{s.label}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="tt-field">
+        <span class="text-caption-mono tt-label">{_('textToImage.seed')}</span>
+        <div class="tt-seed-row">
+          <input type="number" class="tt-seed-input" data-tt-seed-value min="0" max="999999" placeholder={_('textToImage.random')} />
+          <label class="tt-seed-auto">
+            <input type="checkbox" data-tt-seed-auto checked />
+            <span class="text-body-sm">{_('textToImage.random')}</span>
+          </label>
+        </div>
+      </label>
+    </div>
+
+    <div class="tt-backend-section">
+      <div class="tt-backend-tabs" role="radiogroup" data-tt-backend>
+        <button type="button" role="radio" aria-checked="true" data-tt-backend-btn="cloudflare" class="tt-backend-btn tt-backend-active">
+          {_('textToImage.cloudflare')}
+          <span class="tt-badge-ttl" data-tt-badge>{_('textToImage.limited')}</span>
+          <span class="tt-remaining" data-tt-remaining data-i18n="textToImage.remaining">{_('textToImage.remaining')}</span>
+        </button>
+        <button type="button" role="radio" aria-checked="false" data-tt-backend-btn="pollinations" class="tt-backend-btn">
+          {_('textToImage.pollinations')}
+          <span class="tt-badge-ttl">{_('textToImage.unlimited')}</span>
+        </button>
+      </div>
+      <p class="tt-backend-note" data-tt-backend-note hidden></p>
+    </div>
+
+    <button type="button" class="tt-generate-btn" data-tt-generate data-i18n="textToImage.generate">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15l6-6M21 9l-3-3M9 21l6-6M4 4l3-3"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>
+      {_('textToImage.generate')}
+    </button>
+  </div>
+
+  <div class="tt-result" data-tt-result hidden>
+    <div class="tt-result-frame">
+      <div class="tt-spinner" data-tt-spinner hidden>
+        <div class="tt-spinner-icon"></div>
+        <span class="text-body-sm-strong" style="color:var(--color-mute);" data-i18n="textToImage.generating">{_('textToImage.generating')}</span>
+      </div>
+      <img class="tt-result-img" data-tt-result-img alt="" hidden />
+      <div class="tt-error" data-tt-error hidden role="alert"></div>
+    </div>
+    <div class="tt-result-actions">
+    <button type="button" class="tt-download-btn" data-tt-download hidden>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      {_('textToImage.download')}
+    </button>
+    <button type="button" class="tt-clear-result-btn" data-tt-clear-result hidden aria-label={_('textToImage.dismiss')}>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      {_('textToImage.dismiss')}
+    </button>
+    </div>
+  </div>
+
+  <div class="tt-history" data-tt-history hidden>
+    <div class="tt-history-header">
+      <p class="text-caption-mono tt-history-label">{_('textToImage.history')}</p>
+      <button type="button" class="tt-clear-btn" data-tt-clear-history hidden>{_('textToImage.clearHistory')}</button>
+    </div>
+    <div class="tt-history-grid" data-tt-history-grid></div>
+  </div>
+</section>
+
+<script>
+const promptEl = document.querySelector<HTMLTextAreaElement>('[data-tt-prompt]');
+const modelEl = document.querySelector<HTMLSelectElement>('[data-tt-model]');
+const sizeEl = document.querySelector<HTMLSelectElement>('[data-tt-size]');
+const seedValueEl = document.querySelector<HTMLInputElement>('[data-tt-seed-value]');
+const seedAutoEl = document.querySelector<HTMLInputElement>('[data-tt-seed-auto]');
+const generateBtn = document.querySelector<HTMLButtonElement>('[data-tt-generate]');
+const resultSection = document.querySelector<HTMLElement>('[data-tt-result]');
+const resultImg = document.querySelector<HTMLImageElement>('[data-tt-result-img]');
+const spinner = document.querySelector<HTMLElement>('[data-tt-spinner]');
+const errorEl = document.querySelector<HTMLElement>('[data-tt-error]');
+const downloadBtn = document.querySelector<HTMLButtonElement>('[data-tt-download]');
+const clearResultBtn = document.querySelector<HTMLButtonElement>('[data-tt-clear-result]');
+const historySection = document.querySelector<HTMLElement>('[data-tt-history]');
+const historyGrid = document.querySelector<HTMLElement>('[data-tt-history-grid]');
+const clearHistoryBtn = document.querySelector<HTMLButtonElement>('[data-tt-clear-history]');
+const backendBtns = document.querySelectorAll<HTMLButtonElement>('[data-tt-backend-btn]');
+const remainingEl = document.querySelector<HTMLElement>('[data-tt-remaining]');
+const backendNoteEl = document.querySelector<HTMLElement>('[data-tt-backend-note]');
+
+const POLLINATIONS_BASE = 'https://image.pollinations.ai/prompt';
+
+// Set PUBLIC_WORKER_URL env var at deploy time to enable the Flux (10/day) backend.
+// e.g. in Cloudflare Pages: Settings → Environment Variables → PUBLIC_WORKER_URL
+const WORKER_URL = import.meta.env.PUBLIC_WORKER_URL || '';
+
+const sizeMap: Record<string, { w: number; h: number }> = {
+  square: { w: 1024, h: 1024 },
+  landscape: { w: 1280, h: 720 },
+  portrait: { w: 720, h: 1280 },
+  wide: { w: 1920, h: 1080 },
+};
+
+interface HistoryItem {
+  url: string;
+  prompt: string;
+  timestamp: number;
+}
+
+let history: HistoryItem[] = [];
+let currentBlobUrl: string | null = null;
+let currentIsHistoryUrl = false;
+let currentBackend: 'cloudflare' | 'pollinations' = 'cloudflare';
+let remainingToday = 10;
+
+function i18n(key: string): string {
+  return document.querySelector(`[data-i18n="${key}"]`)?.textContent ?? key;
+}
+
+function validatePrompt(): string | null {
+  const text = promptEl?.value.trim();
+  if (!text) {
+    showError(i18n('textToImage.promptRequired'));
+    promptEl?.focus();
+    return null;
+  }
+  return text;
+}
+
+function showError(msg: string) {
+  if (!errorEl) return;
+  errorEl.textContent = msg;
+  errorEl.hidden = false;
+  if (resultImg) resultImg.hidden = true;
+  if (spinner) spinner.hidden = true;
+}
+
+function hideError() {
+  if (errorEl) errorEl.hidden = true;
+}
+
+function setGenerating(generating: boolean) {
+  if (!generateBtn || !spinner) return;
+  spinner.hidden = !generating;
+  if (resultImg) resultImg.hidden = generating || true;
+  generateBtn.disabled = generating;
+  const label = generating ? i18n('textToImage.generating') : i18n('textToImage.generate');
+  generateBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 15l6-6M21 9l-3-3M9 21l6-6M4 4l3-3"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg> ${label}`;
+}
+
+function getSeed(): number | null {
+  if (seedAutoEl?.checked) return null;
+  const val = seedValueEl?.value;
+  if (!val) return null;
+  const n = parseInt(val, 10);
+  return isNaN(n) ? null : Math.max(0, Math.min(999999, n));
+}
+
+function updateRemainingBadge() {
+  if (!remainingEl) return;
+  let template = remainingEl.getAttribute('data-template');
+  if (!template) {
+    const raw = i18n('textToImage.remaining');
+    template = raw.includes('{n}') ? raw : '{n} left today';
+    remainingEl.setAttribute('data-template', template);
+  }
+  remainingEl.textContent = template.replace('{n}', String(remainingToday));
+  remainingEl.hidden = remainingToday <= 0;
+}
+
+function switchToPollinations() {
+  currentBackend = 'pollinations';
+  backendBtns.forEach(b => {
+    b.classList.remove('tt-backend-active');
+    b.setAttribute('aria-checked', 'false');
+  });
+  const pollBtn = document.querySelector('[data-tt-backend-btn="pollinations"]');
+  pollBtn?.classList.add('tt-backend-active');
+  pollBtn?.setAttribute('aria-checked', 'true');
+  if (remainingEl) remainingEl.hidden = true;
+  if (backendNoteEl) {
+    backendNoteEl.textContent = i18n('textToImage.quotaExceeded') + ' ' + i18n('textToImage.pollinationsNote');
+    backendNoteEl.hidden = false;
+  }
+}
+
+async function generateImage(prompt: string, w: number, h: number, seed: number | null): Promise<Blob> {
+  // Try Cloudflare backend if selected and configured
+  if (currentBackend === 'cloudflare' && WORKER_URL) {
+    const res = await fetch(`${WORKER_URL}/api/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, width: w, height: h, seed: seed ?? undefined }),
+    });
+
+    if (res.status === 429) {
+      switchToPollinations();
+      // Fall through to Pollinations
+    } else if (res.ok) {
+      const remaining = res.headers.get('X-RateLimit-Remaining');
+      if (remaining !== null) {
+        remainingToday = parseInt(remaining, 10);
+        updateRemainingBadge();
+      }
+      return res.blob();
+    } else {
+      throw new Error(i18n('textToImage.error'));
+    }
+  }
+
+  // Pollinations (also reached after Cloudflare 429 fallback)
+  let url = `${POLLINATIONS_BASE}/${encodeURIComponent(prompt)}?width=${w}&height=${h}`;
+  if (seed !== null) url += `&seed=${seed}`;
+  const model = modelEl?.value;
+  if (model && model !== 'flux') url += `&model=${model}`;
+
+  const res = await fetch(url);
+  if (!res.ok) {
+    if (res.status === 429) throw new Error(i18n('textToImage.rateLimited'));
+    throw new Error(i18n('textToImage.error'));
+  }
+  return res.blob();
+}
+
+async function generate() {
+  const prompt = validatePrompt();
+  if (!prompt) return;
+
+  hideError();
+
+  const sizeId = sizeEl?.value || 'square';
+  const { w, h } = sizeMap[sizeId] || { w: 1024, h: 1024 };
+  const seed = getSeed();
+
+  setGenerating(true);
+
+  if (resultSection) resultSection.hidden = false;
+  if (resultImg) resultImg.hidden = true;
+  if (downloadBtn) downloadBtn.hidden = true;
+
+  try {
+    const blob = await generateImage(prompt, w, h, seed);
+
+    setGenerating(false);
+
+    if (currentBlobUrl && !currentIsHistoryUrl) URL.revokeObjectURL(currentBlobUrl);
+    currentBlobUrl = URL.createObjectURL(blob);
+    currentIsHistoryUrl = false;
+
+    if (resultImg) {
+      resultImg.src = currentBlobUrl;
+      resultImg.hidden = false;
+    }
+    if (downloadBtn) downloadBtn.hidden = false;
+    if (clearResultBtn) clearResultBtn.hidden = false;
+
+    // Create independent blob URL for history (won't be revoked on new gen)
+    const histBlob = blob.slice();
+    const histUrl = URL.createObjectURL(histBlob);
+    const item: HistoryItem = { url: histUrl, prompt, timestamp: Date.now() };
+    history.unshift(item);
+    if (history.length > 12) {
+      const removed = history.pop();
+      if (removed) URL.revokeObjectURL(removed.url);
+    }
+    renderHistory();
+  } catch (err) {
+    setGenerating(false);
+    showError(err instanceof TypeError ? i18n('textToImage.error') : (err as Error).message);
+  }
+}
+
+function renderHistory() {
+  if (!historySection || !historyGrid || !clearHistoryBtn) return;
+  if (history.length === 0) {
+    historySection.hidden = true;
+    clearHistoryBtn.hidden = true;
+    return;
+  }
+  historySection.hidden = false;
+  clearHistoryBtn.hidden = false;
+  historyGrid.innerHTML = '';
+  history.forEach((item, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tt-history-item';
+    btn.setAttribute('data-tt-history-idx', String(idx));
+    btn.title = item.prompt;
+    const img = document.createElement('img');
+    img.src = item.url;
+    img.alt = item.prompt;
+    img.loading = 'lazy';
+    btn.appendChild(img);
+    btn.addEventListener('click', () => {
+      if (currentBlobUrl && !currentIsHistoryUrl) URL.revokeObjectURL(currentBlobUrl);
+      currentBlobUrl = item.url;
+      currentIsHistoryUrl = true;
+      if (resultImg) {
+        resultImg.src = currentBlobUrl;
+        resultImg.hidden = false;
+      }
+      if (resultSection) resultSection.hidden = false;
+      if (downloadBtn) downloadBtn.hidden = false;
+      if (clearResultBtn) clearResultBtn.hidden = false;
+      if (spinner) spinner.hidden = true;
+      if (promptEl) promptEl.value = item.prompt;
+    });
+    historyGrid.appendChild(btn);
+  });
+}
+
+function clearHistory() {
+  history.forEach(item => URL.revokeObjectURL(item.url));
+  history = [];
+  if (currentIsHistoryUrl) {
+    currentBlobUrl = null;
+    currentIsHistoryUrl = false;
+    if (resultSection) resultSection.hidden = true;
+  }
+  renderHistory();
+}
+
+function clearResult() {
+  if (currentBlobUrl && !currentIsHistoryUrl) URL.revokeObjectURL(currentBlobUrl);
+  currentBlobUrl = null;
+  if (resultSection) resultSection.hidden = true;
+  if (clearResultBtn) clearResultBtn.hidden = true;
+}
+
+async function downloadImage() {
+  if (!currentBlobUrl) return;
+  try {
+    const res = await fetch(currentBlobUrl);
+    const blob = await res.blob();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    const prompt = promptEl?.value.trim() || 'generated';
+    const slug = prompt.replace(/[^a-z0-9]/gi, '_').toLowerCase().slice(0, 40) || 'generated';
+    a.download = `${slug}.png`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  } catch {
+    if (!resultImg) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = resultImg.naturalWidth;
+    canvas.height = resultImg.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(resultImg, 0, 0);
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const prompt = promptEl?.value.trim() || 'generated';
+      const slug = prompt.replace(/[^a-z0-9]/gi, '_').toLowerCase().slice(0, 40) || 'generated';
+      a.download = `${slug}.png`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }, 'image/png');
+  }
+}
+
+// Backend toggle
+backendBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    backendBtns.forEach(b => {
+      b.classList.remove('tt-backend-active');
+      b.setAttribute('aria-checked', 'false');
+    });
+    btn.classList.add('tt-backend-active');
+    btn.setAttribute('aria-checked', 'true');
+    currentBackend = btn.getAttribute('data-tt-backend-btn') as 'cloudflare' | 'pollinations';
+    if (remainingEl) remainingEl.hidden = currentBackend !== 'cloudflare';
+    if (backendNoteEl) {
+      backendNoteEl.textContent = currentBackend === 'pollinations' ? i18n('textToImage.pollinationsNote') : '';
+      backendNoteEl.hidden = currentBackend !== 'pollinations';
+    }
+  });
+});
+
+// Seed auto checkbox toggle
+seedAutoEl?.addEventListener('change', () => {
+  if (seedValueEl) seedValueEl.disabled = seedAutoEl.checked;
+});
+
+// Generate on button click
+generateBtn?.addEventListener('click', generate);
+
+// Generate on Ctrl/Cmd+Enter in textarea
+promptEl?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+    e.preventDefault();
+    generate();
+  }
+});
+
+// Download
+downloadBtn?.addEventListener('click', downloadImage);
+
+// Clear result (dismiss)
+clearResultBtn?.addEventListener('click', clearResult);
+
+// Clear history
+clearHistoryBtn?.addEventListener('click', clearHistory);
+
+// Init seed auto state
+if (seedValueEl) seedValueEl.disabled = true;
+
+// Init remaining badge
+updateRemainingBadge();
+
+// If Cloudflare Worker URL is not configured, auto-switch to Pollinations
+if (!WORKER_URL) {
+  currentBackend = 'pollinations';
+  backendBtns.forEach(b => {
+    b.classList.remove('tt-backend-active');
+    b.setAttribute('aria-checked', 'false');
+  });
+  const pollBtn = document.querySelector('[data-tt-backend-btn="pollinations"]');
+  pollBtn?.classList.add('tt-backend-active');
+  pollBtn?.setAttribute('aria-checked', 'true');
+  if (remainingEl) remainingEl.hidden = true;
+  if (backendNoteEl) {
+    backendNoteEl.textContent = i18n('textToImage.pollinationsNote');
+    backendNoteEl.hidden = false;
+  }
+}
+</script>
+
+<style>
+  .tt-header { display: flex; flex-direction: column; gap: var(--space-xs); }
+
+  .tt-card {
+    display: flex; flex-direction: column; gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
+  }
+
+  .tt-textarea {
+    width: 100%; resize: vertical;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas-soft);
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: var(--text-body-md);
+    line-height: 1.5;
+    transition: border-color var(--dur-fast);
+    box-sizing: border-box;
+    min-height: 80px;
+  }
+  .tt-textarea:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent);
+  }
+  .tt-textarea::placeholder { color: var(--color-mute); }
+
+  .tt-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .tt-field {
+    display: flex; flex-direction: column; gap: var(--space-xs);
+  }
+  .tt-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tt-select {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    cursor: pointer;
+    transition: border-color var(--dur-fast);
+  }
+  .tt-select:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent);
+  }
+
+  .tt-seed-row {
+    display: flex; align-items: center; gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+  .tt-seed-input {
+    width: 100px;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-mono, inherit);
+    font-size: var(--text-body-sm);
+    transition: border-color var(--dur-fast);
+  }
+  .tt-seed-input:focus {
+    outline: none;
+    border-color: var(--color-link);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-link) 20%, transparent);
+  }
+  .tt-seed-input:disabled { opacity: 0.4; cursor: not-allowed; }
+  .tt-seed-auto {
+    display: flex; align-items: center; gap: var(--space-xs);
+    cursor: pointer;
+    color: var(--color-mute);
+  }
+  .tt-seed-auto input { accent-color: var(--color-primary); }
+
+  .tt-backend-section {
+    display: flex; flex-direction: column; gap: var(--space-xs);
+  }
+  .tt-backend-tabs {
+    display: flex; gap: var(--space-xxs);
+    background: var(--color-canvas-soft);
+    border-radius: var(--radius-pill);
+    padding: 2px;
+    align-self: flex-start;
+  }
+  .tt-backend-btn {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-mute);
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    cursor: pointer;
+    transition: all var(--dur-fast);
+    -webkit-tap-highlight-color: transparent;
+    white-space: nowrap;
+  }
+  .tt-backend-btn:hover { color: var(--color-ink); }
+  .tt-backend-active {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-1);
+  }
+  .tt-badge-ttl {
+    font-size: 10px;
+    font-weight: var(--weight-medium);
+    color: var(--color-mute);
+    background: color-mix(in srgb, var(--color-mute) 10%, transparent);
+    padding: 1px 5px;
+    border-radius: var(--radius-pill);
+    line-height: 1.4;
+  }
+  .tt-remaining {
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+    color: var(--color-primary);
+    background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+  }
+  .tt-backend-note {
+    margin: 0;
+    font-size: var(--text-body-sm);
+    color: var(--color-primary);
+  }
+
+  .tt-generate-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-md);
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
+    transition: opacity var(--dur-fast), transform var(--dur-fast) var(--ease-out-quart);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tt-generate-btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+  .tt-generate-btn:active:not(:disabled) { transform: scale(0.985); }
+  .tt-generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .tt-result { display: flex; flex-direction: column; gap: var(--space-md); }
+  .tt-result-frame {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 200px;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+  }
+  .tt-result-img {
+    max-width: 100%;
+    max-height: 500px;
+    display: block;
+    object-fit: contain;
+  }
+
+  .tt-error {
+    padding: var(--space-md);
+    color: var(--color-error-deep);
+    background: var(--color-error-soft);
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-sm);
+    text-align: center;
+  }
+
+  .tt-spinner {
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-md);
+    padding: var(--space-2xl);
+  }
+  .tt-spinner-icon {
+    width: 36px; height: 36px;
+    border: 3px solid var(--color-hairline);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: tt-spin 0.7s linear infinite;
+  }
+  @keyframes tt-spin { to { transform: rotate(360deg); } }
+
+  .tt-download-btn {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    align-self: flex-start;
+    padding: var(--space-sm) var(--space-lg);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    font-size: var(--text-body-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out-quart);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tt-download-btn:hover {
+    background: var(--color-canvas-soft);
+    border-color: var(--color-hairline-strong);
+  }
+  .tt-download-btn:active { transform: scale(0.985); }
+  .tt-clear-result-btn {
+    display: inline-flex; align-items: center; gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    background: transparent;
+    color: var(--color-mute);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: var(--text-body-sm);
+    cursor: pointer;
+    transition: color var(--dur-fast), border-color var(--dur-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tt-clear-result-btn:hover {
+    color: var(--color-error-deep);
+    border-color: var(--color-error-deep);
+  }
+  .tt-result-actions {
+    display: flex; gap: var(--space-sm); align-items: center;
+  }
+
+  .tt-history { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .tt-history-header {
+    display: flex; align-items: center; gap: var(--space-md);
+  }
+  .tt-history-label {
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+  .tt-clear-btn {
+    background: none;
+    border: none;
+    color: var(--color-mute);
+    font-size: var(--text-body-sm);
+    font-family: inherit;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    transition: color var(--dur-fast);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tt-clear-btn:hover { color: var(--color-error-deep); }
+  .tt-history-grid {
+    display: flex; flex-wrap: wrap; gap: var(--space-xs);
+  }
+  .tt-history-item {
+    width: 72px; height: 72px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-hairline);
+    background: var(--color-canvas-soft);
+    cursor: pointer;
+    padding: 0;
+    transition: border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out-quart);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tt-history-item:hover {
+    border-color: var(--color-link);
+    transform: translateY(-1px);
+  }
+  .tt-history-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 600px) {
+    .tt-options { grid-template-columns: 1fr; }
+    .tt-history-grid { gap: var(--space-xxs); }
+    .tt-history-item { width: 60px; height: 60px; }
+  }
+</style>

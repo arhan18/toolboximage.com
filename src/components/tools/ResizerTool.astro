@@ -27,6 +27,7 @@ const socialPresets: { label: string; w: number; h: number }[] = [
 ---
 <section class="resizer-workflow stack stack-lg">
   <ToolUpload {tool} {lang} />
+  <input type="file" accept="image/*" data-resizer-file-input hidden aria-hidden="true" />
 
   <ToolSettingsPanel {tool} {lang}>
     <div slot="settings-actions">
@@ -636,6 +637,34 @@ const socialPresets: { label: string; w: number; h: number }[] = [
     previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     await updatePreview();
   };
+
+  const resizerFileInput = document.querySelector<HTMLInputElement>('[data-resizer-file-input]');
+
+  if (resizerFileInput) {
+    resizerFileInput.addEventListener('change', () => {
+      const files = Array.from(resizerFileInput.files || []);
+      resizerFileInput.value = '';
+      if (files.length) onFilesReceived(files);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    if ((e.target as HTMLElement).closest('[data-action="paste"]')) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => resizerFileInput?.click());
+  }, { capture: true });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const zone = (e.target as HTMLElement).closest('[data-tool-upload]');
+    if (!zone) return;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    requestAnimationFrame(() => resizerFileInput?.click());
+  }, { capture: true });
 
   window.addEventListener('toolboximage:files', async (e: Event) => {
     const detail = (e as CustomEvent).detail;
