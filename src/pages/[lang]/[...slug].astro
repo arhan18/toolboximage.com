@@ -71,7 +71,7 @@ export async function getStaticPaths() {
     'lossy-vs-lossless-compression',
     'blog/dominant-color-extractor-guide',
     'blog/color-picker-from-image-guide',
-    'blog/svg-optimizer-guide',
+    'blog/how-to-optimize-svg-files-online',
     'blog/how-to-denoise-images-online',
     'blog/circle-crop-image-online',
     'blog/how-to-redact-an-image-online',
@@ -82,13 +82,17 @@ export async function getStaticPaths() {
     'blog/how-to-watermark-images-online',
     'blog/how-to-create-passport-photos-online',
     'blog/how-to-resize-signature-for-email',
-    'blog/how-to-optimize-svg-files-online',
     'blog/how-to-flip-images-online',
     'blog/how-to-adjust-brightness-contrast-online',
     'blog/how-to-blur-image-online-free',
     'blog/image-to-base64-guide',
     'blog/qr-code-generator-guide',
     'blog/image-dimension-checker-guide',
+    'blog/aspect-ratio-calculator-guide',
+    'blog/how-to-convert-avif-to-jpg',
+    'blog/how-to-create-memes-online',
+    'blog/how-to-remove-background-from-image-online',
+    'blog/how-to-apply-art-filters-to-photos',
     'best-image-format-websites', 'best-image-format-wordpress', 'best-image-format-seo',
     'toolbox-vs-squoosh',
     'toolbox-vs-tinycompressor',
@@ -98,7 +102,7 @@ export async function getStaticPaths() {
     'legal/privacy', 'legal/terms',
     'tools/rotator', 'tools/converter', 'tools/resizer',
     'tools/cropper', 'tools/watermark', 'tools/passport', 'tools/flipper', 'tools/heic-converter', 'tools/signature',
-    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/blur', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/blur-image', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer',     'tools/ico-converter', 'tools/denoiser', 'tools/batch-renamer', 'tools/color-correction',     'tools/avif-to-jpg',
+    'tools/image-to-pdf', 'tools/circle-crop', 'tools/image-redactor', 'tools/background-remover', 'tools/format-viewer', 'tools/metadata', 'tools/watermark-remover',     'tools/sharpen', 'tools/blur-image', 'tools/color-picker', 'tools/dominant-color-extractor', 'tools/svg-optimizer',     'tools/ico-converter', 'tools/denoiser', 'tools/batch-renamer', 'tools/color-correction',     'tools/avif-to-jpg',
     'tools/art-filter',
     'tools/text-to-image',
     'tools/meme-generator',
@@ -358,7 +362,7 @@ const isLiveTool = isCompressorPage || isRotatorPage || isConverterPage || isRes
 const isBlogSlug = slug?.startsWith('blog/');
 const isBlogIndex = slug === 'blog';
 const isFaq = slug === 'faq';
-const nonLiveToolSlugs = ['tools/blur', 'tools/format-viewer', 'tools/watermark-remover'];
+const nonLiveToolSlugs = ['tools/format-viewer', 'tools/watermark-remover'];
 const isNonLiveTool = nonLiveToolSlugs.includes(slug);
 const isLegalStub = slug === 'legal/privacy' || slug === 'legal/terms';
 const isFallbackPage = !!(slug && slug !== 'faq' && slug !== 'about' && slug !== 'contact' && slug !== 'support' && slug !== 'troubleshooting' && slug !== 'image-tools' && !isBlogIndex && !isBlogSlug && !isLiveTool && !isNonLiveTool && !isLegalStub);

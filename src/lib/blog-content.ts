@@ -2594,7 +2594,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       es: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -2669,7 +2669,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/es/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/es/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/es/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/es/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/es/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       fr: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -2744,7 +2744,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/fr/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/fr/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/fr/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/fr/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/fr/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       de: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -2819,7 +2819,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/de/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/de/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/de/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/de/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/de/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       it: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -2894,7 +2894,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/it/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/it/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/it/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/it/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/it/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       pt: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -2969,7 +2969,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/pt/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/pt/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/pt/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/pt/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/pt/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       ru: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3044,7 +3044,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/ru/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/ru/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/ru/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/ru/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/ru/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       zh: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3119,7 +3119,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/zh/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/zh/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/zh/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/zh/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/zh/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       ja: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3194,7 +3194,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/ja/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/ja/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/ja/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/ja/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/ja/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       ko: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3269,7 +3269,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/ko/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/ko/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/ko/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/ko/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/ko/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       ar: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3344,7 +3344,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/ar/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/ar/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/ar/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/ar/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/ar/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       hi: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3419,7 +3419,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/hi/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/hi/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/hi/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/hi/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/hi/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
       tr: en`<p>Circle cropping — turning a square or rectangular image into a perfect round cutout — is one of the most requested image editing tasks online. Whether you need a circular profile picture for social media, a round avatar for your company website, or a circular thumbnail for YouTube, knowing <strong>how to crop an image into a circle online</strong> saves time and gives you a polished, professional result.</p>
 
@@ -3494,7 +3494,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><a href="/tr/tools/cropper/">Image Cropper</a> — Crop with custom aspect ratios</li>
 <li><a href="/tr/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/tr/compressor/">Image Compressor</a> — Compress images without losing quality</li>
-<li><a href="/tr/tools/bulk-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
+<li><a href="/tr/bulk-image-compressor/">Bulk Image Compressor</a> — Compress multiple images at once</li>
 </ul>`,
     },
   ),

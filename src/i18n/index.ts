@@ -35,7 +35,7 @@ export function translatePath(path: string, fromLang: LangCode, toLang: LangCode
   const segments = normalizedPath.split('/').filter(Boolean);
   
   if (segments.length === 0) {
-    return `/${toLang}/`;
+    return toLang === 'en' ? '/' : `/${toLang}/`;
   }
   
   const firstSeg = segments[0];
