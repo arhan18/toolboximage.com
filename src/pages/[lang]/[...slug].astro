@@ -43,7 +43,7 @@ import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import CompressorSeoContent from '../../components/seo/CompressorSeoContent.astro';
 import { tools } from '../../lib/tools';
 import { softwareAppSchema, breadcrumbSchema, faqSchema, articleSchema } from '../../lib/seo';
-import { useTranslations, LANG_CODES, type LangCode, dirFromLang } from '../../i18n';
+import { useTranslations, LANG_CODES, type LangCode, dirFromLang, NOINDEX_TRANSLATIONS } from '../../i18n';
 import { getPost, getTranslatedTitle, getTranslatedDescription, getTranslatedTags } from '../../lib/blog';
 import { getAllTools, getCompressTools, getToolsByCategory } from '../../lib/tools-dir';
 
@@ -452,7 +452,7 @@ const faqItems = [
   publishedTime={blogPost?.date}
   author={blogPost?.author}
   tags={blogTags ?? undefined}
-  noIndex={isNonLiveTool || isLegalStub || isFallbackPage || slug === 'support'}
+  noIndex={NOINDEX_TRANSLATIONS || isNonLiveTool || isLegalStub || isFallbackPage || slug === 'support'}
   schemas={blogPost ? [articleSchema({ slug: blogPost.slug, title: blogTitle!, description: blogDesc!, date: blogPost.date, author: blogPost.author }), breadcrumbSchema([{ name: 'Home', href: `/${lang === 'en' ? '' : lang + '/'}` }, { name: _('nav.blog'), href: `/${lang === 'en' ? '' : lang + '/'}blog/` }, { name: blogTitle!, href: `/${lang === 'en' ? '' : lang + '/'}${slug}/` }])] : slug === 'image-tools' ? [softwareAppSchema(), breadcrumbSchema(imageToolsBreadcrumbs)] : isFaq ? [faqSchema(faqItems), breadcrumbSchema(faqBreadcrumbs)] : undefined}
 >
   <AppShell>

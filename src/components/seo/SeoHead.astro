@@ -15,7 +15,7 @@ import {
   websiteSchema,
   renderJsonLd,
 } from '../../lib/seo';
-import { ogLocaleFromLang, LANG_CODES, type LangCode } from '../../i18n';
+import { ogLocaleFromLang, LANG_CODES, type LangCode, NOINDEX_TRANSLATIONS } from '../../i18n';
 
 interface Props extends SeoMeta {
   /** Current page language code. */
@@ -67,11 +67,12 @@ const allSchemas = [...defaultSchemas, ...schemas];
 {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
 <!-- Hreflang -->
-{!noIndex && LANG_CODES.map((l) => (
-  <link rel="alternate" hreflang={l} href={l === 'en' ? `${SITE_URL}${slug}` : `${SITE_URL}/${l}${slug}`} />
-))}
+{!noIndex && LANG_CODES
+  .filter((l) => !(NOINDEX_TRANSLATIONS && l !== 'en'))
+  .map((l) => (
+    <link rel="alternate" hreflang={l} href={l === 'en' ? `${SITE_URL}${slug}` : `${SITE_URL}/${l}${slug}`} />
+  ))}
 {!noIndex && <link rel="alternate" hreflang="x-default" href={`${SITE_URL}${slug}`} />}
-
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
 <meta property="og:title" content={fullTitle} />

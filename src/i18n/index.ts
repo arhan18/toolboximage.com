@@ -3,6 +3,13 @@ import { t, type LangCode, LANG_CODES, LANG_INFO } from './translations';
 export type { LangCode };
 export { LANG_CODES, LANG_INFO };
 
+/**
+ * When true, all non-English translated pages are excluded from search (noindex).
+ * English pages also stop emitting hreflang links to those translations.
+ * Flip to false to restore multilingual indexing at any time.
+ */
+export const NOINDEX_TRANSLATIONS = true;
+
 export function getLangFromUrl(url: URL): LangCode {
   const seg = url.pathname.split('/')[1];
   if (LANG_CODES.includes(seg as LangCode)) {
