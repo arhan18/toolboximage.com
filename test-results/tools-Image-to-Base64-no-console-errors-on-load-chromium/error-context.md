@@ -292,16 +292,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e241]:
               - link "Rotate Image" [ref=e242] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e243]:
               - link "Format Converter" [ref=e244] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e245]:
               - link "Image Resizer" [ref=e246] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e247]:
               - link "Image Cropper" [ref=e248] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e249]:
               - link "All Image Tools" [ref=e250] [cursor=pointer]:
                 - /url: /image-tools/
@@ -340,23 +340,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e279]: EN
           - img [ref=e280]
         - paragraph [ref=e282]: All systems operational
-  - generic [ref=e285]:
-    - generic [ref=e287]:
-      - link [ref=e288] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e291]: Girls from Instagram looking for a date
-    - generic [ref=e293]:
-      - link [ref=e294] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e297]: Monaco GP — Live tonight!
-    - generic [ref=e299]:
-      - link [ref=e300] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e303]: Click here to see the girl from Kota
-    - generic [ref=e305]:
-      - link [ref=e306] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e309]: Indiana Jones and the Dial of Destiny
   - region "Notifications"
 ```
 

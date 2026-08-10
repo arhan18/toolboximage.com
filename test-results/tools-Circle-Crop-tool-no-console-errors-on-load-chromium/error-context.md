@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -311,16 +304,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e253]:
               - link "Rotate Image" [ref=e254] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e255]:
               - link "Format Converter" [ref=e256] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e257]:
               - link "Image Resizer" [ref=e258] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e259]:
               - link "Image Cropper" [ref=e260] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e261]:
               - link "All Image Tools" [ref=e262] [cursor=pointer]:
                 - /url: /image-tools/
@@ -359,23 +352,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e291]: EN
           - img [ref=e292]
         - paragraph [ref=e294]: All systems operational
-  - generic [ref=e297]:
-    - generic [ref=e299]:
-      - link [ref=e300] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e303]: "Wuthering Heights: Watch Online"
-    - generic [ref=e305]:
-      - link [ref=e306] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e309]: Real win. No streamer fake. Spin
-    - generic [ref=e311]:
-      - link [ref=e312] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e315]: Kate is online🔥 Text her!
-    - generic [ref=e317]:
-      - link [ref=e318] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e321]: Slots with 98% RTP. Confirmed. Spin
   - region "Notifications"
 ```
 

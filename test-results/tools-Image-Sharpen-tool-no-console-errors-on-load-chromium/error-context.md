@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -278,16 +271,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e237]:
               - link "Rotate Image" [ref=e238] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e239]:
               - link "Format Converter" [ref=e240] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e241]:
               - link "Image Resizer" [ref=e242] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e243]:
               - link "Image Cropper" [ref=e244] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e245]:
               - link "All Image Tools" [ref=e246] [cursor=pointer]:
                 - /url: /image-tools/
@@ -326,23 +319,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e275]: EN
           - img [ref=e276]
         - paragraph [ref=e278]: All systems operational
-  - generic [ref=e281]:
-    - generic [ref=e283]:
-      - link [ref=e284] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e287]: "Bad Boys 4: Watch Now"
-    - generic [ref=e289]:
-      - link [ref=e290] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e293]: French Open — Live worldwide
-    - generic [ref=e295]:
-      - link [ref=e296] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e299]: "Masters of the Universe: Watch Now"
-    - generic [ref=e301]:
-      - link [ref=e302] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e305]: French Open QF — HD live now
   - region "Notifications"
 ```
 

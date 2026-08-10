@@ -33,13 +33,13 @@ Timeout: 10000ms
 +
 +
 +           ToolBox Image   ブラウザで動作する高速な画像ツール。アップロード不要。妥協なし。     ツール  圧縮ツールRotate ImageFormat ConverterImage ResizerImage Cropperすべての画像ツール   リソース  ブログFAQ   会社  概要サポートお問い合わせプライバシー利用規約      
-+ © 2026 ToolBox Image. 全著作権所有。          JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         全システム稼働中                
++ © 2026 ToolBox Image. 全著作権所有。          JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         全システム稼働中       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCollege girls looking for 'friends'CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCasino With 300% Deposit BonusCancelReport AdViolentDisturbingOffensiveVulgarAd was closedLive roulette. Same as real casino. Try luckCancelReport AdViolentDisturbingOffensiveVulgarAd was closedTuner: Stream without signup         
 
 Call log:
   - Expect "toContainText" with timeout 10000ms
   - waiting for locator('body')
-    21 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
-       - unexpected value "  Skip to content          ToolBox Image     ツール              すべての画像ツール   圧縮ツール   圧縮ツール   JPEGを圧縮   PNGを圧縮   WebPを圧縮   AVIFを圧縮   一括圧縮   100KBに圧縮   Discord圧縮   メール圧縮   WhatsApp圧縮   Instagram圧縮     その他のツール   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     近日公開   Format Info     計画中   Watermark        ブログ   FAQ   概要           JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        お問い合わせ                     Light Dark                        このページのどこでも画像をドロップか、クリックしてブラウズ  ファイルを選択 · クリップボードから貼り付け  JPEG, PNG, WEBP, AVIF, GIF    スキップ        元の画像          プレビュー         設定      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Mirror Selfies and Flip Photos Without Uploading — Browser-Based Privacy-First Image Flipper 
+    4 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+      - unexpected value "  Skip to content          ToolBox Image     ツール              すべての画像ツール   圧縮ツール   圧縮ツール   JPEGを圧縮   PNGを圧縮   WebPを圧縮   AVIFを圧縮   一括圧縮   100KBに圧縮   Discord圧縮   メール圧縮   WhatsApp圧縮   Instagram圧縮     その他のツール   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     近日公開   Format Info     計画中   Watermark        ブログ   FAQ   概要           JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        お問い合わせ                     Light Dark                        このページのどこでも画像をドロップか、クリックしてブラウズ  ファイルを選択 · クリップボードから貼り付け  JPEG, PNG, WEBP, AVIF, GIF    スキップ        元の画像          プレビュー         設定      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Mirror Selfies and Flip Photos Without Uploading — Browser-Based Privacy-First Image Flipper 
 ToolBox Image Image Flipper is a free online tool that lets you flip images horizontally or vertically
 directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
           No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
@@ -53,6 +53,21 @@ Unlike desktop software like Photoshop or GIMP that require installation and hav
 
           ToolBox Image   ブラウザで動作する高速な画像ツール。アップロード不要。妥協なし。     ツール  圧縮ツールRotate ImageFormat ConverterImage ResizerImage Cropperすべての画像ツール   リソース  ブログFAQ   会社  概要サポートお問い合わせプライバシー利用規約      
 © 2026 ToolBox Image. 全著作権所有。          JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         全システム稼働中                "
+    18 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+       - unexpected value "  Skip to content          ToolBox Image     ツール              すべての画像ツール   圧縮ツール   圧縮ツール   JPEGを圧縮   PNGを圧縮   WebPを圧縮   AVIFを圧縮   一括圧縮   100KBに圧縮   Discord圧縮   メール圧縮   WhatsApp圧縮   Instagram圧縮     その他のツール   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     近日公開   Format Info     計画中   Watermark        ブログ   FAQ   概要           JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        お問い合わせ                     Light Dark                        このページのどこでも画像をドロップか、クリックしてブラウズ  ファイルを選択 · クリップボードから貼り付け  JPEG, PNG, WEBP, AVIF, GIF    スキップ        元の画像          プレビュー         設定      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Mirror Selfies and Flip Photos Without Uploading — Browser-Based Privacy-First Image Flipper 
+ToolBox Image Image Flipper is a free online tool that lets you flip images horizontally or vertically
+directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
+          No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
+ 
+Unlike desktop software like Photoshop or GIMP that require installation and have a steep learning curve, ToolBox Image Flipper
+          provides one-click horizontal and vertical flip controls with instant preview. Use it to fix mirrored front-camera selfies, create
+          reflection effects for creative projects, correct upside-down scans, or prepare images for iron-on transfers. The tool preserves
+          100% of the original image quality since flipping is a lossless pixel operation.
+ Why Use This Free Online Image Flipper?  No installation: Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup. 100% local: All flipping happens locally on your device. Your images are never uploaded to a server. Lossless quality: Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail. Instant preview: See the result immediately as you toggle between horizontal, vertical, or both flip directions. Export as PNG: Download as high-quality PNG with transparency preserved for logos and graphics.  How to Flip an Image Online  Upload your image — Drag and drop or click to select a JPEG, PNG, WebP, AVIF, GIF, or BMP file. Click Flip Horizontal — Mirror the image left-to-right to correct selfies or create a reflection effect. Click Flip Vertical — Turn the image upside down for creative compositions or water reflection effects. Toggle both — Apply horizontal and vertical flips together for a combined 180° mirror effect. Download your result — Preview the flipped image and download as PNG with full quality preservation.  Common Use Cases for Image Flipping  Fix mirrored selfies: Front-facing cameras often save the mirrored preview. A horizontal flip corrects the image to how others see you. Create reflection effects: Flip an image vertically and combine with the original in a photo editor to create realistic water reflections. Correct upside-down scans: Scanned documents and photos sometimes load in the wrong orientation — a vertical flip fixes them instantly. Iron-on transfers: Heat transfer designs need to be horizontally flipped before printing so the text reads correctly when applied. Design symmetry: Create symmetrical compositions by flipping and aligning mirrored versions of the same image. Adjust photo direction: Make a person or object face the opposite direction in a layout for better visual flow.  Related Tools  Rotate Image Image Cropper Image Resizer Image Converter How to Flip Images Online — Full Guide       Image Flipper   Frequently Asked Questions        01 How do I flip an image online for free?          Upload your image to ToolBox Image Flipper, click "Flip Horizontal" to mirror left-to-right or "Flip Vertical" to turn the image upside down. Toggle both for combined effects. Preview the result in real time and download as PNG. No sign-up, no uploads — everything runs in your browser.       02 What is the difference between horizontal and vertical flip?          A horizontal flip mirrors the image left-to-right (like a mirror reflection) — text becomes reversed, and left and right swap sides. A vertical flip turns the image upside-down, reversing top and bottom. You can apply both at once to rotate the image 180 degrees. Flipping is different from rotating: rotation turns the image around a center point, while flipping reverses the pixel order along an axis.       03 Does flipping an image reduce quality?          No. Flipping is a completely lossless operation. It simply repositions pixels by reversing their order along an axis. No interpolation, resampling, or compression is applied. The flipped image retains 100% of the original sharpness, color, and detail.       04 What image formats are supported for flipping?          You can upload JPEG, PNG, WebP, AVIF, GIF, and BMP images. The flipped result is downloadable as PNG to preserve full quality including transparency. All processing happens locally in your browser — no uploads.       05 Is my image uploaded to a server during flipping?          No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.       06 Why would I need to flip an image?          Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.         Related Tools   More Image Tools      Rotate Image Rotate and flip images   Image Cropper Crop images with preset ratios   Image Resizer Resize images for any platform   Image Converter Convert between image formats         
+
+
+          ToolBox Image   ブラウザで動作する高速な画像ツール。アップロード不要。妥協なし。     ツール  圧縮ツールRotate ImageFormat ConverterImage ResizerImage Cropperすべての画像ツール   リソース  ブログFAQ   会社  概要サポートお問い合わせプライバシー利用規約      
+© 2026 ToolBox Image. 全著作権所有。          JA        EN English   ES Español   FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語 ✓  KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         全システム稼働中       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCollege girls looking for 'friends'CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCasino With 300% Deposit BonusCancelReport AdViolentDisturbingOffensiveVulgarAd was closedLive roulette. Same as real casino. Try luckCancelReport AdViolentDisturbingOffensiveVulgarAd was closedTuner: Stream without signup         "
 
 ```
 
@@ -225,16 +240,16 @@ Unlike desktop software like Photoshop or GIMP that require installation and hav
         - /url: /ja/compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /ja/rotator/
+        - /url: /ja/tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /ja/converter/
+        - /url: /ja/tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /ja/resizer/
+        - /url: /ja/tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /ja/cropper/
+        - /url: /ja/tools/cropper/
     - listitem:
       - link "すべての画像ツール":
         - /url: /ja/image-tools/
@@ -266,6 +281,18 @@ Unlike desktop software like Photoshop or GIMP that require installation and hav
   - paragraph: © 2026 ToolBox Image. 全著作権所有。
   - button "Select language": JA
   - paragraph: 全システム稼働中
+- link:
+  - /url: //
+- text: College girls looking for 'friends'
+- link:
+  - /url: //
+- text: Casino With 300% Deposit Bonus
+- link:
+  - /url: //
+- text: Live roulette. Same as real casino. Try luck
+- link:
+  - /url: //
+- text: "Tuner: Stream without signup"
 - region "Notifications"
 ```
 

@@ -15,7 +15,7 @@
 Error: expect(received).toEqual(expected) // deep equality
 
 - Expected  - 1
-+ Received  + 9
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,7 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
 + ]
 ```
 
@@ -306,16 +305,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e263]:
               - link "Rotate Image" [ref=e264] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e265]:
               - link "Format Converter" [ref=e266] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e267]:
               - link "Image Resizer" [ref=e268] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e269]:
               - link "Image Cropper" [ref=e270] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e271]:
               - link "All Image Tools" [ref=e272] [cursor=pointer]:
                 - /url: /image-tools/
@@ -354,23 +353,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e301]: EN
           - img [ref=e302]
         - paragraph [ref=e304]: All systems operational
-  - generic [ref=e307]:
-    - generic [ref=e309]:
-      - link [ref=e310] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e313]: Real women. Real photos. Real chats!
-    - generic [ref=e315]:
-      - link [ref=e316] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e319]: Get cashback on your blackjack bets!
-    - generic [ref=e321]:
-      - link [ref=e322] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e325]: "Deep Water: Watch secrets beneath the surface in HD"
-    - generic [ref=e327]:
-      - link [ref=e328] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e331]: Stream Footbool For 100% Free
   - region "Notifications"
 ```
 

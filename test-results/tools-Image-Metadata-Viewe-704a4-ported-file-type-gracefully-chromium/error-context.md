@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 13
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,11 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Access to XMLHttpRequest at 'https://exemplarfederallithe.com/ntv.json?key=32e336f96886686d8c84ad87a0cd3ce4&vstc=4&rb=e' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'https://zoologyfibre.com/sbar.json?key=cf14de22518e01ef4f21d6c24420dcf1&uuid=549e5109-5cfd-4699-9834-6672d8f342cd%3A2%3A1&hev={%22architecture%22:%22x86%22,%22bitness%22:%2264%22,%22brands%22:[{%22brand%22:%22HeadlessChrome%22,%22version%22:%22149%22},{%22brand%22:%22Chromium%22,%22version%22:%22149%22},{%22brand%22:%22Not)A;Brand%22,%22version%22:%2224%22}],%22fullVersionList%22:[{%22brand%22:%22HeadlessChrome%22,%22version%22:%22149.0.7827.55%22},{%22brand%22:%22Chromium%22,%22version%22:%22149.0.7827.55%22},{%22brand%22:%22Not)A;Brand%22,%22version%22:%2224.0.0.0%22}],%22mobile%22:false,%22model%22:%22%22,%22platform%22:%22Windows%22,%22platformVersion%22:%2210.0%22,%22wow64%22:false}' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Unexpected end of JSON input",
 + ]
 ```
 
@@ -275,16 +270,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e227]:
               - link "Rotate Image" [ref=e228] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e229]:
               - link "Format Converter" [ref=e230] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e231]:
               - link "Image Resizer" [ref=e232] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e233]:
               - link "Image Cropper" [ref=e234] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e235]:
               - link "All Image Tools" [ref=e236] [cursor=pointer]:
                 - /url: /image-tools/

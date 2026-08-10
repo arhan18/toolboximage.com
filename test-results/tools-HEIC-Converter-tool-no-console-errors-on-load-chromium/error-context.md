@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/Progamer/message_redcircle2/10/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/Progamer/message_redcircle2/10/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/Progamer/message_redcircle2/10/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -334,16 +327,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e279]:
               - link "Rotate Image" [ref=e280] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e281]:
               - link "Format Converter" [ref=e282] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e283]:
               - link "Image Resizer" [ref=e284] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e285]:
               - link "Image Cropper" [ref=e286] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e287]:
               - link "All Image Tools" [ref=e288] [cursor=pointer]:
                 - /url: /image-tools/
@@ -382,23 +375,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e317]: EN
           - img [ref=e318]
         - paragraph [ref=e320]: All systems operational
-  - generic [ref=e323]:
-    - generic [ref=e325]:
-      - link [ref=e326] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e329]: 30+ Women looking for men
-    - generic [ref=e331]:
-      - link [ref=e332] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e335]: "Ghostbusters: Frozen Empire"
-    - generic [ref=e337]:
-      - link [ref=e338] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e341]: Mortal Kombat - Stream online
-    - generic [ref=e343]:
-      - link [ref=e344] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e347]: Chat with her now 😉
   - region "Notifications"
 ```
 

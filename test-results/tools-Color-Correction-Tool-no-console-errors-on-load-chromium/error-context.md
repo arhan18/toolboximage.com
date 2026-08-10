@@ -15,7 +15,7 @@
 Error: expect(received).toEqual(expected) // deep equality
 
 - Expected  - 1
-+ Received  + 9
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,7 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
 + ]
 ```
 
@@ -209,7 +208,7 @@ Error: expect(received).toEqual(expected) // deep equality
                   - link "Image Resizer" [ref=e165] [cursor=pointer]:
                     - /url: /tools/resizer/
                   - link "How to Adjust Image Brightness & Contrast Online — Full Guide" [ref=e166] [cursor=pointer]:
-                    - /url: /blog/how-to-adjust-image-brightness-contrast-online/
+                    - /url: /blog/how-to-adjust-brightness-contrast-online/
               - generic [ref=e167]:
                 - generic [ref=e168]:
                   - paragraph [ref=e169]: Color Correction
@@ -309,16 +308,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e268]:
               - link "Rotate Image" [ref=e269] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e270]:
               - link "Format Converter" [ref=e271] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e272]:
               - link "Image Resizer" [ref=e273] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e274]:
               - link "Image Cropper" [ref=e275] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e276]:
               - link "All Image Tools" [ref=e277] [cursor=pointer]:
                 - /url: /image-tools/
@@ -357,23 +356,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e306]: EN
           - img [ref=e307]
         - paragraph [ref=e309]: All systems operational
-  - generic [ref=e312]:
-    - generic [ref=e314]:
-      - link [ref=e315] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e318]: Get Free Spins Now!
-    - generic [ref=e320]:
-      - link [ref=e321] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e324]: Hottest instagram selfies
-    - generic [ref=e326]:
-      - link [ref=e327] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e330]: Anna is looking for someone tonight
-    - generic [ref=e332]:
-      - link [ref=e333] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e336]: "Matrix 4: Resurrection"
   - region "Notifications"
 ```
 

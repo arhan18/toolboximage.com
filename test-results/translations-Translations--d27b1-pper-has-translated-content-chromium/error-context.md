@@ -33,12 +33,27 @@ Timeout: 10000ms
 +
 +
 +           ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
-+ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedStanley Cup — Don’t miss it!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedAvengers: Doomsday. Full Movie OnlineCancelReport AdViolentDisturbingOffensiveVulgarAd was closedTop 50 Instagram accountsCancelReport AdViolentDisturbingOffensiveVulgarAd was closedChat and flirt with real girls!         
++ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCanadian girls looking for 'friends'CancelReport AdViolentDisturbingOffensiveVulgarAd was closedIPL Playoffs — Stream instantly!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedOne message could change your night 🔥CancelReport AdViolentDisturbingOffensiveVulgarAd was closedFree spins → $1.1k withdrawal. Claim now         
 
 Call log:
   - Expect "toContainText" with timeout 10000ms
   - waiting for locator('body')
-    21 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+    5 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+      - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Bientôt   Format Info     Prévu   Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF, GIF    Ignoré        Original          Aperçu         Paramètres      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Mirror Selfies and Flip Photos Without Uploading — Browser-Based Privacy-First Image Flipper 
+ToolBox Image Image Flipper is a free online tool that lets you flip images horizontally or vertically
+directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
+          No uploads, no sign-up, no watermarks — all processing happens locally on your device using the Canvas API.
+ 
+Unlike desktop software like Photoshop or GIMP that require installation and have a steep learning curve, ToolBox Image Flipper
+          provides one-click horizontal and vertical flip controls with instant preview. Use it to fix mirrored front-camera selfies, create
+          reflection effects for creative projects, correct upside-down scans, or prepare images for iron-on transfers. The tool preserves
+          100% of the original image quality since flipping is a lossless pixel operation.
+ Why Use This Free Online Image Flipper?  No installation: Works in any modern browser — Chrome, Firefox, Safari, and Edge. No downloads, no setup. 100% local: All flipping happens locally on your device. Your images are never uploaded to a server. Lossless quality: Flipping is a lossless operation — the flipped image retains full sharpness, color, and detail. Instant preview: See the result immediately as you toggle between horizontal, vertical, or both flip directions. Export as PNG: Download as high-quality PNG with transparency preserved for logos and graphics.  How to Flip an Image Online  Upload your image — Drag and drop or click to select a JPEG, PNG, WebP, AVIF, GIF, or BMP file. Click Flip Horizontal — Mirror the image left-to-right to correct selfies or create a reflection effect. Click Flip Vertical — Turn the image upside down for creative compositions or water reflection effects. Toggle both — Apply horizontal and vertical flips together for a combined 180° mirror effect. Download your result — Preview the flipped image and download as PNG with full quality preservation.  Common Use Cases for Image Flipping  Fix mirrored selfies: Front-facing cameras often save the mirrored preview. A horizontal flip corrects the image to how others see you. Create reflection effects: Flip an image vertically and combine with the original in a photo editor to create realistic water reflections. Correct upside-down scans: Scanned documents and photos sometimes load in the wrong orientation — a vertical flip fixes them instantly. Iron-on transfers: Heat transfer designs need to be horizontally flipped before printing so the text reads correctly when applied. Design symmetry: Create symmetrical compositions by flipping and aligning mirrored versions of the same image. Adjust photo direction: Make a person or object face the opposite direction in a layout for better visual flow.  Related Tools  Rotate Image Image Cropper Image Resizer Image Converter How to Flip Images Online — Full Guide       Image Flipper   Frequently Asked Questions        01 How do I flip an image online for free?          Upload your image to ToolBox Image Flipper, click "Flip Horizontal" to mirror left-to-right or "Flip Vertical" to turn the image upside down. Toggle both for combined effects. Preview the result in real time and download as PNG. No sign-up, no uploads — everything runs in your browser.       02 What is the difference between horizontal and vertical flip?          A horizontal flip mirrors the image left-to-right (like a mirror reflection) — text becomes reversed, and left and right swap sides. A vertical flip turns the image upside-down, reversing top and bottom. You can apply both at once to rotate the image 180 degrees. Flipping is different from rotating: rotation turns the image around a center point, while flipping reverses the pixel order along an axis.       03 Does flipping an image reduce quality?          No. Flipping is a completely lossless operation. It simply repositions pixels by reversing their order along an axis. No interpolation, resampling, or compression is applied. The flipped image retains 100% of the original sharpness, color, and detail.       04 What image formats are supported for flipping?          You can upload JPEG, PNG, WebP, AVIF, GIF, and BMP images. The flipped result is downloadable as PNG to preserve full quality including transparency. All processing happens locally in your browser — no uploads.       05 Is my image uploaded to a server during flipping?          No. All flipping happens locally in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.       06 Why would I need to flip an image?          Common reasons include correcting selfies taken with front-facing cameras (which save a mirrored preview), creating mirror effects for design projects, fixing scanned documents that loaded upside down, reversing text for iron-on transfers, and adjusting image direction for layout compositions. Flipping is also used to create symmetrical patterns and water reflection effects.         Related Tools   More Image Tools      Rotate Image Rotate and flip images   Image Cropper Crop images with preset ratios   Image Resizer Resize images for any platform   Image Converter Convert between image formats         
+
+
+          ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels                "
+    17 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
        - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Bientôt   Format Info     Prévu   Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF, GIF    Ignoré        Original          Aperçu         Paramètres      Flip Controls    Flip Horizontal    Flip Vertical           Result     Download           Home  Image Tools  Image Flipper       Mirror Selfies and Flip Photos Without Uploading — Browser-Based Privacy-First Image Flipper 
 ToolBox Image Image Flipper is a free online tool that lets you flip images horizontally or vertically
 directly in your browser. Mirror selfies left-to-right, turn photos upside down, or apply both flips for a 180° rotation effect.
@@ -52,7 +67,7 @@ Unlike desktop software like Photoshop or GIMP that require installation and hav
 
 
           ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
-© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedStanley Cup — Don’t miss it!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedAvengers: Doomsday. Full Movie OnlineCancelReport AdViolentDisturbingOffensiveVulgarAd was closedTop 50 Instagram accountsCancelReport AdViolentDisturbingOffensiveVulgarAd was closedChat and flirt with real girls!         "
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCanadian girls looking for 'friends'CancelReport AdViolentDisturbingOffensiveVulgarAd was closedIPL Playoffs — Stream instantly!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedOne message could change your night 🔥CancelReport AdViolentDisturbingOffensiveVulgarAd was closedFree spins → $1.1k withdrawal. Claim now         "
 
 ```
 
@@ -225,16 +240,16 @@ Unlike desktop software like Photoshop or GIMP that require installation and hav
         - /url: /fr/compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /fr/rotator/
+        - /url: /fr/tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /fr/converter/
+        - /url: /fr/tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /fr/resizer/
+        - /url: /fr/tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /fr/cropper/
+        - /url: /fr/tools/cropper/
     - listitem:
       - link "Tous les outils":
         - /url: /fr/image-tools/
@@ -268,16 +283,16 @@ Unlike desktop software like Photoshop or GIMP that require installation and hav
   - paragraph: Tous les systèmes opérationnels
 - link:
   - /url: //
-- text: Stanley Cup — Don’t miss it!
+- text: Canadian girls looking for 'friends'
 - link:
   - /url: //
-- text: "Avengers: Doomsday. Full Movie Online"
+- text: IPL Playoffs — Stream instantly!
 - link:
   - /url: //
-- text: Top 50 Instagram accounts
+- text: One message could change your night 🔥
 - link:
   - /url: //
-- text: Chat and flirt with real girls!
+- text: Free spins → $1.1k withdrawal. Claim now
 - region "Notifications"
 ```
 

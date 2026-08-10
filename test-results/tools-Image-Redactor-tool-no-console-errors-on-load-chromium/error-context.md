@@ -303,16 +303,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e264]:
               - link "Rotate Image" [ref=e265] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e266]:
               - link "Format Converter" [ref=e267] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e268]:
               - link "Image Resizer" [ref=e269] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e270]:
               - link "Image Cropper" [ref=e271] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e272]:
               - link "All Image Tools" [ref=e273] [cursor=pointer]:
                 - /url: /image-tools/

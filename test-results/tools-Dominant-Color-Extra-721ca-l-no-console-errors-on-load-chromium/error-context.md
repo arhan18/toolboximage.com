@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -312,16 +305,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e262]:
               - link "Rotate Image" [ref=e263] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e264]:
               - link "Format Converter" [ref=e265] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e266]:
               - link "Image Resizer" [ref=e267] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e268]:
               - link "Image Cropper" [ref=e269] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e270]:
               - link "All Image Tools" [ref=e271] [cursor=pointer]:
                 - /url: /image-tools/
@@ -360,23 +353,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e300]: EN
           - img [ref=e301]
         - paragraph [ref=e303]: All systems operational
-  - generic [ref=e306]:
-    - generic [ref=e308]:
-      - link [ref=e309] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e312]: "Pegasus 3: Watch ONLINE in 4K"
-    - generic [ref=e314]:
-      - link [ref=e315] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e318]: "The Witches (2020): Watch now"
-    - generic [ref=e320]:
-      - link [ref=e321] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e324]: Hottest instagram selfies
-    - generic [ref=e326]:
-      - link [ref=e327] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e330]: Check out this sexy game.
   - region "Notifications"
 ```
 

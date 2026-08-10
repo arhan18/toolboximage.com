@@ -281,16 +281,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e242]:
               - link "Rotate Image" [ref=e243] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e244]:
               - link "Format Converter" [ref=e245] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e246]:
               - link "Image Resizer" [ref=e247] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e248]:
               - link "Image Cropper" [ref=e249] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e250]:
               - link "All Image Tools" [ref=e251] [cursor=pointer]:
                 - /url: /image-tools/
@@ -329,23 +329,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e280]: EN
           - img [ref=e281]
         - paragraph [ref=e283]: All systems operational
-  - generic [ref=e286]:
-    - generic [ref=e288]:
-      - link [ref=e289] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e292]: "Crypto Casino: Check Out Now!"
-    - generic [ref=e294]:
-      - link [ref=e295] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e298]: She saw your profile… now what?
-    - generic [ref=e300]:
-      - link [ref=e301] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e304]: "Mortal Kombat II: Full HD"
-    - generic [ref=e306]:
-      - link [ref=e307] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e310]: "Toy Story 5: Streaming Now"
   - region "Notifications"
 ```
 

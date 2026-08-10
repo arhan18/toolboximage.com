@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -277,16 +270,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e234]:
               - link "Rotate Image" [ref=e235] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e236]:
               - link "Format Converter" [ref=e237] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e238]:
               - link "Image Resizer" [ref=e239] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e240]:
               - link "Image Cropper" [ref=e241] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e242]:
               - link "All Image Tools" [ref=e243] [cursor=pointer]:
                 - /url: /image-tools/
@@ -325,23 +318,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e272]: EN
           - img [ref=e273]
         - paragraph [ref=e275]: All systems operational
-  - generic [ref=e278]:
-    - generic [ref=e280]:
-      - link [ref=e281] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e284]: "Dune: Part 2"
-    - generic [ref=e286]:
-      - link [ref=e287] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e290]: 100% Free football straming
-    - generic [ref=e292]:
-      - link [ref=e293] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e296]: Hot girls are waitng for you here🔥
-    - generic [ref=e298]:
-      - link [ref=e299] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e302]: Instagram girls want to date
   - region "Notifications"
 ```
 

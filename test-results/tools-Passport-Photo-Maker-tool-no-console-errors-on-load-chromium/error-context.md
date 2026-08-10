@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -391,16 +384,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e325]:
               - link "Rotate Image" [ref=e326] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e327]:
               - link "Format Converter" [ref=e328] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e329]:
               - link "Image Resizer" [ref=e330] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e331]:
               - link "Image Cropper" [ref=e332] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e333]:
               - link "All Image Tools" [ref=e334] [cursor=pointer]:
                 - /url: /image-tools/
@@ -439,23 +432,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e363]: EN
           - img [ref=e364]
         - paragraph [ref=e366]: All systems operational
-  - generic [ref=e369]:
-    - generic [ref=e371]:
-      - link [ref=e372] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e375]: "LUST GODDESS: Play now!"
-    - generic [ref=e377]:
-      - link [ref=e378] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e381]: "The Hunger Games: Watch Now"
-    - generic [ref=e383]:
-      - link [ref=e384] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e387]: Madame Web (2024)
-    - generic [ref=e389]:
-      - link [ref=e390] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e393]: Your IP is exposed. Click to hide
   - region "Notifications"
 ```
 

@@ -257,16 +257,16 @@ Call log:
         - /url: /compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /rotator/
+        - /url: /tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /converter/
+        - /url: /tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /resizer/
+        - /url: /tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /cropper/
+        - /url: /tools/cropper/
     - listitem:
       - link "All Image Tools":
         - /url: /image-tools/
@@ -300,16 +300,16 @@ Call log:
   - paragraph: All systems operational
 - link:
   - /url: //
-- text: Find a girl! 100% Free website!
+- text: "Wuthering Heights: Watch Online"
 - link:
   - /url: //
-- text: "Backrooms: Watch now horror you can’t escape"
+- text: Chat and flirt with real girls!
 - link:
   - /url: //
 - text: Monaco GP — Live tonight!
 - link:
   - /url: //
-- text: Browse like no one's watching. Click to protect
+- text: Thrilling collectible card game
 - region "Notifications"
 ```
 

@@ -228,16 +228,16 @@ Call log:
         - /url: /compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /rotator/
+        - /url: /tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /converter/
+        - /url: /tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /resizer/
+        - /url: /tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /cropper/
+        - /url: /tools/cropper/
     - listitem:
       - link "All Image Tools":
         - /url: /image-tools/
@@ -271,16 +271,16 @@ Call log:
   - paragraph: All systems operational
 - link:
   - /url: //
-- text: Best Online Casino
+- text: PSG vs Arsenal — Watch live free!
 - link:
   - /url: //
-- text: One account. Won $9k in 3 days. Claim now
+- text: Tap to win $500 now!
 - link:
   - /url: //
-- text: 100% Free football straming
+- text: Beautiful girls wanna hang out
 - link:
   - /url: //
-- text: "Digger: Watch Now"
+- text: Russian hotties wanna date
 - region "Notifications"
 ```
 

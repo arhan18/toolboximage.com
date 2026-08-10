@@ -228,16 +228,16 @@ Call log:
         - /url: /compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /rotator/
+        - /url: /tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /converter/
+        - /url: /tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /resizer/
+        - /url: /tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /cropper/
+        - /url: /tools/cropper/
     - listitem:
       - link "All Image Tools":
         - /url: /image-tools/
@@ -271,16 +271,16 @@ Call log:
   - paragraph: All systems operational
 - link:
   - /url: //
-- text: Played 10 minutes. Withdrew $4k. Join now
+- text: Real women. Real photos. Real chats!
 - link:
   - /url: //
-- text: "Mortal Kombat II: Full HD"
+- text: "Scream VI: Watch now for free"
 - link:
   - /url: //
-- text: Click here to see the girl from Kota
+- text: Hey You! Click for my number!
 - link:
   - /url: //
-- text: She just want attention 💋
+- text: Ukrainian girls looking for men
 - region "Notifications"
 ```
 

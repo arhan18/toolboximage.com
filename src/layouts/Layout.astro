@@ -41,7 +41,6 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="monetag" content="2b9b46c060d6cf5eeb9ad47567fbd73a" />
 
     <!-- Prevent FOUC: resolve theme before first paint -->
     <script is:inline set:html={FOUC_GUARD_SCRIPT} />
@@ -101,8 +100,6 @@ const {
     <!-- AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8576044511592722" crossorigin="anonymous"></script>
 
-    <script async="async" data-cfasync="false" src="https://pl30276964.effectivecpmnetwork.com/32e336f96886686d8c84ad87a0cd3ce4/invoke.js"></script>
-
     <!-- Analytics — add Umami/Plausible here when ready -->
     <!-- GA commented out until consent banner is added
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZSL7XR9EY5"></script>
@@ -119,71 +116,6 @@ const {
     <a href="#main" class="skip-link">Skip to content</a>
 
     <slot />
-
-    <!-- Adsterra ad units -->
-    <div id="container-32e336f96886686d8c84ad87a0cd3ce4"></div>
-    <div class="mx-auto max-w-7xl px-4 py-4 flex flex-wrap justify-center gap-4" style="min-height:90px">
-      <script>
-        atOptions = {
-          'key' : '7303b53fbd0256cec9f3571504330f97',
-          'format' : 'iframe',
-          'height' : 90,
-          'width' : 728,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/7303b53fbd0256cec9f3571504330f97/invoke.js"></script>
-      <script>
-        atOptions = {
-          'key' : '5316577bd081a55e2d971d0d03214400',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/5316577bd081a55e2d971d0d03214400/invoke.js"></script>
-      <script>
-        atOptions = {
-          'key' : '745ed94d74ab26f11908ae5ccdc58d20',
-          'format' : 'iframe',
-          'height' : 300,
-          'width' : 160,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/745ed94d74ab26f11908ae5ccdc58d20/invoke.js"></script>
-      <script>
-        atOptions = {
-          'key' : 'a506996b374ddba50ebda15c5237ddfb',
-          'format' : 'iframe',
-          'height' : 250,
-          'width' : 300,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/a506996b374ddba50ebda15c5237ddfb/invoke.js"></script>
-      <script>
-        atOptions = {
-          'key' : 'f96c2ba6e56cdfd592f1fbd3f6d3bf36',
-          'format' : 'iframe',
-          'height' : 60,
-          'width' : 468,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/f96c2ba6e56cdfd592f1fbd3f6d3bf36/invoke.js"></script>
-      <script>
-        atOptions = {
-          'key' : 'e2a851d1c5a3f713b8e092416f379d86',
-          'format' : 'iframe',
-          'height' : 600,
-          'width' : 160,
-          'params' : {}
-        };
-      </script>
-      <script src="https://www.highperformanceformat.com/e2a851d1c5a3f713b8e092416f379d86/invoke.js"></script>
-    </div>
 
     <Toaster />
 

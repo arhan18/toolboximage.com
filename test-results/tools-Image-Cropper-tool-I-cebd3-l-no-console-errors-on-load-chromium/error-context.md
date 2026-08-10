@@ -313,16 +313,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e265]:
               - link "Rotate Image" [ref=e266] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e267]:
               - link "Format Converter" [ref=e268] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e269]:
               - link "Image Resizer" [ref=e270] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e271]:
               - link "Image Cropper" [ref=e272] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e273]:
               - link "All Image Tools" [ref=e274] [cursor=pointer]:
                 - /url: /image-tools/
@@ -361,23 +361,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e303]: EN
           - img [ref=e304]
         - paragraph [ref=e306]: All systems operational
-  - generic [ref=e309]:
-    - generic [ref=e311]:
-      - link [ref=e312] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e315]: "Spider-Man: Across the Spider-Verse"
-    - generic [ref=e317]:
-      - link [ref=e318] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e321]: 100% bonus up to $500. Click to get bonus
-    - generic [ref=e323]:
-      - link [ref=e324] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e327]: One spin. $14k. Play now
-    - generic [ref=e329]:
-      - link [ref=e330] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e333]: "The Sheep Detectives: Mystery starts now in 4K"
   - region "Notifications"
 ```
 

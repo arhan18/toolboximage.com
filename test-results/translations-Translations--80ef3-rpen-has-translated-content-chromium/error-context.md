@@ -42,12 +42,36 @@ Timeout: 10000ms
 +
 +
 +           ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
-+ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedInstagram girls want to dateCancelReport AdViolentDisturbingOffensiveVulgarAd was closedCrypto Casino: Check Out Now!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedPoker, Roulette, Blackjack & More!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedUkrainian college girls looking for...         
++ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedChat and flirt with real girls!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedOnline Casino Accepts: BTC, USDT ...CancelReport AdViolentDisturbingOffensiveVulgarAd was closedI am AdZilla. Buy my meme coin now!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedFree spins → $1.1k withdrawal. Claim now         
 
 Call log:
   - Expect "toContainText" with timeout 10000ms
   - waiting for locator('body')
-    21 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+    4 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+      - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Bientôt   Format Info     Prévu   Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF    Ignoré        Original          Result         Paramètres        Strength   50%         Result     Download Sharpened           Home  Image Tools  Image Sharpen       Fix Blurry Photos Without Uploading — Browser-Based Privacy-First Image Sharpening Tool 
+ToolBox Image Sharpen is a fast browser-based tool for sharpening blurry images
+and enhancing photo details using a simple strength slider. Whether you need to fix soft focus,
+sharpen product photos, enhance portrait clarity, or
+improve image definition for web publishing, this free online image sharpener
+          handles it instantly — with no uploads, no sign-up, and no watermarks.
+ 
+Unlike AI-powered sharpening tools that send your photos to a remote server, ToolBox Image Sharpen
+          uses the Canvas API to apply a 3x3 convolution sharpen kernel
+directly to every pixel. Your images never leave your device, making this one of the most secure
+image sharpening tools available online. The real-time preview updates as you
+          adjust the strength slider, so you see exactly how the final result will look.
+ How Image Sharpening Works 
+Image sharpening works by increasing the contrast along edges in your photo. The sharpen algorithm
+          examines each pixel and its four immediate neighbors (above, below, left, right). It calculates a
+          weighted sum that emphasizes the center pixel while subtracting a fraction of the surrounding pixels.
+          This creates the visual effect of sharper, more defined edges. The strength slider controls how much
+          the center pixel is emphasized — at 0%, no sharpening is applied; at 100%, the effect is at its maximum.
+ When to Use Image Sharpening  Soft focus correction: Fix slightly out-of-focus photos taken with smartphone cameras or kit lenses. A gentle sharpen (20-40%) often brings portraits and landscapes back to crisp clarity. Product photography: Ecommerce product photos need tack-sharp detail. Sharpen product images before uploading to Amazon, Shopify, or Etsy to highlight textures, stitching, and fine details. Post-resize sharpening: Images that have been resized down often appear softer than the original. A post-resize sharpen restores edge definition without changing dimensions. Social media prep: Social platforms recompress uploaded images, which softens details. A mild sharpen before uploading compensates for platform compression. Document and text clarity: Scanned documents or screenshots with slightly blurred text can be improved with a light sharpen to make text more readable.  Tips for Best Results  Start low, increase gradually: Begin with 20-30% strength and slowly increase until edges look crisp. Over-sharpening creates visible white halos around edges and amplifies image noise. Avoid over-sharpening: Excessive sharpening introduces artifacts — white halos along high-contrast edges, increased grain in smooth areas like sky or skin, and a harsh, artificial look. If you see halos, reduce the strength. Sharpen after resizing: If you plan to resize and sharpen, always resize first then sharpen. Resizing after sharpening can wash out the effect. High-quality sources work best: Sharpening works best on clean, high-resolution images. Heavily compressed JPEGs with visible artifacts may look worse after sharpening as it also amplifies compression artifacts.       Image Sharpen   Frequently Asked Questions        01 What does image sharpening do?          Image sharpening enhances the contrast along edges in an image, making it appear clearer and more detailed. ToolBox Image Sharpen uses a convolution filter that increases the contrast between adjacent pixels, bringing out fine details that may appear soft or slightly blurry. It works best on images that are slightly out of focus, soft from camera shake, or softened during resizing.       02 Can sharpening fix a very blurry photo?          Sharpening can improve slightly blurry or soft images, but it cannot fully restore severely out-of-focus photos. The tool works best on images that are already close to sharp but lack definition. For heavily blurred images, the improvement may be limited and could introduce visible artifacts if over-sharpened.       03 Will sharpening increase my image file size?          Sharpening typically has a minimal impact on file size. The process changes pixel values to enhance edges but does not add new data to the image. The output is a standard PNG file, so the file size may be slightly larger than the original if the original was a highly compressed JPEG.       04 Is my image uploaded to a server during sharpening?          No. All sharpening is performed entirely in your browser using the Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.       05 What image formats are supported for sharpening?          You can upload JPEG, PNG, WebP, and AVIF images. The sharpened result is downloaded as a PNG file to preserve the visual quality of the sharpening effect.       06 How do I sharpen an image online for free?          Upload your image to the ToolBox Image Sharpen tool, adjust the strength slider to your preference (start at 30-40%), preview the result in real time, and download the sharpened image. No sign-up, no watermarks, and no uploads to any server.       07 What strength setting should I use for sharpening?          Start at 30-40% for most images. Portraits typically need less (20-40%) to keep skin looking natural. Product photos and landscapes can handle more (40-70%). If you see white halos around edges or increased grain, reduce the strength.       08 Can I sharpen images on my phone or tablet?          Yes. The tool works in any modern mobile browser. Upload from your camera roll, adjust the slider with touch input, and download directly to your device.         Related Tools   More Image Tools      Image Compressor Compress images without losing quality   Image Converter Convert between image formats   Image Resizer Resize images for any platform   Rotate Image Rotate and flip images         
+
+
+          ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels                "
+    17 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
        - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Bientôt   Format Info     Prévu   Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF    Ignoré        Original          Result         Paramètres        Strength   50%         Result     Download Sharpened           Home  Image Tools  Image Sharpen       Fix Blurry Photos Without Uploading — Browser-Based Privacy-First Image Sharpening Tool 
 ToolBox Image Sharpen is a fast browser-based tool for sharpening blurry images
 and enhancing photo details using a simple strength slider. Whether you need to fix soft focus,
@@ -70,7 +94,7 @@ Image sharpening works by increasing the contrast along edges in your photo. The
 
 
           ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
-© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedInstagram girls want to dateCancelReport AdViolentDisturbingOffensiveVulgarAd was closedCrypto Casino: Check Out Now!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedPoker, Roulette, Blackjack & More!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedUkrainian college girls looking for...         "
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedChat and flirt with real girls!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedOnline Casino Accepts: BTC, USDT ...CancelReport AdViolentDisturbingOffensiveVulgarAd was closedI am AdZilla. Buy my meme coin now!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedFree spins → $1.1k withdrawal. Claim now         "
 
 ```
 
@@ -223,16 +247,16 @@ Image sharpening works by increasing the contrast along edges in your photo. The
         - /url: /fr/compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /fr/rotator/
+        - /url: /fr/tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /fr/converter/
+        - /url: /fr/tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /fr/resizer/
+        - /url: /fr/tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /fr/cropper/
+        - /url: /fr/tools/cropper/
     - listitem:
       - link "Tous les outils":
         - /url: /fr/image-tools/
@@ -266,16 +290,16 @@ Image sharpening works by increasing the contrast along edges in your photo. The
   - paragraph: Tous les systèmes opérationnels
 - link:
   - /url: //
-- text: Instagram girls want to date
+- text: Chat and flirt with real girls!
 - link:
   - /url: //
-- text: "Crypto Casino: Check Out Now!"
+- text: "Online Casino Accepts: BTC, USDT ..."
 - link:
   - /url: //
-- text: Poker, Roulette, Blackjack & More!
+- text: I am AdZilla. Buy my meme coin now!
 - link:
   - /url: //
-- text: Ukrainian college girls looking for...
+- text: Free spins → $1.1k withdrawal. Claim now
 - region "Notifications"
 ```
 

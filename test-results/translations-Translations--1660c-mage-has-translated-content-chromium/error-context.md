@@ -33,12 +33,12 @@ Timeout: 10000ms
 +
 +
 +           ToolBox Image   Herramientas de imagen rápidas que funcionan en tu navegador. Sin subidas. Sin compromisos.     Herramientas  CompresorRotate ImageFormat ConverterImage ResizerImage CropperTodas las herramientas   Recursos  BlogPreguntas   Empresa  Acerca deSoporteContactoPrivacidadTérminos      
-+ © 2026 ToolBox Image. Todos los derechos reservados.          ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Todos los sistemas operativos       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedYour phone can do THIS?CancelReport AdViolentDisturbingOffensiveVulgarAd was closedChat with Instagram modelsCancelReport AdViolentDisturbingOffensiveVulgarAd was closed18-25 y.o. profiles. [Read more...]CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCloud Gaming         
++ © 2026 ToolBox Image. Todos los derechos reservados.          ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Todos los sistemas operativos       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedDivorced women nearby want to talk 😏CancelReport AdViolentDisturbingOffensiveVulgarAd was closedRussian hotties wanna dateCancelReport AdViolentDisturbingOffensiveVulgarAd was closedBest young women profiles.CancelReport AdViolentDisturbingOffensiveVulgarAd was closedShe is lonely tonight👀         
 
 Call log:
   - Expect "toContainText" with timeout 10000ms
   - waiting for locator('body')
-    4 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+    3 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
       - unexpected value "  Skip to content          ToolBox Image     Herramientas              Todas las herramientas   Compresor   Compresor   Comprimir JPEG   Comprimir PNG   Comprimir WebP   Comprimir AVIF   Compresor por lotes   Comprimir a 100KB   Compresor Discord   Compresor Email   Compresor WhatsApp   Compresor Instagram     Más herramientas   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Próximamente   Format Info     Planificado   Watermark        Blog   Preguntas   Acerca de           ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contacto                     Light Dark                        Suelta imágenes en cualquier lugar de esta página o haz clic para buscar  Buscar Archivos · Pegar desde el Portapapeles  JPEG, PNG, WEBP, AVIF    Omitido        Original          Result         Configuración        Blur   30px         Result     Download           Home  Image Tools  Blur Image       Blur Faces and Private Info in Photos Without Uploading — Browser-Based Privacy Blur Tool 
 ToolBox Image Blur Image is a free online tool to blur photos with adjustable strength directly in your browser.
           Protect privacy by blurring faces, license plates, phone numbers, email addresses, and other sensitive information before sharing images
@@ -53,7 +53,7 @@ Unlike desktop editing software that requires installation or online tools that 
 
           ToolBox Image   Herramientas de imagen rápidas que funcionan en tu navegador. Sin subidas. Sin compromisos.     Herramientas  CompresorRotate ImageFormat ConverterImage ResizerImage CropperTodas las herramientas   Recursos  BlogPreguntas   Empresa  Acerca deSoporteContactoPrivacidadTérminos      
 © 2026 ToolBox Image. Todos los derechos reservados.          ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Todos los sistemas operativos                "
-    18 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+    19 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
        - unexpected value "  Skip to content          ToolBox Image     Herramientas              Todas las herramientas   Compresor   Compresor   Comprimir JPEG   Comprimir PNG   Comprimir WebP   Comprimir AVIF   Compresor por lotes   Comprimir a 100KB   Compresor Discord   Compresor Email   Compresor WhatsApp   Compresor Instagram     Más herramientas   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Próximamente   Format Info     Planificado   Watermark        Blog   Preguntas   Acerca de           ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contacto                     Light Dark                        Suelta imágenes en cualquier lugar de esta página o haz clic para buscar  Buscar Archivos · Pegar desde el Portapapeles  JPEG, PNG, WEBP, AVIF    Omitido        Original          Result         Configuración        Blur   30px         Result     Download           Home  Image Tools  Blur Image       Blur Faces and Private Info in Photos Without Uploading — Browser-Based Privacy Blur Tool 
 ToolBox Image Blur Image is a free online tool to blur photos with adjustable strength directly in your browser.
           Protect privacy by blurring faces, license plates, phone numbers, email addresses, and other sensitive information before sharing images
@@ -67,7 +67,7 @@ Unlike desktop editing software that requires installation or online tools that 
 
 
           ToolBox Image   Herramientas de imagen rápidas que funcionan en tu navegador. Sin subidas. Sin compromisos.     Herramientas  CompresorRotate ImageFormat ConverterImage ResizerImage CropperTodas las herramientas   Recursos  BlogPreguntas   Empresa  Acerca deSoporteContactoPrivacidadTérminos      
-© 2026 ToolBox Image. Todos los derechos reservados.          ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Todos los sistemas operativos       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedYour phone can do THIS?CancelReport AdViolentDisturbingOffensiveVulgarAd was closedChat with Instagram modelsCancelReport AdViolentDisturbingOffensiveVulgarAd was closed18-25 y.o. profiles. [Read more...]CancelReport AdViolentDisturbingOffensiveVulgarAd was closedCloud Gaming         "
+© 2026 ToolBox Image. Todos los derechos reservados.          ES        EN English   ES Español ✓  FR Français   DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Todos los sistemas operativos       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedDivorced women nearby want to talk 😏CancelReport AdViolentDisturbingOffensiveVulgarAd was closedRussian hotties wanna dateCancelReport AdViolentDisturbingOffensiveVulgarAd was closedBest young women profiles.CancelReport AdViolentDisturbingOffensiveVulgarAd was closedShe is lonely tonight👀         "
 
 ```
 
@@ -237,16 +237,16 @@ Unlike desktop editing software that requires installation or online tools that 
         - /url: /es/compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /es/rotator/
+        - /url: /es/tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /es/converter/
+        - /url: /es/tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /es/resizer/
+        - /url: /es/tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /es/cropper/
+        - /url: /es/tools/cropper/
     - listitem:
       - link "Todas las herramientas":
         - /url: /es/image-tools/
@@ -280,16 +280,16 @@ Unlike desktop editing software that requires installation or online tools that 
   - paragraph: Todos los sistemas operativos
 - link:
   - /url: //
-- text: Your phone can do THIS?
+- text: Divorced women nearby want to talk 😏
 - link:
   - /url: //
-- text: Chat with Instagram models
+- text: Russian hotties wanna date
 - link:
   - /url: //
-- text: 18-25 y.o. profiles. [Read more...]
+- text: Best young women profiles.
 - link:
   - /url: //
-- text: Cloud Gaming
+- text: She is lonely tonight👀
 - region "Notifications"
 ```
 

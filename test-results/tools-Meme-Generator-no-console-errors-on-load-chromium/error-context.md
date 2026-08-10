@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -343,16 +336,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e284]:
               - link "Rotate Image" [ref=e285] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e286]:
               - link "Format Converter" [ref=e287] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e288]:
               - link "Image Resizer" [ref=e289] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e290]:
               - link "Image Cropper" [ref=e291] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e292]:
               - link "All Image Tools" [ref=e293] [cursor=pointer]:
                 - /url: /image-tools/
@@ -391,23 +384,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e322]: EN
           - img [ref=e323]
         - paragraph [ref=e325]: All systems operational
-  - generic [ref=e328]:
-    - generic [ref=e330]:
-      - link [ref=e331] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e334]: "Inside Out 2: Stream Now!"
-    - generic [ref=e336]:
-      - link [ref=e337] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e340]: "Crypto Casino: Check Out Now!"
-    - generic [ref=e342]:
-      - link [ref=e343] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e346]: Slots with 98% RTP. Confirmed. Spin
-    - generic [ref=e348]:
-      - link [ref=e349] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e352]: Hi! Are you single?
   - region "Notifications"
 ```
 

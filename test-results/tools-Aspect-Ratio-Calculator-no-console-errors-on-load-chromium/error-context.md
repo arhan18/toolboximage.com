@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/Progamer/message_redcircle2/10/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/Progamer/message_redcircle2/10/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/Progamer/message_redcircle2/10/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -354,16 +347,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e303]:
               - link "Rotate Image" [ref=e304] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e305]:
               - link "Format Converter" [ref=e306] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e307]:
               - link "Image Resizer" [ref=e308] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e309]:
               - link "Image Cropper" [ref=e310] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e311]:
               - link "All Image Tools" [ref=e312] [cursor=pointer]:
                 - /url: /image-tools/
@@ -402,23 +395,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e341]: EN
           - img [ref=e342]
         - paragraph [ref=e344]: All systems operational
-  - generic [ref=e347]:
-    - generic [ref=e349]:
-      - link [ref=e350] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e353]: Click here to see the girl from Kota
-    - generic [ref=e355]:
-      - link [ref=e356] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e359]: NBA Playoffs — Watch free now!
-    - generic [ref=e361]:
-      - link [ref=e362] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e365]: Help the Planet!
-    - generic [ref=e367]:
-      - link [ref=e368] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e371]: West Finals — Stream free tonight
   - region "Notifications"
 ```
 

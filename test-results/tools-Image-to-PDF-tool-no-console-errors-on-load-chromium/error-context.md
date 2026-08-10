@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 13
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,11 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/cams/default/global/ios-adalt/1/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/cams/default/global/ios-adalt/1/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -330,16 +325,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e272]:
               - link "Rotate Image" [ref=e273] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e274]:
               - link "Format Converter" [ref=e275] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e276]:
               - link "Image Resizer" [ref=e277] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e278]:
               - link "Image Cropper" [ref=e279] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e280]:
               - link "All Image Tools" [ref=e281] [cursor=pointer]:
                 - /url: /image-tools/
@@ -378,23 +373,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e310]: EN
           - img [ref=e311]
         - paragraph [ref=e313]: All systems operational
-  - generic [ref=e316]:
-    - generic [ref=e318]:
-      - link [ref=e319] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e322]: "Crypto Casino: HUGE Jackpots!"
-    - generic [ref=e324]:
-      - link [ref=e325] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e328]: Hey Darling! Click here to date me!
-    - generic [ref=e330]:
-      - link [ref=e331] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e334]: Trending right now — see what everyone's playing →
-    - generic [ref=e336]:
-      - link [ref=e337] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e340]: Someone is watching what you do. Hide it now
   - region "Notifications"
 ```
 

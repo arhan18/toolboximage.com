@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/utility/default/us/blog/financeskipper/message_redcircle2/16/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -296,16 +289,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e259]:
               - link "Rotate Image" [ref=e260] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e261]:
               - link "Format Converter" [ref=e262] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e263]:
               - link "Image Resizer" [ref=e264] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e265]:
               - link "Image Cropper" [ref=e266] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e267]:
               - link "All Image Tools" [ref=e268] [cursor=pointer]:
                 - /url: /image-tools/
@@ -344,23 +337,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e297]: EN
           - img [ref=e298]
         - paragraph [ref=e300]: All systems operational
-  - generic [ref=e303]:
-    - generic [ref=e305]:
-      - link [ref=e306] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e309]: "Corporate Retreat: Watch horror online without signup"
-    - generic [ref=e311]:
-      - link [ref=e312] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e315]: "Vanishing Point: FREE thriller in HD"
-    - generic [ref=e317]:
-      - link [ref=e318] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e321]: "Madame Web: Watch For Free"
-    - generic [ref=e323]:
-      - link [ref=e324] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e327]: Don’t miss your chance with me!
   - region "Notifications"
 ```
 

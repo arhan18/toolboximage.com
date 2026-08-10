@@ -14,8 +14,8 @@
 ```
 Error: expect(received).toEqual(expected) // deep equality
 
-- Expected  -  1
-+ Received  + 15
+- Expected  - 1
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,13 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/cams/default/global/ios-adalt/1/css/animate.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/cams/default/global/ios-adalt/1/css/style.css' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
-+   "Access to XMLHttpRequest at 'http://cdn.redgarto.com/sb/notifications/cams/default/global/ios-adalt/1/js/script.js' from origin 'http://localhost:4321' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
-+   "Failed to load resource: net::ERR_FAILED",
 + ]
 ```
 
@@ -301,16 +294,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e252]:
               - link "Rotate Image" [ref=e253] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e254]:
               - link "Format Converter" [ref=e255] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e256]:
               - link "Image Resizer" [ref=e257] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e258]:
               - link "Image Cropper" [ref=e259] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e260]:
               - link "All Image Tools" [ref=e261] [cursor=pointer]:
                 - /url: /image-tools/
@@ -349,23 +342,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e290]: EN
           - img [ref=e291]
         - paragraph [ref=e293]: All systems operational
-  - generic [ref=e296]:
-    - generic [ref=e298]:
-      - link [ref=e299] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e302]: Free spins → $870 cash. Claim now
-    - generic [ref=e304]:
-      - link [ref=e305] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e308]: "Bad Boys 4: Watch Now"
-    - generic [ref=e310]:
-      - link [ref=e311] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e314]: She’s tired of being ignored
-    - generic [ref=e316]:
-      - link [ref=e317] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e320]: 500% Bouns on your deposit!
   - region "Notifications"
 ```
 

@@ -33,12 +33,27 @@ Timeout: 10000ms
 +
 +
 +           ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
-+ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedUnlock SECRET settings on AndroidCancelReport AdViolentDisturbingOffensiveVulgarAd was closedWon 10k$ in roulette. Try your luckCancelReport AdViolentDisturbingOffensiveVulgarAd was closedJust won 5000$ in one spin. Try it now!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedGirls from Instagram looking for a date         
++ © 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedHey You! Click for my number!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedFootball Matches: Live StreamingCancelReport AdViolentDisturbingOffensiveVulgarAd was closedFrench Open — Live worldwideCancelReport AdViolentDisturbingOffensiveVulgarAd was closedLonely women are waiting here 💌         
 
 Call log:
   - Expect "toContainText" with timeout 10000ms
   - waiting for locator('body')
-    22 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+    4 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
+      - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Bientôt   Format Info     Prévu   Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF    Ignoré        Original          Result         Paramètres        Blur   30px         Result     Download           Home  Image Tools  Blur Image       Blur Faces and Private Info in Photos Without Uploading — Browser-Based Privacy Blur Tool 
+ToolBox Image Blur Image is a free online tool to blur photos with adjustable strength directly in your browser.
+          Protect privacy by blurring faces, license plates, phone numbers, email addresses, and other sensitive information before sharing images
+          online. All processing runs locally on your device — your photos never leave your computer.
+ 
+Unlike desktop editing software that requires installation or online tools that upload your images to servers, ToolBox Image Blur uses
+          a three-pass box blur algorithm processed entirely in your browser via the Canvas API. Adjust the blur radius from subtle softening
+          to heavy privacy-grade blur with a single slider and see results update in real time. Before and after preview lets you compare the
+          original with the blurred version side by side before downloading.
+ Why Use This Free Online Image Blur Tool?  Private processing: Blur faces, license plates, names, addresses, and sensitive information before posting screenshots or photos online. No server uploads — your images stay on your device. Adjustable strength: Single slider from 0 to 100 controls the blur radius. Light blur for subtle background softening, heavy blur for complete privacy protection. Real-time preview: See the blur effect update instantly as you move the slider. Compare original vs blurred side by side. 100% free: No sign-up, no paywall, no watermarks, no hidden charges. Unlimited image blurring. Export as PNG: Download your blurred image as high-quality PNG preserving dimensions and color.  How to Blur an Image Online  Upload — Click the upload area or drag and drop your image. Supports JPG, PNG, WebP, AVIF, and GIF. Adjust blur strength — Move the blur slider (0-100) to control the blur radius. Higher values produce a stronger blur effect. Preview — See the result update in real time. The left side shows the original, the right side shows the blurred version. Download — Download the blurred image as PNG with full quality preservation.  Common Use Cases for Image Blur  Privacy protection: Blur faces of bystanders in group photos before sharing on social media. Hide license plates when posting car photos. Screenshot redaction: Blur email addresses, phone numbers, credit card numbers, and other personal information in screenshots before sharing with support teams or posting in public forums. Document censoring: Redact sensitive fields in scanned documents, invoices, or contracts — blur specific sections to hide confidential data while keeping the rest legible. Background blur: Apply a light blur to backgrounds in product photos or portraits to simulate depth-of-field and make the subject stand out. Artistic effects: Create soft-focus or dreamy effects for creative photography projects, social media posts, and digital art. Social media safety: Blur identifiable information in screenshots before posting on Twitter, Reddit, or Facebook to protect your privacy and comply with community guidelines.  Related Tools  Image Sharpen Image Denoiser Image Converter Image Resizer Color Correction How to Blur Image Online Free — Privacy Guide       Blur Image   Frequently Asked Questions        01 How do I blur an image online for free?          Upload your image to ToolBox Image Blur, adjust the blur slider (0-100) to control the strength, and see the result update in real time. Higher values produce stronger blur suitable for privacy protection. Download as PNG. No sign-up, no uploads — all processing runs in your browser.       02 What is the difference between blur and pixelation?          Blur applies a smooth averaging effect that softens detail gradually — edges become hazy but the area still blends with the surrounding image. Pixelation (mosaic) replaces groups of pixels with solid color blocks, creating a visibly "blocked out" effect. Blur is better for natural-looking background softening, while pixelation makes it more obvious that content has been intentionally hidden. ToolBox Image Blur uses a multi-pass box blur algorithm for smooth, natural results.       03 Can I blur just part of an image, like a face or license plate?          Currently, ToolBox Image Blur applies blur to the entire image. For selective blurring (specific regions only), upload your image to an image editor, crop around the sensitive area first, blur the cropped section with this tool, then layer the blurred crop back over your original image using any photo editing app.       04 What image formats are supported for blurring?          You can upload JPEG, PNG, WebP, AVIF, and GIF images. The blurred result is downloadable as PNG to preserve full quality with lossless encoding. All processing happens locally in your browser using the Canvas API.       05 Does blurring reduce image quality?          Blurring permanently alters pixel values by averaging neighboring pixels together, so you cannot "unblur" an image after it has been saved. The quality of non-blurred areas remains unchanged, and the blurred areas are rendered smoothly using a three-pass box blur algorithm that avoids banding artifacts. For privacy use, this irreversible effect is actually a security feature — blurred content cannot be recovered.       06 Is my image uploaded to a server during blurring?          No. All blurring happens entirely in your browser using the HTML5 Canvas API. Your images never leave your device. You can verify this by checking the Network tab in your browser's developer tools — there are zero outbound requests during processing.       07 How strong should I set the blur for privacy protection?          For text (email addresses, phone numbers, names), use a blur strength of 30-50 to ensure characters are completely unreadable. For faces, 20-40 is usually sufficient to obscure identity while maintaining a natural look. For license plates, 40-60 ensures numbers are illegible. Higher values (60-100) are useful when you want to make it absolutely clear that content has been intentionally obscured.       08 Can I use this tool to blur screenshots for social media?          Yes. Blurring sensitive information in screenshots before posting to Twitter, Reddit, Instagram, or Facebook is a recommended privacy practice. Blur usernames, email addresses, credit card numbers, API keys, private messages, and any other personal data. Since all processing happens locally, you can safely blur sensitive screenshots without worrying about data leaks.         Related Tools   More Image Tools      Image Compressor Compress images without losing quality   Image Converter Convert between image formats   Image Resizer Resize images for any platform   Image Cropper Crop images with preset ratios         
+
+
+          ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels                "
+    18 × locator resolved to <body class="min-h-screen text-ink antialiased">…</body>
        - unexpected value "  Skip to content          ToolBox Image     Outils              Tous les outils   Compresseur   Compresseur   Compresser JPEG   Compresser PNG   Compresser WebP   Compresser AVIF   Compresseur lot   Compresser à 100KO   Compresseur Discord   Compresseur Email   Compresseur WhatsApp   Compresseur Instagram     Plus d'outils   Converter  AVIF to JPG  Art Filter  Resizer  Cropper  Rotator  Watermark  Passport  Flipper  Signature  HEIC  PDF  Circle Crop  Redactor  Bg Remover  Metadata  Sharpen  Blur  Denoiser  ICO  Renamer  Color Picker  Color Extractor  SVG Optimizer  Color  Text to Image  Aspect Ratio  Meme Generator  Base64  Dimension Checker  QR Code     Bientôt   Format Info     Prévu   Watermark        Blog   FAQ   À propos           FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe        Contact                     Light Dark                        Déposez des images n'importe où sur cette page ou cliquez pour parcourir  Parcourir · Coller depuis le Presse-papiers  JPEG, PNG, WEBP, AVIF    Ignoré        Original          Result         Paramètres        Blur   30px         Result     Download           Home  Image Tools  Blur Image       Blur Faces and Private Info in Photos Without Uploading — Browser-Based Privacy Blur Tool 
 ToolBox Image Blur Image is a free online tool to blur photos with adjustable strength directly in your browser.
           Protect privacy by blurring faces, license plates, phone numbers, email addresses, and other sensitive information before sharing images
@@ -52,7 +67,7 @@ Unlike desktop editing software that requires installation or online tools that 
 
 
           ToolBox Image   Des outils d'image rapides qui fonctionnent dans votre navigateur. Sans téléchargement. Sans compromis.     Outils  CompresseurRotate ImageFormat ConverterImage ResizerImage CropperTous les outils   Ressources  BlogFAQ   Société  À proposSoutienContactConfidentialitéConditions      
-© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedUnlock SECRET settings on AndroidCancelReport AdViolentDisturbingOffensiveVulgarAd was closedWon 10k$ in roulette. Try your luckCancelReport AdViolentDisturbingOffensiveVulgarAd was closedJust won 5000$ in one spin. Try it now!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedGirls from Instagram looking for a date         "
+© 2026 ToolBox Image. Tous droits réservés.          FR        EN English   ES Español   FR Français ✓  DE Deutsch   IT Italiano   PT Português   RU Русский   ZH 中文   JA 日本語   KO 한국어   AR العربية   HI हिन्दी   TR Türkçe         Tous les systèmes opérationnels       CancelReport AdViolentDisturbingOffensiveVulgarAd was closedHey You! Click for my number!CancelReport AdViolentDisturbingOffensiveVulgarAd was closedFootball Matches: Live StreamingCancelReport AdViolentDisturbingOffensiveVulgarAd was closedFrench Open — Live worldwideCancelReport AdViolentDisturbingOffensiveVulgarAd was closedLonely women are waiting here 💌         "
 
 ```
 
@@ -222,16 +237,16 @@ Unlike desktop editing software that requires installation or online tools that 
         - /url: /fr/compressor/
     - listitem:
       - link "Rotate Image":
-        - /url: /fr/rotator/
+        - /url: /fr/tools/rotator/
     - listitem:
       - link "Format Converter":
-        - /url: /fr/converter/
+        - /url: /fr/tools/converter/
     - listitem:
       - link "Image Resizer":
-        - /url: /fr/resizer/
+        - /url: /fr/tools/resizer/
     - listitem:
       - link "Image Cropper":
-        - /url: /fr/cropper/
+        - /url: /fr/tools/cropper/
     - listitem:
       - link "Tous les outils":
         - /url: /fr/image-tools/
@@ -265,16 +280,16 @@ Unlike desktop editing software that requires installation or online tools that 
   - paragraph: Tous les systèmes opérationnels
 - link:
   - /url: //
-- text: Unlock SECRET settings on Android
+- text: Hey You! Click for my number!
 - link:
   - /url: //
-- text: Won 10k$ in roulette. Try your luck
+- text: "Football Matches: Live Streaming"
 - link:
   - /url: //
-- text: Just won 5000$ in one spin. Try it now!
+- text: French Open — Live worldwide
 - link:
   - /url: //
-- text: Girls from Instagram looking for a date
+- text: Lonely women are waiting here 💌
 - region "Notifications"
 ```
 

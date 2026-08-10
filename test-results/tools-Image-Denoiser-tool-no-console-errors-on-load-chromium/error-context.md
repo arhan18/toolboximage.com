@@ -15,7 +15,7 @@
 Error: expect(received).toEqual(expected) // deep equality
 
 - Expected  - 1
-+ Received  + 9
++ Received  + 8
 
 - Array []
 + Array [
@@ -25,7 +25,6 @@ Error: expect(received).toEqual(expected) // deep equality
 +   "atOptions is not defined",
 +   "atOptions is not defined",
 +   "atOptions is not defined",
-+   "Unexpected end of JSON input",
 + ]
 ```
 
@@ -356,16 +355,16 @@ Error: expect(received).toEqual(expected) // deep equality
                 - /url: /compressor/
             - listitem [ref=e305]:
               - link "Rotate Image" [ref=e306] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e307]:
               - link "Format Converter" [ref=e308] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e309]:
               - link "Image Resizer" [ref=e310] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e311]:
               - link "Image Cropper" [ref=e312] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e313]:
               - link "All Image Tools" [ref=e314] [cursor=pointer]:
                 - /url: /image-tools/
@@ -404,23 +403,6 @@ Error: expect(received).toEqual(expected) // deep equality
           - generic [ref=e343]: EN
           - img [ref=e344]
         - paragraph [ref=e346]: All systems operational
-  - generic [ref=e349]:
-    - generic [ref=e351]:
-      - link [ref=e352] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e355]: "John Wick: Chapter 4"
-    - generic [ref=e357]:
-      - link [ref=e358] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e361]: "Dune: Part Two (2024)"
-    - generic [ref=e363]:
-      - link [ref=e364] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e367]: Click here to see the girl from Kota
-    - generic [ref=e369]:
-      - link [ref=e370] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e373]: Logged in. Won $3k in 5 minutes. Spin now
   - region "Notifications"
 ```
 

@@ -341,16 +341,16 @@ Call log:
                 - /url: /compressor/
             - listitem [ref=e303]:
               - link "Rotate Image" [ref=e304] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e305]:
               - link "Format Converter" [ref=e306] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e307]:
               - link "Image Resizer" [ref=e308] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e309]:
               - link "Image Cropper" [ref=e310] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e311]:
               - link "All Image Tools" [ref=e312] [cursor=pointer]:
                 - /url: /image-tools/
@@ -393,19 +393,19 @@ Call log:
     - generic [ref=e349]:
       - link [ref=e350] [cursor=pointer]:
         - /url: //
-      - generic [ref=e353]: College girls looking for 'friends'
+      - generic [ref=e353]: Say hi to Mary👋
     - generic [ref=e355]:
       - link [ref=e356] [cursor=pointer]:
         - /url: //
-      - generic [ref=e359]: Hello! Wanna date me?
+      - generic [ref=e359]: "Venom: Let There Be Carnage"
     - generic [ref=e361]:
       - link [ref=e362] [cursor=pointer]:
         - /url: //
-      - generic [ref=e365]: Live dealers. Real cards. Real payout. Join here
+      - generic [ref=e365]: 100% Free online game!
     - generic [ref=e367]:
       - link [ref=e368] [cursor=pointer]:
         - /url: //
-      - generic [ref=e371]: Free spins → $870 cash. Claim now
+      - generic [ref=e371]: Free chat with sexiest girls
   - region "Notifications"
 ```
 

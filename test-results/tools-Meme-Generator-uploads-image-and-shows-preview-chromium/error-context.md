@@ -323,16 +323,16 @@ Error: ENOENT: no such file or directory, stat 'e2e/fixtures/demo-before.png'
                 - /url: /compressor/
             - listitem [ref=e284]:
               - link "Rotate Image" [ref=e285] [cursor=pointer]:
-                - /url: /rotator/
+                - /url: /tools/rotator/
             - listitem [ref=e286]:
               - link "Format Converter" [ref=e287] [cursor=pointer]:
-                - /url: /converter/
+                - /url: /tools/converter/
             - listitem [ref=e288]:
               - link "Image Resizer" [ref=e289] [cursor=pointer]:
-                - /url: /resizer/
+                - /url: /tools/resizer/
             - listitem [ref=e290]:
               - link "Image Cropper" [ref=e291] [cursor=pointer]:
-                - /url: /cropper/
+                - /url: /tools/cropper/
             - listitem [ref=e292]:
               - link "All Image Tools" [ref=e293] [cursor=pointer]:
                 - /url: /image-tools/
@@ -371,23 +371,6 @@ Error: ENOENT: no such file or directory, stat 'e2e/fixtures/demo-before.png'
           - generic [ref=e322]: EN
           - img [ref=e323]
         - paragraph [ref=e325]: All systems operational
-  - generic [ref=e328]:
-    - generic [ref=e330]:
-      - link [ref=e331] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e334]: Best young women profiles.
-    - generic [ref=e336]:
-      - link [ref=e337] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e340]: Play Lust Goddess
-    - generic [ref=e342]:
-      - link [ref=e343] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e346]: Browse without fear. Enable protection
-    - generic [ref=e348]:
-      - link [ref=e349] [cursor=pointer]:
-        - /url: //
-      - generic [ref=e352]: Knicks Playoffs — Stream in HD
   - region "Notifications"
 ```
 
