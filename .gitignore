@@ -26,3 +26,6 @@ pnpm-debug.log*
 # cloudflare wrangler local state
 .wrangler/
 bible/
+
+test-results/
+playwright-report/
