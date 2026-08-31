@@ -9,7 +9,7 @@ response.status = 404; // Set proper HTTP 404 status
 
 <Layout
   title="404 — Page Not Found — ToolBox Image"
-  description="This page does not exist. Head back to the homepage or try the Compressor."
+  description="This page does not exist. Head back to the homepage, browse tools, or check the sitemap."
   noIndex={true}
 >
   <AppShell>
@@ -25,14 +25,15 @@ response.status = 404; // Set proper HTTP 404 status
           <Button label="Open Compressor" href="/compressor/" variant="secondary" size="lg" />
         </div>
         <div class="not-found-help">
-          <h2>Where to go next:</h2>
+          <h2>Where to look next:</h2>
           <ul>
-            <li><a href="/">Home — Browse all tools</a></li>
+            <li><a href="/">Home — Browse all 22 tools</a></li>
             <li><a href="/image-tools/">Image Tools Directory</a></li>
-            <li><a href="/compressor/">Image Compressor</a></li>
+            <li><a href="/compressor/">Image Compressor (most popular)</a></li>
             <li><a href="/blog/">Blog & Guides</a></li>
             <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/sitemap.xml">Sitemap</a></li>
+            <li><a href="/sitemap.xml">Sitemap (all pages)</a></li>
+            <li><a href="/llms.txt">Agent Instructions (AI/LLM)</a></li>
           </ul>
         </div>
       </div>
@@ -79,6 +80,8 @@ response.status = 404; // Set proper HTTP 404 status
     align-items: center;
     gap: var(--space-sm);
     margin-top: var(--space-md);
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .not-found-help {

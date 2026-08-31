@@ -24,7 +24,7 @@ export interface SeoMeta {
   noIndex?: boolean;
 }
 
-/** Organization schema (default for all pages). */
+/** Organization schema (default for all pages) — with contactPoint and address for agent discoverability. */
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
@@ -34,7 +34,7 @@ export function organizationSchema() {
     logo: `${SITE_URL}/favicon.svg`,
     description: SITE_DESCRIPTION,
     sameAs: [
-      'https://github.com/toolboximage',
+      'https://github.com/arhan18/toolboximage.com',
       'https://twitter.com/toolboximage',
     ],
     foundingDate: '2026-06',
@@ -42,6 +42,27 @@ export function organizationSchema() {
       '@type': 'Person',
       name: 'ToolBox Image Team',
     },
+    // Agent-friendly: contactPoint for verification and contact
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'Customer Support',
+      email: 'toolboximageofficial@gmail.com',
+      url: `${SITE_URL}/contact/`,
+    },
+    // Agent-friendly: address for business legitimacy
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'IN',
+      addressRegion: 'India',
+    },
+    // Service offerings
+    knowsAbout: [
+      'Image Compression',
+      'Image Conversion',
+      'Image Editing',
+      'Privacy-first Tools',
+      'Browser-based Processing',
+    ],
   };
 }
 
