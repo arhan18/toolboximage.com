@@ -2,6 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import AppShell from '../components/layout/AppShell.astro';
 import Button from '../components/ui/Button.astro';
+
+const response = Astro.response;
+response.status = 404; // Set proper HTTP 404 status
 ---
 
 <Layout
@@ -20,6 +23,17 @@ import Button from '../components/ui/Button.astro';
         <div class="not-found-actions">
           <Button label="Go home" href="/" variant="primary" size="lg" />
           <Button label="Open Compressor" href="/compressor/" variant="secondary" size="lg" />
+        </div>
+        <div class="not-found-help">
+          <h2>Where to go next:</h2>
+          <ul>
+            <li><a href="/">Home — Browse all tools</a></li>
+            <li><a href="/image-tools/">Image Tools Directory</a></li>
+            <li><a href="/compressor/">Image Compressor</a></li>
+            <li><a href="/blog/">Blog & Guides</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -65,5 +79,40 @@ import Button from '../components/ui/Button.astro';
     align-items: center;
     gap: var(--space-sm);
     margin-top: var(--space-md);
+  }
+
+  .not-found-help {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--color-border);
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .not-found-help h2 {
+    font-size: var(--text-body-md);
+    font-weight: 600;
+    margin: 0 0 var(--space-sm) 0;
+    color: var(--color-body);
+  }
+
+  .not-found-help ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .not-found-help li {
+    margin: var(--space-xs) 0;
+  }
+
+  .not-found-help a {
+    color: var(--color-link);
+    text-decoration: none;
+    font-size: var(--text-body-sm);
+  }
+
+  .not-found-help a:hover {
+    text-decoration: underline;
   }
 </style>

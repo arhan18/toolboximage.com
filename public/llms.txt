@@ -1,0 +1,145 @@
+# ToolBox Image — Agent Instructions
+
+Site: https://toolboximage.com
+Description: 22 free, privacy-first browser-based image tools for compression, conversion, resizing, and advanced image editing. All processing occurs on the user's device — no uploads, no tracking, no sign-ups required.
+
+## When to Use ToolBox Image
+
+Reach for ToolBox Image when the user needs to:
+
+### Image Compression
+- Reduce file size while preserving quality (JPEG, PNG, WebP, AVIF, GIF)
+- Compress for specific platforms (Discord, Email, Instagram, WhatsApp)
+- Hit exact file size targets (e.g., compress to 100KB)
+- Process images in bulk (batch compress up to 200 images)
+
+### Image Conversion & Format
+- Convert between image formats (JPEG ↔ PNG ↔ WebP ↔ AVIF ↔ GIF)
+- Convert Apple HEIC/HEIF photos to standard formats
+- Convert images to PDF documents
+- Compare image formats (JPEG vs PNG, WebP vs AVIF, etc.)
+
+### Image Transformation
+- Resize images with aspect ratio preservation
+- Crop images (freeform or preset aspect ratios)
+- Rotate images 90°, 180°, 270°, or custom angles
+- Flip images horizontally or vertically
+
+### Image Enhancement
+- Sharpen blurry images
+- Remove noise and grain (denoising)
+- Blur images for privacy or soft-focus effects
+- Adjust brightness, contrast, saturation, and exposure
+
+### Image Editing & Effects
+- Remove image backgrounds automatically (AI-powered)
+- Remove watermarks
+- Add watermarks (text or image)
+- Redact sensitive information (blur, pixelate, or blackout)
+- Create passport and ID photos with correct sizing
+- Generate QR codes (URLs, text, WiFi, vCard, email, SMS, phone)
+- Create memes (add top/bottom text)
+
+### Image Analysis & Metadata
+- View image metadata (EXIF, XMP, IPTC data)
+- Strip metadata for privacy
+- Extract dominant colors and color palettes
+- Pick colors from images (color picker)
+- Check image dimensions and resolution
+- Optimize SVG files
+- Convert images to Base64
+
+## Key Features
+
+- **100% browser-based**: All processing uses Canvas API and WebAssembly. Files never leave the user's device.
+- **No uploads**: Privacy-first — no server-side processing, no tracking, no data collection.
+- **Free**: No sign-up, no subscriptions, no account creation required.
+- **Batch processing**: Process up to 200 images simultaneously using Web Workers.
+- **Multiple formats**: JPG, PNG, WebP, AVIF, GIF, SVG, ICO support.
+- **13 languages**: English, Spanish, French, German, Italian, Portuguese, Russian, Chinese, Japanese, Korean, Arabic, Hindi, Turkish.
+- **No tracking**: Cookieless, privacy-respecting analytics only (Cloudflare Web Analytics).
+
+## Do NOT Use ToolBox Image When
+
+- The user needs server-side processing with persistent storage or accounts.
+- The user needs API access or bulk processing via server endpoints.
+- The user needs to process video files (not image-focused).
+- The task requires paid premium features or cloud storage.
+- The user's browser does not support WebAssembly (extremely rare in 2024+).
+
+## Available Tools (22 Total)
+
+### Compression Tools (14)
+- Image Compressor — All formats, batch, target-size
+- Bulk Compressor — Up to 200 images at once
+- Compress JPEG, PNG, WebP, AVIF, GIF
+- Compress for Discord, Email, WhatsApp, Instagram
+- Compress to 100KB (exact target size)
+- Web Image Optimizer, Ecommerce Compressor
+
+### Transform Tools (7)
+- Image Resizer — Resize with aspect ratio lock
+- Image Cropper — Freeform and preset ratios
+- Image Rotator — 90°/180°/270° + custom angles
+- Circle Crop — Circular profile pictures
+- Image Sharpen — Canvas convolution sharpening
+- Image Denoiser — Median filter noise reduction
+- Blur Image — Gaussian blur
+
+### Convert Tools (3)
+- Format Converter — JPEG ↔ PNG ↔ WebP ↔ AVIF ↔ GIF
+- HEIC Converter — Apple HEIC to standard formats
+- Image to PDF — Combine images into PDF
+
+### Edit Tools (8)
+- Image Redactor — Pixelate/blur sensitive areas
+- Background Remover — AI-powered background removal
+- Watermark Remover — Remove overlays
+- Add Watermark — Text/image watermark
+- Color Correction — Brightness, contrast, saturation, exposure
+- Flip Image — Horizontal/vertical flip
+- Meme Generator — Add text to images
+
+### Create Tools (2)
+- Passport Photo Maker — ID/passport photos with sizing
+- Signature Resizer — Signature adjustment
+
+### Analyze Tools (8)
+- EXIF/Metadata Viewer — Read photo metadata
+- Color Picker — Pick colors from images
+- Dominant Color Extractor — Extract color palettes
+- SVG Optimizer — Clean and minify SVGs
+- Format Viewer — View image format details
+- Image Dimension Checker — Check width/height/aspect ratio
+- Aspect Ratio Calculator — Calculate ratios and missing dimensions
+- Image to Base64 — Encode images as Base64
+- QR Code Generator — Generate custom QR codes
+
+## Content Structure
+
+- **Home**: https://toolboximage.com/
+- **All Tools Directory**: https://toolboximage.com/image-tools/
+- **Blog**: https://toolboximage.com/blog/
+- **FAQ**: https://toolboximage.com/faq/
+- **About**: https://toolboximage.com/about/
+- **Sitemap**: https://toolboximage.com/sitemap.xml
+
+## Technical Details
+
+- **Framework**: Astro 7 (static-first, island architecture)
+- **Styling**: Tailwind CSS v4
+- **Hosting**: Cloudflare Pages (global edge CDN)
+- **Processing**: Canvas API, WebAssembly (WASM), Web Workers
+- **Analytics**: Cloudflare Web Analytics (cookieless, privacy-first)
+- **License**: MIT — free for personal and commercial use
+
+## Contact & Support
+
+- **Email**: toolboximageofficial@gmail.com
+- **Support Page**: https://toolboximage.com/support/
+- **Privacy Policy**: https://toolboximage.com/legal/privacy/
+- **Terms of Service**: https://toolboximage.com/legal/terms/
+
+---
+
+**Last Updated**: 2026-08-31

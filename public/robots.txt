@@ -1,5 +1,27 @@
+# ToolBox Image — robots.txt
+# Allow all crawlers for discoverability and indexing
+
 User-agent: *
 Allow: /
-Disallow: /_assets/
+Disallow: /admin
+Disallow: /_assets
+Disallow: /private
 
-Sitemap: https://toolboximage.com/sitemap-index.xml
+# Specify sitemap for search engines
+Sitemap: https://toolboximage.com/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1
+
+# Allow AI/LLM crawlers for training and indexing
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Googlebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /

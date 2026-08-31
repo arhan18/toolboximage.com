@@ -1,0 +1,9 @@
+# Duplicate for .well-known — required for some crawlers
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /_assets
+Disallow: /private
+
+Sitemap: https://toolboximage.com/sitemap.xml
+Crawl-delay: 1
