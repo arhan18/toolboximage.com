@@ -1,177 +1,203 @@
 ---
-import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
-import { CREATOR_BLOG_POSTS } from '../../lib/creator-blog-posts';
+import { CREATOR_TOOL_CONFIGS } from "../../lib/tools/creator-tool-configs";
+import { CREATOR_BLOG_POSTS } from "../../lib/creator-blog-posts";
 
-const tools = Object.values(CREATOR_TOOL_CONFIGS).map((tool) => ({
-  ...tool,
-  post: CREATOR_BLOG_POSTS.find((post) => post.toolHref === tool.path),
-}));
+const featuredTool = CREATOR_TOOL_CONFIGS["youtube-thumbnail-safe-zone"];
+const featuredGuide = CREATOR_BLOG_POSTS.find(
+  (post) => post.toolHref === featuredTool.path,
+);
+const directoryTools = Object.entries(CREATOR_TOOL_CONFIGS)
+  .filter(([slug]) => slug !== "youtube-thumbnail-safe-zone")
+  .map(([, tool]) => tool);
 ---
 
-<section class="creator-tools-section">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">Creator tools</p>
-      <h2 class="section-title">Creator Safe Zone &amp; Preview Tools</h2>
-      <p class="section-subtitle">
-        See exactly what platforms crop, compress and hide before you publish. Every tool runs locally in your browser and comes with a written guide.
-      </p>
-    </header>
+<section class="tools-section" aria-labelledby="creator-tools-title">
+  <div class="tools-heading">
+    <div>
+      <h2 id="creator-tools-title">Tools for the work</h2>
+      <p>Small, focused tools for a more considered creative process.</p>
+    </div>
+    <a class="index-link" href="/blog/">Read the guides</a>
+  </div>
 
-    <div class="tools-grid">
-      {tools.map((tool) => (
-        <article class="tool-card">
-          <span class="live-badge">Live</span>
-          <h3 class="tool-name">{tool.name}</h3>
-          <p class="tool-description">{tool.description}</p>
-          <div class="card-actions">
-            <a class="btn-primary" href={tool.path}>Try tool →</a>
-            {tool.post && (
-              <a class="link-secondary" href={`/blog/${tool.post.slug}/`}>Read guide</a>
-            )}
+  <div class="featured-tool">
+    <div class="featured-copy">
+      <h3>{featuredTool.name}</h3>
+      <p>{featuredTool.description}</p>
+      <p class="spec-strip">1280×720 · 16:9 · Client-side</p>
+    </div>
+    <div class="featured-links">
+      <a class="primary-link" href={featuredTool.path}>Open tool</a>
+      {featuredGuide && (
+        <a class="text-link" href={`/blog/${featuredGuide.slug}/`}>Guide</a>
+      )}
+    </div>
+  </div>
+
+  <div class="tool-directory" aria-label="More creator tools">
+    {directoryTools.map((tool) => {
+      const guide = CREATOR_BLOG_POSTS.find(
+        (post) => post.toolHref === tool.path,
+      );
+
+      return (
+        <article class="tool-row">
+          <h3>{tool.name}</h3>
+          <p>{tool.description}</p>
+          <div class="row-links">
+            <a href={tool.path}>Open tool</a>
+            {guide && <a href={`/blog/${guide.slug}/`}>Guide</a>}
           </div>
         </article>
-      ))}
-    </div>
+      );
+    })}
   </div>
 </section>
 
 <style>
-  .creator-tools-section {
-    background: var(--color-canvas);
+  .tools-section {
     color: var(--color-ink);
-    padding: var(--space-2xl, 6rem) 0;
+    padding-block: clamp(3.5rem, 8vw, 7rem);
   }
 
-  .container {
-    width: min(100% - (var(--space-lg, 2rem) * 2), 1120px);
-    margin-inline: auto;
-  }
-
-  .section-head {
+  .tools-heading {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xs, 0.5rem);
-    max-width: 62ch;
-    margin-bottom: var(--space-xl, 3rem);
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-hairline-strong);
   }
 
-  .eyebrow {
+  h2,
+  h3,
+  p {
     margin: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-mute);
   }
 
-  .section-title {
-    margin: 0;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
   }
 
-  .section-subtitle {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
+  .tools-heading p,
+  .featured-copy > p:not(.spec-strip) {
+    margin-top: 0.75rem;
     color: var(--color-body);
   }
 
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--space-lg, 2rem);
-  }
-
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm, 1rem);
-    padding: var(--space-lg, 2rem);
-    background: var(--color-canvas-soft);
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: var(--radius-lg);
-  }
-
-  .live-badge {
-    align-self: flex-start;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-on-primary);
-    background: var(--color-primary);
-    border-radius: var(--radius-md);
-  }
-
-  .tool-name {
-    margin: 0;
-    font-size: 1.25rem;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-
-  .tool-description {
-    margin: 0;
-    flex-grow: 1;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--color-body);
-  }
-
-  .card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm, 1rem);
-    margin-top: var(--space-xs, 0.5rem);
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.6rem 1.1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-on-primary);
-    background: var(--color-primary);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    transition: opacity 160ms ease;
-  }
-
-  .btn-primary:hover,
-  .btn-primary:focus-visible {
-    opacity: 0.85;
-  }
-
-  .link-secondary {
-    font-size: 0.9rem;
-    font-weight: 600;
+  .index-link,
+  .text-link,
+  .row-links a {
     color: var(--color-ink);
     text-decoration: underline;
     text-decoration-color: var(--color-hairline-strong);
-    text-underline-offset: 3px;
+    text-underline-offset: 0.2em;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
-  .link-secondary:hover,
-  .link-secondary:focus-visible {
-    text-decoration-color: var(--color-ink);
+  .index-link:hover,
+  .text-link:hover,
+  .row-links a:hover {
+    color: var(--color-primary);
+    text-decoration-color: currentColor;
   }
 
-  :global(:focus-visible) {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+  .featured-tool {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.75rem) 0;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .featured-copy h3 {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    letter-spacing: -0.03em;
+  }
+
+  .spec-strip {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--color-mute);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .featured-links,
+  .row-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .primary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.7rem 1rem;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+
+  .primary-link:hover {
+    opacity: 0.84;
+  }
+
+  .tool-row {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(14rem, 1.5fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .tool-row h3 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .tool-row p {
+    color: var(--color-body);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 700px) {
+    .tools-heading,
+    .featured-tool {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .tool-row {
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 1rem;
+    }
+
+    .tool-row p {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .row-links {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      padding-top: 0.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn-primary {
-      transition: none;
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
     }
   }
 </style>

@@ -1,166 +1,149 @@
 ---
-import { CREATOR_BLOG_POSTS } from '../../lib/creator-blog-posts';
+import { CREATOR_BLOG_POSTS } from "../../lib/creator-blog-posts";
 ---
 
-<section class="creator-blogs-section">
-  <div class="container">
-    <header class="section-head">
-      <p class="eyebrow">Guides</p>
-      <h2 class="section-title">Creator Safe Zone Guides</h2>
-      <p class="section-subtitle">
-        How each platform treats your uploads, and how to prepare files that survive the crop.
-      </p>
-    </header>
-
-    <div class="blogs-grid">
-      {CREATOR_BLOG_POSTS.map((post) => (
-        <article class="blog-card">
-          <h3 class="blog-title">{post.title}</h3>
-          <p class="blog-description">{post.description}</p>
-          <p class="blog-readtime">{post.readTime}</p>
-          <div class="card-actions">
-            <a class="btn-primary" href={`/blog/${post.slug}/`}>Read guide →</a>
-            <a class="link-secondary" href={post.toolHref}>Try tool</a>
-          </div>
-        </article>
-      ))}
+<section class="blog-section" aria-labelledby="creator-guides-title">
+  <div class="blog-heading">
+    <div>
+      <h2 id="creator-guides-title">Notes for better making</h2>
+      <p>Practical guides for the tools and decisions behind the work.</p>
     </div>
   </div>
+
+  <ol class="guide-list">
+    {CREATOR_BLOG_POSTS.map((post) => (
+      <li>
+        <article class="guide-row">
+          <div class="guide-meta">
+            <span>{post.readMinutes} min</span>
+          </div>
+          <div class="guide-copy">
+            <h3>
+              <a href={`/blog/${post.slug}/`}>{post.title}</a>
+            </h3>
+            <p>{post.description}</p>
+          </div>
+          <a class="tool-link" href={post.toolHref}>Open tool</a>
+        </article>
+      </li>
+    ))}
+  </ol>
 </section>
 
 <style>
-  .creator-blogs-section {
-    background: var(--color-canvas);
+  .blog-section {
     color: var(--color-ink);
-    padding: var(--space-2xl, 6rem) 0;
+    padding-block: clamp(3.5rem, 8vw, 7rem);
   }
 
-  .container {
-    width: min(100% - (var(--space-lg, 2rem) * 2), 1120px);
-    margin-inline: auto;
+  .blog-heading {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-hairline-strong);
   }
 
-  .section-head {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs, 0.5rem);
-    max-width: 62ch;
-    margin-bottom: var(--space-xl, 3rem);
-  }
-
-  .eyebrow {
+  h2,
+  h3,
+  p {
     margin: 0;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-mute);
   }
 
-  .section-title {
-    margin: 0;
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
   }
 
-  .section-subtitle {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.6;
+  .blog-heading p {
+    margin-top: 0.75rem;
     color: var(--color-body);
   }
 
-  .blogs-grid {
+  .guide-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .guide-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--space-lg, 2rem);
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem) 0;
+    border-bottom: 1px solid var(--color-hairline);
   }
 
-  .blog-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm, 1rem);
-    padding: var(--space-lg, 2rem);
-    background: var(--color-canvas-soft);
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: var(--radius-lg);
-  }
-
-  .blog-title {
-    margin: 0;
-    font-size: 1.2rem;
-    line-height: 1.3;
-    color: var(--color-ink);
-  }
-
-  .blog-description {
-    margin: 0;
-    flex-grow: 1;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: var(--color-body);
-  }
-
-  .blog-readtime {
-    margin: 0;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  .guide-meta {
+    align-self: start;
+    padding-top: 0.4rem;
     color: var(--color-mute);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  .card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm, 1rem);
-    margin-top: var(--space-xs, 0.5rem);
+  .guide-copy h3 {
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.6rem 1.1rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-on-primary);
-    background: var(--color-primary);
-    border-radius: var(--radius-md);
+  .guide-copy h3 a {
+    color: var(--color-ink);
     text-decoration: none;
-    transition: opacity 160ms ease;
+    transition: color 150ms ease;
   }
 
-  .btn-primary:hover,
-  .btn-primary:focus-visible {
-    opacity: 0.85;
+  .guide-copy h3 a:hover {
+    color: var(--color-primary);
   }
 
-  .link-secondary {
-    font-size: 0.9rem;
-    font-weight: 600;
+  .guide-copy p {
+    max-width: 60ch;
+    margin-top: 0.55rem;
+    color: var(--color-body);
+    line-height: 1.5;
+  }
+
+  .tool-link {
     color: var(--color-ink);
     text-decoration: underline;
     text-decoration-color: var(--color-hairline-strong);
-    text-underline-offset: 3px;
+    text-underline-offset: 0.2em;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
 
-  .link-secondary:hover,
-  .link-secondary:focus-visible {
-    text-decoration-color: var(--color-ink);
+  .tool-link:hover {
+    color: var(--color-primary);
+    text-decoration-color: currentColor;
   }
 
-  :global(:focus-visible) {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+  @media (max-width: 600px) {
+    .guide-row {
+      grid-template-columns: 1fr auto;
+      gap: 0.6rem 1rem;
+    }
+
+    .guide-meta {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .guide-copy {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .tool-link {
+      grid-column: 2;
+      grid-row: 1;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .btn-primary {
-      transition: none;
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
     }
   }
 </style>

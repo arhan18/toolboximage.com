@@ -160,7 +160,7 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
       </p>
     </Reveal>
 
-    <script id="hero-slide-data" type="application/json" hidden>{JSON.stringify(slideTools.map(s => ({ n: s.name, d: s.desc, h: s.href })))}</script>
+    <script id="hero-slide-data" type="application/json" hidden set:html={JSON.stringify(slideTools.map(s => ({ n: s.name, d: s.desc, h: s.href })))}></script>
 
     <Reveal delay={220}>
       <div class="hero-actions">

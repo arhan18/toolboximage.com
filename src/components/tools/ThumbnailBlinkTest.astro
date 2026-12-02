@@ -1,462 +1,422 @@
 ---
-const durationName = `blink-duration-${Math.random().toString(36).slice(2, 8)}`;
+// Zero props.
 ---
 
-<section class="blink-test" data-blink-root>
-  <header class="blink-test__head">
-    <p class="blink-test__eyebrow">Micro-challenge</p>
-    <h2>1-Second Thumbnail Blink Test</h2>
-    <p class="blink-test__intro">
-      Load a thumbnail, choose how long it stays visible, then judge what you actually caught.
-    </p>
-  </header>
+<section class="blink" data-blink-root aria-labelledby="blink-title">
+  <div class="blink__head">
+    <h2 id="blink-title">Thumbnail blink test</h2>
+    <p>Flash the image for half a second. Score what you actually remember.</p>
+  </div>
 
-  <div class="blink-test__source">
-    <label class="blink-upload">
+  <div class="blink__stage">
+    <div class="blink__matte">
+      <span class="blink__corner blink__corner--tl" aria-hidden="true"></span>
+      <span class="blink__corner blink__corner--tr" aria-hidden="true"></span>
+      <span class="blink__corner blink__corner--bl" aria-hidden="true"></span>
+      <span class="blink__corner blink__corner--br" aria-hidden="true"></span>
+      <img data-blink-image alt="Loaded thumbnail preview" hidden />
+      <p class="blink__empty" data-blink-empty>No thumbnail loaded</p>
+    </div>
+  </div>
+
+  <div class="blink__controls">
+    <fieldset class="blink__speed">
+      <legend>Flash duration</legend>
+      <label>
+        <input type="radio" name="blink-speed" value="0.5" checked />
+        <span>0.5s</span>
+      </label>
+      <label>
+        <input type="radio" name="blink-speed" value="1.0" />
+        <span>1.0s</span>
+      </label>
+    </fieldset>
+
+    <label class="blink__file">
       <span>Upload thumbnail</span>
       <input type="file" accept="image/*" data-blink-file />
     </label>
-    <button class="blink-button blink-button--ghost" type="button" data-blink-sample>
-      Load Sample Thumbnail
-    </button>
+
+    <button type="button" class="blink__button" data-blink-sample>Load Sample Thumbnail</button>
+    <button type="button" class="blink__button blink__button--primary" data-blink-start>Start Blink Test</button>
   </div>
 
-  <fieldset class="blink-duration">
-    <legend>Flash duration</legend>
-    <label class="blink-duration__option">
-      <input type="radio" name={durationName} value="0.5" data-blink-duration />
-      <span><strong>0.5s</strong> Pro Scroll</span>
-    </label>
-    <label class="blink-duration__option">
-      <input type="radio" name={durationName} value="1" data-blink-duration checked />
-      <span><strong>1.0s</strong> Mobile Feed</span>
-    </label>
+  <div class="blink__score">
+    <span class="blink__score-label">Score</span>
+    <output class="blink__score-value" data-blink-score aria-live="polite">0</output>
+    <span class="blink__score-max">/ 100</span>
+  </div>
+
+  <fieldset class="blink__checks">
+    <legend>Self-check after the flash</legend>
+    <label><input type="checkbox" data-blink-check /> Subject readable at a glance</label>
+    <label><input type="checkbox" data-blink-check /> Text legible on a phone</label>
+    <label><input type="checkbox" data-blink-check /> One clear focal point</label>
   </fieldset>
-
-  <div class="blink-test__run">
-    <button class="blink-button" type="button" data-blink-start disabled>
-      Start Blink Test
-    </button>
-    <p class="blink-test__status" data-blink-status aria-live="polite">
-      Load a thumbnail or use the sample.
-    </p>
-  </div>
-
-  <div class="blink-stage" data-blink-stage hidden aria-hidden="true">
-    <img data-blink-image alt="Thumbnail shown for the timed visibility test" />
-  </div>
-
-  <fieldset class="blink-checks" data-blink-checks hidden>
-    <legend>What did you catch?</legend>
-    <label>
-      <input type="checkbox" data-blink-check />
-      Subject clear in 1 second?
-    </label>
-    <label>
-      <input type="checkbox" data-blink-check />
-      Text readable at mobile size?
-    </label>
-    <label>
-      <input type="checkbox" data-blink-check />
-      Safe zone clear of timestamp?
-    </label>
-  </fieldset>
-
-  <div class="blink-score" aria-live="polite">
-    <span>Click-Readiness Score</span>
-    <span><strong data-blink-score>0</strong><span class="blink-score__max">/100</span></span>
-  </div>
 </section>
 
-<script>
-  const roots = document.querySelectorAll('[data-blink-root]') as NodeListOf<HTMLElement>;
-
-  roots.forEach((root) => {
-    const fileInput = root.querySelector('[data-blink-file]') as HTMLInputElement | null;
-    const sampleButton = root.querySelector('[data-blink-sample]') as HTMLButtonElement | null;
-    const startButton = root.querySelector('[data-blink-start]') as HTMLButtonElement | null;
-    const stage = root.querySelector('[data-blink-stage]') as HTMLElement | null;
-    const image = root.querySelector('[data-blink-image]') as HTMLImageElement | null;
-    const checksPanel = root.querySelector('[data-blink-checks]') as HTMLFieldSetElement | null;
-    const scoreEl = root.querySelector('[data-blink-score]') as HTMLElement | null;
-    const statusEl = root.querySelector('[data-blink-status]') as HTMLElement | null;
-    const checks = Array.from(root.querySelectorAll('[data-blink-check]')) as HTMLInputElement[];
-
-    if (!fileInput || !sampleButton || !startButton || !stage || !image || !checksPanel || !scoreEl || !statusEl) {
-      return;
-    }
-
-    let source = '';
-    let timer: number | undefined;
-    let running = false;
-
-    const setStatus = (message: string) => {
-      statusEl.textContent = message;
-    };
-
-    const updateScore = () => {
-      const checked = checks.filter((item) => item.checked).length;
-      const total = Math.max(checks.length, 1);
-      scoreEl.textContent = String(Math.round((checked / total) * 100));
-    };
-
-    const resetChecks = () => {
-      checks.forEach((item) => {
-        item.checked = false;
-      });
-      checksPanel.hidden = true;
-      updateScore();
-    };
-
-    const loadSource = (src: string, label: string) => {
-      source = src;
-      image.src = src;
-      startButton.disabled = false;
-      stage.hidden = true;
-      stage.setAttribute('aria-hidden', 'true');
-      resetChecks();
-      setStatus(`${label} loaded. Choose a flash duration, then start the blink test.`);
-    };
-
-    const makeSample = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = 1280;
-      canvas.height = 720;
-      const context = canvas.getContext('2d');
-      if (!context) return '';
-
-      const background = context.createLinearGradient(0, 0, 1280, 720);
-      background.addColorStop(0, '#101827');
-      background.addColorStop(0.55, '#1f2a44');
-      background.addColorStop(1, '#c2410c');
-      context.fillStyle = background;
-      context.fillRect(0, 0, 1280, 720);
-
-      context.strokeStyle = 'rgba(255,255,255,0.08)';
-      context.lineWidth = 2;
-      for (let x = 0; x < 1280; x += 80) {
-        context.beginPath();
-        context.moveTo(x, 0);
-        context.lineTo(x, 720);
-        context.stroke();
-      }
-
-      context.fillStyle = '#f97316';
-      context.beginPath();
-      context.arc(1030, 360, 235, 0, Math.PI * 2);
-      context.fill();
-
-      context.fillStyle = '#fed7aa';
-      context.beginPath();
-      context.arc(1010, 285, 82, 0, Math.PI * 2);
-      context.fill();
-
-      context.fillStyle = '#101827';
-      context.beginPath();
-      context.arc(985, 270, 10, 0, Math.PI * 2);
-      context.arc(1035, 270, 10, 0, Math.PI * 2);
-      context.fill();
-
-      context.fillStyle = '#ffedd5';
-      context.font = '700 34px system-ui, -apple-system, sans-serif';
-      context.fillText('THUMBNAIL LAB', 74, 110);
-
-      context.fillStyle = '#ffffff';
-      context.font = '900 132px system-ui, -apple-system, sans-serif';
-      context.fillText('BUILD', 70, 330);
-      context.fillText('FASTER', 70, 455);
-
-      context.fillStyle = '#fed7aa';
-      context.font = '600 38px system-ui, -apple-system, sans-serif';
-      context.fillText('Ship the next idea.', 76, 535);
-
-      context.fillStyle = 'rgba(0,0,0,0.72)';
-      context.fillRect(1050, 625, 160, 56);
-      context.fillStyle = '#ffffff';
-      context.font = '700 30px system-ui, -apple-system, sans-serif';
-      context.textAlign = 'right';
-      context.fillText('12:48', 1192, 664);
-      context.textAlign = 'left';
-
-      return canvas.toDataURL('image/png');
-    };
-
-    fileInput.addEventListener('change', () => {
-      const file = fileInput.files?.[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        setStatus('Choose an image file.');
-        fileInput.value = '';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.addEventListener('load', () => {
-        if (typeof reader.result === 'string') {
-          loadSource(reader.result, file.name || 'Thumbnail');
-        }
-      });
-      reader.addEventListener('error', () => {
-        setStatus('Could not read that image. Try another file.');
-      });
-      reader.readAsDataURL(file);
-    });
-
-    sampleButton.addEventListener('click', () => {
-      const sample = makeSample();
-      if (!sample) {
-        setStatus('Canvas is unavailable in this browser. Upload an image instead.');
-        return;
-      }
-      loadSource(sample, 'Sample thumbnail');
-    });
-
-    startButton.addEventListener('click', () => {
-      if (!source || running) return;
-
-      if (timer) window.clearTimeout(timer);
-      running = true;
-      startButton.disabled = true;
-      resetChecks();
-
-      const selected = root.querySelector('[data-blink-duration]:checked') as HTMLInputElement | null;
-      const seconds = selected ? Number(selected.value) : 1;
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      image.src = source;
-      stage.hidden = false;
-      stage.setAttribute('aria-hidden', 'false');
-      setStatus(reducedMotion ? 'Reduced motion: thumbnail shown without a flash.' : 'Look now. Spot what matters.');
-
-      const hold = reducedMotion ? 700 : Math.max(250, seconds * 1000);
-
-      timer = window.setTimeout(() => {
-        stage.hidden = true;
-        stage.setAttribute('aria-hidden', 'true');
-        checksPanel.hidden = false;
-        running = false;
-        startButton.disabled = false;
-        startButton.textContent = 'Run Blink Test Again';
-        setStatus('Thumbnail hidden. Tick what you actually caught.');
-        checks[0]?.focus();
-      }, hold);
-    });
-
-    checks.forEach((item) => {
-      item.addEventListener('change', updateScore);
-    });
-
-    updateScore();
-  });
-</script>
-
 <style>
-  .blink-test {
-    padding: var(--space-6, 1.5rem);
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: var(--radius-lg);
-    background: var(--color-canvas-soft);
+  .blink {
+    display: grid;
+    gap: 1.25rem;
+    color: var(--color-ink, #16160f);
   }
 
-  .blink-test__eyebrow {
-    margin: 0 0 var(--space-2, 0.5rem);
-    color: var(--color-mute);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .blink__head h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
-  .blink-test h2 {
+  .blink__head p {
     margin: 0;
-    color: var(--color-ink);
-    font-size: clamp(1.4rem, 2vw, 1.9rem);
-    letter-spacing: -0.02em;
+    font-size: 0.85rem;
+    color: var(--color-muted, #6f6f6a);
   }
 
-  .blink-test__intro {
-    max-width: 52ch;
-    margin: var(--space-2, 0.5rem) 0 var(--space-5, 1.25rem);
-    color: var(--color-body);
-    line-height: 1.6;
+  .blink__stage {
+    padding: 10px;
+    border: 1px solid var(--color-hairline, #dcdcd6);
+    border-radius: 2px;
   }
 
-  .blink-test__source,
-  .blink-test__run {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-3, 0.75rem);
-  }
-
-  .blink-test__run {
-    margin-block: var(--space-4, 1rem);
-  }
-
-  .blink-test__status {
-    margin: 0;
-    color: var(--color-body);
-    font-size: 0.9rem;
-  }
-
-  .blink-button,
-  .blink-upload {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0.65rem 1rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    background: var(--color-primary);
-    color: var(--color-on-primary);
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .blink-button--ghost {
-    border-color: var(--color-hairline-strong);
-    background: var(--color-canvas);
-    color: var(--color-ink);
-  }
-
-  .blink-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.55;
-  }
-
-  .blink-upload {
+  .blink__matte {
     position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
+    background: #0a0a0c;
+    border: 1px solid #232329;
+    border-radius: 2px;
   }
 
-  .blink-upload input {
+  .blink__matte img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .blink__matte img[hidden] {
+    display: none;
+  }
+
+  .blink__empty {
+    margin: 0;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: #6b6b76;
+  }
+
+  .blink__corner {
     position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    opacity: 0;
+    width: 20px;
+    height: 20px;
+    border: 0 solid #55555f;
   }
 
-  .blink-button:focus-visible,
-  .blink-upload:focus-within {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
+  .blink__corner--tl { top: 10px; left: 10px; border-top-width: 1px; border-left-width: 1px; }
+  .blink__corner--tr { top: 10px; right: 10px; border-top-width: 1px; border-right-width: 1px; }
+  .blink__corner--bl { bottom: 10px; left: 10px; border-bottom-width: 1px; border-left-width: 1px; }
+  .blink__corner--br { bottom: 10px; right: 10px; border-bottom-width: 1px; border-right-width: 1px; }
 
-  .blink-duration {
+  .blink__controls {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3, 0.75rem);
-    margin: 0 0 var(--space-4, 1rem);
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .blink__speed {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .blink-duration legend {
-    width: 100%;
-    margin-bottom: var(--space-2, 0.5rem);
-    color: var(--color-ink);
-    font-size: 0.85rem;
-    font-weight: 700;
+  .blink__speed legend {
+    padding: 0;
+    margin-right: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-muted, #6f6f6a);
   }
 
-  .blink-duration__option {
+  .blink__speed label {
+    cursor: pointer;
+  }
+
+  .blink__speed input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .blink__speed span {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--color-hairline, #dcdcd6);
+    border-radius: 2px;
+  }
+
+  .blink__speed input:checked + span {
+    background: var(--color-ink, #16160f);
+    border-color: var(--color-ink, #16160f);
+    color: var(--color-surface, #f7f6f2);
+  }
+
+  .blink__speed input:focus-visible + span {
+    outline: 2px solid var(--color-ink, #16160f);
+    outline-offset: 2px;
+  }
+
+  .blink__file {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.55rem 0.8rem;
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-canvas);
-    color: var(--color-body);
+    font-size: 0.8rem;
+    color: var(--color-muted, #6f6f6a);
+  }
+
+  .blink__file input {
+    max-width: 12rem;
+    font-size: 0.78rem;
+  }
+
+  .blink__button {
+    padding: 0.45rem 0.95rem;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--color-ink, #16160f);
+    background: transparent;
+    border: 1px solid var(--color-hairline, #dcdcd6);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .blink__button:hover:not(:disabled) {
+    border-color: var(--color-ink, #16160f);
+  }
+
+  .blink__button--primary {
+    background: var(--color-ink, #16160f);
+    border-color: var(--color-ink, #16160f);
+    color: var(--color-surface, #f7f6f2);
+  }
+
+  .blink__button:focus-visible {
+    outline: 2px solid var(--color-ink, #16160f);
+    outline-offset: 2px;
+  }
+
+  .blink__button:disabled {
+    opacity: 0.55;
+    cursor: progress;
+  }
+
+  .blink__score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-hairline, #dcdcd6);
+  }
+
+  .blink__score-label {
+    font-size: 0.8rem;
+    color: var(--color-muted, #6f6f6a);
+  }
+
+  .blink__score-value {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 2rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .blink__score-max {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.8rem;
+    color: var(--color-muted, #6f6f6a);
+  }
+
+  .blink__checks {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .blink__checks legend {
+    padding: 0;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--color-muted, #6f6f6a);
+  }
+
+  .blink__checks label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
     font-size: 0.85rem;
     cursor: pointer;
   }
 
-  .blink-duration__option input {
-    accent-color: var(--color-primary);
-  }
-
-  .blink-stage {
-    overflow: hidden;
-    margin-block: var(--space-4, 1rem);
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-ink);
-  }
-
-  .blink-stage[hidden],
-  .blink-checks[hidden] {
-    display: none;
-  }
-
-  .blink-stage img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .blink-checks {
-    display: grid;
-    gap: var(--space-2, 0.5rem);
-    margin-block: var(--space-4, 1rem);
-    padding: var(--space-4, 1rem);
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: var(--radius-md);
-    background: var(--color-canvas);
-  }
-
-  .blink-checks legend {
-    padding-inline: 0.35rem;
-    color: var(--color-ink);
-    font-weight: 700;
-  }
-
-  .blink-checks label {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--color-body);
-    font-size: 0.92rem;
-  }
-
-  .blink-checks input {
-    inline-size: 1.1rem;
-    block-size: 1.1rem;
-    accent-color: var(--color-primary);
-  }
-
-  .blink-score {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-3, 0.75rem);
-    padding-top: var(--space-3, 0.75rem);
-    border-top: 1px solid var(--color-hairline-strong);
-    color: var(--color-body);
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-
-  .blink-score strong {
-    color: var(--color-ink);
-    font-size: 1.5rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .blink-score__max {
-    color: var(--color-mute);
-    font-size: 0.85rem;
+  .blink__checks input:focus-visible {
+    outline: 2px solid var(--color-ink, #16160f);
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .blink-button,
-    .blink-upload,
-    .blink-duration__option {
+    .blink__button {
       transition: none;
     }
   }
 </style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-blink-root]');
+
+  if (root) {
+    const image = root.querySelector<HTMLImageElement>('[data-blink-image]');
+    const empty = root.querySelector<HTMLElement>('[data-blink-empty]');
+    const fileInput = root.querySelector<HTMLInputElement>('[data-blink-file]');
+    const sampleButton = root.querySelector<HTMLButtonElement>('[data-blink-sample]');
+    const startButton = root.querySelector<HTMLButtonElement>('[data-blink-start]');
+    const scoreEl = root.querySelector<HTMLElement>('[data-blink-score]');
+    const checks = Array.from(root.querySelectorAll<HTMLInputElement>('[data-blink-check]'));
+    const speeds = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="blink-speed"]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let hasImage = false;
+    let completed = false;
+    let running = false;
+    let objectUrl: string | null = null;
+
+    const currentScore = () => {
+      const checked = checks.filter((box) => box.checked).length;
+      return (hasImage ? 25 : 0) + (completed ? 30 : 0) + checked * 15;
+    };
+
+    const paint = () => {
+      if (scoreEl) scoreEl.textContent = String(currentScore());
+    };
+
+    const setImageVisible = (visible: boolean) => {
+      if (image) image.hidden = !visible;
+      if (empty) empty.hidden = hasImage;
+    };
+
+    const loadImage = (src: string) => {
+      if (!image) return;
+      if (objectUrl && objectUrl !== src) {
+        URL.revokeObjectURL(objectUrl);
+        objectUrl = null;
+      }
+      if (src.startsWith('blob:')) objectUrl = src;
+      image.src = src;
+      hasImage = true;
+      completed = false;
+      setImageVisible(true);
+      paint();
+    };
+
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      loadImage(URL.createObjectURL(file));
+    });
+
+    sampleButton?.addEventListener('click', () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.fillStyle = '#111114';
+      ctx.fillRect(0, 0, 1280, 720);
+      ctx.fillStyle = '#ff5c2b';
+      ctx.fillRect(72, 72, 420, 576);
+      ctx.fillStyle = '#f4f1e8';
+      ctx.font = '700 104px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Half a', 560, 320);
+      ctx.fillText('second', 560, 430);
+      ctx.fillStyle = '#a8a8b3';
+      ctx.font = '400 36px system-ui, -apple-system, sans-serif';
+      ctx.fillText('Would you click this?', 560, 520);
+
+      loadImage(canvas.toDataURL('image/png'));
+    });
+
+    const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
+
+    const finish = () => {
+      running = false;
+      if (startButton) {
+        startButton.disabled = false;
+        startButton.removeAttribute('aria-busy');
+      }
+      paint();
+    };
+
+    const runBlink = async () => {
+      if (running) return;
+
+      if (!hasImage) {
+        if (empty) empty.textContent = 'Load a thumbnail first.';
+        fileInput?.focus();
+        return;
+      }
+
+      running = true;
+      completed = false;
+      paint();
+
+      if (startButton) {
+        startButton.disabled = true;
+        startButton.setAttribute('aria-busy', 'true');
+      }
+
+      const seconds = Number(speeds.find((input) => input.checked)?.value ?? 0.5);
+      const duration = Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : 500;
+
+      if (reducedMotion.matches) {
+        setImageVisible(true);
+        completed = true;
+        finish();
+        return;
+      }
+
+      setImageVisible(false);
+      await sleep(400);
+
+      for (let cycle = 0; cycle < 3; cycle += 1) {
+        setImageVisible(true);
+        await sleep(duration);
+        setImageVisible(false);
+        await sleep(500);
+      }
+
+      setImageVisible(true);
+      completed = true;
+      finish();
+    };
+
+    startButton?.addEventListener('click', () => {
+      void runBlink();
+    });
+
+    checks.forEach((box) => box.addEventListener('change', paint));
+    paint();
+  }
+</script>
