@@ -1,7 +1,15 @@
 import { t, type LangCode, LANG_CODES, LANG_INFO } from './translations';
+import { CREATOR_TOOL_CONFIGS } from '../lib/tools/creator-tool-configs';
 
 export type { LangCode };
 export { LANG_CODES, LANG_INFO };
+
+const CREATOR_I18N_FALLBACK: Record<string, string> = Object.fromEntries(
+  Object.values(CREATOR_TOOL_CONFIGS).flatMap((tool) => [
+    [`tools.${tool.id}`, tool.name],
+    [`tools.${tool.id}Desc`, tool.description],
+  ]),
+);
 
 /**
  * When true, all non-English translated pages are excluded from search (noindex).
@@ -20,7 +28,7 @@ export function getLangFromUrl(url: URL): LangCode {
 
 export function useTranslations(lang: LangCode) {
   const dict = t[lang] || t.en;
-  return (key: string): string => dict[key] || t.en[key] || key;
+  return (key: string): string => dict[key] || t.en[key] || CREATOR_I18N_FALLBACK[key] || key;
 }
 
 export function removeLangPrefix(path: string): string {

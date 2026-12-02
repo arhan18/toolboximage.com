@@ -37,11 +37,12 @@ import QrCodeGeneratorTool from '../../components/tools/QrCodeGeneratorTool.astr
 import ImageDimensionCheckerTool from '../../components/tools/ImageDimensionCheckerTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
+import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
 import type { ToolId } from '../../types';
 
 export function getStaticPaths() {
   return tools
-    .filter((t) => t.id !== 'compressor')
+    .filter((t) => t.id !== 'compressor' && !(t.id in CREATOR_TOOL_CONFIGS))
     .map((t) => ({ params: { tool: t.id } }));
 }
 

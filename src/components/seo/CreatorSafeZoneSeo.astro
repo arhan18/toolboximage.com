@@ -1,0 +1,213 @@
+---
+import type { CreatorSafeZoneToolId } from '../../lib/tools/safe-zone-specs';
+import Prose from '../shared/Prose.astro';
+import SectionHeader from '../shared/SectionHeader.astro';
+import FAQ from '../shared/FAQ.astro';
+import { SITE_URL, faqSchema, breadcrumbSchema, softwareAppSchema, howToSchema, renderJsonLd } from '../../lib/seo';
+
+interface Props {
+  toolId: CreatorSafeZoneToolId;
+  lang?: string;
+}
+
+type FaqItem = { q: string; a: string };
+type Step = { name: string; text: string };
+type Row = { label: string; value: string };
+type Entry = {
+  name: string;
+  path: string;
+  intro: string;
+  steps: Step[];
+  dims: Row[];
+  faqs: FaqItem[];
+};
+
+const ALL: { id: CreatorSafeZoneToolId; name: string; path: string }[] = [
+  { id: 'youtube-thumbnail-safe-zone', name: 'YouTube Thumbnail Safe Zone', path: '/tools/youtube-thumbnail-safe-zone/' },
+  { id: 'youtube-title-thumbnail-preview', name: 'YouTube Title & Thumbnail Preview', path: '/tools/youtube-title-thumbnail-preview/' },
+  { id: 'youtube-shorts-safe-zone', name: 'YouTube Shorts Safe Zone', path: '/tools/youtube-shorts-safe-zone/' },
+  { id: 'instagram-reels-safe-zone', name: 'Instagram Reels Safe Zone', path: '/tools/instagram-reels-safe-zone/' },
+  { id: 'youtube-banner-safe-area', name: 'YouTube Banner Safe Area', path: '/tools/youtube-banner-safe-area/' },
+];
+
+const CONTENT: Record<CreatorSafeZoneToolId, Entry> = {
+  'youtube-thumbnail-safe-zone': {
+    name: 'YouTube Thumbnail Safe Zone',
+    path: '/tools/youtube-thumbnail-safe-zone/',
+    intro: 'This tool helps creators place text and faces where they stay visible on YouTube thumbnails. Use it before uploading to avoid time stamps and UI covering important details.',
+    steps: [
+      { name: 'Upload your thumbnail', text: 'Add your thumbnail image to the preview canvas.' },
+      { name: 'Check safe areas', text: 'Review overlay guides showing where YouTube UI may cover content.' },
+      { name: 'Adjust key elements', text: 'Move text, logos, and faces inside the visible safe zone.' },
+      { name: 'Export with confidence', text: 'Download or save your design knowing key details stay clear.' },
+    ],
+    dims: [
+      { label: 'Recommended thumbnail size', value: '1280 × 720 px' },
+      { label: 'Minimum width', value: '640 px' },
+      { label: 'Aspect ratio', value: '16:9' },
+      { label: 'Bottom-right caution area', value: 'Keep duration timestamp area clear' },
+    ],
+    faqs: [
+      { q: 'What is the YouTube thumbnail safe zone?', a: 'It is the area where important text and visuals are less likely to be covered by YouTube interface elements like the video duration.' },
+      { q: 'What size should I design for?', a: 'Design at 1280 × 720 pixels with a 16:9 aspect ratio for best results across devices.' },
+      { q: 'Why does the bottom-right corner matter?', a: 'YouTube often shows the video length in the bottom-right corner, which can hide text or logos placed there.' },
+    ],
+  },
+  'youtube-title-thumbnail-preview': {
+    name: 'YouTube Title & Thumbnail Preview',
+    path: '/tools/youtube-title-thumbnail-preview/',
+    intro: 'Preview how your YouTube title and thumbnail look together before publishing. This helps creators spot cut-off titles and thumbnail issues early.',
+    steps: [
+      { name: 'Add thumbnail and title', text: 'Upload your thumbnail image and enter your video title.' },
+      { name: 'Preview the layout', text: 'See how the pair appears in a realistic YouTube-style preview.' },
+      { name: 'Test readability', text: 'Check title length, contrast, and thumbnail clarity at a glance.' },
+      { name: 'Refine before publishing', text: 'Edit your title or image until the preview looks clear and clickable.' },
+    ],
+    dims: [
+      { label: 'Thumbnail size', value: '1280 × 720 px' },
+      { label: 'Recommended title length', value: '50–60 characters for clear display' },
+      { label: 'Preview context', value: 'Title + thumbnail pairing' },
+      { label: 'Aspect ratio', value: '16:9 thumbnail' },
+    ],
+    faqs: [
+      { q: 'Why preview title and thumbnail together?', a: 'They work as a pair in search and feed results. Previewing them together helps you catch truncation and visual mismatch.' },
+      { q: 'How long should a YouTube title be?', a: 'Aim for around 50–60 characters so the main message stays visible in most previews.' },
+      { q: 'Can I test different titles quickly?', a: 'Yes. Update the title text and review the preview instantly to compare options.' },
+    ],
+  },
+  'youtube-shorts-safe-zone': {
+    name: 'YouTube Shorts Safe Zone',
+    path: '/tools/youtube-shorts-safe-zone/',
+    intro: 'Check where YouTube Shorts UI overlays appear so your captions and key visuals stay visible. Made for creators designing vertical Shorts content.',
+    steps: [
+      { name: 'Upload your Shorts frame', text: 'Add a vertical image or frame from your Short.' },
+      { name: 'View overlay guides', text: 'See safe-zone markers for buttons, captions, and channel UI.' },
+      { name: 'Reposition important content', text: 'Keep faces, subtitles, and calls to action inside visible areas.' },
+      { name: 'Finalize your layout', text: 'Export or apply changes before posting your Short.' },
+    ],
+    dims: [
+      { label: 'Recommended Shorts size', value: '1080 × 1920 px' },
+      { label: 'Aspect ratio', value: '9:16' },
+      { label: 'Bottom UI caution zone', value: 'Keep captions and CTAs above bottom controls' },
+      { label: 'Right-side UI caution zone', value: 'Avoid likes, comments, and share button overlap' },
+    ],
+    faqs: [
+      { q: 'What size is best for YouTube Shorts?', a: 'Use 1080 × 1920 pixels with a 9:16 aspect ratio for full-screen vertical Shorts.' },
+      { q: 'Where does YouTube place Shorts controls?', a: 'Controls and engagement buttons appear mainly on the right and bottom, so keep key content away from those edges.' },
+      { q: 'Should captions go at the bottom?', a: 'Avoid the very bottom. Place captions slightly higher so they are not hidden by UI elements.' },
+    ],
+  },
+  'instagram-reels-safe-zone': {
+    name: 'Instagram Reels Safe Zone',
+    path: '/tools/instagram-reels-safe-zone/',
+    intro: 'Design Instagram Reels with confidence by checking where app UI can cover your content. Ideal for creators adding captions, stickers, or product text.',
+    steps: [
+      { name: 'Upload your Reel frame', text: 'Add your vertical Reel image or cover frame.' },
+      { name: 'Enable safe-zone overlays', text: 'See the areas covered by Instagram buttons and captions.' },
+      { name: 'Move key elements inward', text: 'Place text and visuals inside the visible safe area.' },
+      { name: 'Review and export', text: 'Confirm everything is readable before posting.' },
+    ],
+    dims: [
+      { label: 'Recommended Reel size', value: '1080 × 1920 px' },
+      { label: 'Aspect ratio', value: '9:16' },
+      { label: 'Bottom caution area', value: 'Keep text above caption and profile UI' },
+      { label: 'Right-side caution area', value: 'Avoid overlap with like, comment, and share icons' },
+    ],
+    faqs: [
+      { q: 'What is the Instagram Reels safe zone?', a: 'It is the visible area where your content is unlikely to be covered by Instagram UI like buttons, captions, and profile details.' },
+      { q: 'What dimensions should I use for Reels?', a: 'Create Reels at 1080 × 1920 pixels in a 9:16 vertical format.' },
+      { q: 'Can I use this for Reel covers?', a: 'Yes. It helps you position cover text and subjects so they remain visible in the app.' },
+    ],
+  },
+  'youtube-banner-safe-area': {
+    name: 'YouTube Banner Safe Area',
+    path: '/tools/youtube-banner-safe-area/',
+    intro: 'Make sure your YouTube channel banner looks good on TV, desktop, and mobile. This tool shows the safe area where text and logos stay visible on all devices.',
+    steps: [
+      { name: 'Upload your banner design', text: 'Add your channel banner image to the preview.' },
+      { name: 'Check device safe areas', text: 'Compare TV, desktop, tablet, and mobile visibility zones.' },
+      { name: 'Center important content', text: 'Keep logos and text inside the all-device safe area.' },
+      { name: 'Export your final banner', text: 'Save a banner that looks clean on every screen size.' },
+    ],
+    dims: [
+      { label: 'Recommended banner size', value: '2560 × 1440 px' },
+      { label: 'All-device safe area', value: '1546 × 423 px (centered)' },
+      { label: 'Minimum upload size', value: '2048 × 1152 px' },
+      { label: 'Max file size', value: '6 MB (YouTube upload limit)' },
+    ],
+    faqs: [
+      { q: 'What is the YouTube banner safe area?', a: 'It is the center area of your banner that stays visible across mobile, desktop, and TV screens.' },
+      { q: 'What banner size should I upload?', a: 'YouTube recommends 2560 × 1440 pixels, with key content inside the 1546 × 423 pixel safe area.' },
+      { q: 'Why does my banner look cropped on mobile?', a: 'Mobile shows only the center portion of the banner. Placing text outside the safe area causes cropping.' },
+      { q: 'Can I include social links in the banner image?', a: 'You can add visual cues, but clickable social links are managed in YouTube channel settings, not inside the image.' },
+    ],
+  },
+};
+
+const { toolId, lang } = Astro.props as Props;
+const entry = CONTENT[toolId];
+const url = `${SITE_URL}${entry.path}`;
+const otherTools = ALL.filter((t) => t.id !== toolId);
+const extraLinks = [
+  { name: 'Image Compressor', path: '/compressor/' },
+  { name: 'Image Resizer', path: '/tools/resizer/' },
+];
+
+const appSchema = softwareAppSchema({ name: entry.name, description: entry.intro, url });
+const bcSchema = breadcrumbSchema([
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools/' },
+  { name: entry.name, href: entry.path },
+]);
+const faqLd = faqSchema(entry.faqs);
+const howToLd = howToSchema(entry.steps);
+---
+<section class="creator-seo" data-lang={lang}>
+  <Prose>
+    <SectionHeader eyebrow="Creator Safe Zone" eyebrowTone="pill" align="start" />
+    <h2>{entry.name}</h2>
+    <p>{entry.intro}</p>
+
+    <h3>How to Use</h3>
+    <ol class="seo-steps">
+      {entry.steps.map((s, i) => (
+        <li><strong>Step {i + 1}: {s.name}</strong> — {s.text}</li>
+      ))}
+    </ol>
+
+    <h3>Dimensions & Safe Zone Guide</h3>
+    <div class="seo-table-wrap">
+      <table class="seo-table">
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
+        <tbody>
+          {entry.dims.map((d) => (
+            <tr><td>{d.label}</td><td>{d.value}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Related Tools</h3>
+    <ul class="seo-links">
+      {otherTools.map((t) => (
+        <li><a href={t.path}>{t.name}</a></li>
+      ))}
+      {extraLinks.map((l) => (
+        <li><a href={l.path}>{l.name}</a></li>
+      ))}
+    </ul>
+  </Prose>
+
+  <FAQ items={entry.faqs} tone="light" />
+  <Fragment set:html={renderJsonLd(appSchema, bcSchema, faqLd, howToLd)} />
+</section>
+
+<style>
+  .creator-seo { display: grid; gap: 2rem; }
+  .seo-steps, .seo-links { padding-left: 1.25rem; display: grid; gap: 0.5rem; }
+  .seo-table-wrap { overflow-x: auto; }
+  .seo-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .seo-table th, .seo-table td { border: 1px solid rgba(0,0,0,0.12); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  .seo-table th { background: rgba(0,0,0,0.04); font-weight: 600; }
+  .seo-links a { text-decoration: underline; text-underline-offset: 2px; }
+</style>

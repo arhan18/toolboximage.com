@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import AppShell from '../../components/layout/AppShell.astro';
 import BlogIndexPage from '../../components/blog/BlogIndexPage.astro';
+import CreatorBlogsSection from '../../components/blog/CreatorBlogsSection.astro';
 import { breadcrumbSchema } from '../../lib/seo';
 
 const category = Astro.url.searchParams.get('category') || 'all';
@@ -20,5 +21,6 @@ const activeTag = Astro.url.searchParams.get('tag') || '';
 >
   <AppShell>
     <BlogIndexPage lang="en" category={category} activeTag={activeTag} />
+    <CreatorBlogsSection />
   </AppShell>
 </Layout>

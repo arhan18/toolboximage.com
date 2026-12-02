@@ -1,0 +1,19 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import CreatorSafeZoneTool from '../../components/tools/CreatorSafeZoneTool.astro';
+import NextStepWorkflowBar from '../../components/tools/NextStepWorkflowBar.astro';
+import CreatorSafeZoneSeo from '../../components/seo/CreatorSafeZoneSeo.astro';
+import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
+
+const tool = CREATOR_TOOL_CONFIGS['youtube-banner-safe-area'];
+---
+
+<ToolLayout {tool} lang="en">
+  <main slot="tool-body" class="tool-body">
+    <article class="workflow stack stack-lg">
+      <CreatorSafeZoneTool toolId="youtube-banner-safe-area" />
+      <NextStepWorkflowBar currentToolId="youtube-banner-safe-area" />
+      <CreatorSafeZoneSeo toolId="youtube-banner-safe-area" lang="en" />
+    </article>
+  </main>
+</ToolLayout>

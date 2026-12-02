@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import AppShell from '../components/layout/AppShell.astro';
 import HomeContent from '../components/home/HomeContent.astro';
+import CreatorToolsSection from '../components/home/CreatorToolsSection.astro';
 import { softwareAppSchema, breadcrumbSchema } from '../lib/seo';
 ---
 <Layout
@@ -17,5 +18,6 @@ import { softwareAppSchema, breadcrumbSchema } from '../lib/seo';
 >
   <AppShell>
     <HomeContent lang="en" />
+    <CreatorToolsSection />
   </AppShell>
 </Layout>

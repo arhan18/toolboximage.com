@@ -1,0 +1,264 @@
+---
+import type { CreatorSafeZoneToolId } from '../../lib/tools/safe-zone-specs';
+import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
+import { CREATOR_BLOG_POSTS } from '../../lib/creator-blog-posts';
+
+interface Props {
+  currentToolId: CreatorSafeZoneToolId;
+}
+
+interface Handoff {
+  eyebrow: string;
+  title: string;
+  description: string;
+  href: string;
+  guideHref: string;
+}
+
+const { currentToolId } = Astro.props;
+
+const asList = (value: unknown): Array<Record<string, unknown>> => {
+  if (Array.isArray(value)) {
+    return value.filter((item) => Boolean(item) && typeof item === 'object') as Array<Record<string, unknown>>;
+  }
+  if (value && typeof value === 'object') {
+    return Object.values(value as Record<string, unknown>).filter(
+      (item) => Boolean(item) && typeof item === 'object',
+    ) as Array<Record<string, unknown>>;
+  }
+  return [];
+};
+
+const toText = (value: unknown, fallback: string): string => {
+  return typeof value === 'string' && value.trim() ? value.trim() : fallback;
+};
+
+const toId = (item: Record<string, unknown>): string => {
+  return toText(item.id ?? item.slug ?? item.toolId, '');
+};
+
+const toToolHref = (item: Record<string, unknown>): string => {
+  const direct = toText(item.href ?? item.url ?? item.path, '');
+  if (direct) return direct;
+  const id = toId(item);
+  return id ? `/tools/${id}/` : '/tools/';
+};
+
+const configs = asList(CREATOR_TOOL_CONFIGS);
+const posts = asList(CREATOR_BLOG_POSTS);
+const currentId = String(currentToolId);
+const currentConfig = configs.find((item) => toId(item) === currentId) ?? null;
+
+const currentTitle = currentConfig
+  ? toText(currentConfig.title ?? currentConfig.name ?? currentConfig.label, 'this tool')
+  : 'this tool';
+
+const currentIndex = configs.findIndex((item) => toId(item) === currentId);
+const startIndex = currentIndex >= 0 ? currentIndex + 1 : 0;
+const rotated = [...configs.slice(startIndex), ...configs.slice(0, startIndex)];
+const nextConfig = rotated.find((item) => toId(item) !== currentId) ?? null;
+
+const guideFor = (terms: string[], fallbackSlug = ''): string => {
+  const match = posts.find((post) => {
+    const haystack = ['slug', 'title', 'toolId', 'relatedToolId', 'tags']
+      .map((key) => {
+        const value = post[key];
+        return Array.isArray(value) ? value.join(' ') : String(value ?? '');
+      })
+      .join(' ')
+      .toLowerCase();
+    return terms.some((term) => haystack.includes(term.toLowerCase()));
+  });
+
+  if (match) {
+    const direct = toText(match.href ?? match.url ?? match.path, '');
+    if (direct) return direct;
+    const slug = toText(match.slug ?? match.id, fallbackSlug);
+    if (slug) return `/blog/${slug.replace(/^\/+|\/+$/g, '')}/`;
+  }
+
+  return fallbackSlug ? `/blog/${fallbackSlug}/` : '/blog/';
+};
+
+const nextTitle = nextConfig
+  ? toText(nextConfig.title ?? nextConfig.name ?? nextConfig.label, 'Continue with the next creator tool')
+  : 'Continue with the next creator tool';
+const nextDescription = nextConfig
+  ? toText(nextConfig.description ?? nextConfig.summary, `Keep momentum after ${currentTitle} with the next focused check.`)
+  : `Keep momentum after ${currentTitle} with the next focused check.`;
+const nextHref = nextConfig ? toToolHref(nextConfig) : '/tools/';
+const nextBlogSlug = nextConfig
+  ? toText(nextConfig.blogSlug ?? nextConfig.guideSlug, '')
+  : '';
+const nextGuideHref = nextBlogSlug
+  ? `/blog/${nextBlogSlug.replace(/^\/+|\/+$/g, '')}/`
+  : guideFor([nextTitle, currentTitle, 'thumbnail']);
+
+const cards: Handoff[] = [
+  {
+    eyebrow: 'Recommended next',
+    title: nextTitle,
+    description: nextDescription,
+    href: nextHref,
+    guideHref: nextGuideHref,
+  },
+  {
+    eyebrow: 'Optimize',
+    title: 'Compress before upload',
+    description: 'Shrink the export without losing the details that make the thumbnail readable.',
+    href: '/compressor/',
+    guideHref: guideFor(['compress', 'file size'], ''),
+  },
+  {
+    eyebrow: 'Adapt',
+    title: 'Resize for every placement',
+    description: 'Carry the same visual idea into feeds, sidebars, and platform-specific crops.',
+    href: '/tools/resizer/',
+    guideHref: guideFor(['resize', 'crop'], ''),
+  },
+];
+---
+
+<section class="workflow-bar" aria-labelledby="workflow-title">
+  <div class="workflow-bar__head">
+    <p class="workflow-bar__eyebrow">Keep momentum</p>
+    <h2 id="workflow-title">Next Step in Your Workflow</h2>
+  </div>
+
+  <div class="workflow-bar__grid">
+    {cards.map((card) => (
+      <article class="workflow-card">
+        <p class="workflow-card__eyebrow">{card.eyebrow}</p>
+        <h3 class="workflow-card__title">{card.title}</h3>
+        <p class="workflow-card__description">{card.description}</p>
+        <div class="workflow-card__actions">
+          <a class="workflow-card__cta" href={card.href}>Open tool</a>
+          <a class="workflow-card__guide" href={card.guideHref}>Read the guide</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .workflow-bar {
+    margin-block: var(--space-12, 3rem);
+    padding-block: var(--space-8, 2rem);
+    border-block: 1px solid var(--color-hairline-strong);
+    background: var(--color-canvas-soft);
+  }
+
+  .workflow-bar__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4, 1rem);
+    margin-bottom: var(--space-6, 1.5rem);
+  }
+
+  .workflow-bar__eyebrow,
+  .workflow-card__eyebrow {
+    margin: 0;
+    color: var(--color-mute);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .workflow-bar h2 {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    letter-spacing: -0.02em;
+  }
+
+  .workflow-bar__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4, 1rem);
+  }
+
+  .workflow-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: var(--space-5, 1.25rem);
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-canvas);
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .workflow-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+
+  .workflow-card__title {
+    margin: var(--space-2, 0.5rem) 0 0;
+    color: var(--color-ink);
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .workflow-card__description {
+    margin: var(--space-2, 0.5rem) 0 var(--space-5, 1.25rem);
+    color: var(--color-body);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .workflow-card__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3, 0.75rem);
+    margin-top: auto;
+  }
+
+  .workflow-card__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .workflow-card__guide {
+    color: var(--color-body);
+    font-size: 0.82rem;
+    text-underline-offset: 0.2em;
+  }
+
+  .workflow-card__cta:focus-visible,
+  .workflow-card__guide:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .workflow-bar__head {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .workflow-bar__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .workflow-card {
+      transition: none;
+    }
+
+    .workflow-card:hover {
+      transform: none;
+    }
+  }
+</style>

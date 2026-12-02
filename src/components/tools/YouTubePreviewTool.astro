@@ -1,0 +1,189 @@
+---
+import { CREATOR_SAFE_ZONE_SPECS, getTitleTruncationStatus, renderSafeZoneOverlayToCanvas } from '../../lib/tools/safe-zone-specs';
+
+const defaultTitle = 'How to Build a Fast Tool Website in 2026';
+const defaultChannel = 'Creator Studio';
+const defaultMeta = '124K views • 2 hours ago';
+const defaultDuration = '12:34';
+const youtubeSpec = CREATOR_SAFE_ZONE_SPECS['youtube-title-thumbnail-preview'];
+---
+
+<section class="yt-preview-tool" data-dark="false">
+  <div class="controls">
+    <label class="field">
+      <span>Thumbnail (1280x720)</span>
+      <input id="yt-file" type="file" accept="image/*" />
+    </label>
+    <div class="row-actions">
+      <button type="button" id="yt-sample" class="btn">Load Sample Thumbnail</button>
+      <button type="button" id="yt-theme" class="btn" aria-pressed="false">Dark Mode: Off</button>
+      <label class="toggle"><input id="yt-overlay" type="checkbox" /> <span>Show Safe-Zone Overlay</span></label>
+    </div>
+    <label class="field">
+      <span>Video Title</span>
+      <input id="yt-title" type="text" value={defaultTitle} maxlength="120" />
+    </label>
+    <div class="title-status" aria-live="polite">
+      <span id="yt-count">0 chars</span>
+      <span id="yt-badge" class="badge">Optimal</span>
+    </div>
+    <div class="grid2">
+      <label class="field"><span>Channel Name</span><input id="yt-channel" type="text" value={defaultChannel} /></label>
+      <label class="field"><span>Duration</span><input id="yt-duration" type="text" value={defaultDuration} /></label>
+    </div>
+    <label class="field"><span>Views & Time</span><input id="yt-meta" type="text" value={defaultMeta} /></label>
+  </div>
+
+  <div class="previews">
+    <article class="card desktop">
+      <h3>Desktop Home Feed</h3>
+      <div class="thumb-wrap">
+        <canvas id="yt-canvas-desktop" width="1280" height="720" aria-label="Desktop thumbnail preview"></canvas>
+        <span class="duration" data-duration></span>
+      </div>
+      <div class="meta-block">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <p class="title clamp2" data-title></p>
+          <p class="sub" data-channel></p>
+          <p class="sub" data-meta></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card mobile">
+      <h3>Mobile Feed</h3>
+      <div class="thumb-wrap">
+        <canvas id="yt-canvas-mobile" width="1280" height="720" aria-label="Mobile thumbnail preview"></canvas>
+        <span class="duration" data-duration></span>
+      </div>
+      <div class="meta-block">
+        <div class="avatar" aria-hidden="true"></div>
+        <div>
+          <p class="title clamp2" data-title></p>
+          <p class="sub"><span data-channel></span> • <span data-meta></span></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="card sidebar">
+      <h3>Desktop Sidebar</h3>
+      <div class="sidebar-row">
+        <div class="thumb-wrap small">
+          <canvas id="yt-canvas-sidebar" width="1280" height="720" aria-label="Sidebar thumbnail preview"></canvas>
+          <span class="duration" data-duration></span>
+        </div>
+        <div>
+          <p class="title clamp2" data-title></p>
+          <p class="sub" data-channel></p>
+          <p class="sub" data-meta></p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import { getTitleTruncationStatus, renderSafeZoneOverlayToCanvas } from '../../lib/tools/safe-zone-specs';
+
+  const root = document.querySelector('.yt-preview-tool');
+  const fileInput = root.querySelector('#yt-file');
+  const sampleBtn = root.querySelector('#yt-sample');
+  const themeBtn = root.querySelector('#yt-theme');
+  const overlayInput = root.querySelector('#yt-overlay');
+  const titleInput = root.querySelector('#yt-title');
+  const channelInput = root.querySelector('#yt-channel');
+  const metaInput = root.querySelector('#yt-meta');
+  const durationInput = root.querySelector('#yt-duration');
+  const countEl = root.querySelector('#yt-count');
+  const badgeEl = root.querySelector('#yt-badge');
+  const canvases = ['#yt-canvas-desktop', '#yt-canvas-mobile', '#yt-canvas-sidebar'].map((s) => root.querySelector(s));
+  const sourceCanvas = document.createElement('canvas');
+  sourceCanvas.width = 1280;
+  sourceCanvas.height = 720;
+  const sourceCtx = sourceCanvas.getContext('2d');
+
+  function drawSample() {
+    const g = sourceCtx.createLinearGradient(0, 0, 1280, 720);
+    g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#2563eb');
+    sourceCtx.fillStyle = g; sourceCtx.fillRect(0, 0, 1280, 720);
+    sourceCtx.fillStyle = 'rgba(255,255,255,0.12)';
+    for (let i = 0; i < 6; i++) sourceCtx.fillRect(80 + i * 190, 80 + (i % 2) * 40, 120, 560);
+    sourceCtx.fillStyle = '#fff'; sourceCtx.font = 'bold 72px sans-serif';
+    sourceCtx.fillText('Sample Thumbnail', 90, 360);
+    sourceCtx.font = '36px sans-serif'; sourceCtx.fillStyle = 'rgba(255,255,255,0.9)';
+    sourceCtx.fillText('1280 × 720 preview image', 90, 420);
+  }
+
+  function drawAll() {
+    const showOverlay = overlayInput.checked;
+    canvases.forEach((canvas) => {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 1280, 720);
+      ctx.drawImage(sourceCanvas, 0, 0, 1280, 720);
+      if (showOverlay) renderSafeZoneOverlayToCanvas(canvas, 'youtube-title-thumbnail-preview', { scale: 1 });
+    });
+  }
+
+  function updateText() {
+    const title = titleInput.value || '';
+    const status = getTitleTruncationStatus(title);
+    countEl.textContent = `${title.length} chars`;
+    badgeEl.textContent = status.label;
+    badgeEl.dataset.state = status.state;
+    root.querySelectorAll('[data-title]').forEach((el) => (el.textContent = title));
+    root.querySelectorAll('[data-channel]').forEach((el) => (el.textContent = channelInput.value || ''));
+    root.querySelectorAll('[data-meta]').forEach((el) => (el.textContent = metaInput.value || ''));
+    root.querySelectorAll('[data-duration]').forEach((el) => (el.textContent = durationInput.value || '0:00'));
+  }
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { sourceCtx.clearRect(0, 0, 1280, 720); sourceCtx.drawImage(img, 0, 0, 1280, 720); URL.revokeObjectURL(url); drawAll(); };
+    img.src = url;
+  });
+  sampleBtn.addEventListener('click', () => { drawSample(); drawAll(); });
+  themeBtn.addEventListener('click', () => {
+    const dark = root.dataset.dark !== 'true';
+    root.dataset.dark = String(dark);
+    themeBtn.textContent = `Dark Mode: ${dark ? 'On' : 'Off'}`;
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  });
+  overlayInput.addEventListener('change', drawAll);
+  [titleInput, channelInput, metaInput, durationInput].forEach((el) => el.addEventListener('input', updateText));
+
+  drawSample(); drawAll(); updateText();
+</script>
+
+<style>
+  .yt-preview-tool { --bg: var(--color-canvas); --bg-soft: var(--color-canvas-soft); --ink: var(--color-ink); --body: var(--color-body); --mute: var(--color-mute); --line: var(--color-hairline); --line-strong: var(--color-hairline-strong); --primary: var(--color-primary); --on-primary: var(--color-on-primary); color: var(--body); display: grid; gap: var(--space-lg); }
+  .yt-preview-tool[data-dark="true"] { --bg: #0f0f0f; --bg-soft: #181818; --ink: #f1f1f1; --body: #f1f1f1; --mute: #aaaaaa; --line: #303030; --line-strong: #3f3f3f; }
+  .controls, .card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-lg); }
+  .controls { display: grid; gap: var(--space-md); }
+  .field { display: grid; gap: 0.35rem; font-size: 0.95rem; color: var(--ink); }
+  .field input[type="text"], .field input[type="file"] { width: 100%; border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 0.65rem 0.75rem; background: var(--bg); color: var(--body); }
+  .row-actions, .title-status, .grid2 { display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; }
+  .grid2 > * { flex: 1 1 220px; }
+  .btn { border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); border-radius: var(--radius-md); padding: 0.55rem 0.8rem; cursor: pointer; }
+  .btn:hover, .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .toggle { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--ink); }
+  .badge { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: #dcfce7; color: #166534; }
+  .badge[data-state="warning"] { background: #fef3c7; color: #92400e; }
+  .badge[data-state="truncated"] { background: #fee2e2; color: #991b1b; }
+  .previews { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card h3 { margin: 0 0 var(--space-md); color: var(--ink); font-size: 1rem; }
+  .thumb-wrap { position: relative; border-radius: var(--radius-md); overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+  .thumb-wrap canvas { width: 100%; height: 100%; display: block; }
+  .duration { position: absolute; right: 0.4rem; bottom: 0.4rem; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.75rem; padding: 0.1rem 0.35rem; border-radius: 4px; }
+  .meta-block { display: grid; grid-template-columns: 36px 1fr; gap: var(--space-sm); margin-top: var(--space-sm); }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #60a5fa); }
+  .title { margin: 0; color: var(--ink); font-weight: 600; line-height: 1.3; }
+  .sub { margin: 0.15rem 0 0; color: var(--mute); font-size: 0.85rem; line-height: 1.3; }
+  .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sidebar-row { display: grid; grid-template-columns: 168px 1fr; gap: var(--space-sm); align-items: start; }
+  .thumb-wrap.small { width: 168px; max-width: 100%; }
+  @media (max-width: 640px) { .sidebar-row { grid-template-columns: 140px 1fr; } .thumb-wrap.small { width: 140px; } }
+</style>

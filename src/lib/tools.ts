@@ -1,4 +1,5 @@
 import type { ToolConfig, ToolId } from '../types';
+import { CREATOR_TOOL_CONFIGS } from './tools/creator-tool-configs';
 
 export const tools: ToolConfig[] = [
   // ── Live ──────────────────────────────────────────────────────────
@@ -509,6 +510,9 @@ export const tools: ToolConfig[] = [
     maxInputs: 0,
     steps: ['configure', 'process', 'results'],
   },
+
+  // ── Creator Safe Zone ─────────────────────────────────────────────
+  ...Object.values(CREATOR_TOOL_CONFIGS),
 ];
 
 /** Convenience lookups */

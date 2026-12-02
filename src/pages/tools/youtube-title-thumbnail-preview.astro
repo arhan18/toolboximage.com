@@ -1,0 +1,21 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import YouTubePreviewTool from '../../components/tools/YouTubePreviewTool.astro';
+import ThumbnailBlinkTest from '../../components/tools/ThumbnailBlinkTest.astro';
+import NextStepWorkflowBar from '../../components/tools/NextStepWorkflowBar.astro';
+import CreatorSafeZoneSeo from '../../components/seo/CreatorSafeZoneSeo.astro';
+import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
+
+const tool = CREATOR_TOOL_CONFIGS['youtube-title-thumbnail-preview'];
+---
+
+<ToolLayout {tool} lang="en">
+  <main slot="tool-body" class="tool-body">
+    <article class="workflow stack stack-lg">
+      <YouTubePreviewTool />
+      <ThumbnailBlinkTest />
+      <NextStepWorkflowBar currentToolId="youtube-title-thumbnail-preview" />
+      <CreatorSafeZoneSeo toolId="youtube-title-thumbnail-preview" lang="en" />
+    </article>
+  </main>
+</ToolLayout>

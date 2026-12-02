@@ -1,0 +1,967 @@
+---
+import {
+  CREATOR_SAFE_ZONE_SPECS,
+  renderSafeZoneOverlayToCanvas,
+  type CreatorSafeZoneToolId,
+} from '../../lib/tools/safe-zone-specs';
+
+interface Props {
+  toolId:
+    | 'youtube-thumbnail-safe-zone'
+    | 'youtube-shorts-safe-zone'
+    | 'instagram-reels-safe-zone'
+    | 'youtube-banner-safe-area';
+}
+
+const { toolId } = Astro.props;
+const spec = CREATOR_SAFE_ZONE_SPECS[toolId as CreatorSafeZoneToolId];
+const initialPresetId = spec.presets[0]?.id ?? '';
+const opacityId = `${toolId}-overlay-opacity`;
+const labelsId = `${toolId}-show-labels`;
+const darkId = `${toolId}-dark-backdrop`;
+---
+
+<section class="creator-safe-zone" data-safe-zone-tool={toolId} aria-label={`${spec.name} checker`}>
+  <div class="safe-zone-layout">
+    <div class="safe-zone-controls">
+      <div class="safe-zone-drop" data-safe-zone-drop>
+        <input
+          class="safe-zone-file-input"
+          data-safe-zone-file
+          type="file"
+          accept="image/*"
+          hidden
+          aria-label="Choose an image to check"
+          tabindex="-1"
+        />
+        <span class="safe-zone-upload-icon" aria-hidden="true">＋</span>
+        <p class="safe-zone-drop-title">Drop an image here</p>
+        <p class="safe-zone-drop-help" id={`${toolId}-upload-help`}>
+          or choose a file from your device. Images stay in your browser.
+        </p>
+        <div class="safe-zone-drop-actions">
+          <button
+            class="safe-zone-button safe-zone-button-primary"
+            data-safe-zone-choose
+            type="button"
+            aria-label="Choose Image"
+          >
+            Choose Image
+          </button>
+          <button
+            class="safe-zone-button safe-zone-button-secondary"
+            data-safe-zone-sample
+            type="button"
+            aria-label="Load Sample Image"
+          >
+            Load Sample Image
+          </button>
+        </div>
+      </div>
+
+      <fieldset class="safe-zone-fieldset">
+        <legend>Safe-zone preset</legend>
+        <div class="safe-zone-presets" role="group" aria-label="Choose a safe-zone preset">
+          {spec.presets.map((preset, presetIndex) => (
+            <button
+              class="safe-zone-preset"
+              data-safe-zone-preset={preset.id}
+              data-active={presetIndex === 0 ? 'true' : 'false'}
+              type="button"
+              aria-pressed={presetIndex === 0 ? 'true' : 'false'}
+              aria-controls={`${toolId}-preset-${preset.id}`}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="safe-zone-fieldset">
+        <legend>Overlay settings</legend>
+        <div class="safe-zone-slider-head">
+          <label for={opacityId}>Overlay Opacity</label>
+          <output data-safe-zone-opacity-value for={opacityId}>75%</output>
+        </div>
+        <input
+          class="safe-zone-range"
+          data-safe-zone-opacity
+          id={opacityId}
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="75"
+          aria-describedby={`${opacityId}-hint`}
+        />
+        <p class="safe-zone-hint" id={`${opacityId}-hint`}>
+          Lower values keep more of your artwork visible under the overlay.
+        </p>
+        <label class="safe-zone-check">
+          <input data-safe-zone-labels id={labelsId} type="checkbox" checked />
+          <span>Show Labels</span>
+        </label>
+        <label class="safe-zone-check">
+          <input data-safe-zone-dark id={darkId} type="checkbox" />
+          <span>Dark Backdrop</span>
+        </label>
+      </fieldset>
+    </div>
+
+    <div class="safe-zone-preview-column">
+      <div class="safe-zone-preview-frame">
+        <canvas
+          class="safe-zone-canvas"
+          data-safe-zone-canvas
+          width={spec.width}
+          height={spec.height}
+          role="img"
+          aria-label={`${spec.name} preview, ${spec.aspectLabel}`}
+        >
+          Safe-zone preview for {spec.name}.
+        </canvas>
+      </div>
+      <p class="safe-zone-dimensions">{spec.width} × {spec.height} px · {spec.aspectLabel}</p>
+
+      <div class="safe-zone-downloads" role="group" aria-label="Download options">
+        <button
+          class="safe-zone-button safe-zone-button-primary"
+          data-safe-zone-download-preview
+          type="button"
+          aria-label="Download Checked Preview (PNG)"
+        >
+          Download Checked Preview (PNG)
+        </button>
+        <button
+          class="safe-zone-button safe-zone-button-secondary"
+          data-safe-zone-download-overlay
+          type="button"
+          aria-label="Download Transparent Overlay (PNG)"
+        >
+          Download Transparent Overlay (PNG)
+        </button>
+      </div>
+
+      <p class="safe-zone-status" data-safe-zone-status role="status" aria-live="polite">
+        Ready. Drop an image or load the sample to preview the safe zones.
+      </p>
+
+      <section class="safe-zone-legend" aria-labelledby={`${toolId}-legend-title`}>
+        <h2 class="safe-zone-legend-title" id={`${toolId}-legend-title`}>Regions in this preset</h2>
+        <ul class="safe-zone-key" aria-label="Overlay colour key">
+          <li data-kind="danger">
+            <span class="safe-zone-key-marker" aria-hidden="true"></span>
+            UI overlap
+          </li>
+          <li data-kind="safe">
+            <span class="safe-zone-key-marker" aria-hidden="true"></span>
+            Safe area
+          </li>
+          <li data-kind="guide">
+            <span class="safe-zone-key-marker" aria-hidden="true"></span>
+            Guide
+          </li>
+        </ul>
+
+        {spec.presets.map((preset, presetIndex) => (
+          <ul
+            class="safe-zone-legend-list"
+            id={`${toolId}-preset-${preset.id}`}
+            data-safe-zone-regions={preset.id}
+            hidden={presetIndex !== 0 ? true : undefined}
+          >
+            {preset.regions.map((region) => (
+              <li class="safe-zone-region" data-kind={region.kind}>
+                <span class="safe-zone-region-marker" aria-hidden="true"></span>
+                <div class="safe-zone-region-body">
+                  <p class="safe-zone-region-label">
+                    {region.label} <span>({region.kind})</span>
+                  </p>
+                  <p class="safe-zone-region-note">{region.note}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </section>
+
+      <p class="safe-zone-disclaimer">
+        Preview only. Platform interfaces change, so always check your upload on a real device.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    CREATOR_SAFE_ZONE_SPECS,
+    renderSafeZoneOverlayToCanvas,
+    type CreatorSafeZoneToolId,
+  } from '../../lib/tools/safe-zone-specs';
+
+  const SAMPLE_FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const DEFAULT_OPACITY = 75;
+
+  const initSafeZoneTool = (root: HTMLElement): void => {
+    const rawToolId = root.dataset.safeZoneTool;
+    if (!rawToolId) return;
+
+    const toolId = rawToolId as CreatorSafeZoneToolId;
+    const spec = CREATOR_SAFE_ZONE_SPECS[toolId];
+    if (!spec) return;
+
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-safe-zone-canvas]');
+    if (!canvas) return;
+
+    const fileInput = root.querySelector<HTMLInputElement>('[data-safe-zone-file]');
+    const dropZone = root.querySelector<HTMLElement>('[data-safe-zone-drop]');
+    const chooseButton = root.querySelector<HTMLButtonElement>('[data-safe-zone-choose]');
+    const sampleButton = root.querySelector<HTMLButtonElement>('[data-safe-zone-sample]');
+    const opacityInput = root.querySelector<HTMLInputElement>('[data-safe-zone-opacity]');
+    const opacityValue = root.querySelector<HTMLOutputElement>('[data-safe-zone-opacity-value]');
+    const labelsInput = root.querySelector<HTMLInputElement>('[data-safe-zone-labels]');
+    const darkInput = root.querySelector<HTMLInputElement>('[data-safe-zone-dark]');
+    const status = root.querySelector<HTMLElement>('[data-safe-zone-status]');
+    const previewDownload = root.querySelector<HTMLButtonElement>('[data-safe-zone-download-preview]');
+    const overlayDownload = root.querySelector<HTMLButtonElement>('[data-safe-zone-download-overlay]');
+    const presetButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[data-safe-zone-preset]')
+    );
+    const regionLists = Array.from(
+      root.querySelectorAll<HTMLUListElement>('[data-safe-zone-regions]')
+    );
+
+    let activePresetId = spec.presets[0]?.id ?? '';
+    let activeImage: HTMLImageElement | null = null;
+    let loadToken = 0;
+
+    const setStatus = (message: string): void => {
+      if (status) status.textContent = message;
+    };
+
+    const getOpacity = (): number => {
+      const raw = Number(opacityInput?.value ?? DEFAULT_OPACITY);
+      if (!Number.isFinite(raw)) return DEFAULT_OPACITY / 100;
+      return Math.min(1, Math.max(0, raw / 100));
+    };
+
+    const showLabels = (): boolean => labelsInput?.checked ?? true;
+    const useDarkBackdrop = (): boolean => darkInput?.checked ?? false;
+
+    const updateCanvasLabel = (): void => {
+      const preset = spec.presets.find((item) => item.id === activePresetId);
+      const presetLabel = preset?.label ?? spec.presets[0]?.label ?? '';
+      canvas.setAttribute(
+        'aria-label',
+        `${spec.name} preview using the ${presetLabel} preset, ${spec.aspectLabel}`
+      );
+    };
+
+    const render = (): void => {
+      renderSafeZoneOverlayToCanvas(canvas, spec, activePresetId, activeImage, {
+        opacity: getOpacity(),
+        showLabels: showLabels(),
+        darkBackdrop: useDarkBackdrop(),
+      });
+    };
+
+    const applyPreset = (presetId: string): void => {
+      const preset = spec.presets.find((item) => item.id === presetId);
+      if (!preset) return;
+      activePresetId = preset.id;
+      presetButtons.forEach((button) => {
+        const active = button.dataset.safeZonePreset === preset.id;
+        button.dataset.active = String(active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      regionLists.forEach((list) => {
+        list.hidden = list.dataset.safeZoneRegions !== preset.id;
+      });
+      updateCanvasLabel();
+      render();
+      setStatus(`Preset: ${preset.label}.`);
+    };
+
+    const loadImage = (
+      image: HTMLImageElement,
+      successMessage: string,
+      objectUrl: string | undefined,
+      token: number
+    ): void => {
+      image.onload = () => {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        if (token !== loadToken) return;
+        if (image.naturalWidth === 0 || image.naturalHeight === 0) {
+          setStatus('This image has no readable pixels. Try another file.');
+          return;
+        }
+        activeImage = image;
+        render();
+        setStatus(successMessage);
+      };
+      image.onerror = () => {
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        if (token !== loadToken) return;
+        setStatus('Could not read this image. Try a different PNG, JPG or WebP file.');
+      };
+    };
+
+    const receiveFile = (file: File): void => {
+      const looksLikeImage =
+        file.type.startsWith('image/') || /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(file.name);
+      if (!looksLikeImage) {
+        setStatus('That file is not an image. Choose a PNG, JPG, WebP, GIF or AVIF file.');
+        return;
+      }
+
+      loadToken += 1;
+      const token = loadToken;
+      const image = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      loadImage(image, `Loaded ${file.name}.`, objectUrl, token);
+      image.src = objectUrl;
+    };
+
+    const triggerDownload = (source: HTMLCanvasElement, filename: string): void => {
+      try {
+        source.toBlob((blob) => {
+          if (!blob) {
+            setStatus('Could not create the PNG. Try again.');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = filename;
+          link.rel = 'noopener';
+          link.style.display = 'none';
+          document.body.append(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+          setStatus(`Downloaded ${filename}.`);
+        }, 'image/png');
+      } catch {
+        setStatus('Could not export this canvas. Try loading the image again.');
+      }
+    };
+
+    const createSampleImage = (): void => {
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = spec.width;
+      sampleCanvas.height = spec.height;
+      const ctx = sampleCanvas.getContext('2d');
+      if (!ctx) {
+        setStatus('Sample image is unavailable in this browser.');
+        return;
+      }
+
+      const portrait = spec.height > spec.width;
+      const gradient = ctx.createLinearGradient(0, 0, spec.width, spec.height);
+      gradient.addColorStop(0, '#0b1220');
+      gradient.addColorStop(0.5, '#0e7490');
+      gradient.addColorStop(1, '#f97316');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, spec.width, spec.height);
+
+      const centerX = spec.width * (portrait ? 0.55 : 0.7);
+      const centerY = spec.height * (portrait ? 0.62 : 0.52);
+      const radius = Math.min(spec.width, spec.height) * (portrait ? 0.19 : 0.2);
+
+      const glow = ctx.createRadialGradient(
+        centerX,
+        centerY,
+        radius * 0.1,
+        centerX,
+        centerY,
+        radius * 1.75
+      );
+      glow.addColorStop(0, 'rgba(255, 233, 186, 0.9)');
+      glow.addColorStop(0.5, 'rgba(249, 115, 22, 0.34)');
+      glow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius * 1.75, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.ellipse(
+        centerX,
+        centerY + radius * 0.95,
+        radius * 0.98,
+        radius * 0.82,
+        0,
+        Math.PI,
+        Math.PI * 2
+      );
+      ctx.fill();
+
+      ctx.fillStyle = '#f4c7a1';
+      ctx.beginPath();
+      ctx.arc(centerX, centerY + radius * 0.05, radius * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#111827';
+      ctx.beginPath();
+      ctx.arc(centerX, centerY - radius * 0.02, radius * 0.55, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.fill();
+
+      const lines = portrait ? ['SAFE ZONE', 'TEST'] : ['MAKE IT', 'SAFE'];
+      const maxWidth = spec.width * (portrait ? 0.72 : 0.52);
+      let fontSize = Math.round(Math.min(spec.width, spec.height) * 0.12);
+      const setFont = (size: number) => {
+        ctx.font = `800 ${size}px ${SAMPLE_FONT}`;
+      };
+      setFont(fontSize);
+      while (fontSize > 16 && lines.some((line) => ctx.measureText(line).width > maxWidth)) {
+        fontSize -= 2;
+        setFont(fontSize);
+      }
+
+      const textX = spec.width * 0.06;
+      const lineHeight = fontSize * 1.08;
+      const firstBaseline = spec.height * (portrait ? 0.26 : 0.34);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = Math.max(3, fontSize * 0.08);
+      ctx.strokeStyle = 'rgba(8, 25, 46, 0.7)';
+      ctx.fillStyle = '#ffffff';
+
+      lines.forEach((line, index) => {
+        const baseline = firstBaseline + index * lineHeight;
+        ctx.strokeText(line, textX, baseline, maxWidth);
+        ctx.fillText(line, textX, baseline, maxWidth);
+      });
+
+      const subSize = Math.max(14, Math.round(fontSize * 0.26));
+      ctx.font = `700 ${subSize}px ${SAMPLE_FONT}`;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+      ctx.fillText(
+        'CREATOR SAFE-ZONE SAMPLE',
+        textX,
+        firstBaseline + lines.length * lineHeight + subSize * 0.9,
+        maxWidth
+      );
+
+      loadToken += 1;
+      const token = loadToken;
+      const image = new Image();
+      loadImage(image, 'Sample image loaded.', undefined, token);
+      image.src = sampleCanvas.toDataURL('image/png');
+    };
+
+    chooseButton?.addEventListener('click', () => {
+      fileInput?.click();
+    });
+
+    sampleButton?.addEventListener('click', createSampleImage);
+
+    fileInput?.addEventListener('change', () => {
+      const file = fileInput.files?.[0];
+      fileInput.value = '';
+      if (file) receiveFile(file);
+    });
+
+    dropZone?.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+      dropZone.dataset.dragging = 'true';
+    });
+
+    dropZone?.addEventListener('dragleave', (event) => {
+      const nextTarget = event.relatedTarget as Node | null;
+      if (nextTarget && dropZone.contains(nextTarget)) return;
+      delete dropZone.dataset.dragging;
+    });
+
+    dropZone?.addEventListener('drop', (event) => {
+      event.preventDefault();
+      delete dropZone.dataset.dragging;
+      const file = event.dataTransfer?.files?.[0];
+      if (file) receiveFile(file);
+    });
+
+    dropZone?.addEventListener('dragend', () => {
+      delete dropZone.dataset.dragging;
+    });
+
+    presetButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const presetId = button.dataset.safeZonePreset;
+        if (presetId) applyPreset(presetId);
+      });
+    });
+
+    opacityInput?.addEventListener('input', () => {
+      if (opacityValue) opacityValue.textContent = `${opacityInput.value}%`;
+      render();
+    });
+
+    labelsInput?.addEventListener('change', () => {
+      render();
+      setStatus(labelsInput.checked ? 'Labels shown.' : 'Labels hidden.');
+    });
+
+    darkInput?.addEventListener('change', () => {
+      render();
+      setStatus(darkInput.checked ? 'Dark backdrop enabled.' : 'Light backdrop enabled.');
+    });
+
+    previewDownload?.addEventListener('click', () => {
+      triggerDownload(canvas, `${toolId}-preview.png`);
+    });
+
+    overlayDownload?.addEventListener('click', () => {
+      const overlayCanvas = document.createElement('canvas');
+      renderSafeZoneOverlayToCanvas(overlayCanvas, spec, activePresetId, null, {
+        opacity: getOpacity(),
+        showLabels: showLabels(),
+        transparentOnly: true,
+        darkBackdrop: useDarkBackdrop(),
+      });
+      triggerDownload(overlayCanvas, `${toolId}-overlay.png`);
+      render();
+    });
+
+    if (opacityValue && opacityInput) {
+      opacityValue.textContent = `${opacityInput.value}%`;
+    }
+    updateCanvasLabel();
+    render();
+  };
+
+  document
+    .querySelectorAll<HTMLElement>('[data-safe-zone-tool]')
+    .forEach((root) => initSafeZoneTool(root));
+</script>
+
+<style>
+  .creator-safe-zone {
+    width: 100%;
+    color: var(--color-ink);
+  }
+
+  .safe-zone-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  .safe-zone-controls,
+  .safe-zone-preview-column {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-lg);
+  }
+
+  .safe-zone-drop {
+    display: flex;
+    min-height: 240px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+    border: 1px dashed var(--color-hairline-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-canvas-soft);
+    text-align: center;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+
+  .safe-zone-drop[data-dragging='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-canvas);
+  }
+
+  .safe-zone-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .safe-zone-upload-icon {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-canvas);
+    color: var(--color-primary);
+    font-size: 1.6rem;
+    line-height: 1;
+  }
+
+  .safe-zone-drop-title,
+  .safe-zone-drop-help {
+    margin: 0;
+  }
+
+  .safe-zone-drop-title {
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .safe-zone-drop-help {
+    max-width: 34ch;
+    color: var(--color-mute);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .safe-zone-drop-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+  }
+
+  .safe-zone-button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .safe-zone-button-primary {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .safe-zone-button-primary:hover {
+    filter: brightness(0.92);
+  }
+
+  .safe-zone-button-secondary {
+    background: var(--color-canvas);
+  }
+
+  .safe-zone-button-secondary:hover {
+    border-color: var(--color-primary);
+  }
+
+  .safe-zone-button:focus-visible,
+  .safe-zone-preset:focus-visible,
+  .safe-zone-range:focus-visible,
+  .safe-zone-check input:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  .safe-zone-fieldset {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-md);
+    margin: 0;
+    padding: var(--space-md);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--color-canvas);
+  }
+
+  .safe-zone-fieldset legend {
+    padding-inline: var(--space-sm);
+    color: var(--color-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .safe-zone-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .safe-zone-preset {
+    min-height: 44px;
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .safe-zone-preset:hover {
+    border-color: var(--color-primary);
+  }
+
+  .safe-zone-preset[aria-pressed='true'] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .safe-zone-slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    color: var(--color-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .safe-zone-slider-head output {
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .safe-zone-range {
+    width: 100%;
+    min-height: 32px;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+
+  .safe-zone-hint {
+    margin: calc(var(--space-sm) * -1) 0 0;
+    color: var(--color-mute);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .safe-zone-check {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-body);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .safe-zone-check input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--color-primary);
+  }
+
+  .safe-zone-preview-frame {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-sm);
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-canvas-soft);
+    box-shadow: var(--shadow-1);
+  }
+
+  .safe-zone-canvas {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 68vh;
+    height: auto;
+    border-radius: calc(var(--radius-lg) - var(--space-sm));
+  }
+
+  .safe-zone-dimensions {
+    margin: calc(var(--space-lg) * -1 + var(--space-sm)) 0 0;
+    color: var(--color-mute);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .safe-zone-downloads {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .safe-zone-status {
+    min-height: 1.4em;
+    margin: 0;
+    color: var(--color-body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .safe-zone-legend {
+    padding: var(--space-lg);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    background: var(--color-canvas);
+    box-shadow: var(--shadow-2);
+  }
+
+  .safe-zone-legend-title {
+    margin: 0 0 var(--space-sm);
+    color: var(--color-ink);
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .safe-zone-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    margin: 0 0 var(--space-md);
+    padding: 0;
+    list-style: none;
+    color: var(--color-mute);
+    font-size: 0.78rem;
+  }
+
+  .safe-zone-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .safe-zone-key-marker {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--color-hairline-strong);
+    border-radius: 2px;
+  }
+
+  .safe-zone-key li[data-kind='danger'] .safe-zone-key-marker {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.18);
+  }
+
+  .safe-zone-key li[data-kind='safe'] .safe-zone-key-marker {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.18);
+  }
+
+  .safe-zone-key li[data-kind='guide'] .safe-zone-key-marker {
+    border-color: #2563eb;
+    background: transparent;
+  }
+
+  .safe-zone-legend-list {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .safe-zone-legend-list[hidden] {
+    display: none;
+  }
+
+  .safe-zone-region {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: start;
+  }
+
+  .safe-zone-region-marker {
+    width: 10px;
+    height: 10px;
+    margin-top: 0.35em;
+    border: 2px solid #2563eb;
+    border-radius: 2px;
+  }
+
+  .safe-zone-region[data-kind='danger'] .safe-zone-region-marker {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.18);
+  }
+
+  .safe-zone-region[data-kind='safe'] .safe-zone-region-marker {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.18);
+  }
+
+  .safe-zone-region-body {
+    min-width: 0;
+  }
+
+  .safe-zone-region-label,
+  .safe-zone-region-note {
+    margin: 0;
+  }
+
+  .safe-zone-region-label {
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .safe-zone-region-label span {
+    color: var(--color-mute);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  .safe-zone-region-note {
+    margin-top: 3px;
+    color: var(--color-body);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .safe-zone-disclaimer {
+    margin: 0;
+    color: var(--color-mute);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  @media (min-width: 769px) {
+    .safe-zone-layout {
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.5fr);
+      gap: var(--space-xl);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .safe-zone-drop {
+      min-height: 210px;
+      padding: var(--space-md);
+    }
+
+    .safe-zone-drop-actions,
+    .safe-zone-drop-actions .safe-zone-button,
+    .safe-zone-downloads .safe-zone-button {
+      width: 100%;
+    }
+
+    .safe-zone-legend {
+      padding: var(--space-md);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .safe-zone-drop,
+    .safe-zone-button,
+    .safe-zone-preset {
+      transition: none;
+    }
+  }
+</style>

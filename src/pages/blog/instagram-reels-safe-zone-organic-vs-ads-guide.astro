@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AppShell from '../../components/layout/AppShell.astro';
+import Prose from '../../components/shared/Prose.astro';
+import { articleSchema, breadcrumbSchema } from '../../lib/seo';
+import { CREATOR_BLOG_POSTS, getCreatorBlogPost } from '../../lib/creator-blog-posts';
+
+const post = getCreatorBlogPost('instagram-reels-safe-zone-organic-vs-ads-guide')!;
+const related = CREATOR_BLOG_POSTS.filter((p) => p.slug !== post.slug);
+---
+
+<Layout
+  title={`${post.title} — ToolBox Image`}
+  description={post.description}
+  ogType="article"
+  ogImage="/og-blog.png"
+  publishedTime={post.date}
+  author={post.author}
+  tags={post.tags}
+  schemas={[
+    articleSchema({ slug: post.slug, title: post.title, description: post.description, date: post.date, author: post.author }),
+    breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog' }, { name: post.title, href: `/blog/${post.slug}/` }]),
+  ]}
+>
+  <AppShell>
+    <article class="container container-narrow" style="padding: var(--space-3xl) var(--space-lg); display: grid; gap: var(--space-xl);">
+      <a href="/blog/" class="text-body-sm" style="color: var(--color-link);">← All blog posts</a>
+      <header style="display: grid; gap: var(--space-sm);">
+        <p class="text-caption-mono" style="color: var(--color-mute);">{post.date} · {post.readMinutes} min read</p>
+        <h1 class="text-display-md" style="color: var(--color-ink);">{post.title}</h1>
+        <p class="text-body-lg" style="color: var(--color-body);">{post.description}</p>
+      </header>
+      <div>
+        <a href={post.toolHref} style="display: inline-block; padding: 0.75rem 1.25rem; border-radius: var(--radius-md); background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; text-decoration: none;">
+          Try {post.toolName} Free →
+        </a>
+      </div>
+      <Prose>
+        <div set:html={post.bodyHtml} />
+      </Prose>
+      <section style="border-top: 1px solid var(--color-hairline); padding-top: var(--space-xl);">
+        <h2 class="text-display-sm" style="margin-bottom: var(--space-md);">More Creator Guides</h2>
+        <ul style="display: grid; gap: var(--space-sm); padding-left: 1.25rem;">
+          {related.map((r) => (
+            <li><a href={`/blog/${r.slug}/`}>{r.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </AppShell>
+</Layout>
