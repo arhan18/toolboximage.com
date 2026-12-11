@@ -29,3 +29,6 @@ bible/
 
 test-results/
 playwright-report/
+.boss/runs/
+._*
+audit-results/
