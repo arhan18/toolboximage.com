@@ -15,120 +15,35 @@ const categories = [
 
 const filters = [{ id: 'all', label: 'All' }, ...categories] as const;
 
-const tools = [
-  {
-    name: 'Compress Image',
-    href: '/tools/compress-image/',
-    cat: 'compress',
-  },
-  {
-    name: 'Compress JPEG',
-    href: '/tools/compress-jpeg/',
-    cat: 'compress',
-  },
-  {
-    name: 'Compress PNG',
-    href: '/tools/compress-png/',
-    cat: 'compress',
-  },
-  {
-    name: 'HEIC to JPG',
-    href: '/tools/heic-to-jpg/',
-    cat: 'convert',
-  },
-  {
-    name: 'PNG to JPG',
-    href: '/tools/png-to-jpg/',
-    cat: 'convert',
-  },
-  {
-    name: 'WebP to JPG',
-    href: '/tools/webp-to-jpg/',
-    cat: 'convert',
-  },
-  {
-    name: 'JPG to WebP',
-    href: '/tools/jpg-to-webp/',
-    cat: 'convert',
-  },
-  {
-    name: 'Resize Image',
-    href: '/tools/resize-image/',
-    cat: 'resize-crop',
-  },
-  {
-    name: 'Crop Image',
-    href: '/tools/crop-image/',
-    cat: 'resize-crop',
-  },
-  {
-    name: 'Circle Crop',
-    href: '/tools/circle-crop/',
-    cat: 'resize-crop',
-  },
-  {
-    name: 'Rotate Image',
-    href: '/tools/rotate-image/',
-    cat: 'edit',
-  },
-  {
-    name: 'Add Text to Image',
-    href: '/tools/add-text-to-image/',
-    cat: 'edit',
-  },
-  {
-    name: 'Remove Image Metadata',
-    href: '/tools/remove-metadata/',
-    cat: 'edit',
-  },
-  {
-    name: 'Image Color Picker',
-    href: '/tools/color-picker/',
-    cat: 'analyze',
-  },
-  {
-    name: 'Image Dimensions',
-    href: '/tools/image-dimensions/',
-    cat: 'analyze',
-  },
-  {
-    name: 'Aspect Ratio Calculator',
-    href: '/tools/aspect-ratio-calculator/',
-    cat: 'analyze',
-  },
-  {
-    name: 'YouTube Thumbnail Safe Zone',
-    href: '/tools/youtube-thumbnail-safe-zone/',
-    cat: 'creators',
-  },
-  {
-    name: 'YouTube Shorts Safe Zone',
-    href: '/tools/youtube-shorts-safe-zone/',
-    cat: 'creators',
-  },
-  {
-    name: 'Instagram Reels Safe Zone',
-    href: '/tools/instagram-reels-safe-zone/',
-    cat: 'creators',
-  },
-  {
-    name: 'YouTube Banner Safe Area',
-    href: '/tools/youtube-banner-safe-area/',
-    cat: 'creators',
-  },
-  {
-    name: 'YouTube Title & Thumbnail Preview',
-    href: '/tools/youtube-title-thumbnail-preview/',
-    cat: 'creators',
-  },
-] as const;
-
-const categoryLabel = (id: string) =>
-  categories.find((category) => category.id === id)?.label ?? id;
+const categoryLabel = (cat: string) => categories.find((c) => c.id === cat)?.label ?? cat;
 
 const breadcrumbItems = [
   { name: 'Home', href: '/' },
   { name: 'Image Tools', href: '/image-tools/' },
+];
+
+const tools = [
+  { name: 'Image Compressor', href: '/compressor/', cat: 'compress' },
+  { name: 'SVG Optimizer', href: '/tools/svg-optimizer/', cat: 'compress' },
+  { name: 'Image Converter', href: '/tools/converter/', cat: 'convert' },
+  { name: 'Image to PDF', href: '/tools/image-to-pdf/', cat: 'convert' },
+  { name: 'HEIC to JPG', href: '/tools/heic-converter/', cat: 'convert' },
+  { name: 'ICO Converter', href: '/tools/ico-converter/', cat: 'convert' },
+  { name: 'Image Resizer', href: '/tools/resizer/', cat: 'resize-crop' },
+  { name: 'Image Cropper', href: '/tools/cropper/', cat: 'resize-crop' },
+  { name: 'Passport Photo Maker', href: '/tools/passport/', cat: 'resize-crop' },
+  { name: 'Circle Crop', href: '/tools/circle-crop/', cat: 'resize-crop' },
+  { name: 'Background Remover', href: '/tools/background-remover/', cat: 'edit' },
+  { name: 'Rotate & Flip', href: '/tools/rotator/', cat: 'edit' },
+  { name: 'Image Watermark', href: '/tools/watermark/', cat: 'edit' },
+  { name: 'Image Redactor', href: '/tools/image-redactor/', cat: 'edit' },
+  { name: 'Metadata Viewer', href: '/tools/metadata/', cat: 'analyze' },
+  { name: 'Color Picker', href: '/tools/color-picker/', cat: 'analyze' },
+  { name: 'YouTube Thumbnail Safe Zone', href: '/tools/youtube-thumbnail-safe-zone/', cat: 'creators' },
+  { name: 'YouTube Shorts Safe Zone', href: '/tools/youtube-shorts-safe-zone/', cat: 'creators' },
+  { name: 'Instagram Reels Safe Zone', href: '/tools/instagram-reels-safe-zone/', cat: 'creators' },
+  { name: 'YouTube Banner Safe Area', href: '/tools/youtube-banner-safe-area/', cat: 'creators' },
+  { name: 'YouTube Title & Thumbnail Preview', href: '/tools/youtube-title-thumbnail-preview/', cat: 'creators' },
 ];
 ---
 
