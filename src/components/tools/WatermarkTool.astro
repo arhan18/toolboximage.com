@@ -282,7 +282,7 @@ const fonts = ['Arial', 'Impact', 'Times New Roman', 'Georgia', 'Verdana', 'Cour
     }
 
     ctx.globalAlpha = 1;
-    return { blob: dataUrlToBlob(canvas.toDataURL('image/png')), width: canvas.width, height: canvas.height };
+    return { blob: dataUrlToBlob((currentFile?.type === 'image/png' ? canvas.toDataURL('image/png') : currentFile?.type === 'image/webp' ? canvas.toDataURL('image/webp', 0.88) : canvas.toDataURL('image/jpeg', 0.88))), width: canvas.width, height: canvas.height };
   };
 
   const updatePreview = () => {

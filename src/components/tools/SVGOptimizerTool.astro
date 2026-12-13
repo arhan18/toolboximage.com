@@ -524,6 +524,7 @@ const tool = getTool('svg-optimizer')!;
 </style>
 
 <script>
+  import { optimizeSvg } from '../../lib/svg-optimizer';
   const root = document.querySelector<HTMLElement>('[data-so-root]');
   if (!root) throw new Error('SO root missing');
 
@@ -579,45 +580,7 @@ const tool = getTool('svg-optimizer')!;
     return formatBytes(size);
   };
 
-  const loadSVGO = async (): Promise<void> => {
-    if (svgoReady) return;
-    if (svgoLoadPromise) return svgoLoadPromise;
-
-    svgoLoadPromise = new Promise<void>((resolve, reject) => {
-      const existing = document.querySelector('script[data-svgo]');
-      if (existing) {
-        svgoReady = true;
-        resolve();
-        return;
-      }
-
-      const showLoading = () => {
-        const loadingEl = document.createElement('div');
-        loadingEl.className = 'svgo-loading';
-        loadingEl.innerHTML = '<div class="spinner"></div><span class="text-body-sm">Loading SVG optimizer engine…</span>';
-        loadingEl.dataset.soLoading = '';
-        controls?.before(loadingEl);
-      };
-      showLoading();
-
-      const script = document.createElement('script');
-      script.src = 'https://cdn.jsdelivr.net/npm/svgo@4/dist/svgo.browser.min.js';
-      script.dataset.svgo = '';
-      script.onload = () => {
-        svgoReady = true;
-        document.querySelector('[data-so-loading]')?.remove();
-        if (optimizeBtn && currentFile) optimizeBtn.disabled = false;
-        resolve();
-      };
-      script.onerror = () => {
-        document.querySelector('[data-so-loading]')?.remove();
-        reject(new Error('Failed to load SVGO'));
-      };
-      document.head.appendChild(script);
-    });
-
-    return svgoLoadPromise;
-  };
+  const loadSVGO = async (): Promise<void> => { svgoReady = true; };
 
   const getConfig = (): any => {
     const getChecked = (key: string): boolean =>

@@ -510,6 +510,7 @@ const socialPresets: { label: string; w: number; h: number }[] = [
     isCropResizing = false;
     activeCropHandle = '';
     if (cropWindow && cropEnabled) {
+      const snapEdge = (v: number, max: number): number => Math.max(0, Math.min(max, Math.round(v)));
       cropX = snapEdge(cropX, cropImgW - cropW);
       cropY = snapEdge(cropY, cropImgH - cropH);
       updateCropWindow();

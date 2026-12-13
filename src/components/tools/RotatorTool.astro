@@ -147,7 +147,7 @@ const tool = getTool('rotator')!;
       ctx.rotate(rad);
       ctx.drawImage(img, -w / 2, -h / 2);
     }
-    return { blob: dataUrlToBlob(canvas.toDataURL('image/png')), width: canvas.width, height: canvas.height };
+    return { blob: dataUrlToBlob((currentFile?.type === 'image/png' ? canvas.toDataURL('image/png') : currentFile?.type === 'image/webp' ? canvas.toDataURL('image/webp', 0.88) : canvas.toDataURL('image/jpeg', 0.88))), width: canvas.width, height: canvas.height };
   };
 
   const loadBlob = (blob: Blob): Promise<HTMLImageElement> =>

@@ -147,7 +147,7 @@ const tool = getTool('denoiser')!;
     }
 
     ctx.putImageData(output, 0, 0);
-    return dataUrlToBlob(canvas.toDataURL('image/png'));
+    return dataUrlToBlob((currentFile?.type === 'image/png' ? canvas.toDataURL('image/png') : currentFile?.type === 'image/webp' ? canvas.toDataURL('image/webp', 0.88) : canvas.toDataURL('image/jpeg', 0.88)));
   };
 
   const gaussianFilter = (img: HTMLImageElement, sigma: number): Blob => {
@@ -207,7 +207,7 @@ const tool = getTool('denoiser')!;
     }
 
     ctx.putImageData(output, 0, 0);
-    return dataUrlToBlob(canvas.toDataURL('image/png'));
+    return dataUrlToBlob((currentFile?.type === 'image/png' ? canvas.toDataURL('image/png') : currentFile?.type === 'image/webp' ? canvas.toDataURL('image/webp', 0.88) : canvas.toDataURL('image/jpeg', 0.88)));
   };
 
   const dataUrlToBlob = (dataUrl: string): Blob => {

@@ -101,7 +101,7 @@ const tool = getTool('blur-image')!;
     const ctx = canvas.getContext('2d')!;
     ctx.filter = `blur(${radius}px)`;
     ctx.drawImage(img, 0, 0);
-    return dataUrlToBlob(canvas.toDataURL('image/png'));
+    return dataUrlToBlob((currentFile?.type === 'image/png' ? canvas.toDataURL('image/png') : currentFile?.type === 'image/webp' ? canvas.toDataURL('image/webp', 0.88) : canvas.toDataURL('image/jpeg', 0.88)));
   };
 
   const dataUrlToBlob = (dataUrl: string): Blob => {

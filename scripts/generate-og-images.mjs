@@ -24,7 +24,6 @@ const tools = [
   { slug: 'og-color-correction', name: 'Color Correction' },
   { slug: 'og-blur-image', name: 'Blur Image' },
   { slug: 'og-background-remover', name: 'Bg Remover' },
-  { slug: 'og-text-to-image', name: 'Text to Image' },
 ];
 
 const baseBuffer = readFileSync(BASE);

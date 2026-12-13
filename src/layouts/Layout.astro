@@ -1,6 +1,7 @@
 ---
 import '../styles/fonts.css';
 import '../styles/global.css';
+import '../styles/sketchbook.css';
 import { FOUC_GUARD_SCRIPT } from '../lib/theme';
 import Toaster from '../components/ui/Toaster.astro';
 import SeoHead from '../components/seo/SeoHead.astro';
@@ -15,6 +16,7 @@ interface Props extends SeoMeta {
   noDefaultSchema?: boolean;
   /** Additional JSON-LD schemas. */
   schemas?: Record<string, unknown>[];
+  enableAds?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   noThemeColor = false,
   noDefaultSchema = false,
   schemas,
+  enableAds = false,
 } = Astro.props;
 ---
 
@@ -70,7 +73,9 @@ const {
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Preconnect for critical third-party origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Caveat:wght@600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
 
     <!-- DNS prefetch for any future CDN resources -->
     <link rel="dns-prefetch" href="https://toolboximage.com" />
@@ -81,8 +86,8 @@ const {
     <!-- Theme color -->
     {!noThemeColor && (
       <>
-        <meta name="theme-color" content="#171717" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#F7F5EE" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#141518" media="(prefers-color-scheme: dark)" />
       </>
     )}
 
@@ -97,8 +102,10 @@ const {
       }
     </script>
 
-    <!-- AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8576044511592722" crossorigin="anonymous"></script>
+    <!-- AdSense (blog only) -->
+    {enableAds && (
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8576044511592722" crossorigin="anonymous"></script>
+    )}
 
     <!-- Analytics — add Umami/Plausible here when ready -->
     <!-- GA commented out until consent banner is added
