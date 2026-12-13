@@ -64,7 +64,9 @@ function stripMetadata(svg: string): string {
     .replace(/xmlns:inkscape="[^"]*"/g, "")
     .replace(/xmlns:sodipodi="[^"]*"/g, "")
     .replace(/inkscape:[a-zA-Z0-9_-]+="[^"]*"/g, "")
-    .replace(/sodipodi:[a-zA-Z0-9_-]+="[^"]*"/g, "");
+    .replace(/sodipodi:[a-zA-Z0-9_-]+="[^"]*"/g, "")
+    .replace(/<(?:sodipodi|inkscape):[a-zA-Z0-9_-]+(?:\s[^>]*)?\/>/gi, "")
+    .replace(/<(?:sodipodi|inkscape):[a-zA-Z0-9_-]+(?:\s[^>]*)?>[\s\S]*?<\/(?:sodipodi|inkscape):[a-zA-Z0-9_-]+>/gi, "");
 }
 
 function stripEmptyContainers(svg: string): string {

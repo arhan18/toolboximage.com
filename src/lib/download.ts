@@ -1,3 +1,12 @@
+export function sanitizeZipEntryName(name: string): string {
+  const cleaned = name
+    .replace(/[\x00-\x1f\x7f]/g, '')
+    .replace(/^[a-zA-Z]:/, '')
+    .replace(/\\/g, '/');
+  const parts = cleaned.split('/').filter((seg) => seg && seg !== '.' && seg !== '..');
+  return parts.length ? parts[parts.length - 1] : 'file';
+}
+
 /**
  * Download helper — single files + in-browser ZIP archive (no deps).
  *
@@ -91,7 +100,7 @@ export async function downloadFiles(
   const now = dosDateTime(new Date());
 
   for (const entry of entries) {
-    const nameBytes = UTF8.encode(entry.name);
+    const nameBytes = UTF8.encode(sanitizeZipEntryName(entry.name));
     const local = buildLocalHeader(entry, nameBytes, now);
     parts.push(local);
 

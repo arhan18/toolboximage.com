@@ -628,7 +628,7 @@ const tool = getTool('svg-optimizer')!;
     return { multipass, plugins };
   };
 
-  const optimizeSvg = async (svg: string): Promise<string> => {
+  const runOptimizeSvg = async (svg: string): Promise<string> => {
     await loadSVGO();
     // @ts-ignore
     const svgo = window.svgo || window.SVGO;
@@ -679,7 +679,7 @@ const tool = getTool('svg-optimizer')!;
     }
 
     try {
-      optimizedSvg = await optimizeSvg(originalSvg);
+      optimizedSvg = await runOptimizeSvg(originalSvg);
 
       // Update optimized preview
       renderPreview(optimizedFrame, optimizedSvg);
@@ -770,7 +770,7 @@ const tool = getTool('svg-optimizer')!;
     // Show original preview immediately (optimized side will show after processing)
     if (preview) preview.hidden = false;
 
-    if (svgoReady && optimizeBtn) optimizeBtn.disabled = false;
+    if (optimizeBtn) optimizeBtn.disabled = false;
 
     // Load SVGO in background
     loadSVGO().catch(console.error);

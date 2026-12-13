@@ -128,6 +128,7 @@ const fits = [
 </section>
 
 <script>
+  const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
   const thumbGrid = document.querySelector<HTMLElement>('[data-pdf-thumb-grid]');
   const previewArea = document.querySelector<HTMLElement>('[data-pdf-preview]');
   const downloadSection = document.querySelector<HTMLElement>('[data-pdf-download]');
@@ -267,10 +268,10 @@ const fits = [
       card.className = 'pdf-thumb-card';
       card.innerHTML = `
         <div class="pdf-thumb-img-wrap">
-          <img src="${item.dataUrl}" alt="${item.file.name}" class="pdf-thumb-img" />
+          <img src="${item.dataUrl}" alt="${escapeHtml(item.file.name)}" class="pdf-thumb-img" />
         </div>
         <div class="pdf-thumb-info">
-          <span class="text-caption pdf-thumb-name" title="${item.file.name}">${item.file.name}</span>
+          <span class="text-caption pdf-thumb-name" title="${escapeHtml(item.file.name)}">${escapeHtml(item.file.name)}</span>
           <span class="text-caption pdf-thumb-size">${item.img.naturalWidth}×${item.img.naturalHeight} · ${formatBytes(item.file.size)}</span>
         </div>
         <div class="pdf-thumb-actions">
@@ -519,7 +520,7 @@ const fits = [
       const errorsEl = document.querySelector<HTMLElement>('[data-tool-errors]');
       const errorsList = document.querySelector<HTMLElement>('[data-tool-errors-list]');
       if (errorsEl && errorsList) {
-        errorsList.innerHTML = skipped.map((n) => `<li>${n}</li>`).join('');
+        errorsList.innerHTML = skipped.map((n) => `<li>${escapeHtml(n)}</li>`).join('');
         errorsEl.hidden = false;
       }
     }

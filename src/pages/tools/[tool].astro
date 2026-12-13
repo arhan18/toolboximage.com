@@ -513,7 +513,9 @@ if (!tool) {
 
     const dataUrlToBlob = (dataUrl: string): Blob => {
       const parts = dataUrl.split(',');
-      const mime = parts[0].match(/:(.*?);/)![1];
+      const m = parts[0].match(/:(.*?);/);
+      if (!m) return new Blob([], { type: 'image/png' });
+      const mime = m[1];
       const bytes = atob(parts[1]);
       const arr = new Uint8Array(bytes.length);
       for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);

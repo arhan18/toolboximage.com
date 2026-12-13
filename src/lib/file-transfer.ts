@@ -66,3 +66,16 @@ export async function retrieveFiles(): Promise<File[]> {
   db.close();
   return all;
 }
+
+export async function clearStoredFiles(): Promise<void> {
+  const db = await openDB();
+  const tx = db.transaction(STORE_NAME, 'readwrite');
+  const store = tx.objectStore(STORE_NAME);
+  store.clear();
+  await new Promise<void>((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+  db.close();
+  clearTransfer();
+}
