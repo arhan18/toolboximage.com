@@ -1,0 +1,37 @@
+# Cloudflare Pages redirects (301 permanent)
+
+# Merged tools
+/tools/avif-to-jpg/* /tools/converter/ 301
+/tools/avif-to-jpg /tools/converter/ 301
+/tools/flipper/* /tools/rotator/ 301
+/tools/flipper /tools/rotator/ 301
+
+# English prefix cleanup
+/en/* /:splat 301
+/en / 301
+
+# Dropped languages
+/es/* /:splat 301
+/es / 301
+/fr/* /:splat 301
+/fr / 301
+/de/* /:splat 301
+/de / 301
+/it/* /:splat 301
+/it / 301
+/pt/* /:splat 301
+/pt / 301
+/ru/* /:splat 301
+/ru / 301
+/zh/* /:splat 301
+/zh / 301
+/ja/* /:splat 301
+/ja / 301
+/ko/* /:splat 301
+/ko / 301
+/ar/* /:splat 301
+/ar / 301
+/hi/* /:splat 301
+/hi / 301
+/tr/* /:splat 301
+/tr / 301
