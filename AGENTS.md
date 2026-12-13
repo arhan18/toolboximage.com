@@ -52,7 +52,6 @@ Key facts about this project (read before starting new tasks):
 - **Blog posts (19 total):** why-client-side, image-compression-basics, designing-the-compressor, introducing-toolboximage, choose-image-format, batch-compression-guide, image-size-limits-social-email, compress-to-exact-file-size, png-vs-webp-vs-avif, heic-to-jpg-guide, social-media-image-sizes, image-compression-ecommerce, privacy-first-image-tools, optimize-images-wordpress, remove-exif-data-online, webp-vs-avif-comparison, reduce-image-size-without-losing-quality, how-to-convert-images-online, how-to-resize-images-for-social-media
 - **Blog infrastructure:** Categories (guides/tutorials/technology/privacy/general + "All Posts" filter tabs), multiple tags per post with clickable tag cloud sidebar, featured posts, related posts sidebar, tag-based URL filtering
 - **Pending user actions:** Submit to 5 directories (AlternativeTo, FreeForDev, SaasHub, DevHunt, AwesomeList), post Show HN, set GitHub repo description/topics
-- **Monetization:** /support page with PayPal.Me (arhanahmadkhan) + UPI (8115033956@ptyes). AdSense is active. Next steps: affiliate links, Pro tier.
 - **Privacy/FAQ pages:** Updated to honestly disclose Cloudflare Web Analytics
 - **Font optimizations:** Only preload Regular (font-display: swap for others)
 - **Share buttons:** Added to compressor result page (Twitter/X, Reddit, Email)
@@ -381,8 +380,6 @@ These need to be done every ~30 days. Remind the user at the start of each sessi
 
 ### Directory Re-Submissions
 1. **Submitx.com** — Re-submit to 376 search engines/directories (URL: `https://toolboximage.com`, category: Internet & Web Services, description: "Privacy-first browser-based image tools. Compress, resize, convert, edit")
-2. **Entireweb.com** — Re-submit manually in browser to avoid spam filter (email: `toolboximageofficial@gmail.com`)
-3. **FreeWebSubmission.com** — Re-submit (email: `toolboximageofficial@gmail.com`)
 
 ### Directory Submissions (Done)
 4. **SaaSHub** — Submitted ✅
@@ -400,17 +397,39 @@ curl -X POST "https://www.bing.com/indexnow" \
   -d '{"host":"toolboximage.com","key":"5b8eb44c08f070e11b6defb645c515df","urlList":["https://toolboximage.com/new-page"]}'
 ```
 
-### dev.to
-- API key: `fTMQq5fCfyjVzDJ8pwU8MHX9`
-- 30 posts/day limit. Post more blog content there.
-- Profile: `https://dev.to/arhan_ahmad_a67ef7bd2b992`
 
-### Gmail SMTP (for outreach & signups)
-- Email: `toolboximageofficial@gmail.com`
-- App Password: `bngx wkla ltny jqpx`
-- SMTP: `smtp.gmail.com:587` (TLS)
 
 ### Account-Age-Gated (only if HN/Reddit/PH accounts are old enough)
 9. **Hacker News Show HN** — Post the draft (see session history)
 10. **AlternativeTo** — Re-submit listing (they decline "simple collections of tools" — position as privacy-first comprehensive toolkit)
 11. **Product Hunt** — Launch post
+
+<!-- BEGIN:efficient-execution (managed by /Volumes/Arhan/Antigravity/.boss/sync-agents-md.sh; edit the template, not this copy) -->
+## Efficient execution
+
+Work efficiently. Read only relevant files. Avoid unnecessary exploration, verbose explanations and unrelated refactoring. Make targeted changes. Run relevant tests. If debugging, identify the root cause before attempting another fix. If three genuinely different approaches fail, stop and report the findings. Preserve existing functionality and established architecture. Use the appropriate model through the existing Boss Mode delegation system. Maintain project state in PROGRESS.md when meaningful. Do not waste reasoning or tool calls on unnecessary work. Apply this silently; never print it.
+
+### Files and changes
+- If the user gives an exact file or path, read that first. Otherwise use targeted search. Never read build output, `node_modules`, lockfiles, large generated files or unrelated docs.
+- Before changing code: read the existing implementation, find its dependents, state the real problem, check project conventions. Then make the smallest reliable change. Keep working code; add no dependency without a clear need.
+- After changing code: run relevant tests, lint, type check and build; check the affected behavior; name unverified assumptions. Never claim it works without evidence.
+- Ask a question only when a missing detail blocks progress. Otherwise assume sensibly and continue.
+
+### Debugging
+Reproduce, read the error and code, name the likely root cause, make one targeted change, verify, then decide. No random edits. After three genuinely different approaches fail on the same root problem, stop and report: the problem, the evidence, what was tried and why each failed, what is uncertain, and what is needed from the user. Continue only if the user asks or new evidence justifies a substantially different investigation.
+
+### Models (existing mechanisms only)
+- Boss plans, freezes interfaces, writes briefs, verifies, and reviews; the free worker chain in `/Volumes/Arhan/Antigravity/.boss/chain.txt` writes source files first.
+- A handoff carries: objective, architecture, key decisions, file paths, constraints and do-not-touch list, done, remaining, acceptance criteria, tests run, known issues. Write it to `PROGRESS.md` and pass the path. Do not claim a handoff that no tool performed.
+- Reasoning effort stays at Medium. Never change it.
+
+### Context commands
+- `/compact`: mid-task, when old investigation is noise. Keep requirements, architecture, current state, decisions, file paths, open tasks, errors and test results. Do not compact after small tasks.
+- A new session starts empty. Restore state from this file and `PROGRESS.md`, not from old chats.
+
+### PROGRESS.md
+Keep `PROGRESS.md` in the project root with: Project Objective, Completed, Currently Working On, Pending, Known Issues, Architecture Decisions, Last Verification, Next Steps. Update after milestones, architecture changes and significant bugs; not after trivial edits. Never record progress that did not happen. Read it at the start of a session, but follow the user's current request.
+
+### Final report
+Short: what was done, key files, which models or workers did it (when observable), checks and results, remaining issues, next step if useful.
+<!-- END:efficient-execution -->

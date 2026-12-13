@@ -3,15 +3,15 @@
 Tick each item only after it is verified. Write "n/a: reason" for items that do not apply.
 
 ## Gates
-- [ ] Design gate approved (mockup round + file names logged)
+- [x] Design gate approved (Sketchbook draft + Higgsfield mockups hf-A-home.jpg, hf-B-tool.jpg, hf-C-blog.jpg)
 - [ ] Brand gate approved
 - [ ] Deploy gate approved
 
 ## Intake + plan
 - [ ] Real facts collected; missing ones listed as placeholders
 - [ ] Legal details collected (name, address shown/hidden, grievance officer, refunds, country)
-- [ ] DESIGN.md written
-- [ ] PLAN.md with frozen interfaces and env-var names
+- [x] DESIGN.md written
+- [x] PLAN.md with frozen interfaces and env-var names
 - [ ] Neon plan review done and findings handled
 
 ## Build
