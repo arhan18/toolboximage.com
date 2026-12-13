@@ -134,5 +134,9 @@ const {
       initTheme();
       watchSystemTheme(() => initTheme());
     </script>
-  </body>
+  <script>
+  import { initHumanAnalytics } from "../lib/analytics";
+  initHumanAnalytics();
+</script>
+</body>
 </html>

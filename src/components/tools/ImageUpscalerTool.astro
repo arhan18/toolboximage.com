@@ -1,0 +1,349 @@
+---
+// 100% browser-local image upscaler. Nothing is uploaded: the browser does all the work.
+---
+
+<section class="mt-8">
+  <div
+    data-up-drop
+    class="grid min-h-40 place-items-center rounded border border-dashed p-6 text-center transition"
+  >
+    <div class="grid gap-3">
+      <p class="text-sm">Drop an image here, or choose a file.</p>
+      <p class="text-sm">Images are processed on this device and never uploaded.</p>
+      <label
+        for="up-file"
+        class="mx-auto cursor-pointer rounded border p-2 text-sm font-medium"
+      >
+        Choose an image
+      </label>
+      <input
+        id="up-file"
+        type="file"
+        accept="image/*"
+        data-up-input
+        class="sr-only"
+      />
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    <div class="grid gap-1">
+      <label for="up-scale" class="text-sm font-medium">Scale</label>
+      <select id="up-scale" data-up-scale class="w-full rounded border p-2 bg-transparent">
+        <option value="2">2x</option>
+        <option value="4">4x</option>
+      </select>
+    </div>
+
+    <div class="grid gap-1">
+      <label for="up-sharpen" class="text-sm font-medium">Sharpen strength</label>
+      <input
+        id="up-sharpen"
+        type="range"
+        min="0"
+        max="100"
+        value="35"
+        data-up-sharpen
+        class="w-full"
+      />
+    </div>
+
+    <div class="grid gap-1 sm:col-span-2">
+      <label for="up-format" class="text-sm font-medium">Format</label>
+      <select id="up-format" data-up-format class="w-full rounded border p-2 bg-transparent">
+        <option value="original">Keep original</option>
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+    </div>
+  </div>
+
+  <p data-up-stats class="mt-6 text-sm" aria-live="polite"></p>
+
+  <canvas
+    data-up-canvas
+    role="img"
+    aria-label="Upscaled image preview"
+    class="mt-4 rounded"
+    style="max-width:100%;height:auto;"></canvas>
+
+  <div class="mt-6 flex flex-wrap gap-3">
+    <button type="button" class="results-btn results-btn-primary" data-up-run disabled>Upscale</button>
+    <button type="button" class="results-btn results-btn-primary" data-up-download hidden>Download</button>
+  </div>
+</section>
+
+<script>
+  import {
+    canvasToExportedImage,
+    detectOutputFormat,
+    type OutputFormat,
+  } from '../../lib/export-image';
+
+  type SelectFormat = Parameters<typeof detectOutputFormat>[1];
+
+  const MAX_EDGE = 4096;
+
+  const input = document.querySelector<HTMLInputElement>('[data-up-input]');
+  const dropZone = document.querySelector<HTMLElement>('[data-up-drop]');
+  const scaleSelect = document.querySelector<HTMLSelectElement>('[data-up-scale]');
+  const sharpenInput = document.querySelector<HTMLInputElement>('[data-up-sharpen]');
+  const formatSelect = document.querySelector<HTMLSelectElement>('[data-up-format]');
+  const stats = document.querySelector<HTMLElement>('[data-up-stats]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-up-canvas]');
+  const runButton = document.querySelector<HTMLButtonElement>('[data-up-run]');
+  const downloadButton = document.querySelector<HTMLButtonElement>('[data-up-download]');
+
+  function formatBytes(bytes: number): string {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+    if (bytes < 1024) return `${bytes} B`;
+    const kilobytes = bytes / 1024;
+    if (kilobytes < 1024) return `${kilobytes.toFixed(1)} KB`;
+    return `${(kilobytes / 1024).toFixed(1)} MB`;
+  }
+
+  function readBytes(url: string, reported?: number): number {
+    if (typeof reported === 'number' && Number.isFinite(reported) && reported > 0) {
+      return reported;
+    }
+    const comma = url.indexOf(',');
+    if (url.startsWith('data:') && comma !== -1) {
+      const body = url.length - comma - 1;
+      const padding = url.endsWith('==') ? 2 : url.endsWith('=') ? 1 : 0;
+      return Math.max(0, Math.round((body * 3) / 4) - padding);
+    }
+    return 0;
+  }
+
+  function applyUnsharpMask(
+    ctx: CanvasRenderingContext2D,
+    width: number,
+    height: number,
+    amount: number,
+  ): void {
+    if (amount <= 0 || width < 3 || height < 3) return;
+
+    const frame = ctx.getImageData(0, 0, width, height);
+    const source = frame.data;
+    const output = new Uint8ClampedArray(source.length);
+    output.set(source);
+
+    const row = width * 4;
+    const strength = amount * 1.5;
+
+    for (let y = 1; y < height - 1; y += 1) {
+      for (let x = 1; x < width - 1; x += 1) {
+        const index = y * row + x * 4;
+
+        for (let channel = 0; channel < 3; channel += 1) {
+          const p = index + channel;
+          const blurred =
+            (source[p - row - 4] + 2 * source[p - row] + source[p - row + 4] +
+              2 * source[p - 4] + 4 * source[p] + 2 * source[p + 4] +
+              source[p + row - 4] + 2 * source[p + row] + source[p + row + 4]) /
+            16;
+          const sharpened = source[p] + strength * (source[p] - blurred);
+          output[p] = sharpened < 0 ? 0 : sharpened > 255 ? 255 : sharpened;
+        }
+      }
+    }
+
+    ctx.putImageData(new ImageData(output, width, height), 0, 0);
+  }
+
+  if (
+    input &&
+    dropZone &&
+    scaleSelect &&
+    sharpenInput &&
+    formatSelect &&
+    stats &&
+    canvas &&
+    runButton &&
+    downloadButton
+  ) {
+    let sourceFile: File | null = null;
+    let sourceImage: HTMLImageElement | null = null;
+    let sourceUrl: string | null = null;
+    let exportUrl: string | null = null;
+    let exportName = 'upscaled-image';
+    let busy = false;
+
+    const clearExport = () => {
+      if (exportUrl && exportUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(exportUrl);
+      }
+      exportUrl = null;
+      exportName = 'upscaled-image';
+      downloadButton.hidden = true;
+    };
+
+    const loadFile = (file: File) => {
+      if (!file.type.startsWith('image/')) {
+        stats.textContent = 'That file is not an image. Choose a PNG, JPEG, WebP, or GIF.';
+        return;
+      }
+
+      clearExport();
+
+      if (sourceUrl) {
+        URL.revokeObjectURL(sourceUrl);
+      }
+
+      sourceFile = file;
+      sourceUrl = URL.createObjectURL(file);
+
+      const image = new Image();
+      image.decoding = 'async';
+
+      image.onload = () => {
+        sourceImage = image;
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0);
+        }
+
+        runButton.disabled = false;
+        stats.textContent = `${image.naturalWidth} × ${image.naturalHeight} px, ${formatBytes(
+          file.size,
+        )}. Pick a scale, then upscale.`;
+      };
+
+      image.onerror = () => {
+        sourceImage = null;
+        runButton.disabled = true;
+        stats.textContent = 'This image could not be read in your browser.';
+      };
+
+      image.src = sourceUrl;
+    };
+
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (file) loadFile(file);
+    });
+
+    const highlight = (event: DragEvent) => {
+      event.preventDefault();
+      dropZone.classList.add('ring-2');
+    };
+
+    const unhighlight = () => {
+      dropZone.classList.remove('ring-2');
+    };
+
+    dropZone.addEventListener('dragover', highlight);
+    dropZone.addEventListener('dragenter', highlight);
+    dropZone.addEventListener('dragleave', unhighlight);
+    dropZone.addEventListener('drop', (event: DragEvent) => {
+      event.preventDefault();
+      unhighlight();
+      const file = event.dataTransfer?.files?.[0];
+      if (file) loadFile(file);
+    });
+
+    runButton.addEventListener('click', async () => {
+      if (busy || !sourceImage || !sourceFile) return;
+
+      busy = true;
+      runButton.disabled = true;
+      const label = runButton.textContent;
+      runButton.textContent = 'Upscaling…';
+
+      try {
+        const file = sourceFile;
+        const image = sourceImage;
+        const scale = Number(scaleSelect.value) === 4 ? 4 : 2;
+
+        let width = image.naturalWidth * scale;
+        let height = image.naturalHeight * scale;
+
+        if (width > MAX_EDGE || height > MAX_EDGE) {
+          const ratio = Math.min(MAX_EDGE / width, MAX_EDGE / height);
+          width = Math.max(1, Math.round(width * ratio));
+          height = Math.max(1, Math.round(height * ratio));
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas is not available in this browser.');
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(image, 0, 0, width, height);
+
+        const sharpen = Math.min(100, Math.max(0, Number(sharpenInput.value) || 0));
+        applyUnsharpMask(ctx, width, height, sharpen / 100);
+
+        const chosenFormat = formatSelect.value as SelectFormat;
+        const format: OutputFormat = detectOutputFormat(file, chosenFormat);
+
+        const result = await canvasToExportedImage(canvas, {
+          format,
+          filenameBase: file.name,
+          suffix: `_${scale}x`,
+        });
+
+        const exported = result as unknown as {
+          url?: string;
+          blob?: Blob;
+          filename?: string;
+          size?: number;
+        };
+
+        clearExport();
+
+        let url = typeof exported.url === 'string' && exported.url.length > 0 ? exported.url : '';
+        if (!url && exported.blob instanceof Blob) {
+          url = URL.createObjectURL(exported.blob);
+        }
+        if (!url && typeof (result as unknown) === 'string') {
+          url = result as unknown as string;
+        }
+        if (!url) {
+          url = canvas.toDataURL('image/png');
+        }
+
+        const bytes = readBytes(url, exported.size);
+
+        exportUrl = url;
+        exportName =
+          typeof exported.filename === 'string' && exported.filename.length > 0
+            ? exported.filename
+            : `${file.name.replace(/\.[^.]+$/, '')}_${scale}x`;
+
+        stats.textContent = `${image.naturalWidth} × ${image.naturalHeight} px (${formatBytes(
+          file.size,
+        )}) → ${width} × ${height} px (${formatBytes(bytes)}).`;
+        downloadButton.hidden = false;
+      } catch (error) {
+        stats.textContent =
+          error instanceof Error ? error.message : 'Upscaling failed in this browser.';
+      } finally {
+        busy = false;
+        runButton.disabled = false;
+        runButton.textContent = label ?? 'Upscale';
+      }
+    });
+
+    downloadButton.addEventListener('click', () => {
+      if (!exportUrl) return;
+
+      const link = document.createElement('a');
+      link.href = exportUrl;
+      link.download = exportName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+  }
+</script>

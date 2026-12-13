@@ -1,5 +1,7 @@
 type ToolId =
   | 'compressor'
+  | 'screenshot-mockup'
+  | 'image-upscaler'
   | 'converter'
   | 'resizer'
   | 'cropper'

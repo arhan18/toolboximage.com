@@ -55,6 +55,15 @@ const schemas = tool.status === 'live'
       <div class="sb-workspace-shell">
         <slot name="tool-body" />
       </div>
+      <nav class="sb-next-step" aria-label="Next step">
+        <span class="sb-next-label">Next step:</span>
+        <a href="/compressor/">Compress</a>
+        <a href="/tools/converter/">Convert</a>
+        <a href="/tools/resizer/">Resize</a>
+        <a href="/tools/image-upscaler/">Upscale 2x/4x</a>
+        <a href="/tools/screenshot-mockup/">Screenshot Mockup</a>
+        <a href="/tools/image-to-pdf/">Image to PDF</a>
+      </nav>
     </article>
   </AppShell>
 </Layout>
@@ -82,4 +91,8 @@ const schemas = tool.status === 'live'
       padding: 16px;
     }
   }
+  .sb-next-step { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; padding: 14px 18px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+  .sb-next-label { font-weight: 700; color: var(--ink); }
+  .sb-next-step a { color: var(--cobalt); font-weight: 600; text-decoration: none; padding: 4px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .sb-next-step a:hover { border-color: var(--cobalt); }
 </style>

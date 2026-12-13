@@ -20,6 +20,8 @@ import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
 import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
 import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
+import ScreenshotMockupTool from '../../components/tools/ScreenshotMockupTool.astro';
+import ImageUpscalerTool from '../../components/tools/ImageUpscalerTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
@@ -108,6 +110,10 @@ if (!tool) {
           <><ColorPickerTool /><ToolSeoContent toolId="color-picker" lang="en" /></>
         ) : tool.id === 'svg-optimizer' ? (
           <><SVGOptimizerTool /><ToolSeoContent toolId="svg-optimizer" lang="en" /></>
+        ) : tool.id === 'screenshot-mockup' ? (
+          <><ScreenshotMockupTool /><ToolSeoContent toolId="screenshot-mockup" lang="en" /></>
+        ) : tool.id === 'image-upscaler' ? (
+          <><ImageUpscalerTool /><ToolSeoContent toolId="image-upscaler" lang="en" /></>
         ) : tool.id === 'ico-converter' ? (
           <><IcoConverterTool /><ToolSeoContent toolId="ico-converter" lang="en" /></>
         ) : tool.id === 'background-remover' ? (

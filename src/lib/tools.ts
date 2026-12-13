@@ -2,6 +2,34 @@ import type { ToolConfig, ToolId } from '../types';
 import { CREATOR_TOOL_CONFIGS } from './tools/creator-tool-configs';
 
 export const tools: ToolConfig[] = [
+  {
+    id: 'screenshot-mockup',
+    name: 'Screenshot Mockup Maker',
+    shortName: 'Mockup',
+    description: 'Wrap screenshots in clean browser or window frames with custom backgrounds — 100% local',
+    icon: 'image',
+    path: '/tools/screenshot-mockup/',
+    category: 'transform',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp'],
+    outputFormats: ['PNG'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+  {
+    id: 'image-upscaler',
+    name: '2x / 4x Image Upscaler',
+    shortName: 'Upscaler',
+    description: 'Upscale photos 2x or 4x locally in your browser with unsharp-mask sharpening',
+    icon: 'sparkles',
+    path: '/tools/image-upscaler/',
+    category: 'transform',
+    status: 'live',
+    inputFormats: ['image/jpeg', 'image/png', 'image/webp'],
+    outputFormats: ['PNG', 'JPEG', 'WebP'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
   // ── Live ──────────────────────────────────────────────────────────
   {
     id: 'compressor',

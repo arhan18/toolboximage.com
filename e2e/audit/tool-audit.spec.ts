@@ -24,6 +24,8 @@ const TOOLS: { url: string; file: string | null }[] = [
   { url: '/tools/ico-converter/', file: IMG_JPG },
   { url: '/tools/color-picker/', file: IMG_JPG },
   { url: '/tools/svg-optimizer/', file: IMG_SVG },
+  { url: '/tools/screenshot-mockup/', file: IMG_JPG },
+  { url: '/tools/image-upscaler/', file: IMG_JPG },
   { url: '/tools/youtube-thumbnail-safe-zone/', file: IMG_JPG },
   { url: '/tools/youtube-shorts-safe-zone/', file: IMG_JPG },
   { url: '/tools/youtube-banner-safe-area/', file: IMG_JPG },

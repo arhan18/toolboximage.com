@@ -629,7 +629,7 @@ const tool = getTool('svg-optimizer')!;
   };
 
   const runOptimizeSvg = async (svg: string): Promise<string> => {
-    const precision = parseInt(precisionSlider?.value ?? '2', 10) || 2;
+    const precision = parseInt(document.querySelector<HTMLInputElement>('[data-so-precision]')?.value ?? '2', 10) || 2;
     const result = optimizeSvg(svg, { precision });
     return result.data;
   };

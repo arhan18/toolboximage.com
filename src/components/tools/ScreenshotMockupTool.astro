@@ -1,0 +1,358 @@
+---
+// Screenshot Mockup Maker — runs entirely in the browser. No uploads, no server calls.
+---
+
+<section class="flex flex-col gap-6">
+  <header class="flex flex-col gap-2">
+    <h2 class="text-lg font-semibold">Screenshot Mockup Maker</h2>
+    <p class="text-sm opacity-80">
+      Drop a screenshot, pick a frame and background, then download a PNG. Everything stays in your browser.
+    </p>
+  </header>
+
+  <div class="grid gap-6 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:items-start">
+    <div class="flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+        <input
+          type="file"
+          accept="image/*"
+          data-sm-input
+          id="sm-file"
+          class="sr-only"
+        />
+        <button
+          type="button"
+          data-sm-dropzone
+          aria-controls="sm-file"
+          class="flex min-h-28 w-full flex-col items-center justify-center gap-1 border border-dashed p-4 text-center text-sm transition-colors hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <span class="font-medium">Drop screenshot here or click to browse</span>
+          <span class="text-xs opacity-70">PNG, JPEG, WebP or GIF</span>
+        </button>
+      </div>
+
+      <fieldset class="flex flex-col gap-4 border-0 p-0">
+        <legend class="mb-1 text-sm font-medium">Mockup settings</legend>
+
+        <div class="flex flex-col gap-1">
+          <label for="sm-frame" class="text-sm font-medium">Frame style</label>
+          <select
+            id="sm-frame"
+            data-sm-frame
+            class="w-full border p-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <option value="browser">Browser window</option>
+            <option value="window">App window</option>
+            <option value="none">No frame</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sm-bg" class="text-sm font-medium">Background</label>
+          <select
+            id="sm-bg"
+            data-sm-bg
+            class="w-full border p-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <option value="#F7F5EE">Paper</option>
+            <option value="#1F3FD1">Cobalt</option>
+            <option value="#FFD84D">Sun</option>
+            <option value="#16181D">Charcoal</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sm-pad" class="text-sm font-medium">
+            Padding
+            <span class="opacity-70">(<output for="sm-pad" data-sm-pad-value>48</output> px)</span>
+          </label>
+          <input
+            id="sm-pad"
+            type="range"
+            min="24"
+            max="96"
+            value="48"
+            data-sm-pad
+            class="w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sm-radius" class="text-sm font-medium">
+            Corner radius
+            <span class="opacity-70">(<output for="sm-radius" data-sm-radius-value>14</output> px)</span>
+          </label>
+          <input
+            id="sm-radius"
+            type="range"
+            min="8"
+            max="24"
+            value="14"
+            data-sm-radius
+            class="w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          />
+        </div>
+      </fieldset>
+
+      <button
+        type="button"
+        class="results-btn results-btn-primary"
+        data-sm-download
+        disabled
+      >
+        Download PNG
+      </button>
+
+      <p class="text-sm opacity-80" role="status" data-sm-status>
+        No screenshot loaded yet.
+      </p>
+    </div>
+
+    <div class="flex min-h-64 items-center justify-center border border-dashed p-4">
+      <canvas
+        data-sm-canvas
+        role="img"
+        aria-label="Screenshot mockup preview"
+        style="max-width:100%;height:auto;border-radius:12px;"
+        hidden
+      ></canvas>
+      <p class="text-sm opacity-70" data-sm-empty>
+        Your mockup preview appears here.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('[data-sm-input]');
+  const dropzone = document.querySelector<HTMLButtonElement>('[data-sm-dropzone]');
+  const frameSelect = document.querySelector<HTMLSelectElement>('[data-sm-frame]');
+  const bgSelect = document.querySelector<HTMLSelectElement>('[data-sm-bg]');
+  const padRange = document.querySelector<HTMLInputElement>('[data-sm-pad]');
+  const radiusRange = document.querySelector<HTMLInputElement>('[data-sm-radius]');
+  const padValue = document.querySelector<HTMLOutputElement>('[data-sm-pad-value]');
+  const radiusValue = document.querySelector<HTMLOutputElement>('[data-sm-radius-value]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-sm-canvas]');
+  const empty = document.querySelector<HTMLElement>('[data-sm-empty]');
+  const downloadButton = document.querySelector<HTMLButtonElement>('[data-sm-download]');
+  const status = document.querySelector<HTMLElement>('[data-sm-status]');
+
+  const MAX_OUTPUT_WIDTH = 1600;
+  const TITLE_BAR_HEIGHT = 40;
+
+  let image: HTMLImageElement | null = null;
+  let objectUrl: string | null = null;
+
+  function setStatus(message: string) {
+    if (status) status.textContent = message;
+  }
+
+  function roundedRect(context: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+    const radius = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+    context.beginPath();
+    context.moveTo(x + radius, y);
+    context.lineTo(x + w - radius, y);
+    context.quadraticCurveTo(x + w, y, x + w, y + radius);
+    context.lineTo(x + w, y + h - radius);
+    context.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+    context.lineTo(x + radius, y + h);
+    context.quadraticCurveTo(x, y + h, x, y + h - radius);
+    context.lineTo(x, y + radius);
+    context.quadraticCurveTo(x, y, x + radius, y);
+    context.closePath();
+  }
+
+  function drawTitleBar(
+    context: CanvasRenderingContext2D,
+    cardX: number,
+    cardY: number,
+    cardW: number,
+    barH: number,
+    style: string
+  ) {
+    context.fillStyle = 'rgb(242 242 240)';
+    context.fillRect(cardX, cardY, cardW, barH);
+
+    context.fillStyle = 'rgba(0, 0, 0, 0.16)';
+    const dotRadius = Math.round(barH * 0.14);
+    const dotY = cardY + barH / 2;
+    const startX = cardX + Math.round(barH * 0.42);
+    const gap = Math.round(barH * 0.42);
+    for (let i = 0; i < 3; i += 1) {
+      context.beginPath();
+      context.arc(startX + i * gap, dotY, dotRadius, 0, Math.PI * 2);
+      context.fill();
+    }
+
+    if (style === 'browser') {
+      const fieldX = startX + gap * 3;
+      const fieldW = Math.max(0, cardW - (fieldX - cardX) - Math.round(barH * 0.42));
+      const fieldH = Math.round(barH * 0.42);
+      if (fieldW > 0) {
+        context.fillStyle = 'rgba(0, 0, 0, 0.06)';
+        roundedRect(context, fieldX, dotY - fieldH / 2, fieldW, fieldH, fieldH / 2);
+        context.fill();
+      }
+    }
+
+    context.fillStyle = 'rgba(0, 0, 0, 0.08)';
+    context.fillRect(cardX, cardY + barH - 1, cardW, 1);
+  }
+
+  function render() {
+    if (!canvas || !image || !frameSelect || !bgSelect || !padRange || !radiusRange) return;
+
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    const frame = frameSelect.value;
+    const background = bgSelect.value;
+    const padding = Number(padRange.value);
+    const cornerRadius = Number(radiusRange.value);
+    const barHeight = frame === 'none' ? 0 : TITLE_BAR_HEIGHT;
+
+    const naturalWidth = image.naturalWidth || image.width;
+    const naturalHeight = image.naturalHeight || image.height;
+    if (!naturalWidth || !naturalHeight) return;
+
+    const scale = Math.min(1, MAX_OUTPUT_WIDTH / naturalWidth);
+    const imageWidth = Math.round(naturalWidth * scale);
+    const imageHeight = Math.round(naturalHeight * scale);
+
+    const cardX = padding;
+    const cardY = padding;
+    const cardW = imageWidth;
+    const cardH = barHeight + imageHeight;
+
+    canvas.width = cardW + padding * 2;
+    canvas.height = cardH + padding * 2;
+
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = background;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    context.save();
+    context.shadowColor = 'rgba(0, 0, 0, 0.22)';
+    context.shadowBlur = Math.max(16, Math.round(padding * 0.5));
+    context.shadowOffsetY = Math.max(6, Math.round(padding * 0.22));
+    context.fillStyle = 'rgb(255 255 255)';
+    roundedRect(context, cardX, cardY, cardW, cardH, cornerRadius);
+    context.fill();
+    context.restore();
+
+    context.save();
+    roundedRect(context, cardX, cardY, cardW, cardH, cornerRadius);
+    context.clip();
+
+    if (barHeight > 0) {
+      drawTitleBar(context, cardX, cardY, cardW, barHeight, frame);
+    }
+
+    context.drawImage(image, cardX, cardY + barHeight, imageWidth, imageHeight);
+    context.restore();
+  }
+
+  function refreshOutputs() {
+    if (padRange && padValue) padValue.textContent = padRange.value;
+    if (radiusRange && radiusValue) radiusValue.textContent = radiusRange.value;
+  }
+
+  function showLoadedState() {
+    if (canvas) canvas.hidden = false;
+    if (empty) empty.hidden = true;
+    if (downloadButton) downloadButton.disabled = false;
+  }
+
+  function loadFile(file: File) {
+    if (!file.type.startsWith('image/')) {
+      setStatus('That file is not an image. Choose a PNG, JPEG, WebP or GIF.');
+      return;
+    }
+
+    if (objectUrl) {
+      URL.revokeObjectURL(objectUrl);
+      objectUrl = null;
+    }
+
+    const url = URL.createObjectURL(file);
+    const nextImage = new Image();
+
+    nextImage.onload = () => {
+      image = nextImage;
+      showLoadedState();
+      render();
+      setStatus(`Loaded ${nextImage.naturalWidth} × ${nextImage.naturalHeight} screenshot.`);
+    };
+
+    nextImage.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (objectUrl === url) objectUrl = null;
+      setStatus('Could not read that image. Try a different file.');
+    };
+
+    objectUrl = url;
+    nextImage.src = url;
+  }
+
+  if (input && dropzone) {
+    dropzone.addEventListener('click', () => input.click());
+
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if (file) loadFile(file);
+    });
+  }
+
+  if (dropzone) {
+    dropzone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      dropzone.classList.add('opacity-80');
+    });
+
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('opacity-80');
+    });
+
+    dropzone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      dropzone.classList.remove('opacity-80');
+      const file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) loadFile(file);
+    });
+  }
+
+  [frameSelect, bgSelect, padRange, radiusRange].forEach((control) => {
+    if (!control) return;
+    control.addEventListener('input', () => {
+      refreshOutputs();
+      render();
+    });
+    control.addEventListener('change', () => {
+      refreshOutputs();
+      render();
+    });
+  });
+
+  if (downloadButton && canvas) {
+    downloadButton.addEventListener('click', () => {
+      if (!image) return;
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setStatus('Could not create the PNG. Try again.');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'mockup.png';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus('Mockup PNG downloaded.');
+      }, 'image/png');
+    });
+  }
+
+  refreshOutputs();
+</script>
