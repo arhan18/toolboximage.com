@@ -127,6 +127,7 @@ export class CompressionJobRunner {
 
   /** Queue a single item. */
   startOne(itemId: string): void {
+    this.cancelled = false;
     const item = this.store.snapshot().find((i) => i.id === itemId);
     if (!item || item.status !== 'ready') return;
     if (this.jobs.has(item.id)) return;
@@ -137,6 +138,7 @@ export class CompressionJobRunner {
   }
 
   retry(itemId: string): void {
+    this.cancelled = false;
     const job = this.jobs.get(itemId);
     if (!job) return;
     if (job.status !== 'error' && job.status !== 'cancelled' && job.status !== 'done') return;
@@ -259,7 +261,7 @@ export class CompressionJobRunner {
         if (this.cancelledIds.has(job.sourceId) || this.cancelled) {
           job.status = 'cancelled';
           job.progress = 0;
-          this.active--;
+          this.active = Math.max(0, this.active - 1);
           this.emitJobs();
           this.pump();
           return;
@@ -269,7 +271,7 @@ export class CompressionJobRunner {
         job.result = result;
         this.finishedDurations.push(result.durationMs);
         if (this.finishedDurations.length > 32) this.finishedDurations.shift();
-        this.active--;
+        this.active = Math.max(0, this.active - 1);
         this.emitJobs();
         this.pump();
       })
@@ -284,7 +286,7 @@ export class CompressionJobRunner {
     if (job.attempts < this.maxAttempts && !this.cancelledIds.has(job.sourceId)) {
       job.status = 'retrying';
       job.error = message;
-      this.active--;
+      this.active = Math.max(0, this.active - 1);
       this.emitJobs();
       // Small backoff before re-queuing.
       window.setTimeout(() => {
@@ -301,7 +303,7 @@ export class CompressionJobRunner {
       job.status = 'error';
       job.error = message;
       job.progress = 0;
-      this.active--;
+      this.active = Math.max(0, this.active - 1);
       this.emitJobs();
       this.pump();
     }

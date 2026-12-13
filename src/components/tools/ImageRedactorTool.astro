@@ -150,6 +150,7 @@ const tool = getTool('image-redactor')!;
     const ctx = getCtx();
     if (!ctx) return;
     redactionLayers.push(ctx.getImageData(0, 0, resultCanvas!.width, resultCanvas!.height));
+    while (redactionLayers.length > 20) redactionLayers.splice(1, 1);
     if (undoBtn) undoBtn.disabled = false;
     if (clearBtn) clearBtn.disabled = false;
   }
@@ -184,8 +185,6 @@ const tool = getTool('image-redactor')!;
     const mode = activeMode?.dataset.irMode ?? 'blur';
     const brushR = parseInt(brushRange?.value ?? '30', 10);
     const intensity = parseInt(intensityRange?.value ?? '12', 10);
-
-    saveLayer();
 
     if (mode === 'blackout') {
       ctx.fillStyle = '#000000';
@@ -232,14 +231,20 @@ const tool = getTool('image-redactor')!;
       ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.clip();
 
-      const blurCanvas = document.createElement('canvas');
-      blurCanvas.width = resultCanvas!.width;
-      blurCanvas.height = resultCanvas!.height;
-      const blurCtx = blurCanvas.getContext('2d')!;
-      blurCtx.filter = `blur(${blurRadius}px)`;
-      blurCtx.drawImage(sourceImg, 0, 0);
-
-      ctx.drawImage(blurCanvas, 0, 0);
+      const pad = blurRadius * 2;
+      const sx = Math.max(0, Math.floor(x - r - pad));
+      const sy = Math.max(0, Math.floor(y - r - pad));
+      const sw = Math.min(resultCanvas!.width - sx, Math.ceil(r * 2 + pad * 2));
+      const sh = Math.min(resultCanvas!.height - sy, Math.ceil(r * 2 + pad * 2));
+      if (sw > 0 && sh > 0) {
+        const blurCanvas = document.createElement('canvas');
+        blurCanvas.width = sw;
+        blurCanvas.height = sh;
+        const blurCtx = blurCanvas.getContext('2d')!;
+        blurCtx.filter = `blur(${blurRadius}px)`;
+        blurCtx.drawImage(sourceImg, sx, sy, sw, sh, 0, 0, sw, sh);
+        ctx.drawImage(blurCanvas, sx, sy);
+      }
       ctx.restore();
     }
 
@@ -261,6 +266,7 @@ const tool = getTool('image-redactor')!;
   if (resultCanvas) {
     resultCanvas.addEventListener('mousedown', (e) => {
       isDrawing = true;
+      saveLayer();
       const pos = getCanvasPos(e);
       if (pos) applyRedaction(pos.x, pos.y);
     });
@@ -277,6 +283,7 @@ const tool = getTool('image-redactor')!;
     resultCanvas.addEventListener('touchstart', (e) => {
       e.preventDefault();
       isDrawing = true;
+      saveLayer();
       const touch = e.touches[0];
       const pos = getCanvasPos(touch);
       if (pos) applyRedaction(pos.x, pos.y);

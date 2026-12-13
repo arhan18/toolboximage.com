@@ -106,7 +106,6 @@ const pickerTools = [
   { href: isEn ? '/tools/dominant-color-extractor/' : `/${lang}/tools/dominant-color-extractor/`, label: p('tools.dominantColorExtractor'), desc: p('tools.dominantColorExtractorDesc'), icon: 'colors' },
   { href: isEn ? '/tools/svg-optimizer/' : `/${lang}/tools/svg-optimizer/`, label: p('tools.svgOptimizer'), desc: p('tools.svgOptimizerDesc'), icon: 'compress' },
   { href: isEn ? '/tools/art-filter/' : `/${lang}/tools/art-filter/`, label: p('tools.artFilter'), desc: p('tools.artFilterDesc'), icon: 'sparkles' },
-  { href: isEn ? '/tools/text-to-image/' : `/${lang}/tools/text-to-image/`, label: p('tools.textToImage'), desc: p('tools.textToImageDesc'), icon: 'sparkles' },
   { href: isEn ? '/tools/meme-generator/' : `/${lang}/tools/meme-generator/`, label: p('tools.memeGenerator'), desc: p('tools.memeGeneratorDesc'), icon: 'image' },
   { href: isEn ? '/tools/aspect-ratio-calculator/' : `/${lang}/tools/aspect-ratio-calculator/`, label: p('tools.aspectRatio'), desc: p('tools.aspectRatioDesc'), icon: 'image' },
   { href: isEn ? '/tools/image-to-base64/' : `/${lang}/tools/image-to-base64/`, label: p('tools.imageToBase64'), desc: p('tools.imageToBase64Desc'), icon: 'image' },
@@ -139,8 +138,6 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
      HERO
      ============================================================ -->
 <section class="hero">
-  <MeshGradient intensity="normal" />
-
   <div class="container hero-inner">
     <Reveal>
       <Badge eyebrow={isEn ? 'Live Tools' : p('hero.badge')} tone="info" class="hero-badge">
@@ -149,14 +146,14 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
     </Reveal>
 
     <Reveal delay={80}>
-      <h1 class="text-display-xl hero-title" data-slide-title>
-        {slideTools[0].name}
+      <h1 class="text-display-xl hero-title">
+        Every image tool you need. <span class="sketch-highlight">Nothing leaves your device.</span>
       </h1>
     </Reveal>
 
     <Reveal delay={160}>
-      <p class="text-body-lg hero-subtitle" data-slide-desc>
-        {slideTools[0].desc}
+      <p class="text-body-lg hero-subtitle">
+        Fast, private browser image tools — compress, convert, resize, edit, and analyze locally.
       </p>
     </Reveal>
 
@@ -195,6 +192,7 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
     </Reveal>
 
     <Reveal delay={360} class="hero-drop">
+      <p class="sketch-note" style="margin:0 0 8px;">try it, no upload</p>
       <DropZone />
     </Reveal>
   </div>
@@ -240,7 +238,7 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
 </div>
 
 <script>
-  import { storeFiles } from '../../lib/file-transfer';
+  import { storeFiles, clearStoredFiles } from '../../lib/file-transfer';
 
   const overlay = document.querySelector<HTMLElement>('[data-tool-picker-overlay]');
   const closeBtns = document.querySelectorAll<HTMLElement>('[data-tool-picker-close]');
@@ -256,6 +254,7 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
   closeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (overlay) overlay.hidden = true;
+      void clearStoredFiles();
     });
   });
 
@@ -271,6 +270,7 @@ const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && overlay && !overlay.hidden) {
       overlay.hidden = true;
+      void clearStoredFiles();
     }
   });
 </script>
