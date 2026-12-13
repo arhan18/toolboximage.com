@@ -1,71 +1,151 @@
-/* Sketchbook design tokens, typography, and surface primitives. */
+/* ==========================================================================
+   Sketchbook — theme tokens and typography contract
+   Light: :root, [data-theme="light"]   Dark: [data-theme="dark"]
+   ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  --paper: #faf7f0;
-  --paper-2: #f2ede2;
-  --card: #ffffff;
-  --ink: #16181d;
-  --ink-2: #3a3f4a;
-  --ink-3: #6b7280;
-  --line: #e3dccb;
-  --line-strong: #c9c0ac;
-  --cobalt: #2b4bf2;
-  --cobalt-700: #1e36c4;
-  --cobalt-soft: #e4e9ff;
-  --sun: #ffe27a;
-  --coral: #f26d5b;
-  --ok: #1e9e6a;
-  --ok-soft: #e3f6ee;
-  --err: #d93a2b;
-  --err-soft: #fde8e5;
-
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-card: var(--card);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-cobalt: var(--cobalt);
-  --color-cobalt-700: var(--cobalt-700);
-  --color-cobalt-soft: var(--cobalt-soft);
-  --color-sun: var(--sun);
-  --color-coral: var(--coral);
-  --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
-  --color-err: var(--err);
-  --color-err-soft: var(--err-soft);
-
-  --font-display: ui-serif, "Iowan Old Style", Georgia, serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  --font-hand: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
-
   color-scheme: light;
+
+  /* Surfaces */
+  --paper: #FBFAF7;
+  --paper-2: #F2EFE7;
+  --card: #FFFFFF;
+  --card-2: #FAF8F3;
+
+  /* Ink */
+  --ink: #16181D;
+  --ink-2: #3D424C;
+  --ink-3: #6B7180;
+  --ink-inverse: #FFFFFF;
+
+  /* Lines */
+  --line: #E4E0D7;
+  --line-strong: #C9C4B8;
+
+  /* Accents */
+  --cobalt: #2B4EE6;
+  --cobalt-strong: #1F3CC4;
+  --cobalt-soft: #E6EAFF;
+  --coral: #D9482C;
+  --coral-soft: #FBE7E1;
+  --sun: #FFD84D;
+  --sage: #3F8F6B;
+
+  /* Focus */
+  --focus: #1F3CC4;
+  --focus-offset: #FBFAF7;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-hand: "Excalifont", "Caveat", cursive;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+  --text-5xl: 3.75rem;
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(22, 24, 29, 0.06);
+  --shadow-md: 0 6px 20px rgba(22, 24, 29, 0.08);
+  --shadow-lg: 0 18px 48px rgba(22, 24, 29, 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.25s;
+  --duration-slow: 0.4s;
+
+  /* Layout */
+  --container: 72rem;
+  --container-wide: 84rem;
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 60;
 }
 
 [data-theme="dark"] {
-  --paper: #14161a;
-  --paper-2: #1b1e24;
-  --card: #1f232a;
-  --ink: #f5f3ee;
-  --ink-2: #c6c2b8;
-  --ink-3: #8b8779;
-  --line: #2c313a;
-  --line-strong: #3d434e;
-  --cobalt: #6c8bff;
-  --cobalt-700: #5a7bff;
-  --cobalt-soft: #232b45;
-  --sun: #ffe27a;
-  --coral: #ff8574;
-  --ok: #4ed8a0;
-  --ok-soft: #17352a;
-  --err: #ff7a6b;
-  --err-soft: #3a1d1a;
-
   color-scheme: dark;
+
+  /* Surfaces */
+  --paper: #121317;
+  --paper-2: #191B21;
+  --card: #1E2129;
+  --card-2: #242832;
+
+  /* Ink */
+  --ink: #F5F3EE;
+  --ink-2: #C6C4BE;
+  --ink-3: #8F929C;
+  --ink-inverse: #16181D;
+
+  /* Lines */
+  --line: #2C2F38;
+  --line-strong: #3D414C;
+
+  /* Accents */
+  --cobalt: #7B93FF;
+  --cobalt-strong: #9AAEFF;
+  --cobalt-soft: #232A44;
+  --coral: #FF8A73;
+  --coral-soft: #38211C;
+  --sun: #FFE07A;
+  --sage: #6FC79B;
+
+  /* Focus */
+  --focus: #9AAEFF;
+  --focus-offset: #121317;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -73,79 +153,66 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Display typography — Bricolage Grotesque (DataFast / ShipFast)
+   ========================================================================== */
 
 h1,
 h2,
 h3,
+h4,
 .text-display-xl,
 .text-display-lg,
-.text-display-md {
-  font-family: var(--font-display);
-  color: var(--ink);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.5em;
-  text-wrap: balance;
+.text-display-md,
+.sb-hero-h1,
+.sb-page-h1,
+.sb-section-h2 {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.025em;
 }
 
-h1,
-.text-display-xl {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-}
+/* ==========================================================================
+   Hand-drawn annotations — Excalifont (Excalidraw)
+   ========================================================================== */
 
-.text-display-lg {
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-}
-
-h2,
-.text-display-md {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-h3 {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  line-height: 1.2;
-}
-
-p {
-  margin: 0 0 1em;
-}
-
-a {
-  color: var(--cobalt);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 2px;
-}
-
-:focus-visible {
-  outline: 2px solid var(--cobalt);
-  outline-offset: 2px;
-  border-radius: 4px;
+.sketch-note {
+  font-family: var(--font-hand) !important;
+  color: var(--coral);
+  font-size: 1.25rem;
+  line-height: 1.15;
+  display: inline-block;
 }
 
 .sketch-highlight {
   background: var(--sun);
-  color: #16181d;
+  color: #16181D;
   padding: 0.04em 0.25em;
   border-radius: 6px;
   display: inline-block;
   transform: rotate(-0.6deg);
 }
 
-.sketch-note {
-  font-family: var(--font-hand);
-  color: var(--coral);
-  font-size: 1.25rem;
-  line-height: 1.1;
-  transform: rotate(-3deg);
-  display: inline-block;
-}
+/* ==========================================================================
+   Sketch components
+   ========================================================================== */
 
 .sketch-card {
   display: flex;
@@ -166,6 +233,11 @@ a {
   transform: translateY(-1px);
 }
 
+.sketch-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
 .sketch-pill {
   padding: 7px 16px;
   border-radius: 999px;
@@ -177,61 +249,75 @@ a {
   cursor: pointer;
 }
 
+.sketch-pill:hover {
+  border-color: var(--cobalt);
+}
+
 .sketch-pill.is-active {
   background: var(--cobalt);
   border-color: var(--cobalt);
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
+/* ==========================================================================
+   Ad slots
+   ========================================================================== */
+
 .ad-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 7.5rem;
-  padding: 16px;
+  min-height: 100px;
   background: var(--paper-2);
-  border: 1px dashed var(--line-strong);
-  border-radius: 14px;
-  color: var(--ink-3);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
   text-align: center;
 }
 
 .ad-slot-label {
-  font-family: var(--font-mono);
+  display: block;
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  text-transform: uppercase;
   color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
 }
 
+/* ==========================================================================
+   Global button overrides
+   ========================================================================== */
+
 .results-btn-primary,
-.btn-primary,
-button[type="submit"] {
+.btn-primary {
   background-color: var(--cobalt);
-  color: #ffffff;
+  color: #FFFFFF;
   border-radius: 10px;
-  border: 1px solid var(--cobalt);
-  padding: 10px 18px;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .results-btn-primary:hover,
-.btn-primary:hover,
-button[type="submit"]:hover {
-  background-color: var(--cobalt-700);
-  border-color: var(--cobalt-700);
+.btn-primary:hover {
+  background-color: var(--cobalt-strong);
 }
 
-.results-btn-primary:disabled,
-.btn-primary:disabled,
-button[type="submit"]:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+.results-btn-primary:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .sketch-card:hover {
+    transform: none;
+  }
 }

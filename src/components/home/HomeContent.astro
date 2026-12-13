@@ -1,756 +1,694 @@
 ---
-interface Props {
-  lang?: string;
-}
-
-const { lang = 'en' } = Astro.props;
-
 interface Tool {
   name: string;
+  category: string;
+  categoryLabel: string;
   href: string;
-  cat: 'compress' | 'convert' | 'resize' | 'edit' | 'analyze';
+  description: string;
 }
 
 const tools: Tool[] = [
-  { name: 'Compress', href: '/compressor/', cat: 'compress' },
-  { name: 'Convert', href: '/tools/converter/', cat: 'convert' },
-  { name: 'Image to PDF', href: '/tools/image-to-pdf/', cat: 'convert' },
-  { name: 'HEIC to JPG', href: '/tools/heic-converter/', cat: 'convert' },
-  { name: 'ICO Converter', href: '/tools/ico-converter/', cat: 'convert' },
-  { name: 'Resize', href: '/tools/resizer/', cat: 'resize' },
-  { name: 'Crop', href: '/tools/cropper/', cat: 'resize' },
-  { name: 'Passport photo', href: '/tools/passport/', cat: 'resize' },
-  { name: 'Circle Crop', href: '/tools/circle-crop/', cat: 'resize' },
-  { name: 'Remove background', href: '/tools/background-remover/', cat: 'edit' },
-  { name: 'Rotate & Flip', href: '/tools/rotator/', cat: 'edit' },
-  { name: 'Watermark', href: '/tools/watermark/', cat: 'edit' },
-  { name: 'Redact PII', href: '/tools/image-redactor/', cat: 'edit' },
-  { name: 'Optimize SVG', href: '/tools/svg-optimizer/', cat: 'edit' },
-  { name: 'Metadata', href: '/tools/metadata/', cat: 'analyze' },
-  { name: 'Color Picker', href: '/tools/color-picker/', cat: 'analyze' },
+  { name: "Compress Image", category: "compress", categoryLabel: "Compress", href: "/tools/compress-image", description: "Make photos smaller without losing the important detail." },
+  { name: "Compress PDF", category: "compress", categoryLabel: "Compress", href: "/tools/compress-pdf", description: "Shrink a PDF so it is easier to send and store." },
+  { name: "Optimize for Web", category: "compress", categoryLabel: "Compress", href: "/tools/optimize-for-web", description: "Prepare images that load quickly on a page." },
+  { name: "Convert to PDF", category: "convert", categoryLabel: "Convert", href: "/tools/convert-to-pdf", description: "Turn images into a clean, shareable PDF." },
+  { name: "Convert Image Format", category: "convert", categoryLabel: "Convert", href: "/tools/convert-image-format", description: "Switch between common image formats in one pass." },
+  { name: "Convert to WebP", category: "convert", categoryLabel: "Convert", href: "/tools/convert-to-webp", description: "Create a modern WebP version for the web." },
+  { name: "Resize Image", category: "resize-crop", categoryLabel: "Resize & Crop", href: "/tools/resize-image", description: "Set exact width and height before you export." },
+  { name: "Crop Image", category: "resize-crop", categoryLabel: "Resize & Crop", href: "/tools/crop-image", description: "Trim the edges and keep only the frame you need." },
+  { name: "Trim Image", category: "resize-crop", categoryLabel: "Resize & Crop", href: "/tools/trim-image", description: "Cut away blank edges around your artwork." },
+  { name: "Rotate Image", category: "edit", categoryLabel: "Edit", href: "/tools/rotate-image", description: "Turn an image upright in quarter turns." },
+  { name: "Flip Image", category: "edit", categoryLabel: "Edit", href: "/tools/flip-image", description: "Mirror horizontally or vertically." },
+  { name: "Add Watermark", category: "edit", categoryLabel: "Edit", href: "/tools/add-watermark", description: "Mark an image before you share it." },
+  { name: "Brightness Tune", category: "edit", categoryLabel: "Edit", href: "/tools/brightness-tune", description: "Lift or lower brightness with a simple slider." },
+  { name: "Color Palette", category: "analyze", categoryLabel: "Analyze", href: "/tools/color-palette", description: "Pull the dominant colors out of an image." },
+  { name: "EXIF Viewer", category: "analyze", categoryLabel: "Analyze", href: "/tools/exif-viewer", description: "Read the camera details stored in a photo." },
+  { name: "Metadata Inspector", category: "analyze", categoryLabel: "Analyze", href: "/tools/metadata-inspector", description: "Inspect file metadata before you publish." },
 ];
 
-const filters: Array<{ label: string; value: string }> = [
-  { label: 'All', value: 'all' },
-  { label: 'Compress', value: 'compress' },
-  { label: 'Convert', value: 'convert' },
-  { label: 'Resize & Crop', value: 'resize' },
-  { label: 'Edit', value: 'edit' },
-  { label: 'Analyze', value: 'analyze' },
-];
-
-const safeZones: Array<{ label: string; href: string }> = [
-  { label: 'YouTube thumbnail safe zone', href: '/tools/youtube-thumbnail-safe-zone/' },
-  { label: 'YouTube Shorts safe zone', href: '/tools/youtube-shorts-safe-zone/' },
-  { label: 'Instagram Reels safe zone', href: '/tools/instagram-reels-safe-zone/' },
-  { label: 'YouTube banner safe area', href: '/tools/youtube-banner-safe-area/' },
-  { label: 'YouTube title & thumbnail preview', href: '/tools/youtube-title-thumbnail-preview/' },
+const filters = [
+  { value: "all", label: "All" },
+  { value: "compress", label: "Compress" },
+  { value: "convert", label: "Convert" },
+  { value: "resize-crop", label: "Resize & Crop" },
+  { value: "edit", label: "Edit" },
+  { value: "analyze", label: "Analyze" },
 ];
 ---
 
-<div class="sb-home" lang={lang}>
-  <section class="sb-hero">
-    <h1 class="sb-hero-h1">
-      Every image tool you need.<br />Nothing <span class="sketch-highlight">leaves your device.</span>
-    </h1>
-    <p class="sb-hero-sub">
-      Compress, convert, resize and edit images right in your browser. Free, no sign-up, no uploads.
-    </p>
-  </section>
+<section class="sb-section sb-hero" aria-labelledby="home-title">
+  <div class="sb-hero-inner">
+    <p class="sb-eyebrow">Sketchbook tools for images and PDFs</p>
+    <h1 id="home-title">Draw it, drop it, done.</h1>
+    <p class="sb-lede">A clean little workbench for everyday files. Pick a tool, add your files on this page, and keep working right here.</p>
 
-  <div class="sb-browser">
-    <div class="sb-window">
-      <div class="sb-window-bar">
-        <span class="sb-dot" aria-hidden="true"></span>
-        <span class="sb-dot" aria-hidden="true"></span>
-        <span class="sb-dot" aria-hidden="true"></span>
-        <span class="sb-url">toolboximage.com</span>
+    <div class="sb-drop-wrap">
+      <div class="sb-drop-frame">
+        <div class="sb-browser-bar" aria-hidden="true">
+          <span class="sb-dot sb-dot-coral"></span>
+          <span class="sb-dot sb-dot-sun"></span>
+          <span class="sb-dot sb-dot-mint"></span>
+          <span class="sb-browser-url">your files stay here</span>
+        </div>
+        <div class="sb-drop-zone" id="sb-drop-zone">
+          <p class="sb-drop-title">Drop files here</p>
+          <p class="sb-drop-copy">Images and PDFs, straight into the sketchbook.</p>
+          <button type="button" class="sb-button sb-button-primary" id="sb-choose-files">Choose files</button>
+          <p class="sb-drop-status" id="sb-drop-status" role="status" aria-live="polite"></p>
+          <input class="sb-file-input" id="sb-file-input" type="file" multiple accept="image/*,.pdf" aria-label="Choose files" />
+        </div>
       </div>
 
-      <div
-        class="sb-drop-zone"
-        data-home-drop-zone
-        role="button"
-        tabindex="0"
-        aria-label="Drop images here or click to browse"
-      >
-        <svg
-          class="sb-drop-icon"
-          viewBox="0 0 24 24"
-          width="34"
-          height="34"
-          fill="none"
-          stroke="var(--cobalt)"
-          stroke-width="1.75"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 16V4" />
-          <path d="M7 9l5-5 5 5" />
-          <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+      <div class="sb-drop-note">
+        <svg class="sb-drop-arrow" viewBox="0 0 120 64" fill="none" aria-hidden="true" focusable="false">
+          <path class="sb-arrow-path" d="M116 10 C 82 6, 42 14, 18 38" stroke-width="3" stroke-linecap="round" />
+          <path class="sb-arrow-path" d="M30 24 L16 40 L36 42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <p class="sb-drop-title">Drop images here or click to browse</p>
-        <button type="button" class="sb-drop-button">Choose images</button>
-        <input type="file" multiple accept="image/*" data-home-file-input hidden />
+        <span>try it, nothing uploads</span>
       </div>
     </div>
-
-    <div class="sketch-note sb-drop-note">
-      <svg
-        class="sb-drop-note-arrow"
-        viewBox="0 0 120 44"
-        width="72"
-        height="30"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M112 10C86 6 46 10 14 30" />
-        <path d="M26 24l-12 6 13 5" />
-      </svg>
-      <span>try it, nothing uploads</span>
-    </div>
   </div>
+</section>
 
-  <div
-    class="sb-picker-overlay"
-    data-tool-picker-overlay
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="tool-picker-title"
-    hidden
-  >
-    <div class="sb-picker-panel">
-      <h2 class="sb-picker-title" id="tool-picker-title">Pick a tool</h2>
-      <ul class="sb-picker-grid">
-        {tools.map((t) => (
-          <li>
-            <a href={t.href} class="sb-picker-link" data-tool-picker-link>
-              <svg
-                viewBox="0 0 24 24"
-                width="22"
-                height="22"
-                fill="none"
-                stroke="var(--cobalt)"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                {t.cat === 'compress' && (
-                  <>
-                    <path d="M9 9H4V4" />
-                    <path d="M15 9h5V4" />
-                    <path d="M9 15H4v5" />
-                    <path d="M15 15h5v5" />
-                  </>
-                )}
-                {t.cat === 'convert' && (
-                  <>
-                    <path d="M4 8h13l-3-3" />
-                    <path d="M20 16H7l3 3" />
-                  </>
-                )}
-                {t.cat === 'resize' && (
-                  <>
-                    <path d="M4 9V4h5" />
-                    <path d="M20 15v5h-5" />
-                    <path d="M9 9L4 4" />
-                    <path d="M15 15l5 5" />
-                  </>
-                )}
-                {t.cat === 'edit' && (
-                  <>
-                    <path d="M4 20l4-1L18 9l-3-3L5 16z" />
-                    <path d="M14 6l3 3" />
-                  </>
-                )}
-                {t.cat === 'analyze' && (
-                  <>
-                    <path d="M4 20v-8" />
-                    <path d="M11 20V6" />
-                    <path d="M18 20v-5" />
-                  </>
-                )}
-              </svg>
-              <span>{t.name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <button type="button" class="sb-picker-cancel" data-tool-picker-close>
-        Cancel — remove files
-      </button>
-    </div>
-  </div>
+<section class="sb-section sb-tools" aria-labelledby="tools-title">
+  <div class="sb-tools-inner">
+    <h2 id="tools-title">Pick a tool</h2>
+    <p class="sb-section-copy">Sixteen everyday tools, grouped the way you think about the job.</p>
 
-  <section class="sb-tools">
-    <h2 class="sb-section-h2">Pick a tool</h2>
-
-    <div class="sb-filter-bar" role="group" aria-label="Filter tools by category">
-      {filters.map((f, index) => (
+    <div class="sb-pills" role="group" aria-label="Filter tools by category">
+      {filters.map((filter, index) => (
         <button
           type="button"
-          class:list={['sb-pill', { 'is-active': index === 0 }]}
-          data-filter-pill={f.value}
-          aria-pressed={index === 0 ? 'true' : 'false'}
+          class:list={["sb-pill", { "is-active": index === 0 }]}
+          data-filter={filter.value}
+          aria-pressed={index === 0 ? "true" : "false"}
         >
-          {f.label}
+          {filter.label}
         </button>
       ))}
     </div>
 
-    <div class="sb-tool-grid">
-      {tools.map((t) => (
-        <a href={t.href} class="sketch-card sb-tool-card" data-tool-cat={t.cat}>
-          <svg
-            viewBox="0 0 24 24"
-            width="22"
-            height="22"
-            fill="none"
-            stroke="var(--cobalt)"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            {t.cat === 'compress' && (
-              <>
-                <path d="M9 9H4V4" />
-                <path d="M15 9h5V4" />
-                <path d="M9 15H4v5" />
-                <path d="M15 15h5v5" />
-              </>
-            )}
-            {t.cat === 'convert' && (
-              <>
-                <path d="M4 8h13l-3-3" />
-                <path d="M20 16H7l3 3" />
-              </>
-            )}
-            {t.cat === 'resize' && (
-              <>
-                <path d="M4 9V4h5" />
-                <path d="M20 15v5h-5" />
-                <path d="M9 9L4 4" />
-                <path d="M15 15l5 5" />
-              </>
-            )}
-            {t.cat === 'edit' && (
-              <>
-                <path d="M4 20l4-1L18 9l-3-3L5 16z" />
-                <path d="M14 6l3 3" />
-              </>
-            )}
-            {t.cat === 'analyze' && (
-              <>
-                <path d="M4 20v-8" />
-                <path d="M11 20V6" />
-                <path d="M18 20v-5" />
-              </>
-            )}
-          </svg>
-          <span class="sb-tool-name">{t.name}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section class="sb-safe" aria-label="Creator safe zones and privacy">
-    <ul class="sb-safe-links">
-      {safeZones.map((zone) => (
-        <li>
-          <a href={zone.href} class="sb-safe-link">{zone.label}</a>
+    <ul class="sb-tool-grid" id="sb-tool-grid">
+      {tools.map((tool) => (
+        <li class="sb-tool-card" data-category={tool.category}>
+          <p class="sb-tool-category">{tool.categoryLabel}</p>
+          <h3>
+            <a href={tool.href}>{tool.name}</a>
+          </h3>
+          <p class="sb-tool-description">{tool.description}</p>
+          <a class="sb-tool-link" href={tool.href} aria-label={`Open ${tool.name}`}>Open tool <span aria-hidden="true">→</span></a>
         </li>
       ))}
     </ul>
-    <ul class="sb-trust">
-      <li>100% browser-local</li>
-      <li>Zero uploads or sign-up</li>
-      <li>No ads on tool pages</li>
+    <p class="sb-empty" id="sb-tool-empty" hidden>No tools in this group yet.</p>
+  </div>
+</section>
+
+<section class="sb-section sb-safe-zones" aria-labelledby="safe-zones-title">
+  <div class="sb-safe-inner">
+    <div>
+      <h2 id="safe-zones-title">Creator Safe Zones</h2>
+      <p class="sb-section-copy">Keep text, faces, and the main subject inside the center safe area, away from captions, buttons, and platform overlays at the edges.</p>
+    </div>
+    <ul class="sb-safe-list">
+      <li>Center the subject</li>
+      <li>Leave room at the top and bottom</li>
+      <li>Keep key text off the edges</li>
     </ul>
-  </section>
+  </div>
+</section>
+
+<section class="sb-section sb-privacy" aria-labelledby="privacy-title">
+  <div class="sb-privacy-inner">
+    <h2 id="privacy-title">Privacy strip</h2>
+    <p>Files stay on your device. Nothing uploads from this page — tools run locally in your browser.</p>
+  </div>
+</section>
+
+<div class="sb-modal-backdrop" id="sb-tool-modal" hidden>
+  <div class="sb-modal" role="dialog" aria-modal="true" aria-labelledby="sb-modal-title">
+    <div class="sb-modal-head">
+      <h2 id="sb-modal-title">Tool Picker Modal</h2>
+      <button type="button" class="sb-button sb-button-ghost" id="sb-modal-close">Close</button>
+    </div>
+    <p class="sb-modal-copy" id="sb-modal-copy" role="status" aria-live="polite">Your files are ready.</p>
+    <ul class="sb-modal-tools">
+      {tools.map((tool) => (
+        <li>
+          <a href={tool.href}>{tool.name}</a>
+          <span>{tool.categoryLabel}</span>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="sb-button sb-button-quiet" id="sb-clear-files">Clear stored files</button>
+  </div>
 </div>
 
-<script>
-  import { storeFiles, clearStoredFiles } from '../../lib/file-transfer';
-
-  const dropZone = document.querySelector<HTMLElement>('[data-home-drop-zone]');
-  const fileInput = document.querySelector<HTMLInputElement>('[data-home-file-input]');
-  const overlay = document.querySelector<HTMLElement>('[data-tool-picker-overlay]');
-  const closeButton = document.querySelector<HTMLButtonElement>('[data-tool-picker-close]');
-
-  const openPicker = async (files: FileList | null): Promise<void> => {
-    if (!overlay || !files || files.length === 0) return;
-    await storeFiles(files);
-    overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
-    closeButton?.focus();
-  };
-
-  const closePicker = (): void => {
-    if (!overlay || overlay.hidden) return;
-    overlay.hidden = true;
-    document.body.style.overflow = '';
-    void clearStoredFiles();
-  };
-
-  if (dropZone) {
-    dropZone.addEventListener('click', () => {
-      fileInput?.click();
-    });
-
-    dropZone.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        fileInput?.click();
-      }
-    });
-
-    dropZone.addEventListener('dragenter', (event) => {
-      event.preventDefault();
-      dropZone.classList.add('is-dragging');
-    });
-
-    dropZone.addEventListener('dragover', (event) => {
-      event.preventDefault();
-      dropZone.classList.add('is-dragging');
-    });
-
-    dropZone.addEventListener('dragleave', (event) => {
-      if (event.target === dropZone) {
-        dropZone.classList.remove('is-dragging');
-      }
-    });
-
-    dropZone.addEventListener('drop', (event) => {
-      event.preventDefault();
-      dropZone.classList.remove('is-dragging');
-      void openPicker(event.dataTransfer?.files ?? null);
-    });
-  }
-
-  if (fileInput) {
-    fileInput.addEventListener('change', () => {
-      void openPicker(fileInput.files);
-      fileInput.value = '';
-    });
-  }
-
-  closeButton?.addEventListener('click', closePicker);
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      closePicker();
-    }
-  });
-
-  document.querySelectorAll<HTMLAnchorElement>('[data-tool-picker-link]').forEach((link) => {
-    link.addEventListener('click', () => {
-      sessionStorage.setItem('toolboximage:transfer', '1');
-    });
-  });
-
-  const pills = document.querySelectorAll<HTMLButtonElement>('[data-filter-pill]');
-  const cards = document.querySelectorAll<HTMLElement>('[data-tool-cat]');
-
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const filter = pill.dataset.filterPill ?? 'all';
-
-      pills.forEach((other) => {
-        const active = other === pill;
-        other.classList.toggle('is-active', active);
-        other.setAttribute('aria-pressed', String(active));
-      });
-
-      cards.forEach((card) => {
-        const show = filter === 'all' || card.dataset.toolCat === filter;
-        card.hidden = !show;
-      });
-    });
-  });
-</script>
-
 <style>
-  .sb-home {
-    color: var(--ink);
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--color-ink);
   }
 
-  .sb-hero {
-    padding: 48px 0 32px;
+  .sb-section {
+    padding: 0 24px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .sb-hero-inner,
+  .sb-tools-inner,
+  .sb-safe-inner,
+  .sb-privacy-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .sb-eyebrow {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-coral);
+  }
+
+  .sb-hero h1 {
+    margin: 0 auto 16px;
+    max-width: 760px;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
     text-align: center;
   }
 
-  .sb-hero-h1 {
-    margin: 0 auto;
-    max-width: 24ch;
-    font-size: clamp(2rem, 5vw, 3.25rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-weight: 700;
+  .sb-lede {
+    margin: 0 auto 36px;
+    max-width: 620px;
+    font-size: 19px;
+    line-height: 1.55;
+    text-align: center;
+    color: var(--color-ink-soft);
   }
 
-  .sb-hero-sub {
-    margin: 1rem auto 0;
-    max-width: 46ch;
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    color: var(--ink-3);
-  }
-
-  .sb-browser {
+  .sb-drop-wrap {
     max-width: 720px;
     margin: 0 auto;
     position: relative;
-    padding-bottom: 44px;
   }
 
-  .sb-window {
-    background: var(--card);
-    border: 1.5px solid var(--ink-3);
-    border-radius: 16px;
+  .sb-drop-frame {
+    background: var(--color-surface);
+    border: 2px solid var(--color-ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 6px 6px 0 var(--color-line);
     overflow: hidden;
   }
 
-  .sb-window-bar {
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .sb-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--ink-3);
-    display: inline-block;
-    flex: none;
-  }
-
-  .sb-url {
-    font-size: 0.75rem;
-    color: var(--ink-3);
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 3px 12px;
-  }
-
-  .sb-drop-zone {
-    margin: 18px;
-    border: 1.5px dashed var(--ink-3);
-    border-radius: 12px;
-    padding: 36px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 150ms ease, background-color 150ms ease;
-  }
-
-  .sb-drop-zone.is-dragging {
-    border-color: var(--cobalt);
-    background: color-mix(in oklab, var(--cobalt) 6%, transparent);
-  }
-
-  .sb-drop-zone:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 3px;
-  }
-
-  .sb-drop-icon {
-    display: block;
-    margin: 0 auto 12px;
-  }
-
-  .sb-drop-title {
-    margin: 0 0 16px;
-    font-size: 1.0625rem;
-    font-weight: 700;
-  }
-
-  .sb-drop-button {
-    background: var(--cobalt);
-    color: var(--card);
-    border: 0;
-    border-radius: 10px;
-    padding: 10px 24px;
-    font-weight: 600;
-    font-size: 0.9375rem;
-    cursor: pointer;
-  }
-
-  .sb-drop-button:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-  }
-
-  .sb-drop-note {
-    position: absolute;
-    right: 0;
-    bottom: 4px;
+  .sb-browser-bar {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--coral);
-    font-size: 0.875rem;
-    font-weight: 600;
-    pointer-events: none;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--color-ink);
+    background: var(--color-surface-soft);
   }
 
-  .sb-drop-note-arrow {
+  .sb-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
     flex: none;
   }
 
-  .sb-picker-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: color-mix(in oklab, var(--ink) 32%, transparent);
+  .sb-dot-coral { background: var(--color-coral); }
+  .sb-dot-sun { background: var(--color-sun); }
+  .sb-dot-mint { background: var(--color-mint); }
+
+  .sb-browser-url {
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--color-ink-soft);
   }
 
-  .sb-picker-overlay[hidden] {
+  .sb-drop-zone {
+    padding: 40px 28px 32px;
+    text-align: center;
+    background: var(--color-paper);
+  }
+
+  .sb-drop-zone.is-dragging {
+    background: var(--color-surface-soft);
+    outline: 3px dashed var(--color-coral);
+    outline-offset: -12px;
+  }
+
+  .sb-drop-title {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-ink);
+  }
+
+  .sb-drop-copy {
+    margin: 0 0 20px;
+    color: var(--color-ink-soft);
+  }
+
+  .sb-drop-status {
+    min-height: 24px;
+    margin: 16px 0 0;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .sb-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sb-button {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid var(--color-ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    padding: 10px 22px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .sb-button-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .sb-button-ghost,
+  .sb-button-quiet {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .sb-button:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 3px;
+  }
+
+  .sb-drop-note {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--color-coral);
+    font-family: var(--font-hand);
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .sb-drop-arrow {
+    display: block;
+    width: 96px;
+    height: 52px;
+    margin: 0 auto 4px;
+    transform: rotate(18deg);
+  }
+
+  .sb-arrow-path {
+    stroke: var(--color-coral);
+  }
+
+  @media (min-width: 1024px) { .sb-drop-note { position: absolute; right: -175px; top: 38%; width: 160px; text-align: left; } .sb-drop-arrow { margin: 0 0 4px; transform: none; } }
+
+  .sb-tools h2,
+  .sb-safe-zones h2,
+  .sb-privacy h2 {
+    margin: 0 0 10px;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+  }
+
+  .sb-section-copy {
+    margin: 0 0 24px;
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-ink-soft);
+  }
+
+  .sb-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 28px;
+  }
+
+  .sb-pill {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .sb-pill.is-active {
+    background: var(--color-coral);
+    color: var(--color-paper);
+    border-color: var(--color-coral);
+  }
+
+  .sb-tool-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+  }
+
+  .sb-tool-card {
+    border: 2px solid var(--color-ink);
+    border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+    background: var(--color-surface);
+    padding: 20px;
+  }
+
+  .sb-tool-card[hidden] {
     display: none;
   }
 
-  .sb-picker-panel {
-    width: 100%;
-    max-width: 640px;
-    max-height: 85vh;
-    overflow: auto;
-    background: var(--card);
-    border: 1.5px solid var(--ink-3);
-    border-radius: 16px;
-    padding: 24px;
+  .sb-tool-category {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-coral);
   }
 
-  .sb-picker-title {
+  .sb-tool-card h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .sb-tool-card h3 a,
+  .sb-tool-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sb-tool-card h3 a:hover,
+  .sb-tool-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--color-coral);
+    text-underline-offset: 4px;
+  }
+
+  .sb-tool-description {
     margin: 0 0 16px;
-    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+  }
+
+  .sb-tool-link {
+    font-weight: 800;
+    color: var(--color-coral);
+  }
+
+  .sb-empty {
+    font-weight: 700;
+    color: var(--color-ink-soft);
+  }
+
+  .sb-safe-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: start;
+    border-top: 2px dashed var(--color-line);
+  }
+
+  .sb-safe-list {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.7;
     font-weight: 700;
   }
 
-  .sb-picker-grid {
+  .sb-privacy-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    align-items: baseline;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .sb-privacy h2 {
+    font-size: 20px;
+  }
+
+  .sb-privacy p {
+    margin: 0;
+    color: var(--color-ink-soft);
+  }
+
+  .sb-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--color-overlay);
+  }
+
+  .sb-modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .sb-modal {
+    width: min(680px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    background: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 8px 8px 0 var(--color-line);
+    padding: 28px;
+    color: var(--color-ink);
+  }
+
+  .sb-modal h2 {
+    font-size: 30px;
+  }
+
+  .sb-modal-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 12px;
+  }
+
+  .sb-modal-head h2 {
+    margin: 0;
+  }
+
+  .sb-modal-copy {
+    margin: 0 0 18px;
+    font-weight: 700;
+  }
+
+  .sb-modal-tools {
     list-style: none;
     margin: 0 0 20px;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
   }
 
-  .sb-picker-link {
+  .sb-modal-tools li {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9375rem;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px dashed var(--color-line);
+    padding-bottom: 8px;
   }
 
-  .sb-picker-link:hover {
-    border-color: var(--ink-3);
-  }
-
-  .sb-picker-link:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 2px;
-  }
-
-  .sb-picker-cancel {
-    width: 100%;
-    padding: 10px 16px;
-    background: var(--paper-2);
-    border: 1.5px solid var(--line);
-    border-radius: 10px;
-    color: var(--ink);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    cursor: pointer;
-  }
-
-  .sb-picker-cancel:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 2px;
-  }
-
-  .sb-tools {
-    max-width: 1120px;
-    margin: 44px auto 0;
-    padding: 0 20px 56px;
-  }
-
-  .sb-section-h2 {
-    margin: 0;
-    text-align: center;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+  .sb-modal-tools a {
     font-weight: 700;
+    color: var(--color-ink);
   }
 
-  .sb-filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin: 20px 0 24px;
+  .sb-modal-tools span {
+    color: var(--color-ink-soft);
+    font-size: 14px;
   }
 
-  .sb-pill {
-    padding: 6px 14px;
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-radius: 999px;
-    color: var(--ink);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-  }
-
-  .sb-pill.is-active {
-    background: var(--cobalt);
-    color: var(--card);
-    border-color: var(--cobalt);
-  }
-
-  .sb-pill:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 2px;
-  }
-
-  .sb-tool-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-  }
-
-  .sb-tool-card {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px;
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    border-radius: 12px;
-    color: var(--ink);
-    text-decoration: none;
-    transition: border-color 150ms ease, transform 150ms ease;
-  }
-
-  .sb-tool-card:hover {
-    border-color: var(--ink-3);
-    transform: translateY(-1px);
-  }
-
-  .sb-tool-card:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 2px;
-  }
-
-  .sb-tool-name {
-    font-weight: 700;
-    font-size: 0.9375rem;
-  }
-
-  .sb-safe {
-    max-width: 1120px;
-    margin: 0 auto 56px;
-    padding: 24px;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-  }
-
-  .sb-safe-links {
-    list-style: none;
-    margin: 0 0 16px;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .sb-safe-link {
-    display: inline-block;
-    padding: 6px 12px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--ink);
-    text-decoration: none;
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .sb-safe-link:hover {
-    border-color: var(--ink-3);
-  }
-
-  .sb-safe-link:focus-visible {
-    outline: 2px solid var(--cobalt);
-    outline-offset: 2px;
-  }
-
-  .sb-trust {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    font-size: 0.8125rem;
-    color: var(--ink-3);
-  }
-
-  .sb-trust li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .sb-trust li + li::before {
-    content: '·';
-    color: var(--ink-3);
-  }
-
-  @media (max-width: 900px) {
-    .sb-tool-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 720px) {
+    .sb-hero-inner,
+    .sb-tools-inner,
+    .sb-safe-inner,
+    .sb-privacy-inner {
+      padding-top: 40px;
+      padding-bottom: 40px;
     }
-  }
 
-  @media (max-width: 540px) {
-    .sb-tool-grid {
+    .sb-safe-inner,
+    .sb-modal-tools {
       grid-template-columns: 1fr;
     }
 
-    .sb-picker-grid {
-      grid-template-columns: 1fr;
+    .sb-drop-arrow {
+      transform: rotate(72deg);
     }
+  }
 
-    .sb-drop-note {
-      position: static;
-      justify-content: flex-end;
-      margin-top: 10px;
-    }
-
-    .sb-browser {
-      padding-bottom: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .sb-button:hover {
+      transform: none;
     }
   }
 </style>
+
+<script>
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>(".sb-tool-card"));
+  const emptyState = document.getElementById("sb-tool-empty");
+  const dropZone = document.getElementById("sb-drop-zone");
+  const fileInput = document.getElementById("sb-file-input") as HTMLInputElement | null;
+  const chooseButton = document.getElementById("sb-choose-files");
+  const dropStatus = document.getElementById("sb-drop-status");
+  const modal = document.getElementById("sb-tool-modal");
+  const modalClose = document.getElementById("sb-modal-close");
+  const modalCopy = document.getElementById("sb-modal-copy");
+  const clearButton = document.getElementById("sb-clear-files");
+
+  let storedFiles: File[] = [];
+
+  function storeFiles(files: FileList | File[]): void {
+    storedFiles = Array.from(files);
+    if (dropStatus) {
+      dropStatus.textContent = storedFiles.length === 1 ? "1 file ready. Pick a tool below." : `${storedFiles.length} files ready. Pick a tool below.`;
+    }
+    if (modalCopy && storedFiles.length > 0) {
+      modalCopy.textContent = storedFiles.length === 1 ? "1 file ready. Choose a tool to continue." : `${storedFiles.length} files ready. Choose a tool to continue.`;
+    }
+    if (storedFiles.length > 0) {
+      openModal();
+    }
+  }
+
+  function clearStoredFiles(): void {
+    storedFiles = [];
+    if (fileInput) {
+      fileInput.value = "";
+    }
+    if (dropStatus) {
+      dropStatus.textContent = "";
+    }
+    if (modalCopy) {
+      modalCopy.textContent = "Your files are ready.";
+    }
+  }
+
+  function openModal(): void {
+    if (!modal) return;
+    modal.hidden = false;
+    modalClose?.focus();
+  }
+
+  function closeModal(): void {
+    if (!modal) return;
+    modal.hidden = true;
+    chooseButton?.focus();
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const filter = pill.dataset.filter ?? "all";
+      pills.forEach((item) => {
+        const isActive = item === pill;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === "all" || card.dataset.category === filter;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (emptyState) {
+        emptyState.hidden = visible !== 0;
+      }
+    });
+  });
+
+  chooseButton?.addEventListener("click", () => {
+    fileInput?.click();
+  });
+
+  fileInput?.addEventListener("change", () => {
+    if (fileInput.files && fileInput.files.length > 0) {
+      storeFiles(fileInput.files);
+    }
+  });
+
+  dropZone?.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    dropZone.classList.add("is-dragging");
+  });
+
+  dropZone?.addEventListener("dragleave", () => {
+    dropZone.classList.remove("is-dragging");
+  });
+
+  dropZone?.addEventListener("drop", (event) => {
+    event.preventDefault();
+    dropZone.classList.remove("is-dragging");
+    const files = (event as DragEvent).dataTransfer?.files;
+    if (files && files.length > 0) {
+      storeFiles(files);
+    }
+  });
+
+  modalClose?.addEventListener("click", closeModal);
+  clearButton?.addEventListener("click", () => {
+    clearStoredFiles();
+    closeModal();
+  });
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal && !modal.hidden) {
+      closeModal();
+    }
+  });
+</script>

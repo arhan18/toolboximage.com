@@ -1,317 +1,459 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AppShell from '../components/layout/AppShell.astro';
-import Reveal from '../components/shared/Reveal.astro';
 import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
-import Badge from '../components/ui/Badge.astro';
 import { breadcrumbSchema, softwareAppSchema } from '../lib/seo';
-import { tools } from '../lib/tools';
-import { getAllTools, getCompressTools, getToolsByCategory } from '../lib/tools-dir';
 
-const breadcrumbs = [
+const categories = [
+  { id: 'compress', label: 'Compress' },
+  { id: 'convert', label: 'Convert' },
+  { id: 'resize-crop', label: 'Resize & Crop' },
+  { id: 'edit', label: 'Edit' },
+  { id: 'analyze', label: 'Analyze' },
+  { id: 'creators', label: 'Creators' },
+] as const;
+
+const filters = [{ id: 'all', label: 'All' }, ...categories] as const;
+
+const tools = [
+  {
+    name: 'Compress Image',
+    href: '/tools/compress-image/',
+    cat: 'compress',
+  },
+  {
+    name: 'Compress JPEG',
+    href: '/tools/compress-jpeg/',
+    cat: 'compress',
+  },
+  {
+    name: 'Compress PNG',
+    href: '/tools/compress-png/',
+    cat: 'compress',
+  },
+  {
+    name: 'HEIC to JPG',
+    href: '/tools/heic-to-jpg/',
+    cat: 'convert',
+  },
+  {
+    name: 'PNG to JPG',
+    href: '/tools/png-to-jpg/',
+    cat: 'convert',
+  },
+  {
+    name: 'WebP to JPG',
+    href: '/tools/webp-to-jpg/',
+    cat: 'convert',
+  },
+  {
+    name: 'JPG to WebP',
+    href: '/tools/jpg-to-webp/',
+    cat: 'convert',
+  },
+  {
+    name: 'Resize Image',
+    href: '/tools/resize-image/',
+    cat: 'resize-crop',
+  },
+  {
+    name: 'Crop Image',
+    href: '/tools/crop-image/',
+    cat: 'resize-crop',
+  },
+  {
+    name: 'Circle Crop',
+    href: '/tools/circle-crop/',
+    cat: 'resize-crop',
+  },
+  {
+    name: 'Rotate Image',
+    href: '/tools/rotate-image/',
+    cat: 'edit',
+  },
+  {
+    name: 'Add Text to Image',
+    href: '/tools/add-text-to-image/',
+    cat: 'edit',
+  },
+  {
+    name: 'Remove Image Metadata',
+    href: '/tools/remove-metadata/',
+    cat: 'edit',
+  },
+  {
+    name: 'Image Color Picker',
+    href: '/tools/color-picker/',
+    cat: 'analyze',
+  },
+  {
+    name: 'Image Dimensions',
+    href: '/tools/image-dimensions/',
+    cat: 'analyze',
+  },
+  {
+    name: 'Aspect Ratio Calculator',
+    href: '/tools/aspect-ratio-calculator/',
+    cat: 'analyze',
+  },
+  {
+    name: 'YouTube Thumbnail Safe Zone',
+    href: '/tools/youtube-thumbnail-safe-zone/',
+    cat: 'creators',
+  },
+  {
+    name: 'YouTube Shorts Safe Zone',
+    href: '/tools/youtube-shorts-safe-zone/',
+    cat: 'creators',
+  },
+  {
+    name: 'Instagram Reels Safe Zone',
+    href: '/tools/instagram-reels-safe-zone/',
+    cat: 'creators',
+  },
+  {
+    name: 'YouTube Banner Safe Area',
+    href: '/tools/youtube-banner-safe-area/',
+    cat: 'creators',
+  },
+  {
+    name: 'YouTube Title & Thumbnail Preview',
+    href: '/tools/youtube-title-thumbnail-preview/',
+    cat: 'creators',
+  },
+] as const;
+
+const categoryLabel = (id: string) =>
+  categories.find((category) => category.id === id)?.label ?? id;
+
+const breadcrumbItems = [
   { name: 'Home', href: '/' },
-  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'Image Tools', href: '/image-tools/' },
 ];
-
-interface ToolEntry {
-  href: string;
-  label: string;
-  desc: string;
-  status: string;
-}
-
-const compressTools: ToolEntry[] = [
-  { href: '/compressor/', label: 'Image Compressor', desc: 'Compress any image format in your browser.', status: 'Live' },
-  { href: '/bulk-image-compressor/', label: 'Bulk Compressor', desc: 'Batch compress hundreds of images.', status: 'Live' },
-  { href: '/image-compressor-100kb/', label: 'Compress to 100KB', desc: 'Hit exact file size targets.', status: 'Live' },
-  { href: '/image-compressor-for-discord/', label: 'Discord Compressor', desc: 'Compress for Discord limits.', status: 'Live' },
-  { href: '/compress-for-email/', label: 'Email Compressor', desc: 'Compress for email attachments.', status: 'Live' },
-  { href: '/compress-for-whatsapp/', label: 'WhatsApp Compressor', desc: 'Optimize images for WhatsApp.', status: 'Live' },
-  { href: '/compress-for-instagram/', label: 'Instagram Compressor', desc: 'Resize and compress for Instagram.', status: 'Live' },
-  { href: '/compress-jpeg/', label: 'JPEG Compressor', desc: 'Reduce JPEG file size.', status: 'Live' },
-  { href: '/compress-png/', label: 'PNG Compressor', desc: 'Optimize PNG images.', status: 'Live' },
-  { href: '/compress-webp/', label: 'WebP Compressor', desc: 'Make WebP files smaller.', status: 'Live' },
-  { href: '/compress-avif/', label: 'AVIF Compressor', desc: 'Compress AVIF efficiently.', status: 'Live' },
-  { href: '/compress-gif/', label: 'GIF Compressor', desc: 'Reduce animated and static GIF file sizes.', status: 'Live' },
-  { href: '/compress-for-web/', label: 'Web Image Optimizer', desc: 'Optimize images for faster web performance.', status: 'Live' },
-  { href: '/compress-for-ecommerce/', label: 'Ecommerce Compressor', desc: 'Compress product images for faster page loads.', status: 'Live' },
-  { href: '/image-compressor/', label: 'Image Compressor', desc: 'Compress JPG, PNG, WebP, AVIF, and GIF in your browser.', status: 'Live' },
-];
-
-const categoryLabels: Record<string, string> = {
-  transform: 'Transform',
-  convert: 'Convert',
-  analyze: 'Analyze',
-};
-
-const categories = ['all', 'compress', ...new Set(tools.filter((t) => t.id !== 'compressor').map((t) => t.category))];
-
-const getName = (id: string) => tools.find((t) => t.id === id)?.name ?? id;
-const getDesc = (id: string) => tools.find((t) => t.id === id)?.description ?? id;
-
-const tabLabels: Record<string, string> = {
-  all: 'All',
-  compress: 'Compress',
-  transform: 'Transform',
-  convert: 'Convert',
-  analyze: 'Analyze',
-  create: 'Create',
-  enhance: 'Enhance',
-};
 ---
 
 <Layout
-  title="All Image Tools — Free Online Image Toolkit | ToolBox Image"
-  description="Browse all free online image tools from ToolBox Image. Compress, resize, crop, convert, rotate, and optimize images entirely in your browser. No uploads, no sign-up."
-  ogImage="/og-image-tools.png"
+  title="All Image Tools — ToolBox Image"
+  description="Browse all 21 free, browser-local image tools: compress, convert, resize, crop, edit, and creator safe-zone previews."
   schemas={[
     softwareAppSchema(),
-    breadcrumbSchema(breadcrumbs),
+    breadcrumbSchema([
+      { name: 'Home', href: '/' },
+      { name: 'Image Tools', href: '/image-tools/' },
+    ]),
   ]}
 >
   <AppShell>
-    <section class="band hero-band">
-      <div class="container stack stack-lg">
-        <Breadcrumbs items={breadcrumbs} />
-        <Reveal>
-          <Badge eyebrow="ToolBox Image" tone="info">Free image tools</Badge>
-        </Reveal>
-        <Reveal delay={80}>
-          <h1 class="text-display-xl page-title">All image tools.</h1>
-        </Reveal>
-        <Reveal delay={160}>
-          <p class="text-body-lg page-lead">
-            Every tool we offer — compress, resize, crop, convert, rotate, and more.
-            All run entirely in your browser. No uploads. No sign-up. No limits.
-          </p>
-        </Reveal>
-      </div>
-    </section>
+    <main class="sb-tools-dir">
+      <Breadcrumbs items={breadcrumbItems} />
 
-    <section class="band band-canvas">
-      <div class="container stack stack-3xl">
-        <nav class="tabs" role="tablist" aria-label="Tool categories">
-          {categories.map((cat) => (
+      <h1 class="sb-page-h1"><span class="sketch-highlight">All image tools</span></h1>
+      <p class="sb-lede">
+        21 focused tools that run 100% in your browser. Zero uploads, zero sign-up.
+      </p>
+
+      <div class="sb-filters" role="group" aria-label="Filter image tools by category">
+        {
+          filters.map((filter) => (
             <button
               type="button"
-              class="tab"
-              role="tab"
-              aria-selected={cat === 'all'}
-              data-tab={cat}
+              class:list={['sb-pill', { 'is-active': filter.id === 'all' }]}
+              data-dir-pill={filter.id}
+              aria-pressed={filter.id === 'all' ? 'true' : 'false'}
+              aria-controls="image-tools-grid"
             >
-              {tabLabels[cat] ?? cat}
+              {filter.label}
             </button>
-          ))}
-        </nav>
-
-        <div class="tab-panel" data-panel="all">
-          <div class="tools-grid">
-            {getAllTools(compressTools, tools, getName, getDesc).map((tool, i) => (
-              <Reveal delay={i * 30}>
-                <a
-                  href={tool.href}
-                  class:list={['tool-card', tool.status !== 'Live' && 'tool-card-coming']}
-                >
-                  <Badge
-                    eyebrow={tool.status === 'Live' ? 'Free' : tool.status === 'Planned' ? 'Planned' : 'Soon'}
-                    tone={tool.status === 'Live' ? 'info' : 'warning'}
-                  >
-                    {tool.label}
-                  </Badge>
-                  <p class="text-body-sm tool-desc">{tool.desc}</p>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        <div class="tab-panel" data-panel="compress" hidden>
-          <div class="tools-grid">
-            {getCompressTools(compressTools).map((tool, i) => (
-              <Reveal delay={i * 30}>
-                <a href={tool.href} class="tool-card">
-                  <Badge eyebrow="Free" tone="info">{tool.label}</Badge>
-                  <p class="text-body-sm tool-desc">{tool.desc}</p>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        {['transform', 'convert', 'analyze'].map((cat) => (
-          <div class="tab-panel" data-panel={cat} hidden>
-            <div class="tools-grid">
-              {getToolsByCategory(cat, tools, getName, getDesc).map((tool, i) => (
-                <Reveal delay={i * 30}>
-                  <a
-                    href={tool.href}
-                    class:list={['tool-card', tool.status !== 'Live' && 'tool-card-coming']}
-                  >
-                    <Badge
-                      eyebrow={tool.status === 'Live' ? 'Free' : tool.status === 'Planned' ? 'Planned' : 'Soon'}
-                      tone={tool.status === 'Live' ? 'info' : 'warning'}
-                    >
-                      {tool.label}
-                    </Badge>
-                    <p class="text-body-sm tool-desc">{tool.desc}</p>
-                  </a>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        ))}
+          ))
+        }
       </div>
-    </section>
 
-    <section class="band cta-band">
-      <div class="container cta-inner">
-        <Reveal>
-          <p class="text-caption-mono cta-eyebrow">Get started</p>
-          <h2 class="text-display-xl cta-title">Ready to compress your first image?</h2>
-          <p class="text-body-lg cta-sub">Free. Unlimited. Your files never leave your device.</p>
-        </Reveal>
-      </div>
-    </section>
+      <p class="sb-dir-count" aria-live="polite" aria-atomic="true">
+        <span data-dir-count>{tools.length}</span> tools
+      </p>
+
+      <ul id="image-tools-grid" class="sb-tool-grid" aria-label="Image tools">
+        {
+          tools.map((tool) => (
+            <li class="sb-tool-card" data-dir-card data-cat={tool.cat}>
+              <span class="sb-tool-top">
+                <span class="sb-tool-cat">{categoryLabel(tool.cat)}</span>
+                <span class="sb-tool-arrow" aria-hidden="true">→</span>
+              </span>
+              <h2 class="sb-tool-name">
+                <a class="sb-tool-link" href={tool.href}>{tool.name}</a>
+              </h2>
+              <span class="sb-tool-open" aria-hidden="true">Open tool</span>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+
+    <script>
+      const pills = Array.from(
+        document.querySelectorAll<HTMLButtonElement>('[data-dir-pill]')
+      );
+      const cards = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-dir-card]')
+      );
+      const count = document.querySelector<HTMLElement>('[data-dir-count]');
+
+      function applyFilter(category: string) {
+        let visible = 0;
+
+        for (const card of cards) {
+          const isVisible =
+            category === 'all' || card.dataset.cat === category;
+          card.hidden = !isVisible;
+
+          if (isVisible) {
+            visible += 1;
+          }
+        }
+
+        for (const pill of pills) {
+          const isActive = pill.dataset.dirPill === category;
+          pill.setAttribute('aria-pressed', String(isActive));
+          pill.classList.toggle('is-active', isActive);
+        }
+
+        if (count) {
+          count.textContent = String(visible);
+        }
+      }
+
+      for (const pill of pills) {
+        pill.addEventListener('click', () => {
+          applyFilter(pill.dataset.dirPill ?? 'all');
+        });
+      }
+
+      applyFilter('all');
+    </script>
   </AppShell>
 </Layout>
 
-<script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
-  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const id = tab.dataset.tab;
-      tabs.forEach((t) => t.ariaSelected = String(t.dataset.tab === id));
-      panels.forEach((p) => p.hidden = p.dataset.panel !== id);
-    });
-  });
-</script>
-
 <style>
-  .band {
-    position: relative;
-    padding: var(--space-5xl) 0;
+  .sb-tools-dir {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
   }
 
-  .hero-band {
-    padding: calc(var(--space-6xl) + var(--space-2xl)) 0 var(--space-lg);
-    background-color: var(--color-canvas);
+  .sb-page-h1 {
+    margin: 28px 0 12px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
   }
 
-  .band-canvas { background-color: var(--color-canvas); }
-
-  .page-title { margin: 0; max-width: 16ch; }
-
-  .page-lead {
-    margin: 0;
-    color: var(--color-body);
+  .sb-lede {
     max-width: 56ch;
+    margin: 0 0 28px;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
 
-  .tabs {
+  .sb-filters {
     display: flex;
-    gap: 2px;
-    padding: 4px;
-    background-color: var(--color-canvas-soft);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--color-hairline);
-    width: fit-content;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1.25px solid var(--line);
   }
 
-  .tab {
-    padding: var(--space-xs) var(--space-lg);
-    border: none;
-    border-radius: var(--radius-md);
+  .sb-pill {
+    appearance: none;
+    border: 1.25px solid var(--line-strong);
+    border-radius: 999px;
     background: transparent;
-    color: var(--color-body);
-    font-size: var(--text-body-sm);
-    font-weight: var(--weight-medium);
+    color: var(--ink);
     cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s ease, color 0.15s ease;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 9px 14px;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
   }
 
-  .tab:hover {
-    color: var(--color-ink);
-    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
+  .sb-pill:hover {
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
   }
 
-  .tab[aria-selected="true"] {
-    background: var(--color-canvas);
-    color: var(--color-ink);
-    box-shadow: var(--shadow-1);
+  .sb-pill:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
   }
 
-  .tools-grid {
+  .sb-pill.is-active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--surface);
+  }
+
+  .sb-dir-count {
+    margin: 18px 0 16px;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .sb-tool-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
-  }
-
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    padding: var(--space-lg);
-    background-color: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    transition: transform var(--dur-base) var(--ease-out-quart), box-shadow var(--dur-base) var(--ease-out-quart), border-color var(--dur-base) var(--ease-out-quart);
-  }
-
-  .tool-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-2);
-    border-color: var(--color-hairline-strong);
-  }
-
-  .tool-card-coming { opacity: 0.7; }
-  .tool-card-coming:hover { opacity: 1; }
-
-  .tool-desc {
+    gap: 16px;
     margin: 0;
-    color: var(--color-body);
+    padding: 0;
+    list-style: none;
   }
 
-  .cta-band {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-  }
-
-  .cta-inner {
+  .sb-tool-card {
+    position: relative;
     display: flex;
+    min-width: 0;
+    min-height: 156px;
     flex-direction: column;
+    border: 1.25px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 18px;
+    background: var(--surface);
+    transition:
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .sb-tool-card[hidden] {
+    display: none;
+  }
+
+  .sb-tool-top {
+    display: flex;
     align-items: center;
-    text-align: center;
-    gap: var(--space-md);
-    max-width: 600px;
-    margin: 0 auto;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
   }
 
-  .cta-eyebrow {
-    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
+  .sb-tool-cat {
+    overflow: hidden;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    line-height: 1.2;
+    text-overflow: ellipsis;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0;
+    white-space: nowrap;
   }
 
-  .cta-title { margin: 0; color: var(--color-on-primary); }
-
-  .cta-sub {
-    margin: 0;
-    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
+  .sb-tool-arrow {
+    flex: none;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1;
+    transition: transform 180ms ease;
   }
 
-  @media (max-width: 1023px) {
-    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .sb-tool-name {
+    margin: 0 0 26px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 620;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
   }
 
-  @media (max-width: 600px) {
-    .hero-band { padding: var(--space-4xl) 0 var(--space-md); }
-    .band { padding: var(--space-4xl) 0; }
-    .tools-grid { grid-template-columns: 1fr; }
+  .sb-tool-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sb-tool-link::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    content: '';
+  }
+
+  .sb-tool-link:focus-visible {
+    outline: none;
+  }
+
+  .sb-tool-card:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  .sb-tool-open {
+    margin-top: auto;
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  @media (hover: hover) {
+    .sb-tool-card:hover {
+      box-shadow: 4px 4px 0 var(--line-strong);
+      transform: translate(-2px, -2px);
+    }
+
+    .sb-tool-card:hover .sb-tool-arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .sb-tool-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 580px) {
+    .sb-tools-dir {
+      padding: 28px 18px 56px;
+    }
+
+    .sb-page-h1 {
+      margin-top: 20px;
+    }
+
+    .sb-tool-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .sb-pill {
+      padding: 8px 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sb-pill,
+    .sb-tool-card,
+    .sb-tool-arrow {
+      transition: none;
+    }
+
+    .sb-tool-card:hover,
+    .sb-tool-card:hover .sb-tool-arrow {
+      transform: none;
+    }
   }
 </style>

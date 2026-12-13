@@ -1,228 +1,203 @@
 ---
-interface Props {
-  lang?: string;
-}
-
-const { lang = 'en' } = Astro.props;
-
-const toolLinks = [
-  { label: 'Compress', href: '/compressor/' },
-  { label: 'Convert', href: '/tools/converter/' },
-  { label: 'Resize', href: '/tools/resizer/' },
-  { label: 'Crop', href: '/tools/cropper/' },
-  { label: 'Remove Background', href: '/tools/background-remover/' },
-  { label: 'Image to PDF', href: '/tools/image-to-pdf/' },
-];
-
-const resourceLinks = [
-  { label: 'All Tools', href: '/image-tools/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'FAQ', href: '/faq/' },
-  { label: 'About', href: '/about/' },
-];
-
-const legalLinks = [
-  { label: 'Privacy Policy', href: '/legal/privacy/' },
-  { label: 'Terms', href: '/legal/terms/' },
-  { label: 'Contact', href: '/contact/' },
-];
-
 const year = new Date().getFullYear();
+
+const columns = [
+  {
+    heading: 'Tools',
+    links: [
+      { label: 'All tools', href: '/tools' },
+      { label: 'Browse categories', href: '/categories' },
+      { label: 'Submit a tool', href: '/submit' },
+    ],
+  },
+  {
+    heading: 'Resources',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Guide', href: '/guide' },
+      { label: 'Changelog', href: '/changelog' },
+    ],
+  },
+  {
+    heading: 'Legal',
+    links: [
+      { label: 'Privacy', href: '/privacy' },
+      { label: 'Terms', href: '/terms' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
+];
 ---
 
-<footer class="footer" lang={lang}>
-  <div class="footer-inner">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="footer-logo" href="/" aria-label="ToolBox Image home">
-          <img
-            src="/images/toolbox-image.svg"
-            alt="ToolBox Image"
-            width="132"
-            height="28"
-            loading="lazy"
-            decoding="async"
+<footer class="sb-footer">
+  <div class="sb-footer-inner">
+    <div class="sb-footer-top">
+      <a class="sb-footer-logo" href="/" aria-label="toolbox image — home">
+        <svg
+          class="sb-footer-logo-mark"
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <rect width="28" height="28" rx="8" fill="#1F3FD1" />
+          <path
+            d="M8 11.5h12a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 20.5H8A1.5 1.5 0 0 1 6.5 19v-6A1.5 1.5 0 0 1 8 11.5Z"
+            fill="none"
+            stroke="var(--color-on-accent)"
+            stroke-width="1.75"
+            stroke-linejoin="round"
           />
-        </a>
-        <p class="footer-tagline">
-          Free browser-local image tools. Nothing leaves your device.
-        </p>
-      </div>
+          <path
+            d="M11.5 11.5V10A2.5 2.5 0 0 1 14 7.5 2.5 2.5 0 0 1 16.5 10v1.5"
+            fill="none"
+            stroke="var(--color-on-accent)"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span class="sb-footer-wordmark">toolbox image</span>
+      </a>
 
-      <nav class="footer-col" aria-labelledby="footer-tools">
-        <h2 class="footer-heading" id="footer-tools">Tools</h2>
-        <ul class="footer-list">
-          {toolLinks.map((link) => (
-            <li>
-              <a class="footer-link" href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-labelledby="footer-resources">
-        <h2 class="footer-heading" id="footer-resources">Resources</h2>
-        <ul class="footer-list">
-          {resourceLinks.map((link) => (
-            <li>
-              <a class="footer-link" href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-labelledby="footer-legal">
-        <h2 class="footer-heading" id="footer-legal">Legal</h2>
-        <ul class="footer-list">
-          {legalLinks.map((link) => (
-            <li>
-              <a class="footer-link" href={link.href}>{link.label}</a>
-            </li>
-          ))}
-        </ul>
+      <nav class="sb-footer-nav" aria-label="Footer">
+        {columns.map((column) => (
+          <div class="sb-footer-col">
+            <h2 class="sb-footer-heading">{column.heading}</h2>
+            <ul class="sb-footer-list">
+              {column.links.map((link) => (
+                <li>
+                  <a class="sb-footer-link" href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
     </div>
 
-    <div class="footer-bottom">
-      <p class="footer-copy">
-        © {year} ToolBox Image. All processing happens locally in your browser.
-      </p>
+    <div class="sb-footer-bottom">
+      <p class="sb-footer-copyright">&copy; {year} toolbox image. All rights reserved.</p>
     </div>
   </div>
 </footer>
 
 <style>
-  .footer {
-    background: var(--paper-2);
-    border-top: 1px solid var(--line);
-    color: inherit;
-    font-family: inherit;
+  .sb-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
   }
 
-  .footer-inner {
+  .sb-footer-inner {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 48px 20px 32px;
+    padding: 48px 24px 32px;
   }
 
-  .footer-grid {
+  .sb-footer-top {
     display: grid;
-    grid-template-columns: 1.4fr repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
   }
 
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-  }
-
-  .footer-logo {
+  .sb-footer-logo {
     display: inline-flex;
     align-items: center;
-    align-self: flex-start;
-    border-radius: 4px;
+    gap: var(--space-3);
+    color: var(--color-fg);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
   }
 
-  .footer-logo img {
+  .sb-footer-logo-mark {
     display: block;
-    width: 132px;
-    height: auto;
+    flex: none;
   }
 
-  .footer-tagline {
-    margin: 0;
-    max-width: 34ch;
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    opacity: 0.72;
-    text-wrap: pretty;
+  .sb-footer-wordmark {
+    font-family: "Bricolage Grotesque", var(--font-sans);
+    font-weight: 800;
+    font-size: var(--text-xl);
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
 
-  .footer-col {
-    min-width: 0;
+  .sb-footer-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
   }
 
-  .footer-heading {
-    margin: 0 0 12px;
-    font-size: 0.8125rem;
+  .sb-footer-heading {
+    margin: 0 0 var(--space-3);
+    font-family: "Bricolage Grotesque", var(--font-sans);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    opacity: 0.62;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--color-fg);
   }
 
-  .footer-list {
-    list-style: none;
+  .sb-footer-list {
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
   }
 
-  .footer-link {
-    display: inline-block;
-    padding: 2px 0;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-    color: inherit;
+  .sb-footer-link {
+    color: var(--color-muted);
     text-decoration: none;
-    border-radius: 4px;
-    transition: opacity 0.18s ease, text-decoration-color 0.18s ease;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    border-radius: var(--radius-sm);
+  }
+
+  .sb-footer-link:hover {
+    color: var(--color-fg);
     text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 3px;
+    text-underline-offset: 0.2em;
   }
 
-  .footer-link:hover {
-    opacity: 0.78;
-    text-decoration-color: currentColor;
+  .sb-footer-bottom {
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
   }
 
-  .footer-link:focus-visible,
-  .footer-logo:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  .footer-bottom {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-  }
-
-  .footer-copy {
+  .sb-footer-copyright {
     margin: 0;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    opacity: 0.72;
-    text-wrap: pretty;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
   }
 
-  @media (max-width: 768px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
+  .sb-footer a:focus-visible,
+  .sb-footer-logo:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
 
-    .footer-inner {
-      padding: 40px 20px 28px;
-    }
-
-    .footer-tagline {
-      max-width: none;
-    }
-
-    .footer-bottom {
-      margin-top: 32px;
+  @media (min-width: 768px) {
+    .sb-footer-top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: var(--space-12);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .footer-link {
-      transition: none;
+  @media (max-width: 479px) {
+    .sb-footer-nav {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sb-footer-link {
+      transition: color 150ms ease;
     }
   }
 </style>
