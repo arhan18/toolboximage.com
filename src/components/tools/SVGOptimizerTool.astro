@@ -629,13 +629,8 @@ const tool = getTool('svg-optimizer')!;
   };
 
   const runOptimizeSvg = async (svg: string): Promise<string> => {
-    await loadSVGO();
-    // @ts-ignore
-    const svgo = window.svgo || window.SVGO;
-    if (!svgo?.optimize) throw new Error('SVGO not loaded');
-
-    const config = getConfig();
-    const result = svgo.optimize(svg, config);
+    const precision = parseInt(precisionSlider?.value ?? '2', 10) || 2;
+    const result = optimizeSvg(svg, { precision });
     return result.data;
   };
 
