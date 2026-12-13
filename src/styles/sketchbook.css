@@ -321,3 +321,21 @@ h4,
     transform: none;
   }
 }
+
+:root, [data-theme="light"] {
+  --cat-compress: #1F3FD1;
+  --cat-convert: #0D9488;
+  --cat-resize: #D97706;
+  --cat-edit: #E4572E;
+  --cat-analyze: #7C3AED;
+  --cat-creators: #DB2777;
+}
+[data-theme="dark"] {
+  --cat-compress: #5C7CFA;
+  --cat-convert: #2DD4BF;
+  --cat-resize: #FBBF24;
+  --cat-edit: #FF7852;
+  --cat-analyze: #A78BFA;
+  --cat-creators: #F472B6;
+}
+[hidden] { display: none !important; }
