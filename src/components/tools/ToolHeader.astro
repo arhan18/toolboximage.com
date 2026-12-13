@@ -1,55 +1,36 @@
 ---
-import type { ToolConfig } from '../../types';
-import Badge from '../ui/Badge.astro';
-import { useTranslations, type LangCode } from '../../i18n';
-
 interface Props {
   tool: ToolConfig;
   lang?: LangCode;
 }
 
-const { tool, lang = 'en' } = Astro.props;
-const _ = useTranslations(lang);
-
-const statusBadge: Record<string, { tone: 'info' | 'warning' | 'neutral' | 'success'; label: string }> = {
-  live: { tone: 'success', label: _('tools.live') },
-  beta: { tone: 'info', label: 'Beta' },
-  'coming-soon': { tone: 'warning', label: _('tools.soon') },
-  planned: { tone: 'neutral', label: _('nav.planned') },
-};
-
-const badge = statusBadge[tool.status] ?? statusBadge.planned;
+const { tool } = Astro.props;
 ---
 
-<header class="tool-header">
-  <div class="tool-header-eyebrow">
-    <Badge tone={badge.tone}>{badge.label}</Badge>
-  </div>
-  <h1 class="text-display-lg tool-header-title">{tool.name}</h1>
-  <p class="text-body-md tool-header-desc">{tool.longDescription ?? tool.description}</p>
+<header class="sb-tool-header">
+  <h1 class="sb-tool-h1">{tool.name}</h1>
+  <p class="sb-tool-desc">{tool.longDescription ?? tool.description}</p>
   <slot name="header-meta" />
 </header>
 
 <style>
-  .tool-header {
-    max-width: 640px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+  .sb-tool-header {
+    max-width: 680px;
+    margin-top: 8px;
   }
 
-  .tool-header-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
+  .sb-tool-h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: var(--ink);
   }
 
-  .tool-header-title {
-    margin: 0;
-  }
-
-  .tool-header-desc {
-    color: var(--color-body);
+  .sb-tool-desc {
+    color: var(--ink-2);
+    font-size: 1rem;
     margin: 0;
   }
 </style>

@@ -1,1626 +1,756 @@
 ---
-import Button from '../ui/Button.astro';
-import Card from '../ui/Card.astro';
-import IconBox from '../ui/IconBox.astro';
-import Badge from '../ui/Badge.astro';
-import SectionHeader from '../shared/SectionHeader.astro';
-import Reveal from '../shared/Reveal.astro';
-import MeshGradient from '../shared/MeshGradient.astro';
-import DropZone from '../shared/DropZone.astro';
-import BeforeAfter from '../shared/BeforeAfter.astro';
-import FAQ from '../shared/FAQ.astro';
-import { useTranslations, LANG_CODES, type LangCode } from '../../i18n';
-import { tools as toolRegistry } from '../../lib/tools';
-
 interface Props {
-  lang?: LangCode;
+  lang?: string;
 }
 
 const { lang = 'en' } = Astro.props;
-const t = useTranslations(lang);
-const isEn = lang === 'en';
-const p = (key: string) => t(key);
 
-const whyItems = [
-  { title: p('why.shield.title'), body: p('why.shield.body'), icon: 'shield' },
-  { title: p('why.user.title'), body: p('why.user.body'), icon: 'user' },
-  { title: p('why.eye.title'), body: p('why.eye.body'), icon: 'eye' },
+interface Tool {
+  name: string;
+  href: string;
+  cat: 'compress' | 'convert' | 'resize' | 'edit' | 'analyze';
+}
+
+const tools: Tool[] = [
+  { name: 'Compress', href: '/compressor/', cat: 'compress' },
+  { name: 'Convert', href: '/tools/converter/', cat: 'convert' },
+  { name: 'Image to PDF', href: '/tools/image-to-pdf/', cat: 'convert' },
+  { name: 'HEIC to JPG', href: '/tools/heic-converter/', cat: 'convert' },
+  { name: 'ICO Converter', href: '/tools/ico-converter/', cat: 'convert' },
+  { name: 'Resize', href: '/tools/resizer/', cat: 'resize' },
+  { name: 'Crop', href: '/tools/cropper/', cat: 'resize' },
+  { name: 'Passport photo', href: '/tools/passport/', cat: 'resize' },
+  { name: 'Circle Crop', href: '/tools/circle-crop/', cat: 'resize' },
+  { name: 'Remove background', href: '/tools/background-remover/', cat: 'edit' },
+  { name: 'Rotate & Flip', href: '/tools/rotator/', cat: 'edit' },
+  { name: 'Watermark', href: '/tools/watermark/', cat: 'edit' },
+  { name: 'Redact PII', href: '/tools/image-redactor/', cat: 'edit' },
+  { name: 'Optimize SVG', href: '/tools/svg-optimizer/', cat: 'edit' },
+  { name: 'Metadata', href: '/tools/metadata/', cat: 'analyze' },
+  { name: 'Color Picker', href: '/tools/color-picker/', cat: 'analyze' },
 ];
 
-const features = [
-  { title: isEn ? 'Drag & drop.' : p('step1.title'), body: isEn ? 'Drop a folder of 500 photos. We will handle the queue.' : p('step1.body'), icon: 'mouse' },
-  { title: isEn ? 'Paste from clipboard.' : p('home.features.pasteTitle'), body: isEn ? 'Screenshot, ⌘V, done. No intermediate file.' : p('home.features.pasteBody'), icon: 'clipboard' },
-  { title: isEn ? 'Batch processing.' : p('home.features.batchTitle'), body: isEn ? 'Process hundreds of images in parallel on web workers.' : p('home.features.batchBody'), icon: 'stack' },
-  { title: isEn ? 'Format conversion.' : p('home.features.formatTitle'), body: isEn ? 'JPG → WebP, PNG → AVIF — pick any source, any target.' : p('home.features.formatBody'), icon: 'swap' },
-  { title: isEn ? 'Quality controls.' : p('home.features.qualityTitle'), body: isEn ? 'Fine-tune quality, target size, or visual parity per image.' : p('home.features.qualityBody'), icon: 'sliders' },
-  { title: isEn ? 'Side-by-side preview.' : p('home.features.previewTitle'), body: isEn ? 'Compare before and after at full resolution before you download.' : p('home.features.previewBody'), icon: 'compare' },
+const filters: Array<{ label: string; value: string }> = [
+  { label: 'All', value: 'all' },
+  { label: 'Compress', value: 'compress' },
+  { label: 'Convert', value: 'convert' },
+  { label: 'Resize & Crop', value: 'resize' },
+  { label: 'Edit', value: 'edit' },
+  { label: 'Analyze', value: 'analyze' },
 ];
 
-const steps = [
-  { n: '01', title: p('step1.title'), body: p('step1.body') },
-  { n: '02', title: p('step2.title'), body: p('step2.body') },
-  { n: '03', title: p('step3.title'), body: p('step3.body') },
-  { n: '04', title: p('step4.title'), body: p('step4.body') },
+const safeZones: Array<{ label: string; href: string }> = [
+  { label: 'YouTube thumbnail safe zone', href: '/tools/youtube-thumbnail-safe-zone/' },
+  { label: 'YouTube Shorts safe zone', href: '/tools/youtube-shorts-safe-zone/' },
+  { label: 'Instagram Reels safe zone', href: '/tools/instagram-reels-safe-zone/' },
+  { label: 'YouTube banner safe area', href: '/tools/youtube-banner-safe-area/' },
+  { label: 'YouTube title & thumbnail preview', href: '/tools/youtube-title-thumbnail-preview/' },
 ];
-
-const upcoming = [
-  { title: 'Image Cropper', body: isEn ? 'Drag-to-crop with safe-area guides for social platforms.' : p('home.upcoming.cropper'), status: 'Next' },
-  { title: 'Watermark', body: isEn ? 'Tile or corner watermarks with opacity, scale, and rotation controls.' : p('home.upcoming.watermark'), status: 'Planned' },
-  { title: 'Background Remover', body: isEn ? 'One-click subject isolation. WebGPU-accelerated.' : p('home.upcoming.bgRemover'), status: 'Planned' },
-  { title: 'EXIF Cleaner', body: isEn ? 'Strip metadata before sharing — keep the pixels, lose the trail.' : p('home.upcoming.exifCleaner'), status: 'Planned' },
-];
-
-const faqItems = [
-  { q: p('faq.q1'), a: p('faq.a1') },
-  { q: p('faq.q2'), a: p('faq.a2') },
-  { q: p('faq.q3'), a: p('faq.a3') },
-  { q: p('faq.q4'), a: p('faq.a4') },
-  { q: p('faq.q5'), a: p('faq.a5') },
-  { q: p('faq.q6'), a: p('faq.a6') },
-];
-
-const toolCatFromId: Record<string, string> = {
-  converter: 'Convert', 'heic-converter': 'Convert', 'avif-to-jpg': 'Convert',
-  resizer: 'Resize', cropper: 'Resize',
-  rotator: 'Edit', flipper: 'Edit', 'background-remover': 'Edit', blur: 'Edit', 'watermark-remover': 'Edit', 'art-filter': 'Edit',
-  'format-viewer': 'Analyze', metadata: 'Analyze',
-  passport: 'Edit', signature: 'Edit', 'image-to-pdf': 'Convert', 'circle-crop': 'Edit', 'image-redactor': 'Edit', sharpen: 'Edit', 'blur-image': 'Edit', watermark: 'Edit', 'color-picker': 'Analyze', 'dominant-color-extractor': 'Analyze',   'svg-optimizer': 'Edit', 'ico-converter': 'Convert', 'batch-renamer': 'Edit', denoiser: 'Edit', 'color-correction': 'Edit', 'text-to-image': 'Create', 'meme-generator': 'Create', 'aspect-ratio-calculator': 'Analyze',   'image-to-base64': 'Convert', 'qr-code-generator': 'Create', 'image-dimension-checker': 'Analyze',
-};
-const toolKeyFromId: Record<string, string> = {
-  converter: 'tools.converter', resizer: 'tools.resizer', cropper: 'tools.cropper', rotator: 'tools.rotator',
-  flipper: 'tools.flipper', 'heic-converter': 'tools.heicConverter', 'avif-to-jpg': 'avifToJpg', 'background-remover': 'tools.backgroundRemover', 'art-filter': 'tools.artFilter',
-  blur: 'tools.blur', 'format-viewer': 'tools.formatViewer', metadata: 'tools.metadata', 'watermark-remover': 'tools.watermarkRemover',
-  passport: 'tools.passport', signature: 'tools.signature', 'image-to-pdf': 'tools.imageToPdf', 'circle-crop': 'tools.circleCrop', 'image-redactor': 'tools.imageRedactor', sharpen: 'tools.sharpen', 'blur-image': 'tools.blurImage', watermark: 'tools.watermark', 'color-picker': 'tools.colorPicker', 'dominant-color-extractor': 'tools.dominantColorExtractor', 'svg-optimizer': 'tools.svgOptimizer', 'ico-converter': 'tools.icoConverter',   'batch-renamer': 'tools.batchRenamer', denoiser: 'tools.denoiser', 'color-correction': 'tools.colorCorrection', 'text-to-image': 'tools.textToImage', 'meme-generator': 'tools.memeGenerator', 'aspect-ratio-calculator': 'tools.aspectRatio',   'image-to-base64': 'tools.imageToBase64', 'qr-code-generator': 'tools.qrCodeGenerator', 'image-dimension-checker': 'tools.imageDimensionChecker',
-};
-const toolDescFromId: Record<string, string> = {
-  converter: 'tools.converterDesc', resizer: 'tools.resizerDesc', cropper: 'tools.cropperDesc', rotator: 'tools.rotatorDesc',
-  flipper: 'tools.flipperDesc', 'heic-converter': 'tools.heicConverterDesc', 'avif-to-jpg': 'avifToJpgDesc', 'background-remover': 'tools.backgroundRemoverDesc', 'art-filter': 'tools.artFilterDesc',
-  blur: 'tools.blurDesc', 'format-viewer': 'tools.formatViewerDesc', metadata: 'tools.metadataDesc', 'watermark-remover': 'tools.watermarkRemoverDesc',
-  passport: 'tools.passportDesc', signature: 'tools.signatureDesc', 'image-to-pdf': 'tools.imageToPdfDesc', 'circle-crop': 'tools.circleCropDesc', 'image-redactor': 'tools.imageRedactorDesc', sharpen: 'tools.sharpenDesc', 'blur-image': 'tools.blurImageDesc', watermark: 'tools.watermarkDesc', 'color-picker': 'tools.colorPickerDesc', 'dominant-color-extractor': 'tools.dominantColorExtractorDesc', 'svg-optimizer': 'tools.svgOptimizerDesc', 'ico-converter': 'tools.icoConverterDesc',   'batch-renamer': 'tools.batchRenamerDesc', denoiser: 'tools.denoiserDesc', 'color-correction': 'tools.colorCorrectionDesc', 'text-to-image': 'tools.textToImageDesc', 'meme-generator': 'tools.memeGeneratorDesc', 'aspect-ratio-calculator': 'tools.aspectRatioDesc',   'image-to-base64': 'tools.imageToBase64Desc', 'qr-code-generator': 'tools.qrCodeGeneratorDesc', 'image-dimension-checker': 'tools.imageDimensionCheckerDesc',
-};
-
-const staticTools = [
-  { href: isEn ? '/compressor/' : `/${lang}/compressor/`, label: p('tools.compressor'), desc: p('tools.compressorDesc'), cat: 'Optimize', status: 'Live' },
-  { href: isEn ? '/bulk-image-compressor/' : `/${lang}/bulk-image-compressor/`, label: p('tools.bulk'), desc: p('tools.bulkDesc'), cat: 'Optimize', status: 'Live' },
-  { href: isEn ? '/image-compressor-100kb/' : `/${lang}/image-compressor-100kb/`, label: p('tools.target'), desc: p('tools.targetDesc'), cat: 'Optimize', status: 'Live' },
-  { href: isEn ? '/image-compressor-for-discord/' : `/${lang}/image-compressor-for-discord/`, label: p('tools.discord'), desc: p('tools.discordDesc'), cat: 'Optimize', status: 'Live' },
-  { href: isEn ? '/compress-for-email/' : `/${lang}/compress-for-email/`, label: p('tools.email'), desc: p('tools.emailDesc'), cat: 'Optimize', status: 'Live' },
-];
-const dynamicTools = toolRegistry.filter(t => t.id !== 'compressor').map(t => ({
-  href: `${isEn ? '' : '/' + lang}${t.path}`,
-  label: p(toolKeyFromId[t.id] || `tools.${t.id}`),
-  desc: p(toolDescFromId[t.id] || `${toolKeyFromId[t.id] || `tools.${t.id}`}Desc`),
-  cat: toolCatFromId[t.id] || 'Tools',
-  status: t.status === 'live' ? 'Live' as const : t.status === 'coming-soon' ? 'Soon' as const : 'Planned' as const,
-}));
-const toolsGrid = [...staticTools, ...dynamicTools];
-
-const pickerTools = [
-  { href: isEn ? '/compressor/' : `/${lang}/compressor/`, label: p('tools.compressor'), desc: p('tools.compressorDesc'), icon: 'compress' },
-  { href: isEn ? '/tools/rotator/' : `/${lang}/tools/rotator/`, label: p('tools.rotator'), desc: p('tools.rotatorDesc'), icon: 'rotate' },
-  { href: isEn ? '/bulk-image-compressor/' : `/${lang}/bulk-image-compressor/`, label: p('tools.bulk'), desc: p('tools.bulkDesc'), icon: 'bulk' },
-  { href: isEn ? '/image-compressor-100kb/' : `/${lang}/image-compressor-100kb/`, label: p('tools.target'), desc: p('tools.targetDesc'), icon: 'target' },
-  { href: isEn ? '/image-compressor-for-discord/' : `/${lang}/image-compressor-for-discord/`, label: p('tools.discord'), desc: p('tools.discordDesc'), icon: 'discord' },
-  { href: isEn ? '/compress-for-email/' : `/${lang}/compress-for-email/`, label: p('tools.email'), desc: p('tools.emailDesc'), icon: 'email' },
-  { href: isEn ? '/tools/color-picker/' : `/${lang}/tools/color-picker/`, label: p('tools.colorPicker'), desc: p('tools.colorPickerDesc'), icon: 'picker' },
-  { href: isEn ? '/tools/dominant-color-extractor/' : `/${lang}/tools/dominant-color-extractor/`, label: p('tools.dominantColorExtractor'), desc: p('tools.dominantColorExtractorDesc'), icon: 'colors' },
-  { href: isEn ? '/tools/svg-optimizer/' : `/${lang}/tools/svg-optimizer/`, label: p('tools.svgOptimizer'), desc: p('tools.svgOptimizerDesc'), icon: 'compress' },
-  { href: isEn ? '/tools/art-filter/' : `/${lang}/tools/art-filter/`, label: p('tools.artFilter'), desc: p('tools.artFilterDesc'), icon: 'sparkles' },
-  { href: isEn ? '/tools/meme-generator/' : `/${lang}/tools/meme-generator/`, label: p('tools.memeGenerator'), desc: p('tools.memeGeneratorDesc'), icon: 'image' },
-  { href: isEn ? '/tools/aspect-ratio-calculator/' : `/${lang}/tools/aspect-ratio-calculator/`, label: p('tools.aspectRatio'), desc: p('tools.aspectRatioDesc'), icon: 'image' },
-  { href: isEn ? '/tools/image-to-base64/' : `/${lang}/tools/image-to-base64/`, label: p('tools.imageToBase64'), desc: p('tools.imageToBase64Desc'), icon: 'image' },
-  { href: isEn ? '/tools/qr-code-generator/' : `/${lang}/tools/qr-code-generator/`, label: p('tools.qrCodeGenerator'), desc: p('tools.qrCodeGeneratorDesc'), icon: 'image' },
-  { href: isEn ? '/tools/image-dimension-checker/' : `/${lang}/tools/image-dimension-checker/`, label: p('tools.imageDimensionChecker'), desc: p('tools.imageDimensionCheckerDesc'), icon: 'image' },
-  { href: isEn ? '/image-tools/' : `/${lang}/image-tools/`, label: isEn ? 'All Tools' : p('nav.allTools'), desc: isEn ? 'Browse all image tools' : p('home.picker.allTools'), icon: 'grid' },
-];
-
-const langInfo: Record<string, { label: string; flag: string }> = {
-  en: { label: 'English', flag: '🇬🇧' }, es: { label: 'Español', flag: '🇪🇸' },
-  fr: { label: 'Français', flag: '🇫🇷' }, de: { label: 'Deutsch', flag: '🇩🇪' },
-  it: { label: 'Italiano', flag: '🇮🇹' }, pt: { label: 'Português', flag: '🇵🇹' },
-  ru: { label: 'Русский', flag: '🇷🇺' }, zh: { label: '中文', flag: '🇨🇳' },
-  ja: { label: '日本語', flag: '🇯🇵' }, ko: { label: '한국어', flag: '🇰🇷' },
-  ar: { label: 'العربية', flag: '🇸🇦' }, hi: { label: 'हिन्दी', flag: '🇮🇳' },
-  tr: { label: 'Türkçe', flag: '🇹🇷' },
-};
-
-const liveTools = toolRegistry.filter(t => t.status === 'live');
-const liveToolCount = liveTools.length;
-const slideTools = liveTools.map(t => ({
-  name: t.name,
-  desc: t.description,
-  href: isEn ? t.path : `/${lang}${t.path}`,
-}));
-const secBtnLabel = isEn ? 'Try it' : p('hero.cta');
 ---
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
-<section class="hero">
-  <div class="container hero-inner">
-    <Reveal>
-      <Badge eyebrow={isEn ? 'Live Tools' : p('hero.badge')} tone="info" class="hero-badge">
-        <span class="hero-badge-count">{liveToolCount}</span> {isEn ? 'Tools' : p('tools.live')}
-      </Badge>
-    </Reveal>
+<div class="sb-home" lang={lang}>
+  <section class="sb-hero">
+    <h1 class="sb-hero-h1">
+      Every image tool you need.<br />Nothing <span class="sketch-highlight">leaves your device.</span>
+    </h1>
+    <p class="sb-hero-sub">
+      Compress, convert, resize and edit images right in your browser. Free, no sign-up, no uploads.
+    </p>
+  </section>
 
-    <Reveal delay={80}>
-      <h1 class="text-display-xl hero-title">
-        Every image tool you need. <span class="sketch-highlight">Nothing leaves your device.</span>
-      </h1>
-    </Reveal>
-
-    <Reveal delay={160}>
-      <p class="text-body-lg hero-subtitle">
-        Fast, private browser image tools — compress, convert, resize, edit, and analyze locally.
-      </p>
-    </Reveal>
-
-    <script id="hero-slide-data" type="application/json" hidden set:html={JSON.stringify(slideTools.map(s => ({ n: s.name, d: s.desc, h: s.href })))}></script>
-
-    <Reveal delay={220}>
-      <div class="hero-actions">
-        <Button label={isEn ? 'Try the Tools' : p('hero.cta')} href={isEn ? '/image-tools/' : `/${lang}/image-tools/`} variant="primary" size="lg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </Button>
-        <Button label={secBtnLabel} href={slideTools[0].href} variant="secondary" size="lg" data-slide-btn />
+  <div class="sb-browser">
+    <div class="sb-window">
+      <div class="sb-window-bar">
+        <span class="sb-dot" aria-hidden="true"></span>
+        <span class="sb-dot" aria-hidden="true"></span>
+        <span class="sb-dot" aria-hidden="true"></span>
+        <span class="sb-url">toolboximage.com</span>
       </div>
-    </Reveal>
 
-    <Reveal delay={280}>
-      <nav class="hero-links" aria-label="More pages">
-        <a href={isEn ? '/about/' : `/${lang}/about/`} class="hero-link">{p('nav.about')}</a>
-        <span class="hero-link-sep" aria-hidden="true">·</span>
-        <a href={isEn ? '/contact/' : `/${lang}/contact/`} class="hero-link">{p('nav.contact')}</a>
-        <span class="hero-link-sep" aria-hidden="true">·</span>
-        <a href={isEn ? '/legal/privacy/' : `/${lang}/legal/privacy/`} class="hero-link">{p('footer.privacy')}</a>
-        <span class="hero-link-sep" aria-hidden="true">·</span>
-        <a href={isEn ? '/legal/terms/' : `/${lang}/legal/terms/`} class="hero-link">{p('footer.terms')}</a>
-      </nav>
-    </Reveal>
-
-    <Reveal delay={300}>
-      <div class="hero-search">
-        <svg class="hero-search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      <div
+        class="sb-drop-zone"
+        data-home-drop-zone
+        role="button"
+        tabindex="0"
+        aria-label="Drop images here or click to browse"
+      >
+        <svg
+          class="sb-drop-icon"
+          viewBox="0 0 24 24"
+          width="34"
+          height="34"
+          fill="none"
+          stroke="var(--cobalt)"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 16V4" />
+          <path d="M7 9l5-5 5 5" />
+          <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
         </svg>
-        <input type="search" class="hero-search-input" data-tool-search placeholder={isEn ? 'Search tools…' : p('home.search.placeholder')} aria-label={isEn ? 'Search tools' : p('home.search.placeholder')} />
+        <p class="sb-drop-title">Drop images here or click to browse</p>
+        <button type="button" class="sb-drop-button">Choose images</button>
+        <input type="file" multiple accept="image/*" data-home-file-input hidden />
       </div>
-    </Reveal>
-
-    <Reveal delay={360} class="hero-drop">
-      <p class="sketch-note" style="margin:0 0 8px;">try it, no upload</p>
-      <DropZone />
-    </Reveal>
-  </div>
-</section>
-
-<!-- ============================================================
-     TOOL PICKER OVERLAY
-     ============================================================ -->
-<div class="tool-picker-overlay" data-tool-picker-overlay hidden role="dialog" aria-label={isEn ? 'Choose a tool' : p('home.picker.heading')} aria-modal="true">
-  <div class="tool-picker-backdrop" data-tool-picker-close></div>
-  <div class="tool-picker stack stack-lg">
-    <div class="tool-picker-heading">
-      <p class="text-display-sm tool-picker-title">
-        {isEn ? 'Your image is ready — where should we go?' : p('home.picker.heading')}
-      </p>
-      <p class="text-body-sm tool-picker-sub">
-        {isEn ? 'Choose a tool to continue with your uploaded file.' : p('home.picker.subtext')}
-      </p>
     </div>
-    <div class="tool-picker-grid">
-      {pickerTools.map((tool) => (
-        <a href={tool.href} class="tool-picker-card" data-tool-picker-link>
-          <div class="tool-picker-card-icon" aria-hidden="true">
-            {tool.icon === 'compress' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>}
-            {tool.icon === 'rotate' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>}
-            {tool.icon === 'bulk' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>}
-            {tool.icon === 'target' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>}
-            {tool.icon === 'discord' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 16V8l8 4-8 4z"/></svg>}
-            {tool.icon === 'email' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>}
-            {tool.icon === 'picker' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/><path d="M17 14a7 7 0 1 0-4-4l-5 5a2 2 0 0 0 0 2.83 2 2 0 0 0 2.83 0z"/></svg>}
-            {tool.icon === 'grid' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>}
-            {tool.icon === 'sparkles' && <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5z"/><path d="M18 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>}
-          </div>
-          <p class="text-body-sm-strong tool-picker-card-label">{tool.label}</p>
-          <p class="text-caption tool-picker-card-desc">{tool.desc}</p>
+
+    <div class="sketch-note sb-drop-note">
+      <svg
+        class="sb-drop-note-arrow"
+        viewBox="0 0 120 44"
+        width="72"
+        height="30"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M112 10C86 6 46 10 14 30" />
+        <path d="M26 24l-12 6 13 5" />
+      </svg>
+      <span>try it, nothing uploads</span>
+    </div>
+  </div>
+
+  <div
+    class="sb-picker-overlay"
+    data-tool-picker-overlay
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tool-picker-title"
+    hidden
+  >
+    <div class="sb-picker-panel">
+      <h2 class="sb-picker-title" id="tool-picker-title">Pick a tool</h2>
+      <ul class="sb-picker-grid">
+        {tools.map((t) => (
+          <li>
+            <a href={t.href} class="sb-picker-link" data-tool-picker-link>
+              <svg
+                viewBox="0 0 24 24"
+                width="22"
+                height="22"
+                fill="none"
+                stroke="var(--cobalt)"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {t.cat === 'compress' && (
+                  <>
+                    <path d="M9 9H4V4" />
+                    <path d="M15 9h5V4" />
+                    <path d="M9 15H4v5" />
+                    <path d="M15 15h5v5" />
+                  </>
+                )}
+                {t.cat === 'convert' && (
+                  <>
+                    <path d="M4 8h13l-3-3" />
+                    <path d="M20 16H7l3 3" />
+                  </>
+                )}
+                {t.cat === 'resize' && (
+                  <>
+                    <path d="M4 9V4h5" />
+                    <path d="M20 15v5h-5" />
+                    <path d="M9 9L4 4" />
+                    <path d="M15 15l5 5" />
+                  </>
+                )}
+                {t.cat === 'edit' && (
+                  <>
+                    <path d="M4 20l4-1L18 9l-3-3L5 16z" />
+                    <path d="M14 6l3 3" />
+                  </>
+                )}
+                {t.cat === 'analyze' && (
+                  <>
+                    <path d="M4 20v-8" />
+                    <path d="M11 20V6" />
+                    <path d="M18 20v-5" />
+                  </>
+                )}
+              </svg>
+              <span>{t.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="sb-picker-cancel" data-tool-picker-close>
+        Cancel — remove files
+      </button>
+    </div>
+  </div>
+
+  <section class="sb-tools">
+    <h2 class="sb-section-h2">Pick a tool</h2>
+
+    <div class="sb-filter-bar" role="group" aria-label="Filter tools by category">
+      {filters.map((f, index) => (
+        <button
+          type="button"
+          class:list={['sb-pill', { 'is-active': index === 0 }]}
+          data-filter-pill={f.value}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="sb-tool-grid">
+      {tools.map((t) => (
+        <a href={t.href} class="sketch-card sb-tool-card" data-tool-cat={t.cat}>
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="var(--cobalt)"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            {t.cat === 'compress' && (
+              <>
+                <path d="M9 9H4V4" />
+                <path d="M15 9h5V4" />
+                <path d="M9 15H4v5" />
+                <path d="M15 15h5v5" />
+              </>
+            )}
+            {t.cat === 'convert' && (
+              <>
+                <path d="M4 8h13l-3-3" />
+                <path d="M20 16H7l3 3" />
+              </>
+            )}
+            {t.cat === 'resize' && (
+              <>
+                <path d="M4 9V4h5" />
+                <path d="M20 15v5h-5" />
+                <path d="M9 9L4 4" />
+                <path d="M15 15l5 5" />
+              </>
+            )}
+            {t.cat === 'edit' && (
+              <>
+                <path d="M4 20l4-1L18 9l-3-3L5 16z" />
+                <path d="M14 6l3 3" />
+              </>
+            )}
+            {t.cat === 'analyze' && (
+              <>
+                <path d="M4 20v-8" />
+                <path d="M11 20V6" />
+                <path d="M18 20v-5" />
+              </>
+            )}
+          </svg>
+          <span class="sb-tool-name">{t.name}</span>
         </a>
       ))}
     </div>
-    <button type="button" class="tool-picker-cancel" data-tool-picker-close>
-      {isEn ? 'Cancel — remove files' : p('home.picker.cancel')}
-    </button>
-  </div>
+  </section>
+
+  <section class="sb-safe" aria-label="Creator safe zones and privacy">
+    <ul class="sb-safe-links">
+      {safeZones.map((zone) => (
+        <li>
+          <a href={zone.href} class="sb-safe-link">{zone.label}</a>
+        </li>
+      ))}
+    </ul>
+    <ul class="sb-trust">
+      <li>100% browser-local</li>
+      <li>Zero uploads or sign-up</li>
+      <li>No ads on tool pages</li>
+    </ul>
+  </section>
 </div>
 
 <script>
   import { storeFiles, clearStoredFiles } from '../../lib/file-transfer';
 
+  const dropZone = document.querySelector<HTMLElement>('[data-home-drop-zone]');
+  const fileInput = document.querySelector<HTMLInputElement>('[data-home-file-input]');
   const overlay = document.querySelector<HTMLElement>('[data-tool-picker-overlay]');
-  const closeBtns = document.querySelectorAll<HTMLElement>('[data-tool-picker-close]');
-  const links = document.querySelectorAll<HTMLAnchorElement>('[data-tool-picker-link]');
+  const closeButton = document.querySelector<HTMLButtonElement>('[data-tool-picker-close]');
 
-  window.addEventListener('toolboximage:files', async (e) => {
-    const detail = (e as CustomEvent<{ files: File[] }>).detail;
-    if (!detail?.files?.length) return;
-    await storeFiles(detail.files);
-    if (overlay) overlay.hidden = false;
-  });
-
-  closeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      if (overlay) overlay.hidden = true;
-      void clearStoredFiles();
-    });
-  });
-
-  links.forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      sessionStorage.setItem('toolboximage:transfer', '1');
-      const href = link.getAttribute('href');
-      if (href) window.location.href = href;
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay && !overlay.hidden) {
-      overlay.hidden = true;
-      void clearStoredFiles();
-    }
-  });
-</script>
-
-<!-- ============================================================
-     TOOLS — TABS + GRID
-     ============================================================ -->
-<section class="band band-canvas home-tools">
-  <div class="container stack stack-2xl">
-    <Reveal>
-      <div class="home-tools-header">
-        <Badge eyebrow="Toolbox" tone="info">{isEn ? 'All tools' : p('tools.title')}</Badge>
-        <a href={isEn ? '/image-tools/' : `/${lang}/image-tools/`} class="home-tools-link">{isEn ? 'View all →' : p('home.tools.viewAll')}</a>
-      </div>
-    </Reveal>
-
-    <Reveal delay={10}>
-      <nav class="tools-tabs" role="tablist" aria-label={isEn ? 'Tool categories' : p('home.search.placeholder')}>
-        {['All', 'Optimize', 'Convert', 'Resize', 'Edit', 'Analyze'].map((tab, i) => (
-          <button
-            type="button"
-            class:list={['tools-tab', i === 0 && 'tools-tab-active']}
-            role="tab"
-            aria-selected={i === 0}
-            data-tools-tab={tab}
-          >{tab}</button>
-        ))}
-      </nav>
-    </Reveal>
-
-    <div class="tools-grid" data-tool-grid>
-      {toolsGrid.map((tool) => (
-        <a
-          href={tool.href}
-          class:list={['tool-card', tool.status !== 'Live' && 'tool-card-dim']}
-          data-tool-cat={tool.cat}
-          data-tool-status={tool.status}
-        >
-          <span class="tool-card-badge">{tool.cat.toUpperCase()}</span>
-          <p class="text-body-sm-strong tool-card-label">{tool.label}</p>
-          <p class="text-caption tool-card-desc">{tool.desc}</p>
-          <span class="tool-card-status">
-            {tool.status === 'Live' ? 'Free' : tool.status === 'Soon' ? (isEn ? 'Coming soon' : p('home.tools.comingSoon')) : (isEn ? 'Planned' : p('home.tools.planned'))}
-          </span>
-        </a>
-      ))}
-    </div>
-
-    <div class="tools-pagination" data-tools-pagination>
-      <span class="tools-pagination-count text-caption" data-tools-count></span>
-      <nav class="tools-pagination-nav" aria-label={isEn ? 'Tool pages' : 'Tool pages'}>
-        <button type="button" class="tools-page-btn" data-page-prev disabled>{isEn ? 'Previous' : p('home.tools.prev')}</button>
-        <div class="tools-page-numbers" data-page-numbers></div>
-        <button type="button" class="tools-page-btn" data-page-next disabled>{isEn ? 'Next' : p('home.tools.next')}</button>
-      </nav>
-    </div>
-    <span hidden data-i18n="home.tools.noResults">{p('home.tools.noResults')}</span>
-    <span hidden data-i18n="home.tools.showing">{p('home.tools.showing')}</span>
-  </div>
-</section>
-
-<script>
-  const i18n = (key) => document.querySelector(`[data-i18n="${key}"]`)?.textContent ?? key;
-
-  const PER_PAGE = 9;
-  const searchInput = document.querySelector<HTMLInputElement>('[data-tool-search]');
-  const toolGrid = document.querySelector<HTMLElement>('[data-tool-grid]');
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tools-tab]');
-  const countEl = document.querySelector<HTMLElement>('[data-tools-count]');
-  const prevBtn = document.querySelector<HTMLButtonElement>('[data-page-prev]');
-  const nextBtn = document.querySelector<HTMLButtonElement>('[data-page-next]');
-  const pageNumbersEl = document.querySelector<HTMLElement>('[data-page-numbers]');
-
-  let activeTab = 'All';
-  let currentPage = 1;
-  let filteredCards: HTMLAnchorElement[] = [];
-
-  const getFiltered = (): HTMLAnchorElement[] => {
-    if (!toolGrid) return [];
-    const cards = Array.from(toolGrid.querySelectorAll<HTMLAnchorElement>('.tool-card'));
-    const q = searchInput?.value.toLowerCase().trim() || '';
-    return cards.filter((card) => {
-      const cat = card.dataset.toolCat || '';
-      const label = card.querySelector('.tool-card-label')?.textContent?.toLowerCase() || '';
-      const matchCat = activeTab === 'All' || cat === activeTab;
-      const words = q ? label.split(' ') : [];
-      const matchSearch = !q || label.startsWith(q) || words.some((w) => w.startsWith(q));
-      return matchCat && matchSearch;
-    });
+  const openPicker = async (files: FileList | null): Promise<void> => {
+    if (!overlay || !files || files.length === 0) return;
+    await storeFiles(files);
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeButton?.focus();
   };
 
-  const renderPage = () => {
-    const total = filteredCards.length;
-    const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
-    if (currentPage > totalPages) currentPage = totalPages;
-    if (currentPage < 1) currentPage = 1;
-    const start = (currentPage - 1) * PER_PAGE;
-    const end = Math.min(start + PER_PAGE, total);
-    toolGrid?.querySelectorAll<HTMLAnchorElement>('.tool-card').forEach((card, i) => {
-      const inPage = i >= start && i < end;
-      const isFiltered = filteredCards.includes(card);
-      card.style.display = isFiltered && inPage ? '' : 'none';
+  const closePicker = (): void => {
+    if (!overlay || overlay.hidden) return;
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    void clearStoredFiles();
+  };
+
+  if (dropZone) {
+    dropZone.addEventListener('click', () => {
+      fileInput?.click();
     });
-    if (countEl) {
-      if (total === 0) {
-        countEl.textContent = i18n('home.tools.noResults');
-      } else {
-        countEl.textContent = i18n('home.tools.showing').replace('{start}', String(start + 1)).replace('{end}', String(end)).replace('{total}', String(total));
+
+    dropZone.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fileInput?.click();
       }
-    }
-    if (prevBtn) prevBtn.disabled = currentPage <= 1;
-    if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
-    if (pageNumbersEl) {
-      pageNumbersEl.innerHTML = '';
-      for (let p = 1; p <= totalPages; p++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `tools-page-num${p === currentPage ? ' tools-page-num-active' : ''}`;
-        btn.textContent = String(p);
-        btn.addEventListener('click', () => { currentPage = p; renderPage(); });
-        pageNumbersEl.appendChild(btn);
-      }
-    }
-  };
-
-  const updateTools = () => {
-    currentPage = 1;
-    filteredCards = getFiltered();
-    renderPage();
-  };
-
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      tabs.forEach((b) => {
-        b.classList.remove('tools-tab-active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('tools-tab-active');
-      btn.setAttribute('aria-selected', 'true');
-      activeTab = btn.dataset.toolsTab || 'All';
-      updateTools();
     });
-  });
 
-  if (searchInput) {
-    searchInput.addEventListener('input', updateTools);
+    dropZone.addEventListener('dragenter', (event) => {
+      event.preventDefault();
+      dropZone.classList.add('is-dragging');
+    });
+
+    dropZone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      dropZone.classList.add('is-dragging');
+    });
+
+    dropZone.addEventListener('dragleave', (event) => {
+      if (event.target === dropZone) {
+        dropZone.classList.remove('is-dragging');
+      }
+    });
+
+    dropZone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      dropZone.classList.remove('is-dragging');
+      void openPicker(event.dataTransfer?.files ?? null);
+    });
   }
 
-  prevBtn?.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderPage(); } });
-  nextBtn?.addEventListener('click', () => { if (currentPage < Math.ceil(filteredCards.length / PER_PAGE)) { currentPage++; renderPage(); } });
+  if (fileInput) {
+    fileInput.addEventListener('change', () => {
+      void openPicker(fileInput.files);
+      fileInput.value = '';
+    });
+  }
 
-  updateTools();
+  closeButton?.addEventListener('click', closePicker);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closePicker();
+    }
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-tool-picker-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      sessionStorage.setItem('toolboximage:transfer', '1');
+    });
+  });
+
+  const pills = document.querySelectorAll<HTMLButtonElement>('[data-filter-pill]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-tool-cat]');
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const filter = pill.dataset.filterPill ?? 'all';
+
+      pills.forEach((other) => {
+        const active = other === pill;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+
+      cards.forEach((card) => {
+        const show = filter === 'all' || card.dataset.toolCat === filter;
+        card.hidden = !show;
+      });
+    });
+  });
 </script>
-
-<!-- ============================================================
-     WHY TOOLBOX IMAGE
-     ============================================================ -->
-<section class="band band-soft" id="why">
-  <div class="container stack stack-3xl">
-    <SectionHeader eyebrow={isEn ? 'Why ToolBox Image' : p('features.why.title')} leadMaxWidth="560px">
-      <h2 class="text-display-lg">{isEn ? "Built differently. Built for you." : p('features.why.title')}</h2>
-      <p class="lead">
-        {isEn ? 'Most "free" image tools earn their keep by uploading your files or training on them. We earn it by being the fastest, cleanest tool on the web — everything runs in your browser, your files never leave your device.' : p('features.why.lead')}
-      </p>
-    </SectionHeader>
-
-    <div class="why-grid">
-      {whyItems.map((w, i) => (
-        <Reveal delay={i * 80}>
-          <Card>
-            <IconBox tone="soft">
-              {w.icon === 'shield' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="m9 12 2 2 4-4"/>
-                </svg>
-              )}
-              {w.icon === 'user' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                  <circle cx="12" cy="7" r="4"/>
-                </svg>
-              )}
-              {w.icon === 'eye' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/>
-                  <circle cx="12" cy="12" r="3"/>
-                </svg>
-              )}
-            </IconBox>
-            <h3 class="text-display-sm">{w.title}</h3>
-            <p class="text-body-md" style="color:var(--color-body);">{w.body}</p>
-          </Card>
-        </Reveal>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     FEATURES GRID
-     ============================================================ -->
-<section class="band band-canvas" id="features">
-  <div class="container stack stack-3xl">
-    <SectionHeader eyebrow="Features" leadMaxWidth="600px">
-      <h2 class="text-display-lg">{isEn ? "Everything you need. Nothing you don't." : p('home.features.title')}</h2>
-      <p class="lead">
-        {isEn ? 'A focused toolkit that does the boring stuff brilliantly and gets out of your way.' : p('home.features.lead')}
-      </p>
-    </SectionHeader>
-
-    <div class="feature-grid">
-      {features.map((f, i) => (
-        <Reveal delay={i * 60}>
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              {f.icon === 'mouse' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 3l7 18 2-8 8-2z"/>
-                </svg>
-              )}
-              {f.icon === 'clipboard' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="8" y="2" width="8" height="4" rx="1"/>
-                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
-                </svg>
-              )}
-              {f.icon === 'stack' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                  <polyline points="2 17 12 22 22 17"/>
-                  <polyline points="2 12 12 17 22 12"/>
-                </svg>
-              )}
-              {f.icon === 'swap' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="17 1 21 5 17 9"/>
-                  <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                  <polyline points="7 23 3 19 7 15"/>
-                  <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-                </svg>
-              )}
-              {f.icon === 'sliders' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="4" y1="21" x2="4" y2="14"/>
-                  <line x1="4" y1="10" x2="4" y2="3"/>
-                  <line x1="12" y1="21" x2="12" y2="12"/>
-                  <line x1="12" y1="8" x2="12" y2="3"/>
-                  <line x1="20" y1="21" x2="20" y2="16"/>
-                  <line x1="20" y1="12" x2="20" y2="3"/>
-                  <line x1="1" y1="14" x2="7" y2="14"/>
-                  <line x1="9" y1="8" x2="15" y2="8"/>
-                  <line x1="17" y1="16" x2="23" y2="16"/>
-                </svg>
-              )}
-              {f.icon === 'compare' && (
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="8" height="18" rx="1"/>
-                  <rect x="13" y="3" width="8" height="18" rx="1"/>
-                  <line x1="12" y1="3" x2="12" y2="21"/>
-                </svg>
-              )}
-            </span>
-            <h3 class="text-body-md-strong">{f.title}</h3>
-            <p class="text-body-sm" style="color:var(--color-body);">{f.body}</p>
-          </article>
-        </Reveal>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     HOW IT WORKS
-     ============================================================ -->
-<section class="band band-soft" id="how-it-works">
-  <div class="container stack stack-3xl">
-    <SectionHeader eyebrow={isEn ? 'How it works' : p('steps.title')} leadMaxWidth="560px">
-      <h2 class="text-display-lg">{isEn ? 'Four steps. Zero servers.' : p('steps.title')}</h2>
-      <p class="lead">
-        {isEn ? 'A workflow designed to disappear into your day. No friction, no learning curve, no fine print.' : p('steps.lead')}
-      </p>
-    </SectionHeader>
-
-    <ol class="steps" role="list">
-      {steps.map((s, i) => (
-        <Reveal delay={i * 90} class="step-wrap">
-          <li class="step">
-            <span class="step-num text-caption-mono">{s.n}</span>
-            <h3 class="text-display-sm">{s.title}</h3>
-            <p class="text-body-md" style="color:var(--color-body);">{s.body}</p>
-          </li>
-          {i < steps.length - 1 && (
-            <span class="step-connector" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-            </span>
-          )}
-        </Reveal>
-      ))}
-    </ol>
-  </div>
-</section>
-
-<!-- ============================================================
-     INTERACTIVE BEFORE / AFTER
-     ============================================================ -->
-<section class="band band-canvas ba-band">
-  <div class="container ba-grid">
-    <Reveal class="ba-copy">
-      <p class="text-caption-mono" style="color:var(--color-mute);text-transform:uppercase;letter-spacing:0.06em;">
-        {isEn ? 'See it' : p('home.compare.seeIt')}
-      </p>
-      <h2 class="text-display-lg">{isEn ? 'Drag the divider.' : p('home.compare.dragDivider')}</h2>
-      <p class="text-body-lg" style="color:var(--color-body);max-width:480px;">
-        {isEn ? '1.8 MB down to 312 KB. Visually identical at normal viewing distances. The Compressor picks the right codec per image — JPEG, WebP, or AVIF — to maximize quality at your target size.' : p('home.compare.body')}
-      </p>
-      <ul class="ba-stats" role="list">
-        <li class="ba-stat">
-          <span class="text-display-md ba-stat-value">−82%</span>
-          <span class="text-caption ba-stat-label">{isEn ? 'Avg. file size' : p('home.compare.avgSize')}</span>
-        </li>
-        <li class="ba-stat">
-          <span class="text-display-md ba-stat-value">&lt;1s</span>
-          <span class="text-caption ba-stat-label">{isEn ? 'Per image' : p('home.compare.perImage')}</span>
-        </li>
-        <li class="ba-stat">
-          <span class="text-display-md ba-stat-value">6</span>
-          <span class="text-caption ba-stat-label">{isEn ? 'Formats' : p('home.compare.formats')}</span>
-        </li>
-      </ul>
-    </Reveal>
-    <Reveal delay={120} class="ba-figure-wrap">
-      <BeforeAfter
-        beforeSrc="/images/demo-before.jpg"
-        afterSrc="/images/demo-after.jpg"
-        beforeSize="125 KB"
-        afterSize="46 KB"
-        savings="−63%"
-      />
-      <p class="ba-hint text-caption-mono" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"/>
-          <polyline points="9 18 3 12 9 6" transform="translate(9 0)"/>
-        </svg>
-        {isEn ? 'Drag · or use ← →' : p('home.compare.dragHint')}
-      </p>
-    </Reveal>
-  </div>
-</section>
-
-<!-- ============================================================
-     UPCOMING TOOLS
-     ============================================================ -->
-<section class="band band-soft">
-  <div class="container stack stack-3xl">
-    <SectionHeader eyebrow={isEn ? 'Coming next' : p('home.comingNext.eyebrow')} leadMaxWidth="600px">
-      <h2 class="text-display-lg">{isEn ? 'One toolkit. Many tools.' : p('home.comingNext.title')}</h2>
-      <p class="lead">
-        {isEn ? 'Image Compressor is the first of many. Every tool follows the same rules: browser-native, no sign-up.' : p('home.comingNext.body')}
-      </p>
-    </SectionHeader>
-
-    <div class="upcoming-grid">
-      {upcoming.map((t, i) => (
-        <Reveal delay={i * 60}>
-          <article class="upcoming-card">
-            <header class="upcoming-head">
-              <Badge
-                eyebrow={t.status}
-                tone={t.status === 'Next' ? 'info' : t.status === 'Soon' ? 'warning' : 'neutral'}
-              >
-                {t.title}
-              </Badge>
-            </header>
-            <p class="text-body-sm" style="color:var(--color-body);">{t.body}</p>
-          </article>
-        </Reveal>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     FAQ
-     ============================================================ -->
-<section class="band band-canvas" id="faq">
-  <div class="container faq-container stack stack-3xl">
-    <SectionHeader eyebrow={isEn ? 'FAQ' : p('faq.title')} leadMaxWidth="560px">
-      <h2 class="text-display-lg">{isEn ? 'Frequently asked.' : p('faq.title')}</h2>
-      <p class="lead">
-        {isEn ? "Quick answers to the questions we get most. If yours isn't here, the privacy page has the long version." : 'सबसे ज़्यादा पूछे जाने वाले सवालों के जवाब।'}
-      </p>
-    </SectionHeader>
-    <Reveal>
-      <FAQ items={faqItems} />
-    </Reveal>
-    <div style="text-align:center;">
-      <Button label={isEn ? 'Read the full privacy story' : p('footer.privacy')} href={isEn ? '/legal/privacy/' : `/${lang}/legal/privacy/`} variant="secondary" size="md" />
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================
-     LANGUAGE — global audience
-     ============================================================ -->
-<section class="band band-soft lang-band">
-  <div class="container" style="text-align:center;">
-    <Reveal>
-      <p class="text-caption-mono lang-eyebrow">{p('lang.heading')}</p>
-    </Reveal>
-    <Reveal delay={60}>
-      <div class="lang-grid">
-        {LANG_CODES.map((l) => {
-          const info = langInfo[l] || { label: l.toUpperCase(), flag: '' };
-          const active = l === lang;
-          const href = l === 'en' ? '/' : `/${l}/`;
-          return active
-            ? (
-              <span class="lang-chip lang-chip-active">
-                <span class="lang-chip-code">{l.toUpperCase()}</span>
-                {info.label}
-                <span class="lang-chip-badge">{p('lang.now')}</span>
-              </span>
-            )
-            : (
-              <a href={href} class="lang-chip lang-chip-link">
-                <span class="lang-chip-code">{l.toUpperCase()}</span>
-                {info.label}
-                <span class="lang-chip-badge">{p('lang.soon')}</span>
-              </a>
-            );
-        })}
-      </div>
-    </Reveal>
-  </div>
-</section>
-
-<!-- ============================================================
-     FINAL CTA — polarity-flipped dark band
-     ============================================================ -->
-<section class="band cta-band">
-  <MeshGradient intensity="ambient" />
-
-  <div class="container cta-inner">
-    <Reveal>
-      <p class="text-caption-mono cta-eyebrow">{p('cta.eyebrow')}</p>
-      <h2 class="text-display-xl cta-title">
-        {p('cta.title')}
-      </h2>
-      <p class="text-body-lg cta-sub">
-        {p('cta.sub')}
-      </p>
-      <div class="cta-actions">
-        <Button label={p('cta.button')} href={isEn ? '/compressor/' : `/${lang}/compressor/`} variant="secondary" size="lg" class="btn-on-dark">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </Button>
-        <Button label={p('nav.faq')} href={isEn ? '/faq/' : `/${lang}/faq/`} variant="ghost" size="lg" class="cta-ghost" />
-      </div>
-    </Reveal>
-  </div>
-</section>
 
 <style>
-  /* ----------------------------------------------------------
-     HERO SEARCH
-     ---------------------------------------------------------- */
-  .hero-search {
-    position: relative;
-    max-width: 400px;
-    margin: var(--space-lg) auto 0;
+  .sb-home {
+    color: var(--ink);
   }
 
-  .hero-search-icon {
+  .sb-hero {
+    padding: 48px 0 32px;
+    text-align: center;
+  }
+
+  .sb-hero-h1 {
+    margin: 0 auto;
+    max-width: 24ch;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+
+  .sb-hero-sub {
+    margin: 1rem auto 0;
+    max-width: 46ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-3);
+  }
+
+  .sb-browser {
+    max-width: 720px;
+    margin: 0 auto;
+    position: relative;
+    padding-bottom: 44px;
+  }
+
+  .sb-window {
+    background: var(--card);
+    border: 1.5px solid var(--ink-3);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .sb-window-bar {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sb-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    display: inline-block;
+    flex: none;
+  }
+
+  .sb-url {
+    font-size: 0.75rem;
+    color: var(--ink-3);
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+  }
+
+  .sb-drop-zone {
+    margin: 18px;
+    border: 1.5px dashed var(--ink-3);
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .sb-drop-zone.is-dragging {
+    border-color: var(--cobalt);
+    background: color-mix(in oklab, var(--cobalt) 6%, transparent);
+  }
+
+  .sb-drop-zone:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 3px;
+  }
+
+  .sb-drop-icon {
+    display: block;
+    margin: 0 auto 12px;
+  }
+
+  .sb-drop-title {
+    margin: 0 0 16px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .sb-drop-button {
+    background: var(--cobalt);
+    color: var(--card);
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 24px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .sb-drop-button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  .sb-drop-note {
     position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--color-mute);
+    right: 0;
+    bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--coral);
+    font-size: 0.875rem;
+    font-weight: 600;
     pointer-events: none;
   }
 
-  .hero-search-input {
-    width: 100%;
-    padding: 12px 16px 12px 42px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-hairline);
-    background: var(--color-canvas);
-    color: var(--color-ink);
-    font-size: var(--text-body-sm);
-    font-family: inherit;
-    outline: none;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    -webkit-appearance: none;
+  .sb-drop-note-arrow {
+    flex: none;
   }
 
-  .hero-search-input:focus {
-    border-color: var(--color-link);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 15%, transparent), var(--shadow-2);
-  }
-
-  .hero-search-input::placeholder {
-    color: var(--color-mute);
-  }
-
-  /* ----------------------------------------------------------
-     TOOLS TABS + GRID
-     ---------------------------------------------------------- */
-  .home-tools {
-    padding: var(--space-4xl) 0 var(--space-5xl);
-  }
-
-  .home-tools-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-  }
-
-  .home-tools-link {
-    font-size: var(--text-body-sm);
-    color: var(--color-link);
-    text-decoration: none;
-  }
-
-  .home-tools-link:hover {
-    text-decoration: underline;
-  }
-
-  .tools-tabs {
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    background: var(--color-canvas-soft);
-    border-radius: var(--radius-pill);
-    width: fit-content;
-  }
-
-  .tools-tab {
-    appearance: none;
-    border: none;
-    padding: 8px 18px;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: var(--color-body);
-    font-family: inherit;
-    font-size: var(--text-body-sm);
-    font-weight: var(--weight-medium);
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .tools-tab:hover {
-    color: var(--color-ink);
-    background: color-mix(in srgb, var(--color-ink) 5%, transparent);
-  }
-
-  .tools-tab-active {
-    background: var(--color-canvas) !important;
-    color: var(--color-ink) !important;
-    box-shadow: var(--shadow-1);
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-sm);
-  }
-
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: var(--space-md) var(--space-lg);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-hairline);
-    background: var(--color-canvas);
-    text-decoration: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  }
-
-  .tool-card:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-1);
-    border-color: var(--color-hairline-strong);
-  }
-
-  .tool-card-dim {
-    opacity: 0.55;
-  }
-
-  .tool-card-dim:hover {
-    opacity: 1;
-  }
-
-  .tool-card-badge {
-    font-size: 10px;
-    font-family: var(--font-mono);
-    letter-spacing: 0.08em;
-    color: var(--color-mute);
-    text-transform: uppercase;
-  }
-
-  .tool-card-label {
-    margin: 0;
-    color: var(--color-ink);
-  }
-
-  .tool-card-desc {
-    margin: 0;
-    color: var(--color-body);
-    line-height: 1.4;
-  }
-
-  .tool-card-status {
-    font-size: 11px;
-    color: var(--color-mute);
-    margin-top: 2px;
-  }
-
-  .tools-pagination {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-md);
-  }
-
-  .tools-pagination-count {
-    color: var(--color-mute);
-  }
-
-  .tools-pagination-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-  }
-
-  .tools-page-btn {
-    appearance: none;
-    border: 1px solid var(--color-hairline);
-    background: var(--color-canvas);
-    color: var(--color-ink);
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    font-family: inherit;
-    font-size: var(--text-body-sm);
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-
-  .tools-page-btn:hover:not(:disabled) {
-    background: var(--color-canvas-soft);
-    border-color: var(--color-hairline-strong);
-  }
-
-  .tools-page-btn:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-
-  .tools-page-numbers {
-    display: flex;
-    gap: 4px;
-  }
-
-  .tools-page-num {
-    appearance: none;
-    border: 1px solid transparent;
-    background: transparent;
-    color: var(--color-body);
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-full);
-    font-family: inherit;
-    font-size: var(--text-body-sm);
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .tools-page-num:hover {
-    background: var(--color-canvas-soft);
-    color: var(--color-ink);
-  }
-
-  .tools-page-num-active {
-    background: var(--color-primary) !important;
-    color: var(--color-on-primary) !important;
-    border-color: var(--color-primary);
-  }
-
-  @media (max-width: 900px) {
-    .tools-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  @media (max-width: 500px) {
-    .tools-grid { grid-template-columns: 1fr; }
-    .tools-tabs { flex-wrap: wrap; width: 100%; justify-content: center; }
-  }
-
-  /* ----------------------------------------------------------
-     TOOL PICKER OVERLAY
-     ---------------------------------------------------------- */
-  .tool-picker-overlay {
+  .sb-picker-overlay {
     position: fixed;
     inset: 0;
-    z-index: 1000;
+    z-index: 60;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--space-md);
+    padding: 20px;
+    background: color-mix(in oklab, var(--ink) 32%, transparent);
   }
 
-  .tool-picker-overlay[hidden] {
+  .sb-picker-overlay[hidden] {
     display: none;
   }
 
-  .tool-picker-backdrop {
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--color-ink) 45%, transparent);
-    backdrop-filter: blur(4px);
-  }
-
-  .tool-picker {
-    position: relative;
-    max-width: 600px;
+  .sb-picker-panel {
     width: 100%;
-    max-height: 80vh;
-    overflow-y: auto;
-    padding: var(--space-2xl);
-    background-color: var(--color-canvas);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-4);
-    animation: picker-in 0.25s var(--ease-out-quart) both;
+    max-width: 640px;
+    max-height: 85vh;
+    overflow: auto;
+    background: var(--card);
+    border: 1.5px solid var(--ink-3);
+    border-radius: 16px;
+    padding: 24px;
   }
 
-  @keyframes picker-in {
-    from {
-      opacity: 0;
-      transform: scale(0.95) translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
+  .sb-picker-title {
+    margin: 0 0 16px;
+    font-size: 1.125rem;
+    font-weight: 700;
   }
 
-  .tool-picker-heading {
-    text-align: center;
-  }
-
-  .tool-picker-title { margin: 0; }
-  .tool-picker-sub { margin: var(--space-xs) 0 0; color: var(--color-body); }
-
-  .tool-picker-grid {
+  .sb-picker-grid {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-sm);
+    gap: 10px;
   }
 
-  .tool-picker-card {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: var(--space-md);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-hairline);
-    background: var(--color-canvas);
-    text-decoration: none;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-  }
-
-  .tool-picker-card:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-1);
-    border-color: var(--color-hairline-strong);
-  }
-
-  .tool-picker-card:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-tight);
-  }
-
-  .tool-picker-card-icon {
-    width: 32px;
-    height: 32px;
+  .sb-picker-link {
     display: flex;
     align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    background: var(--color-canvas-soft);
-    color: var(--color-ink);
-    margin-bottom: 2px;
+    gap: 10px;
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9375rem;
   }
 
-  .tool-picker-card-label { margin: 0; font-weight: var(--weight-medium); color: var(--color-ink); }
-  .tool-picker-card-desc { margin: 0; color: var(--color-body); }
+  .sb-picker-link:hover {
+    border-color: var(--ink-3);
+  }
 
-  .tool-picker-cancel {
-    background: none;
-    border: none;
-    padding: var(--space-sm);
-    color: var(--color-mute);
+  .sb-picker-link:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
+  }
+
+  .sb-picker-cancel {
+    width: 100%;
+    padding: 10px 16px;
+    background: var(--paper-2);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
     cursor: pointer;
-    font: inherit;
-    font-size: var(--text-body-sm);
-    text-align: center;
-    width: 100%;
   }
 
-  .tool-picker-cancel:hover { color: var(--color-body); }
-
-  @media (max-width: 480px) {
-    .tool-picker-grid { grid-template-columns: 1fr; }
+  .sb-picker-cancel:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
   }
 
-  /* ----------------------------------------------------------
-     HERO
-     ---------------------------------------------------------- */
-  .hero {
-    position: relative;
-    padding: var(--space-5xl) 0 var(--space-3xl);
-    background-color: var(--color-canvas);
-    overflow: hidden;
-    isolation: isolate;
+  .sb-tools {
+    max-width: 1120px;
+    margin: 44px auto 0;
+    padding: 0 20px 56px;
   }
 
-  .hero-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--space-sm);
-  }
-
-  .hero-badge { margin-bottom: 0; }
-
-  .hero-title {
+  .sb-section-h2 {
     margin: 0;
-    max-width: 18ch;
-    color: var(--color-ink);
-    text-wrap: balance;
+    text-align: center;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-weight: 700;
   }
 
-  .hero-subtitle {
-    margin: 0;
-    color: var(--color-body);
-    max-width: 56ch;
-  }
-
-  .hero-actions {
+  .sb-filter-bar {
     display: flex;
-    align-items: center;
-    gap: var(--space-sm);
     flex-wrap: wrap;
     justify-content: center;
-    margin-top: 0;
+    gap: 8px;
+    margin: 20px 0 24px;
   }
 
-  .hero-drop {
-    margin-top: var(--space-sm);
-    width: 100%;
+  .sb-pill {
+    padding: 6px 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
-  .hero-links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
-    justify-content: center;
+  .sb-pill.is-active {
+    background: var(--cobalt);
+    color: var(--card);
+    border-color: var(--cobalt);
   }
 
-  .hero-link {
-    color: var(--color-mute);
-    text-decoration: none;
-    font-size: var(--fs-sm);
-    transition: color var(--dur-fast) var(--ease-out-quart);
+  .sb-pill:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
   }
 
-  .hero-link:hover { color: var(--color-ink); }
-
-  .hero-link:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-tight);
-    border-radius: var(--radius-xs);
-  }
-
-  .hero-link-sep {
-    color: var(--color-hairline);
-    font-size: var(--fs-sm);
-    user-select: none;
-  }
-
-  /* ----------------------------------------------------------
-     BAND PRIMITIVES
-     ---------------------------------------------------------- */
-  .band { position: relative; padding: var(--space-5xl) 0; }
-  .band-soft { background-color: var(--color-canvas-soft); }
-  .band-canvas { background-color: var(--color-canvas); }
-
-  .band-hero {
-    padding: calc(var(--space-6xl) + var(--space-3xl)) 0 var(--space-6xl);
-  }
-
-  .band[id] { scroll-margin-top: 80px; }
-
-  /* ----------------------------------------------------------
-     WHY GRID
-     ---------------------------------------------------------- */
-  .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-lg);
-  }
-
-  /* ----------------------------------------------------------
-     FEATURE GRID
-     ---------------------------------------------------------- */
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-xl) var(--space-2xl);
-  }
-
-  .feature {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    padding: var(--space-md);
-    margin: -var(--space-md);
-    border-radius: var(--radius-md);
-    transition: transform var(--dur-base) var(--ease-out-quart), background-color var(--dur-base) var(--ease-out-quart);
-  }
-
-  .feature:hover {
-    transform: translateY(-2px);
-    background-color: var(--color-canvas-soft);
-  }
-
-  .feature-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--radius-md);
-    background-color: var(--color-canvas-soft);
-    border: 1px solid var(--color-hairline);
-    color: var(--color-ink);
-    margin-bottom: var(--space-xs);
-    transition: transform var(--dur-base) var(--ease-spring), border-color var(--dur-base) var(--ease-out-quart), color var(--dur-base) var(--ease-out-quart);
-  }
-
-  .feature:hover .feature-icon {
-    transform: rotate(-4deg) scale(1.04);
-    border-color: var(--color-hairline-strong);
-    color: var(--color-link);
-  }
-
-  .feature-icon svg { width: 18px; height: 18px; }
-
-  .feature h3 { margin: 0; color: var(--color-ink); letter-spacing: -0.01em; }
-  .feature p { margin: 0; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .feature, .feature-icon { transition: none; }
-  }
-
-  /* ----------------------------------------------------------
-     STEPS
-     ---------------------------------------------------------- */
-  .steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .sb-tool-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-lg);
-    align-items: stretch;
+    gap: 14px;
   }
 
-  .step-wrap { display: contents; }
-
-  .step {
-    position: relative;
-    padding: var(--space-xl);
-    background-color: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-2);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    height: 100%;
-    transition: transform var(--dur-base) var(--ease-out-quart), box-shadow var(--dur-base) var(--ease-out-quart), border-color var(--dur-base) var(--ease-out-quart);
-  }
-
-  .step:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-3);
-    border-color: var(--color-hairline-strong);
-  }
-
-  .step-num {
-    color: var(--color-mute);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-feature-settings: var(--tnum);
-    font-weight: var(--weight-medium);
-  }
-
-  .step h3 { margin: 0; text-wrap: balance; }
-  .step p { margin: 0; }
-
-  .step-connector {
-    position: absolute;
-    top: 50%;
-    right: calc(var(--space-lg) * -1 + 8px);
-    transform: translate(50%, -50%);
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius-full);
-    background-color: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    color: var(--color-mute);
+  .sb-tool-card {
     display: flex;
     align-items: center;
-    justify-content: center;
-    z-index: 1;
-    transition: transform var(--dur-base) var(--ease-out-quart), color var(--dur-base) var(--ease-out-quart);
+    gap: 10px;
+    padding: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 150ms ease, transform 150ms ease;
   }
 
-  .step:hover + .step-connector { color: var(--color-link); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .step, .step-connector { transition: none; }
+  .sb-tool-card:hover {
+    border-color: var(--ink-3);
+    transform: translateY(-1px);
   }
 
-  /* ----------------------------------------------------------
-     BEFORE / AFTER
-     ---------------------------------------------------------- */
-  .ba-band {
-    padding-top: var(--space-5xl);
-    padding-bottom: var(--space-5xl);
+  .sb-tool-card:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
   }
 
-  .ba-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: var(--space-4xl);
-    align-items: center;
+  .sb-tool-name {
+    font-weight: 700;
+    font-size: 0.9375rem;
   }
 
-  .ba-copy {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
+  .sb-safe {
+    max-width: 1120px;
+    margin: 0 auto 56px;
+    padding: 24px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
   }
 
-  .ba-copy h2 { margin: 0; }
-
-  .ba-stats {
+  .sb-safe-links {
     list-style: none;
-    margin: var(--space-lg) 0 0;
+    margin: 0 0 16px;
     padding: 0;
     display: flex;
-    gap: var(--space-xl);
-  }
-
-  .ba-stat {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .ba-stat-value {
-    color: var(--color-ink);
-    font-feature-settings: var(--tnum);
-    background: linear-gradient(100deg, var(--color-ink), color-mix(in srgb, var(--color-ink) 70%, var(--color-link)));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .ba-stat-label {
-    color: var(--color-mute);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: var(--weight-medium);
-  }
-
-  .ba-figure-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    align-items: stretch;
-  }
-
-  .ba-hint {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    color: var(--color-mute);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    align-self: center;
-    margin: 0;
-  }
-
-  .ba-hint svg { flex-shrink: 0; }
-
-  .upcoming-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
-  }
-
-  .upcoming-card {
-    padding: var(--space-lg);
-    background-color: var(--color-canvas);
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-2);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    transition: transform var(--dur-base) var(--ease-out-quart), box-shadow var(--dur-base) var(--ease-out-quart), border-color var(--dur-base) var(--ease-out-quart);
-  }
-
-  .upcoming-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-3);
-    border-color: var(--color-hairline-strong);
-  }
-
-  .upcoming-head { display: flex; align-items: center; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .upcoming-card { transition: none; }
-  }
-
-  /* ----------------------------------------------------------
-     FAQ
-     ---------------------------------------------------------- */
-  .faq-container {
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  /* ----------------------------------------------------------
-     LANGUAGE
-     ---------------------------------------------------------- */
-  .lang-band { padding: var(--space-4xl) 0; }
-
-  .lang-eyebrow {
-    color: var(--color-mute);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: var(--space-lg);
-  }
-
-  .lang-grid {
-    display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-sm);
+    gap: 8px;
   }
 
-  .lang-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-full);
-    border: 1px solid var(--color-hairline);
-    background-color: var(--color-canvas);
-    font-size: var(--font-size-sm);
-    color: var(--color-mute);
-  }
-
-  .lang-chip-active {
-    border-color: var(--color-link);
-    color: var(--color-ink);
-    font-weight: var(--weight-medium);
-  }
-
-  .lang-chip-link {
+  .sb-safe-link {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
     text-decoration: none;
-    cursor: pointer;
-    transition: border-color var(--dur-fast) var(--ease-out-quart), transform var(--dur-fast) var(--ease-out-quart), color var(--dur-fast) var(--ease-out-quart);
+    font-size: 0.8125rem;
+    font-weight: 600;
   }
 
-  .lang-chip-link:hover {
-    border-color: var(--color-hairline-strong);
-    transform: translateY(-1px);
-    color: var(--color-ink);
+  .sb-safe-link:hover {
+    border-color: var(--ink-3);
   }
 
-  .lang-chip-code {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 18px;
-    border-radius: var(--radius-xs);
-    background-color: var(--color-canvas-soft);
-    font-size: 10px;
-    font-weight: var(--weight-semibold);
-    letter-spacing: 0.04em;
-    color: var(--color-body);
+  .sb-safe-link:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 2px;
   }
 
-  .lang-chip-active .lang-chip-code {
-    background-color: var(--color-link-bg-soft);
-    color: var(--color-link-deep);
-  }
-
-  [data-theme="dark"] .lang-chip-active .lang-chip-code { color: var(--color-link); }
-
-  .lang-chip-badge {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-mute);
-  }
-
-  .lang-chip-active .lang-chip-badge {
-    color: var(--color-link-deep);
-    font-weight: var(--weight-semibold);
-  }
-
-  [data-theme="dark"] .lang-chip-active .lang-chip-badge { color: var(--color-link); }
-
-  /* ----------------------------------------------------------
-     CTA
-     ---------------------------------------------------------- */
-  .cta-band {
-    position: relative;
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .cta-inner {
-    position: relative;
-    z-index: 1;
+  .sb-trust {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--space-md);
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .cta-eyebrow {
-    color: color-mix(in srgb, var(--color-on-primary) 60%, transparent);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 0;
-  }
-
-  .cta-title {
-    margin: 0;
-    color: var(--color-on-primary);
-    max-width: 18ch;
-  }
-
-  .cta-sub {
-    margin: 0;
-    color: color-mix(in srgb, var(--color-on-primary) 75%, transparent);
-    max-width: 48ch;
-  }
-
-  .cta-actions {
-    margin-top: var(--space-md);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 8px 20px;
+    font-size: 0.8125rem;
+    color: var(--ink-3);
   }
 
-  .cta-ghost { color: var(--color-on-primary) !important; }
-
-  .cta-ghost:hover:not(:disabled):not([aria-disabled="true"]) {
-    background-color: color-mix(in srgb, var(--color-on-primary) 10%, transparent) !important;
+  .sb-trust li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  /* ----------------------------------------------------------
-     RESPONSIVE
-     ---------------------------------------------------------- */
-  @media (max-width: 1023px) {
-    .why-grid,
-    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .sb-trust li + li::before {
+    content: '·';
+    color: var(--ink-3);
+  }
 
-    .steps { grid-template-columns: repeat(2, 1fr); }
-    .step-connector { display: none; }
+  @media (max-width: 900px) {
+    .sb-tool-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 
-    .ba-grid {
+  @media (max-width: 540px) {
+    .sb-tool-grid {
       grid-template-columns: 1fr;
-      gap: var(--space-2xl);
     }
 
-    .upcoming-grid { grid-template-columns: repeat(2, 1fr); }
-  }
+    .sb-picker-grid {
+      grid-template-columns: 1fr;
+    }
 
-  @media (max-width: 600px) {
-    .hero { padding: var(--space-3xl) 0 var(--space-2xl); }
-    .hero-title { max-width: 100%; }
+    .sb-drop-note {
+      position: static;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
 
-    .band { padding: var(--space-4xl) 0; }
-
-    .why-grid,
-    .feature-grid,
-    .steps,
-    .upcoming-grid { grid-template-columns: 1fr; }
-
-    .ba-stats { flex-wrap: wrap; gap: var(--space-lg); }
-    .cta-title { max-width: 100%; }
-  }
-
-  .hero-badge-count {
-    font-variant-numeric: tabular-nums;
+    .sb-browser {
+      padding-bottom: 0;
+    }
   }
 </style>
-
-<script is:inline>
-  (function() {
-    const slides = JSON.parse(document.getElementById('hero-slide-data')?.textContent || '[]');
-    if (slides.length < 2) return;
-    const titleEl = document.querySelector('[data-slide-title]');
-    const descEl = document.querySelector('[data-slide-desc]');
-    const btnEl = document.querySelector('[data-slide-btn]');
-    if (!titleEl || !descEl || !btnEl) return;
-    let i = 0;
-    const tick = () => {
-      i = (i + 1) % slides.length;
-      const s = slides[i];
-      titleEl.textContent = s.n;
-      descEl.textContent = s.d;
-      btnEl.setAttribute('href', s.h);
-    };
-    setInterval(tick, 3000);
-  })();
-</script>

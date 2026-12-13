@@ -1,91 +1,82 @@
-/* Sketchbook theme tokens */
+/* Sketchbook design tokens, typography, and surface primitives. */
 
 :root,
 [data-theme="light"] {
-  --paper: #F7F5EE;
-  --paper-2: #EFECE2;
-  --card: #FFFFFF;
-  --ink: #16181D;
-  --ink-2: #3F4450;
-  --ink-3: #5E6470;
-  --line: #E4E0D4;
-  --line-strong: #C9C3B2;
-  --cobalt: #1F3FD1;
-  --cobalt-700: #1832A8;
-  --cobalt-soft: #E8EDFB;
-  --sun: #FFD84D;
-  --coral: #E4572E;
-  --ok: #1E7A46;
-  --ok-soft: #E6F4EC;
-  --err: #C42B2B;
-  --err-soft: #FDECEC;
+  --paper: #faf7f0;
+  --paper-2: #f2ede2;
+  --card: #ffffff;
+  --ink: #16181d;
+  --ink-2: #3a3f4a;
+  --ink-3: #6b7280;
+  --line: #e3dccb;
+  --line-strong: #c9c0ac;
+  --cobalt: #2b4bf2;
+  --cobalt-700: #1e36c4;
+  --cobalt-soft: #e4e9ff;
+  --sun: #ffe27a;
+  --coral: #f26d5b;
+  --ok: #1e9e6a;
+  --ok-soft: #e3f6ee;
+  --err: #d93a2b;
+  --err-soft: #fde8e5;
 
-  --color-canvas: var(--paper);
-  --color-canvas-soft: var(--paper-2);
-  --color-canvas-soft-2: var(--paper-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
   --color-ink: var(--ink);
-  --color-body: var(--ink-2);
-  --color-mute: var(--ink-3);
-  --color-hairline: var(--line);
-  --color-hairline-strong: var(--line-strong);
-  --color-primary: var(--cobalt);
-  --color-on-primary: #FFFFFF;
-  --color-link: var(--cobalt);
-  --color-link-deep: var(--cobalt-700);
-  --color-link-bg-soft: var(--cobalt-soft);
-  --color-success: var(--ok);
-  --color-error: var(--err);
-  --color-error-soft: var(--err-soft);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-700: var(--cobalt-700);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-sun: var(--sun);
+  --color-coral: var(--coral);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-err: var(--err);
+  --color-err-soft: var(--err-soft);
+
+  --font-display: ui-serif, "Iowan Old Style", Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --font-hand: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
-  --paper: #141518;
-  --paper-2: #1C1E23;
-  --card: #22252B;
-  --ink: #F4F2EB;
-  --ink-2: #C2C0B8;
-  --ink-3: #8F8E87;
-  --line: #31343D;
-  --line-strong: #454955;
-  --cobalt: #5C7CFA;
-  --cobalt-700: #748FFC;
-  --cobalt-soft: #1E2749;
-  --sun: #E6BF35;
-  --coral: #FF7852;
-  --ok: #38B26A;
-  --ok-soft: #142D1F;
-  --err: #F06565;
-  --err-soft: #361919;
+  --paper: #14161a;
+  --paper-2: #1b1e24;
+  --card: #1f232a;
+  --ink: #f5f3ee;
+  --ink-2: #c6c2b8;
+  --ink-3: #8b8779;
+  --line: #2c313a;
+  --line-strong: #3d434e;
+  --cobalt: #6c8bff;
+  --cobalt-700: #5a7bff;
+  --cobalt-soft: #232b45;
+  --sun: #ffe27a;
+  --coral: #ff8574;
+  --ok: #4ed8a0;
+  --ok-soft: #17352a;
+  --err: #ff7a6b;
+  --err-soft: #3a1d1a;
 
-  --color-canvas: var(--paper);
-  --color-canvas-soft: var(--paper-2);
-  --color-canvas-soft-2: var(--paper-2);
-  --color-ink: var(--ink);
-  --color-body: var(--ink-2);
-  --color-mute: var(--ink-3);
-  --color-hairline: var(--line);
-  --color-hairline-strong: var(--line-strong);
-  --color-primary: var(--cobalt);
-  --color-on-primary: #141518;
-  --color-link: var(--cobalt);
-  --color-link-deep: var(--cobalt-700);
-  --color-link-bg-soft: var(--cobalt-soft);
-  --color-success: var(--ok);
-  --color-error: var(--err);
-  --color-error-soft: var(--err-soft);
-}
-
-:root {
-  --font-display: "Bricolage Grotesque", "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-hand: "Caveat", cursive;
+  color-scheme: dark;
 }
 
 body {
+  margin: 0;
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
@@ -95,38 +86,152 @@ h3,
 .text-display-lg,
 .text-display-md {
   font-family: var(--font-display);
-  letter-spacing: -0.025em;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+
+h1,
+.text-display-xl {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.text-display-lg {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+}
+
+h2,
+.text-display-md {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+h3 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--cobalt);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .sketch-highlight {
   background: var(--sun);
-  color: #16181D;
-  padding: 0 0.2em;
-  border-radius: 4px;
+  color: #16181d;
+  padding: 0.04em 0.25em;
+  border-radius: 6px;
+  display: inline-block;
+  transform: rotate(-0.6deg);
 }
 
 .sketch-note {
   font-family: var(--font-hand);
   color: var(--coral);
-  font-size: 1.15rem;
-  transform: rotate(-2deg);
+  font-size: 1.25rem;
+  line-height: 1.1;
+  transform: rotate(-3deg);
   display: inline-block;
 }
 
+.sketch-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1.25px solid var(--line-strong);
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.sketch-card:hover {
+  border-color: var(--cobalt);
+  transform: translateY(-1px);
+}
+
+.sketch-pill {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-3);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sketch-pill.is-active {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff;
+}
+
 .ad-slot {
-  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 7.5rem;
+  padding: 16px;
   background: var(--paper-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--ink-3);
   text-align: center;
 }
 
 .ad-slot-label {
-  display: block;
+  font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-3);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
+  color: var(--ink-3);
+}
+
+.results-btn-primary,
+.btn-primary,
+button[type="submit"] {
+  background-color: var(--cobalt);
+  color: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--cobalt);
+  padding: 10px 18px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.results-btn-primary:hover,
+.btn-primary:hover,
+button[type="submit"]:hover {
+  background-color: var(--cobalt-700);
+  border-color: var(--cobalt-700);
+}
+
+.results-btn-primary:disabled,
+.btn-primary:disabled,
+button[type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }

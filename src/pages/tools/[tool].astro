@@ -13,26 +13,13 @@ import WatermarkTool from '../../components/tools/WatermarkTool.astro';
 import MetadataTool from '../../components/tools/MetadataTool.astro';
 import PassportTool from '../../components/tools/PassportTool.astro';
 import HeicConverterTool from '../../components/tools/HeicConverterTool.astro';
-import SignatureTool from '../../components/tools/SignatureTool.astro';
 import ImageToPdfTool from '../../components/tools/ImageToPdfTool.astro';
 import CircleCropTool from '../../components/tools/CircleCropTool.astro';
 import ImageRedactorTool from '../../components/tools/ImageRedactorTool.astro';
-import SharpenTool from '../../components/tools/SharpenTool.astro';
-import BlurImageTool from '../../components/tools/BlurImageTool.astro';
 import ColorPickerTool from '../../components/tools/ColorPickerTool.astro';
-import DominantColorExtractorTool from '../../components/tools/DominantColorExtractorTool.astro';
 import SVGOptimizerTool from '../../components/tools/SVGOptimizerTool.astro';
-import DenoiseImageTool from '../../components/tools/DenoiseImageTool.astro';
 import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
-import BatchRenamerTool from '../../components/tools/BatchRenamerTool.astro';
-import ColorCorrectionTool from '../../components/tools/ColorCorrectionTool.astro';
 import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
-import ArtFilterTool from '../../components/tools/ArtFilterTool.astro';
-import MemeGeneratorTool from '../../components/tools/MemeGeneratorTool.astro';
-import AspectRatioTool from '../../components/tools/AspectRatioTool.astro';
-import ImageToBase64Tool from '../../components/tools/ImageToBase64Tool.astro';
-import QrCodeGeneratorTool from '../../components/tools/QrCodeGeneratorTool.astro';
-import ImageDimensionCheckerTool from '../../components/tools/ImageDimensionCheckerTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
@@ -111,46 +98,20 @@ if (!tool) {
           <><PassportTool /><ToolSeoContent toolId="passport" lang="en" /></>
         ) : tool.id === 'heic-converter' ? (
           <><HeicConverterTool /><ToolSeoContent toolId="heic-converter" lang="en" /></>
-        ) : tool.id === 'signature' ? (
-          <><SignatureTool /><ToolSeoContent toolId="signature" lang="en" /></>
         ) : tool.id === 'image-to-pdf' ? (
           <><ImageToPdfTool /><ToolSeoContent toolId="image-to-pdf" lang="en" /></>
         ) : tool.id === 'circle-crop' ? (
           <><CircleCropTool /><ToolSeoContent toolId="circle-crop" lang="en" /></>
         ) : tool.id === 'image-redactor' ? (
           <><ImageRedactorTool /><ToolSeoContent toolId="image-redactor" lang="en" /></>
-        ) : tool.id === 'sharpen' ? (
-          <><SharpenTool /><ToolSeoContent toolId="sharpen" lang="en" /></>
-        ) : tool.id === 'blur-image' ? (
-          <><BlurImageTool /><ToolSeoContent toolId="blur-image" lang="en" /></>
         ) : tool.id === 'color-picker' ? (
           <><ColorPickerTool /><ToolSeoContent toolId="color-picker" lang="en" /></>
-        ) : tool.id === 'dominant-color-extractor' ? (
-          <><DominantColorExtractorTool /><ToolSeoContent toolId="dominant-color-extractor" lang="en" /></>
         ) : tool.id === 'svg-optimizer' ? (
           <><SVGOptimizerTool /><ToolSeoContent toolId="svg-optimizer" lang="en" /></>
         ) : tool.id === 'ico-converter' ? (
           <><IcoConverterTool /><ToolSeoContent toolId="ico-converter" lang="en" /></>
-        ) : tool.id === 'batch-renamer' ? (
-          <><BatchRenamerTool /><ToolSeoContent toolId="batch-renamer" lang="en" /></>
-        ) : tool.id === 'denoiser' ? (
-          <><DenoiseImageTool /><ToolSeoContent toolId="denoiser" lang="en" /></>
-        ) : tool.id === 'color-correction' ? (
-          <><ColorCorrectionTool /><ToolSeoContent toolId="color-correction" lang="en" /></>
         ) : tool.id === 'background-remover' ? (
           <><BackgroundRemoverTool /><ToolSeoContent toolId="background-remover" lang="en" /></>
-        ) : tool.id === 'art-filter' ? (
-          <><ArtFilterTool /><ToolSeoContent toolId="art-filter" lang="en" /></>
-        ) : tool.id === 'meme-generator' ? (
-          <><MemeGeneratorTool /><ToolSeoContent toolId="meme-generator" lang="en" /></>
-        ) : tool.id === 'aspect-ratio-calculator' ? (
-          <><AspectRatioTool /><ToolSeoContent toolId="aspect-ratio-calculator" lang="en" /></>
-        ) : tool.id === 'image-to-base64' ? (
-          <><ImageToBase64Tool /><ToolSeoContent toolId="image-to-base64" lang="en" /></>
-        ) : tool.id === 'qr-code-generator' ? (
-          <><QrCodeGeneratorTool /><ToolSeoContent toolId="qr-code-generator" lang="en" /></>
-        ) : tool.id === 'image-dimension-checker' ? (
-          <><ImageDimensionCheckerTool /><ToolSeoContent toolId="image-dimension-checker" lang="en" /></>
         ) : (
           <>
             <ToolUpload {tool} />

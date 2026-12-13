@@ -1,691 +1,177 @@
 ---
-import Logo from '../brand/Logo.astro';
 import ThemeToggle from '../theme/ThemeToggle.astro';
-import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
-import { tools } from '../../lib/tools';
-import { useTranslations, langPath, removeLangPrefix, type LangCode } from '../../i18n';
 
 interface Props {
   currentPath?: string;
-  lang?: LangCode;
+  lang?: string;
 }
 
-const { currentPath = '/', lang = 'en' } = Astro.props;
-const _ = useTranslations(lang);
+const { currentPath, lang } = Astro.props;
 
-const stripSlash = (s: string) => s.length > 1 && s.endsWith('/') ? s.slice(0, -1) : s;
+const path = currentPath ?? Astro.url.pathname;
 
-const cleanPath = removeLangPrefix(stripSlash(currentPath));
+const links = [
+  { label: 'Tools', href: '/image-tools/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Guides', href: '/blog/' },
+  { label: 'About', href: '/about/' },
+];
 
-const isToolsActive = () => {
-  return cleanPath.startsWith('/image-tools') || cleanPath.startsWith('/compressor') || cleanPath.startsWith('/compress-') || cleanPath.startsWith('/tools/');
-};
-
-const isActive = (href: string) => {
-  const h = stripSlash(href);
-  return cleanPath === h || (h !== '/' && cleanPath.startsWith(h + '/'));
-};
-
-const comingSoonLinks = tools
-  .filter((t) => t.status === 'coming-soon')
-  .map((t) => ({ href: t.path, label: t.shortName ?? t.name }));
-
-const plannedLinks = tools
-  .filter((t) => t.status === 'planned')
-  .map((t) => ({ href: t.path, label: t.shortName ?? t.name }));
-
-const compressToolIds = new Set(['compressor', 'jpeg', 'png', 'webp', 'avif', 'bulk', 'target', 'discord', 'email', 'whatsapp', 'instagram']);
-const liveToolLinks = tools
-  .filter((t) => t.status === 'live' && !compressToolIds.has(t.id))
-  .map((t) => ({ href: t.path, label: t.shortName ?? t.name }));
+const isActive = (href: string) =>
+  path === href || (href !== '/' && path.startsWith(href));
 ---
 
-<header class="nav-bar">
-  <div class="nav-progress" data-nav-progress></div>
-  <nav class="nav-inner" aria-label="Main navigation">
-    <Logo />
-
-    <div class="nav-links">
-      <div class="nav-dropdown">
-        <button
-          type="button"
-          class:list={['nav-link nav-dropdown-trigger text-body-sm', { active: isToolsActive() }]}
-          aria-expanded="false"
-          aria-controls="tools-dropdown"
-          data-tools-trigger
-        >
-          {_('nav.tools')}
-          <svg class="dropdown-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
-        <div class="nav-dropdown-panel" id="tools-dropdown" data-tools-dropdown hidden>
-          <div class="dropdown-inner">
-            <a
-              href={langPath(lang, '/image-tools/')}
-              class:list={['dropdown-link dropdown-link-all text-body-sm-strong', { active: isActive('/image-tools/') }]}
-              aria-current={isActive('/image-tools/') ? 'page' : undefined}
-              data-astro-prefetch="hover"
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7"/>
-                <rect x="14" y="3" width="7" height="7"/>
-                <rect x="3" y="14" width="7" height="7"/>
-                <rect x="14" y="14" width="7" height="7"/>
-              </svg>
-              {_('nav.allTools')}
-            </a>
-
-            <div class="dropdown-group">
-              <span class="dropdown-group-label text-caption-mono">{_('nav.compressor')}</span>
-              <div class="dropdown-links">
-                <a
-                  href={langPath(lang, '/image-compressor/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/image-compressor/') }]}
-                  aria-current={isActive('/image-compressor/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.compressor')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-jpeg/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-jpeg/') }]}
-                  aria-current={isActive('/compress-jpeg/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.compressJpeg')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-png/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-png/') }]}
-                  aria-current={isActive('/compress-png/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.compressPng')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-webp/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-webp/') }]}
-                  aria-current={isActive('/compress-webp/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.compressWebp')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-avif/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-avif/') }]}
-                  aria-current={isActive('/compress-avif/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.compressAvif')}
-                </a>
-                <a
-                  href={langPath(lang, '/bulk-image-compressor/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/bulk-image-compressor/') }]}
-                  aria-current={isActive('/bulk-image-compressor/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.bulkCompressor')}
-                </a>
-                <a
-                  href={langPath(lang, '/image-compressor-100kb/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/image-compressor-100kb/') }]}
-                  aria-current={isActive('/image-compressor-100kb/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.compress100kb')}
-                </a>
-                <a
-                  href={langPath(lang, '/image-compressor-for-discord/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/image-compressor-for-discord/') }]}
-                  aria-current={isActive('/image-compressor-for-discord/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.discordCompressor')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-for-email/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-for-email/') }]}
-                  aria-current={isActive('/compress-for-email/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.emailCompressor')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-for-whatsapp/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-for-whatsapp/') }]}
-                  aria-current={isActive('/compress-for-whatsapp/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.whatsappCompressor')}
-                </a>
-                <a
-                  href={langPath(lang, '/compress-for-instagram/')}
-                  class:list={['dropdown-link text-body-sm', { active: isActive('/compress-for-instagram/') }]}
-                  aria-current={isActive('/compress-for-instagram/') ? 'page' : undefined}
-                  data-astro-prefetch="hover"
-                >
-                  {_('nav.instagramCompressor')}
-                </a>
-              </div>
-            </div>
-
-            <div class="dropdown-group">
-              <span class="dropdown-group-label text-caption-mono">{_('nav.moreTools')}</span>
-              <div class="dropdown-links">
-                {liveToolLinks.map((l) => (
-                  <a
-                    href={l.href}
-                    class:list={['dropdown-link text-body-sm', { active: isActive(l.href) }]}
-                    aria-current={isActive(l.href) ? 'page' : undefined}
-                    data-astro-prefetch="hover"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div class="dropdown-group">
-              <span class="dropdown-group-label text-caption-mono">{_('nav.comingSoon')}</span>
-              <div class="dropdown-links">
-                {comingSoonLinks.map((l) => (
-                  <a
-                    href={l.href}
-                    class:list={['dropdown-link text-body-sm', { active: isActive(l.href) }]}
-                    aria-current={isActive(l.href) ? 'page' : undefined}
-                    data-astro-prefetch="hover"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <div class="dropdown-group">
-              <span class="dropdown-group-label text-caption-mono">{_('nav.planned')}</span>
-              <div class="dropdown-links">
-                {plannedLinks.map((l) => (
-                  <a
-                    href={l.href}
-                    class:list={['dropdown-link text-body-sm', { active: isActive(l.href) }]}
-                    aria-current={isActive(l.href) ? 'page' : undefined}
-                    data-astro-prefetch="hover"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <a
-        href={langPath(lang, '/blog/')}
-        class:list={['nav-link text-body-sm', { active: isActive('/blog/') }]}
-        aria-current={isActive('/blog/') ? 'page' : undefined}
-        data-astro-prefetch="hover"
+<header class="sb-nav">
+  <nav class="sb-nav-inner" aria-label="Main navigation">
+    <a href="/" class="sb-brand">
+      <svg
+        class="sb-brand-mark"
+        width="28"
+        height="28"
+        viewBox="0 0 28 28"
+        role="img"
+        aria-label="toolbox image logo"
       >
-        {_('nav.blog')}
-      </a>
-      <a
-        href={langPath(lang, '/faq/')}
-        class:list={['nav-link text-body-sm', { active: isActive('/faq/') }]}
-        aria-current={isActive('/faq/') ? 'page' : undefined}
-        data-astro-prefetch="hover"
-      >
-        {_('nav.faq')}
-      </a>
-      <a
-        href={langPath(lang, '/about/')}
-        class:list={['nav-link text-body-sm', { active: isActive('/about/') }]}
-        aria-current={isActive('/about/') ? 'page' : undefined}
-        data-astro-prefetch="hover"
-      >
-        {_('nav.about')}
-      </a>
+        <rect width="28" height="28" rx="7" fill="#1F3FD1"></rect>
+        <rect x="6" y="10" width="16" height="3" rx="1.5" fill="#FFFFFF"></rect>
+        <rect x="6" y="16" width="16" height="3" rx="1.5" fill="#FFFFFF"></rect>
+      </svg>
+      <span>toolbox image</span>
+    </a>
+
+    <div class="sb-nav-links">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class:list={['sb-nav-link', { 'is-active': isActive(link.href) }]}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))
+      }
     </div>
 
-    <div class="nav-actions">
-      <LanguageSwitcher variant="nav" />
-      <a href={langPath(lang, '/contact/')} class="nav-link nav-link-cta text-body-sm-strong" data-astro-prefetch="hover">
-        {_('nav.contact')}
-      </a>
+    <div class="sb-nav-actions">
+      <a href="/image-tools/" class="sb-btn-outline">All tools</a>
       <ThemeToggle />
-      <button type="button" class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
     </div>
   </nav>
 </header>
 
-<script>
-  const nav = document.querySelector<HTMLElement>('.nav-bar');
-  if (nav) {
-    const progress = nav.querySelector<HTMLElement>('[data-nav-progress]');
-    if (progress) {
-      let navTimer = 0;
-      document.addEventListener('click', (e) => {
-        const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
-        if (link && link.href && link.href.startsWith(location.origin + '/') && link.href !== location.href) {
-          progress.classList.remove('nav-progress-done');
-          progress.style.width = '0%';
-          requestAnimationFrame(() => {
-            progress.style.width = '60%';
-          });
-          clearTimeout(navTimer);
-          navTimer = window.setTimeout(() => {
-            progress.style.width = '100%';
-          }, 300);
-        }
-      });
-      window.addEventListener('pageshow', () => {
-        progress.style.width = '100%';
-        progress.classList.add('nav-progress-done');
-      });
-    }
-
-    let ticking = false;
-    const updateScroll = () => {
-      nav.dataset.scrolled = window.scrollY > 8 ? 'true' : '';
-    };
-    document.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(() => { updateScroll(); ticking = false; });
-        ticking = true;
-      }
-    });
-    updateScroll();
-
-    const trigger = nav.querySelector<HTMLButtonElement>('[data-tools-trigger]');
-    const dropdown = nav.querySelector<HTMLElement>('[data-tools-dropdown]');
-    if (trigger && dropdown) {
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = trigger.getAttribute('aria-expanded') === 'true';
-        trigger.setAttribute('aria-expanded', String(!open));
-        dropdown.hidden = open;
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!nav.contains(e.target as Node)) {
-          trigger.setAttribute('aria-expanded', 'false');
-          dropdown.hidden = true;
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
-          trigger.setAttribute('aria-expanded', 'false');
-          dropdown.hidden = true;
-          trigger.focus();
-        }
-      });
-
-      dropdown.addEventListener('click', (e) => {
-        const link = (e.target as HTMLElement).closest('a');
-        if (link) {
-          trigger.setAttribute('aria-expanded', 'false');
-          dropdown.hidden = true;
-        }
-      });
-    }
-
-    const hamburger = nav.querySelector<HTMLButtonElement>('.nav-hamburger');
-    const navLinks = nav.querySelector<HTMLElement>('.nav-links');
-    if (hamburger && navLinks) {
-      hamburger.addEventListener('click', () => {
-        const open = hamburger.getAttribute('aria-expanded') === 'true';
-        hamburger.setAttribute('aria-expanded', String(!open));
-        navLinks.dataset.open = String(!open);
-      });
-      navLinks.addEventListener('click', (e) => {
-        const link = (e.target as HTMLElement).closest('a');
-        if (link) {
-          hamburger.setAttribute('aria-expanded', 'false');
-          navLinks.dataset.open = 'false';
-        }
-      });
-    }
-  }
-</script>
-
 <style>
-  .nav-bar {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    padding: 0 var(--space-lg);
-    background-color: var(--color-canvas);
-    border-bottom: 1px solid var(--color-hairline);
-    backdrop-filter: saturate(180%) blur(10px);
-    -webkit-backdrop-filter: saturate(180%) blur(10px);
-    transition:
-      border-color var(--dur-fast) var(--ease-out-quart),
-      box-shadow var(--dur-fast) var(--ease-out-quart);
+  .sb-nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
   }
 
-  [data-theme="dark"] .nav-bar {
-    background-color: color-mix(in srgb, var(--color-canvas) 80%, transparent);
-  }
-
-  .nav-bar[data-scrolled="true"] {
-    box-shadow: var(--shadow-2);
-    border-bottom-color: var(--color-hairline-strong);
-  }
-
-  .nav-inner {
-    width: 100%;
-    max-width: 1400px;
+  .sb-nav-inner {
+    max-width: 1120px;
     margin: 0 auto;
+    padding: 0 20px;
+    height: 68px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-lg);
+    gap: 16px;
   }
 
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-  }
-
-  .nav-link {
+  .sb-brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-xxs);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-full);
-    color: var(--color-body);
+    gap: 10px;
     text-decoration: none;
-    position: relative;
-    transition:
-      color var(--dur-fast) var(--ease-out-quart),
-      background-color var(--dur-fast) var(--ease-out-quart);
+    color: var(--ink);
+    font-family: 'Bricolage Grotesque', var(--font-sans, sans-serif);
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
-  .nav-link::before {
-    content: '';
-    position: absolute;
-    inset: auto var(--space-sm) calc(var(--space-xs) - 2px) var(--space-sm);
-    height: 1px;
-    background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform var(--dur-base) var(--ease-out-quart);
+  .sb-brand-mark {
+    display: block;
+    flex: 0 0 auto;
   }
 
-  .nav-link:hover {
-    color: var(--color-ink);
-    background-color: var(--color-canvas-soft);
-  }
-
-  .nav-link:hover::before {
-    transform: scaleX(0.6);
-  }
-
-  .nav-link:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-tight);
-    border-radius: var(--radius-full);
-  }
-
-  .nav-link.active,
-  .nav-link[aria-current="page"] {
-    color: var(--color-ink);
-    background-color: var(--color-canvas-soft);
-  }
-
-  .nav-link.active::before,
-  .nav-link[aria-current="page"]::before {
-    transform: scaleX(0.6);
-  }
-
-  .nav-link-cta {
-    color: var(--color-link);
-    padding-left: var(--space-md);
-    padding-right: var(--space-md);
-  }
-
-  .nav-link-cta:hover {
-    background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
-    color: var(--color-link-deep);
-  }
-
-  .nav-actions {
+  .sb-nav-links {
     display: flex;
     align-items: center;
-    gap: var(--space-xs);
+    gap: 24px;
   }
 
-  .nav-dropdown { position: static; }
-
-  .nav-dropdown-trigger {
-    cursor: pointer;
-    background: none;
-    border: none;
-    font: inherit;
-  }
-
-  .dropdown-arrow {
-    transition: transform var(--dur-base) var(--ease-out-quart);
-  }
-
-  .nav-dropdown-trigger[aria-expanded="true"] .dropdown-arrow {
-    transform: rotate(180deg);
-  }
-
-  .nav-dropdown-panel {
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    background-color: var(--color-canvas);
-    border-bottom: 1px solid var(--color-hairline);
-    box-shadow: var(--shadow-3);
-    padding: var(--space-lg) 0;
-    z-index: 99;
-  }
-
-  .dropdown-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-  }
-
-  .dropdown-link-all {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-full);
-    color: var(--color-link);
+  .sb-nav-link {
+    color: var(--ink);
     text-decoration: none;
-    width: fit-content;
-    transition:
-      color var(--dur-fast) var(--ease-out-quart),
-      background-color var(--dur-fast) var(--ease-out-quart);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 160ms ease, opacity 160ms ease;
   }
 
-  .dropdown-link-all:hover {
-    background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
-    color: var(--color-link-deep);
+  .sb-nav-link:hover {
+    opacity: 0.7;
   }
 
-  .dropdown-link-all.active,
-  .dropdown-link-all[aria-current="page"] {
-    color: var(--color-link-deep);
-    background-color: color-mix(in srgb, var(--color-link) 12%, transparent);
+  .sb-nav-link.is-active {
+    font-weight: 700;
+    border-bottom-color: var(--ink);
   }
 
-  .dropdown-group {
+  .sb-nav-link:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  .sb-nav-actions {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-  }
-
-  .dropdown-group-label {
-    color: var(--color-mute);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-  }
-
-  .dropdown-group-link {
-    text-decoration: none;
-    width: fit-content;
-    padding: var(--space-xxs) var(--space-sm);
-    border-radius: var(--radius-full);
-    transition:
-      color var(--dur-fast) var(--ease-out-quart),
-      background-color var(--dur-fast) var(--ease-out-quart);
-  }
-
-  .dropdown-group-link:hover {
-    color: var(--color-ink);
-    background-color: var(--color-canvas-soft);
-  }
-
-  .dropdown-group-link.active,
-  .dropdown-group-link[aria-current="page"] {
-    color: var(--color-link);
-    background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
-  }
-
-  .dropdown-links {
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xxs);
+    gap: 12px;
   }
 
-  .dropdown-link {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--space-xxs) var(--space-sm);
-    border-radius: var(--radius-full);
-    color: var(--color-body);
+  .sb-btn-outline {
+    border: 1.5px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 7px 15px;
+    font-weight: 600;
+    font-size: 14px;
     text-decoration: none;
     white-space: nowrap;
-    transition:
-      color var(--dur-fast) var(--ease-out-quart),
-      background-color var(--dur-fast) var(--ease-out-quart);
+    transition: background-color 160ms ease, color 160ms ease;
   }
 
-  .dropdown-link:hover {
-    color: var(--color-ink);
-    background-color: var(--color-canvas-soft);
+  .sb-btn-outline:hover {
+    background: var(--ink);
+    color: var(--paper);
   }
 
-  .dropdown-link.active,
-  .dropdown-link[aria-current="page"] {
-    color: var(--color-link);
-    background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
+  .sb-btn-outline:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
   }
 
-  .nav-hamburger {
-    display: none;
-    width: 44px;
-    height: 44px;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: var(--space-xxs);
-    background: transparent;
-    border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    padding: 10px;
-    transition: border-color var(--dur-fast) var(--ease-out-quart);
+  .sb-brand:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
-  .nav-hamburger:hover {
-    border-color: var(--color-hairline-strong);
-  }
-
-  .nav-hamburger:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-tight);
-  }
-
-  .hamburger-line {
-    display: block;
-    width: 100%;
-    height: 1.5px;
-    background-color: var(--color-ink);
-    border-radius: 1px;
-    transition: transform var(--dur-base) var(--ease-out-quart);
-  }
-
-  @media (max-width: 768px) {
-    .nav-bar { padding: 0 var(--space-md); }
-    .nav-links { display: none; }
-    .nav-links[data-open="true"] {
-      display: flex;
-      flex-direction: column;
-      position: absolute;
-      top: 64px;
-      left: 0;
-      right: 0;
-      background-color: var(--color-canvas);
-      border-bottom: 1px solid var(--color-hairline);
-      box-shadow: var(--shadow-3);
-      padding: var(--space-sm);
-      gap: var(--space-xs);
-      z-index: 99;
-    }
-    .nav-links[data-open="true"] .nav-link {
-      width: 100%;
-      justify-content: center;
-      padding: var(--space-sm) var(--space-md);
-    }
-    .nav-hamburger { display: flex; }
-
-    .nav-dropdown-panel {
-      position: static;
-      box-shadow: none;
-      border-bottom: none;
-      padding: var(--space-sm) 0;
+  @media (max-width: 640px) {
+    .sb-nav-links {
+      display: none;
     }
 
-    .dropdown-inner {
-      padding: 0;
-      gap: var(--space-sm);
+    .sb-nav-inner {
+      gap: 12px;
     }
 
-    .dropdown-group { gap: var(--space-xxs); }
-    .dropdown-links { flex-wrap: wrap; }
-  }
-
-  .nav-progress {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-link), var(--color-violet));
-    width: 0%;
-    z-index: 101;
-    transition: width 4s cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
-  }
-
-  .nav-progress-done {
-    transition: width 0.2s ease;
-    width: 100% !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .nav-link, .nav-link::before,
-    .hamburger-line,
-    .dropdown-arrow { transition: none; }
-    .nav-progress { display: none; }
+    .sb-brand span {
+      font-size: 16px;
+    }
   }
 </style>

@@ -1,242 +1,228 @@
 ---
-import Logo from '../brand/Logo.astro';
-import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
-import { useTranslations, langPath, type LangCode } from '../../i18n';
-
 interface Props {
-  class?: string;
-  lang?: LangCode;
+  lang?: string;
 }
 
-const { class: className = '', lang = 'en' } = Astro.props;
-const _ = useTranslations(lang);
+const { lang = 'en' } = Astro.props;
 
-const columns = [
-  {
-    label: _('footer.tools'),
-    links: [
-      { href: langPath(lang, '/compressor/'), label: _('nav.compressor') },
-      { href: langPath(lang, '/tools/rotator/'), label: _('tools.rotator') },
-      { href: langPath(lang, '/tools/converter/'), label: _('tools.converter') },
-      { href: langPath(lang, '/tools/resizer/'), label: _('tools.resizer') },
-      { href: langPath(lang, '/tools/cropper/'), label: _('tools.cropper') },
-      { href: langPath(lang, '/image-tools/'), label: _('nav.allTools') },
-    ],
-  },
-  {
-    label: _('footer.resources'),
-    links: [
-      { href: langPath(lang, '/blog/'), label: _('nav.blog') },
-      { href: langPath(lang, '/faq/'), label: _('nav.faq') },
-    ],
-  },
-  {
-    label: _('footer.company'),
-    links: [
-      { href: langPath(lang, '/about/'), label: _('nav.about') },
-      { href: langPath(lang, '/support/'), label: _('footer.support') },
-      { href: langPath(lang, '/contact/'), label: _('nav.contact') },
-      { href: langPath(lang, '/legal/privacy/'), label: _('footer.privacy') },
-      { href: langPath(lang, '/legal/terms/'), label: _('footer.terms') },
-    ],
-  },
+const toolLinks = [
+  { label: 'Compress', href: '/compressor/' },
+  { label: 'Convert', href: '/tools/converter/' },
+  { label: 'Resize', href: '/tools/resizer/' },
+  { label: 'Crop', href: '/tools/cropper/' },
+  { label: 'Remove Background', href: '/tools/background-remover/' },
+  { label: 'Image to PDF', href: '/tools/image-to-pdf/' },
+];
+
+const resourceLinks = [
+  { label: 'All Tools', href: '/image-tools/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'FAQ', href: '/faq/' },
+  { label: 'About', href: '/about/' },
+];
+
+const legalLinks = [
+  { label: 'Privacy Policy', href: '/legal/privacy/' },
+  { label: 'Terms', href: '/legal/terms/' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 const year = new Date().getFullYear();
 ---
 
-<footer class:list={['site-footer', className]}>
-  <div class="footer-inner container">
-    <div class="footer-brand">
-      <Logo size={20} />
-      <p class="text-caption footer-tagline">
-        {_('footer.tagline')}
-      </p>
+<footer class="footer" lang={lang}>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/" aria-label="ToolBox Image home">
+          <img
+            src="/images/toolbox-image.svg"
+            alt="ToolBox Image"
+            width="132"
+            height="28"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="footer-tagline">
+          Free browser-local image tools. Nothing leaves your device.
+        </p>
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-tools">
+        <h2 class="footer-heading" id="footer-tools">Tools</h2>
+        <ul class="footer-list">
+          {toolLinks.map((link) => (
+            <li>
+              <a class="footer-link" href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-resources">
+        <h2 class="footer-heading" id="footer-resources">Resources</h2>
+        <ul class="footer-list">
+          {resourceLinks.map((link) => (
+            <li>
+              <a class="footer-link" href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="footer-legal">
+        <h2 class="footer-heading" id="footer-legal">Legal</h2>
+        <ul class="footer-list">
+          {legalLinks.map((link) => (
+            <li>
+              <a class="footer-link" href={link.href}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
 
-    <div class="footer-columns">
-      {columns.map((col) => (
-        <div class="footer-column">
-          <h4 class="text-caption-mono footer-column-label">{col.label}</h4>
-          <ul class="footer-links">
-            {col.links.map((l) => (
-              <li><a href={l.href} class="text-body-sm footer-link" data-astro-prefetch="hover">{l.label}</a></li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <div class="footer-bottom container">
-    <p class="text-caption footer-copy">
-      &copy; {year} ToolBox Image. {_('footer.copyright')}
-    </p>
-    <div class="footer-bottom-right">
-      <LanguageSwitcher variant="footer" />
-      <p class="text-caption footer-status">
-        <span class="footer-status-dot" aria-hidden="true"></span>
-        {_('footer.status')}
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © {year} ToolBox Image. All processing happens locally in your browser.
       </p>
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    background-color: var(--color-canvas);
-    border-top: 1px solid var(--color-hairline);
-    padding: var(--space-4xl) 0 var(--space-xl);
-    margin-top: var(--space-5xl);
+  .footer {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    color: inherit;
+    font-family: inherit;
   }
 
   .footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-3xl);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 20px 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 32px;
   }
 
   .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: var(--space-sm);
-    max-width: 320px;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    border-radius: 4px;
+  }
+
+  .footer-logo img {
+    display: block;
+    width: 132px;
+    height: auto;
   }
 
   .footer-tagline {
-    color: var(--color-mute);
     margin: 0;
-    line-height: 1.5;
+    max-width: 34ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    opacity: 0.72;
+    text-wrap: pretty;
   }
 
-  .footer-columns {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-3xl);
+  .footer-col {
+    min-width: 0;
   }
 
-  .footer-column {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-  }
-
-  .footer-column-label {
-    text-transform: uppercase;
+  .footer-heading {
+    margin: 0 0 12px;
+    font-size: 0.8125rem;
+    font-weight: 600;
     letter-spacing: 0.06em;
-    color: var(--color-mute);
-    margin: 0;
-    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    opacity: 0.62;
   }
 
-  .footer-links {
+  .footer-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: 8px;
   }
 
   .footer-link {
-    color: var(--color-body);
-    text-decoration: none;
     display: inline-block;
     padding: 2px 0;
-    border-radius: var(--radius-xs);
-    transition:
-      color var(--dur-fast) var(--ease-out-quart),
-      transform var(--dur-fast) var(--ease-out-quart);
-    position: relative;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: inherit;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: opacity 0.18s ease, text-decoration-color 0.18s ease;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
   }
 
   .footer-link:hover {
-    color: var(--color-ink);
-    transform: translateX(2px);
+    opacity: 0.78;
+    text-decoration-color: currentColor;
   }
 
-  .footer-link:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-tight);
+  .footer-link:focus-visible,
+  .footer-logo:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   .footer-bottom {
-    margin-top: var(--space-xl);
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--color-hairline);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: var(--color-mute);
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
   }
 
-  .footer-bottom-right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-  }
-
-  .footer-copy { margin: 0; }
-  .footer-status {
+  .footer-copy {
     margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    opacity: 0.72;
+    text-wrap: pretty;
   }
 
-  .footer-status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: var(--radius-full);
-    background-color: var(--color-cyan-deep);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-cyan-deep) 25%, transparent);
-    animation: footer-status-pulse 2.4s var(--ease-in-out-soft) infinite;
-  }
-
-  @keyframes footer-status-pulse {
-    0%, 100% {
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-cyan-deep) 25%, transparent);
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
-    50% {
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-cyan-deep) 12%, transparent);
+
+    .footer-inner {
+      padding: 40px 20px 28px;
+    }
+
+    .footer-tagline {
+      max-width: none;
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .footer-status-dot { animation: none; }
-    .footer-link { transition: none; }
-  }
-
-  @media (max-width: 1023px) {
-    .footer-inner {
-      flex-direction: column;
-      gap: var(--space-2xl);
-    }
-
-    .footer-columns {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-xl);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .footer-columns {
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-    }
-    .footer-brand {
-      max-width: 100%;
-    }
-    .footer-bottom {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-sm);
-    }
-
-    .footer-bottom-right {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: var(--space-xs);
+    .footer-link {
+      transition: none;
     }
   }
 </style>
