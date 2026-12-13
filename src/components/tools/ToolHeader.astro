@@ -23,7 +23,7 @@ const badge = statusBadge[tool.status] ?? statusBadge.planned;
 
 <header class="tool-header">
   <div class="tool-header-eyebrow">
-    <Badge tone={badge.tone} eyebrow={badge.label}>{badge.label}</Badge>
+    <Badge tone={badge.tone}>{badge.label}</Badge>
   </div>
   <h1 class="text-display-lg tool-header-title">{tool.name}</h1>
   <p class="text-body-md tool-header-desc">{tool.longDescription ?? tool.description}</p>
