@@ -1,3 +1,8 @@
 name = "toolboximage-com"
 compatibility_date = "2026-06-30"
 pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "ANALYTICS_DB"
+database_name = "toolboximage-analytics"
+database_id = "886446f0-8693-4748-b941-9357885a5fc6"
