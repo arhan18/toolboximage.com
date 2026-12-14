@@ -47,6 +47,7 @@ const {
 
     <!-- Prevent FOUC: resolve theme before first paint -->
     <script is:inline set:html={FOUC_GUARD_SCRIPT} />
+    <script is:inline>if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }</script>
 
     <!-- SEO: meta + JSON-LD -->
     <SeoHead

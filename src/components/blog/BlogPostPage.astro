@@ -11,7 +11,7 @@ interface Props {
   lang?: LangCode;
 }
 
-const { post, lang } = Astro.props;
+const { post, lang = 'en' } = Astro.props;
 ---
 
 <article class="sb-article-page" lang={lang}>
@@ -25,14 +25,20 @@ const { post, lang } = Astro.props;
   <h1 class="sb-page-h1">{post.title}</h1>
 
   <p class="sb-article-meta">
-    {formatDate(post.date)} · {post.readingTime}
+    {formatDate(post.date)} · {post.readMinutes} min read
   </p>
 
-  
-
   <div class="sb-article-card">
-    <BlogPostContent content={post.content} />
+    <BlogPostContent slug={post.slug} lang={lang} />
   </div>
+
+  <nav class="sb-article-cta" aria-label="Try free browser tools">
+    <span class="sb-article-cta__label">Try free tools (zero uploads):</span>
+    <a href="/compressor/">Compress Image</a>
+    <a href="/tools/compress-pdf/">Compress PDF</a>
+    <a href="/tools/merge-pdf/">Merge PDF</a>
+    <a href="/image-tools/">All Tools</a>
+  </nav>
 
   <AdSlot label="Advertisement" />
 </article>
@@ -67,5 +73,121 @@ const { post, lang } = Astro.props;
     border-radius: 16px;
     padding: 32px;
     margin: 24px 0;
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 1.03125rem;
+  }
+
+  .sb-article-card :global(h2) {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 2rem 0 0.75rem;
+    color: var(--ink);
+  }
+
+  .sb-article-card :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .sb-article-card :global(h3) {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--ink);
+  }
+
+  .sb-article-card :global(p) {
+    margin: 0 0 1rem;
+  }
+
+  .sb-article-card :global(ul),
+  .sb-article-card :global(ol) {
+    margin: 0 0 1.15rem;
+    padding-left: 1.35rem;
+  }
+
+  .sb-article-card :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .sb-article-card :global(a) {
+    color: var(--color-link, #2563eb);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .sb-article-card :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--color-canvas-soft-2, rgba(127, 127, 127, 0.12));
+  }
+
+  .sb-article-card :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.25rem 0;
+    font-size: 0.9375rem;
+  }
+
+  .sb-article-card :global(th),
+  .sb-article-card :global(td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .sb-article-card :global(th) {
+    font-weight: 600;
+  }
+
+  .sb-article-card :global(blockquote) {
+    margin: 1.25rem 0;
+    padding: 12px 16px;
+    border-left: 3px solid var(--color-link, #2563eb);
+    background: var(--color-canvas-soft, rgba(127, 127, 127, 0.06));
+    border-radius: 0 8px 8px 0;
+  }
+
+  .sb-article-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    margin: 20px 0 28px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .sb-article-cta__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+
+  .sb-article-cta a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .sb-article-cta a:hover {
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .sb-article-card {
+      padding: 20px;
+    }
   }
 </style>

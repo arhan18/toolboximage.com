@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import ConverterTool from '../components/tools/ConverterTool.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareAppSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools/' },
+  { name: 'WebP to PNG', href: '/webp-to-png/' },
+];
+
+const faqs = [
+  { q: 'How do I convert WebP to PNG?', a: 'Drop your .webp images above, choose PNG as the output format, and download.' },
+  { q: 'Does WebP to PNG keep transparency?', a: 'Yes, PNG preserves the alpha transparency channel from WebP.' },
+  { q: 'Are my files uploaded?', a: 'No. Everything runs locally in your browser.' },
+];
+
+const howToSteps = [
+  { name: 'Drop WebP images', text: 'Upload one or more .webp files.' },
+  { name: 'Select PNG', text: 'Pick PNG in the format selector.' },
+  { name: 'Download', text: 'Save your PNG files locally.' },
+];
+---
+
+<Layout
+  title="WebP to PNG Converter Free Online — Keep Transparency | ToolBox Image"
+  description="Convert WebP images to PNG free in your browser while preserving transparency. Unlimited batch conversion with zero uploads."
+  canonical="https://toolboximage.com/webp-to-png/"
+  schemas={[
+    softwareAppSchema({ name: 'ToolBox Image — WebP to PNG', description: 'Convert WebP to PNG locally in your browser.', url: 'https://toolboximage.com/webp-to-png/' }),
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+    howToSchema(howToSteps),
+  ]}
+>
+  <AppShell>
+    <article class="sb-tool-page">
+      <Breadcrumbs items={breadcrumbs} />
+      <header class="stack stack-sm" style="margin-bottom:24px;">
+        <h1 class="text-display-xl">WebP to PNG Converter.</h1>
+        <p class="text-body-lg">Convert WebP files to lossless PNG with transparency preserved — 100% browser-local.</p>
+      </header>
+      <div class="sb-workspace-shell">
+        <ConverterTool />
+      </div>
+      <section style="margin-top:40px;">
+        <FAQ items={faqs} />
+      </section>
+    </article>
+  </AppShell>
+</Layout>

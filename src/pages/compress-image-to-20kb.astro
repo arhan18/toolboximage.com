@@ -1,0 +1,58 @@
+---
+import CompressorPageLayout from '../layouts/CompressorPageLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { faqSchema, howToSchema } from '../lib/seo';
+
+const faqs = [
+  {
+    q: 'How do I compress a signature or photo to 20 KB?',
+    a: 'Drop your signature or photo above with Target size pre-set to 20 KB. The encoder automatically hits under 20 KB.',
+  },
+  {
+    q: 'Why do portals ask for 20 KB signatures?',
+    a: 'UPSC, SSC, IBPS, and university portals cap signature scans at 10 KB–20 KB to keep form submissions fast.',
+  },
+  {
+    q: 'Is my signature stored anywhere?',
+    a: 'Never. Everything runs locally in your browser memory.',
+  },
+];
+
+const howToSteps = [
+  { name: 'Drop signature or photo', text: 'Upload your JPG or PNG scan.' },
+  { name: 'Target 20 KB', text: 'Target size is pre-set to 20 KB.' },
+  { name: 'Download', text: 'Save your sub-20 KB file immediately.' },
+];
+---
+
+<CompressorPageLayout
+  title="Compress Image to 20KB Free Online — Signature & Form Compressor | ToolBox Image"
+  description="Compress signatures and ID photos to under 20KB locally in your browser. Built for UPSC, SSC, IBPS, and online application forms with zero uploads."
+  canonical="https://toolboximage.com/compress-image-to-20kb/"
+  ogImage="/og-image.png"
+  defaultTargetSize={20}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Image Tools', href: '/image-tools' },
+    { name: 'Compress to 20KB', href: '/compress-image-to-20kb' },
+  ]}
+  schemas={[faqSchema(faqs), howToSchema(howToSteps)]}
+>
+  <section slot="hero">
+    <Reveal><Badge eyebrow="20KB Compressor" tone="info">Free</Badge></Reveal>
+    <Reveal delay={80}><h1 class="text-display-xl cp-title">Compress image to 20KB.</h1></Reveal>
+    <Reveal delay={160}>
+      <p class="text-body-lg cp-lead">
+        Shrink signature scans and ID photos to under 20KB for exam and government portals — zero server uploads.
+      </p>
+    </Reveal>
+  </section>
+
+  <section class="band band-canvas" slot="content">
+    <div class="container-narrow stack stack-lg">
+      <FAQ items={faqs} />
+    </div>
+  </section>
+</CompressorPageLayout>

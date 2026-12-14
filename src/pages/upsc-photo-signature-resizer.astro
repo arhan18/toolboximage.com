@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import PassportTool from '../components/tools/PassportTool.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareAppSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools/' },
+  { name: 'UPSC & Exam Photo Resizer', href: '/upsc-photo-signature-resizer/' },
+];
+
+const faqs = [
+  { q: 'What dimensions does UPSC / SSC require?', a: 'UPSC & SSC photos use 35×45 mm (350×450 px) and signatures use 35×15 mm (350×150 px). Select either preset above.' },
+  { q: 'How do I get the file under 50 KB or 20 KB?', a: 'After cropping here, use our 50KB or 20KB Compressor to hit the exact portal KB limit.' },
+  { q: 'Are my ID photos uploaded?', a: 'Never. Cropping and background selection happen locally in your browser.' },
+];
+
+const howToSteps = [
+  { name: 'Upload photo or signature', text: 'Select your photo or signature scan.' },
+  { name: 'Pick exam preset', text: 'Choose UPSC / SSC Photo, UPSC / SSC Signature, PAN Card, NEET, or US Visa.' },
+  { name: 'Download', text: 'Export your formatted image locally.' },
+];
+---
+
+<Layout
+  title="UPSC, SSC, PAN & NEET Photo & Signature Resizer Free | ToolBox Image"
+  description="Resize photos and signatures for UPSC, SSC, PAN Card, NEET, JEE, and US Visa forms locally in your browser with zero uploads."
+  canonical="https://toolboximage.com/upsc-photo-signature-resizer/"
+  schemas={[
+    softwareAppSchema({ name: 'ToolBox Image — UPSC & Exam Photo Resizer', description: 'Resize exam and passport photos locally.', url: 'https://toolboximage.com/upsc-photo-signature-resizer/' }),
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+    howToSchema(howToSteps),
+  ]}
+>
+  <AppShell>
+    <article class="sb-tool-page">
+      <Breadcrumbs items={breadcrumbs} />
+      <header class="stack stack-sm" style="margin-bottom:24px;">
+        <h1 class="text-display-xl">UPSC, SSC &amp; Exam Photo Resizer.</h1>
+        <p class="text-body-lg">One-click presets for UPSC, SSC, PAN Card, NEET/JEE, and Visa photos — 100% browser-local.</p>
+      </header>
+      <div class="sb-workspace-shell">
+        <PassportTool />
+      </div>
+      <section style="margin-top:40px;">
+        <FAQ items={faqs} />
+      </section>
+    </article>
+  </AppShell>
+</Layout>

@@ -3,6 +3,20 @@ import { CREATOR_TOOL_CONFIGS } from './tools/creator-tool-configs';
 
 export const tools: ToolConfig[] = [
   {
+    id: 'compress-pdf',
+    name: 'Compress PDF',
+    shortName: 'Compress PDF',
+    description: 'Reduce PDF file size locally in your browser — free, no uploads, no watermarks',
+    icon: 'convert',
+    path: '/tools/compress-pdf/',
+    category: 'convert',
+    status: 'live',
+    inputFormats: ['application/pdf'],
+    outputFormats: ['PDF'],
+    maxInputs: 1,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+  {
     id: 'merge-pdf',
     name: 'Merge PDF',
     shortName: 'Merge PDF',

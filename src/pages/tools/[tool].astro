@@ -23,6 +23,7 @@ import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.
 import ScreenshotMockupTool from '../../components/tools/ScreenshotMockupTool.astro';
 import ImageUpscalerTool from '../../components/tools/ImageUpscalerTool.astro';
 import MergePdfTool from '../../components/tools/MergePdfTool.astro';
+import CompressPdfTool from '../../components/tools/CompressPdfTool.astro';
 import SplitPdfTool from '../../components/tools/SplitPdfTool.astro';
 import PdfToImageTool from '../../components/tools/PdfToImageTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
@@ -107,6 +108,8 @@ if (!tool) {
           <><ImageToPdfTool /><ToolSeoContent toolId="image-to-pdf" lang="en" /></>
         ) : tool.id === 'merge-pdf' ? (
           <><MergePdfTool /><ToolSeoContent toolId="merge-pdf" lang="en" /></>
+        ) : tool.id === 'compress-pdf' ? (
+          <><CompressPdfTool /><ToolSeoContent toolId="compress-pdf" lang="en" /></>
         ) : tool.id === 'split-pdf' ? (
           <><SplitPdfTool /><ToolSeoContent toolId="split-pdf" lang="en" /></>
         ) : tool.id === 'pdf-to-image' ? (

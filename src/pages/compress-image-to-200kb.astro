@@ -1,0 +1,58 @@
+---
+import CompressorPageLayout from '../layouts/CompressorPageLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { faqSchema, howToSchema } from '../lib/seo';
+
+const faqs = [
+  {
+    q: 'How do I compress an image to 200 KB?',
+    a: 'Drop your image above with Target size pre-set to 200 KB. ToolBox Image automatically tunes quality to stay under 200 KB.',
+  },
+  {
+    q: 'When should I use 200 KB compression?',
+    a: '200 KB is ideal for web hero images, WordPress blog posts, Shopify product photos, and email attachments.',
+  },
+  {
+    q: 'Does it work on multiple images at once?',
+    a: 'Yes, drop a batch of images and download them all as a ZIP.',
+  },
+];
+
+const howToSteps = [
+  { name: 'Upload images', text: 'Drop one or more JPG, PNG, WebP, or AVIF images.' },
+  { name: 'Target 200 KB', text: 'Target size is pre-set to 200 KB.' },
+  { name: 'Download', text: 'Download individual files or a ZIP archive.' },
+];
+---
+
+<CompressorPageLayout
+  title="Compress Image to 200KB Free Online — Web & Portal Compressor | ToolBox Image"
+  description="Compress JPG, PNG, WebP, and AVIF images to under 200KB in your browser. Fast batch compression for websites, CMS uploads, and portals with zero uploads."
+  canonical="https://toolboximage.com/compress-image-to-200kb/"
+  ogImage="/og-image.png"
+  defaultTargetSize={200}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Image Tools', href: '/image-tools' },
+    { name: 'Compress to 200KB', href: '/compress-image-to-200kb' },
+  ]}
+  schemas={[faqSchema(faqs), howToSchema(howToSteps)]}
+>
+  <section slot="hero">
+    <Reveal><Badge eyebrow="200KB Compressor" tone="info">Free</Badge></Reveal>
+    <Reveal delay={80}><h1 class="text-display-xl cp-title">Compress image to 200KB.</h1></Reveal>
+    <Reveal delay={160}>
+      <p class="text-body-lg cp-lead">
+        Keep sharp web quality while staying strictly under 200KB. Runs 100% in your browser with zero uploads.
+      </p>
+    </Reveal>
+  </section>
+
+  <section class="band band-canvas" slot="content">
+    <div class="container-narrow stack stack-lg">
+      <FAQ items={faqs} />
+    </div>
+  </section>
+</CompressorPageLayout>

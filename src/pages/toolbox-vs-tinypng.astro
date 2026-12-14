@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'ToolBox Image vs TinyPNG', href: '/toolbox-vs-tinypng' },
+];
+
+const faqs = [
+  { q: 'How is ToolBox Image different from TinyPNG?', a: 'TinyPNG caps free users at 20 images per batch (5 MB max) and uploads them to servers. ToolBox Image compresses unlimited images locally with target-KB mode.' },
+  { q: 'Does ToolBox Image support AVIF and HEIC?', a: 'Yes, alongside JPG, PNG, and WebP.' },
+  { q: 'Can I compress to an exact KB like 50KB or 100KB?', a: 'Yes, target-size mode automatically hits 20KB, 50KB, 100KB, or 200KB.' },
+];
+
+const comparisonTable = [
+  { feature: 'Batch limit', toolbox: 'Unlimited', other: '20 images (5 MB max)' },
+  { feature: 'Privacy', toolbox: '100% browser-local', other: 'Uploaded to TinyPNG servers' },
+  { feature: 'Target KB mode', toolbox: 'Yes (20KB, 50KB, 100KB, custom)', other: 'No' },
+  { feature: 'Formats', toolbox: 'JPG, PNG, WebP, AVIF, HEIC', other: 'WebP, PNG, JPG' },
+  { feature: 'Extra tools', toolbox: 'Resize, Crop, PDF, Upscale, BG Remove', other: 'Compression only' },
+];
+---
+
+<Layout
+  title="ToolBox Image vs TinyPNG — Unlimited Local Image Compression (2026)"
+  description="Compare ToolBox Image vs TinyPNG: unlimited batch compression, no 5MB limit, target-KB mode, and zero server uploads."
+  canonical="https://toolboximage.com/toolbox-vs-tinypng/"
+  ogImage="/og-image.png"
+  schemas={[breadcrumbSchema(breadcrumbs), faqSchema(faqs)]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal><Badge eyebrow="Comparison" tone="info">Compression Showdown</Badge></Reveal>
+        <Reveal delay={80}><h1 class="text-display-xl page-title">ToolBox Image vs TinyPNG.</h1></Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Compress unlimited images in your browser without 5MB limits, 20-file batch caps, or server uploads.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <table class="sb-compare-table">
+          <thead>
+            <tr><th>Feature</th><th>ToolBox Image</th><th>TinyPNG</th></tr>
+          </thead>
+          <tbody>
+            {comparisonTable.map((row) => (
+              <tr><td><strong>{row.feature}</strong></td><td>{row.toolbox}</td><td>{row.other}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/compressor/" class="sb-btn">Open Image Compressor</a>
+          <a href="/compress-image-to-50kb/" class="sb-btn">Compress to 50KB</a>
+        </div>
+        <FAQ items={faqs} />
+      </div>
+    </section>
+  </AppShell>
+</Layout>

@@ -12,6 +12,7 @@ type ToolId =
   | 'format-viewer'
   | 'image-to-pdf'
   | 'merge-pdf'
+  | 'compress-pdf'
   | 'split-pdf'
   | 'pdf-to-image'
   | 'circle-crop'

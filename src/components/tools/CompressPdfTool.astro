@@ -1,0 +1,338 @@
+---
+---
+
+<section class="cpdf-tool" data-compress-pdf-tool>
+  <div class="cpdf-drop" data-cpdf-drop tabindex="0" role="button" aria-label="Choose PDF file to compress">
+    <input type="file" accept="application/pdf,.pdf" data-cpdf-input hidden />
+    <p class="cpdf-drop__title">Drop a PDF here or click to browse</p>
+    <p class="cpdf-drop__sub">100% local in your browser — zero uploads</p>
+  </div>
+
+  <div class="cpdf-controls" data-cpdf-controls hidden>
+    <div class="cpdf-presets" role="group" aria-label="Compression level">
+      <button type="button" class="cpdf-preset" data-cpdf-preset="extreme" data-scale="1.0" data-quality="0.52">
+        <strong>Extreme</strong>
+        <span>Smallest size</span>
+      </button>
+      <button type="button" class="cpdf-preset is-active" data-cpdf-preset="recommended" data-scale="1.35" data-quality="0.72">
+        <strong>Recommended</strong>
+        <span>Balanced quality</span>
+      </button>
+      <button type="button" class="cpdf-preset" data-cpdf-preset="high" data-scale="1.75" data-quality="0.86">
+        <strong>High quality</strong>
+        <span>Crisp text &amp; photos</span>
+      </button>
+    </div>
+
+    <label class="cpdf-slider">
+      <span>JPEG quality: <strong data-cpdf-q-label>72%</strong></span>
+      <input type="range" min="40" max="92" value="72" data-cpdf-quality />
+    </label>
+
+    <div class="cpdf-actions">
+      <button type="button" class="cpdf-btn cpdf-btn--primary" data-cpdf-run>Compress PDF</button>
+      <button type="button" class="cpdf-btn" data-cpdf-clear>Clear</button>
+    </div>
+
+    <p class="cpdf-status" data-cpdf-status aria-live="polite"></p>
+  </div>
+
+  <div class="cpdf-result" data-cpdf-result hidden>
+    <div class="cpdf-stats">
+      <div><span>Original</span><strong data-cpdf-orig>—</strong></div>
+      <div><span>Compressed</span><strong data-cpdf-comp>—</strong></div>
+      <div><span>Saved</span><strong data-cpdf-saved>—</strong></div>
+    </div>
+    <a class="cpdf-btn cpdf-btn--primary" data-cpdf-download download="compressed.pdf">Download Compressed PDF</a>
+  </div>
+</section>
+
+<style>
+  .cpdf-tool {
+    display: grid;
+    gap: 16px;
+  }
+
+  .cpdf-drop {
+    border: 2px dashed var(--color-hairline-strong, #a1a1a1);
+    border-radius: 14px;
+    padding: 36px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--color-canvas-soft, rgba(127, 127, 127, 0.04));
+  }
+
+  .cpdf-drop:hover,
+  .cpdf-drop.is-dragover {
+    border-color: var(--color-link, #2563eb);
+  }
+
+  .cpdf-drop__title {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.05rem;
+  }
+
+  .cpdf-drop__sub {
+    margin: 6px 0 0;
+    font-size: 0.875rem;
+    opacity: 0.72;
+  }
+
+  .cpdf-controls,
+  .cpdf-result {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--color-hairline, #ebebeb);
+    border-radius: 14px;
+  }
+
+  .cpdf-presets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cpdf-preset {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--color-hairline-strong, #a1a1a1);
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .cpdf-preset span {
+    font-size: 0.78rem;
+    opacity: 0.75;
+  }
+
+  .cpdf-preset.is-active {
+    border-color: var(--color-link, #2563eb);
+    background: rgba(37, 99, 235, 0.08);
+  }
+
+  .cpdf-slider {
+    display: grid;
+    gap: 6px;
+    font-size: 0.875rem;
+  }
+
+  .cpdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cpdf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--color-hairline-strong, #a1a1a1);
+    background: transparent;
+    color: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .cpdf-btn--primary {
+    background: var(--color-primary, #171717);
+    color: var(--color-on-primary, #ffffff);
+    border-color: transparent;
+  }
+
+  .cpdf-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cpdf-stats div {
+    display: grid;
+    gap: 2px;
+  }
+
+  .cpdf-stats span {
+    font-size: 0.78rem;
+    opacity: 0.72;
+  }
+
+  .cpdf-status {
+    margin: 0;
+    font-size: 0.875rem;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 640px) {
+    .cpdf-presets,
+    .cpdf-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-compress-pdf-tool]');
+  if (root) {
+    const drop = root.querySelector<HTMLElement>('[data-cpdf-drop]');
+    const input = root.querySelector<HTMLInputElement>('[data-cpdf-input]');
+    const controls = root.querySelector<HTMLElement>('[data-cpdf-controls]');
+    const presets = root.querySelectorAll<HTMLButtonElement>('[data-cpdf-preset]');
+    const qualityInput = root.querySelector<HTMLInputElement>('[data-cpdf-quality]');
+    const qualityLabel = root.querySelector<HTMLElement>('[data-cpdf-q-label]');
+    const runBtn = root.querySelector<HTMLButtonElement>('[data-cpdf-run]');
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-cpdf-clear]');
+    const statusEl = root.querySelector<HTMLElement>('[data-cpdf-status]');
+    const resultBox = root.querySelector<HTMLElement>('[data-cpdf-result]');
+    const origEl = root.querySelector<HTMLElement>('[data-cpdf-orig]');
+    const compEl = root.querySelector<HTMLElement>('[data-cpdf-comp]');
+    const savedEl = root.querySelector<HTMLElement>('[data-cpdf-saved]');
+    const downloadLink = root.querySelector<HTMLAnchorElement>('[data-cpdf-download]');
+
+    let currentFile: File | null = null;
+    let renderScale = 1.35;
+    let downloadUrl = '';
+
+    const fmtBytes = (bytes: number) => {
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    };
+
+    const loadFile = (file: File | undefined) => {
+      if (!file) return;
+      currentFile = file;
+      if (controls) controls.hidden = false;
+      if (resultBox) resultBox.hidden = true;
+      if (statusEl) statusEl.textContent = `Loaded ${file.name} (${fmtBytes(file.size)})`;
+    };
+
+    drop?.addEventListener('click', () => input?.click());
+    drop?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        input?.click();
+      }
+    });
+    drop?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      drop.classList.add('is-dragover');
+    });
+    drop?.addEventListener('dragleave', () => drop.classList.remove('is-dragover'));
+    drop?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      drop.classList.remove('is-dragover');
+      loadFile(e.dataTransfer?.files?.[0]);
+    });
+    input?.addEventListener('change', () => loadFile(input.files?.[0]));
+
+    presets.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        presets.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderScale = Number(btn.dataset.scale) || 1.35;
+        const q = Math.round((Number(btn.dataset.quality) || 0.72) * 100);
+        if (qualityInput) qualityInput.value = String(q);
+        if (qualityLabel) qualityLabel.textContent = `${q}%`;
+      });
+    });
+
+    qualityInput?.addEventListener('input', () => {
+      if (qualityLabel) qualityLabel.textContent = `${qualityInput.value}%`;
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      currentFile = null;
+      if (input) input.value = '';
+      if (controls) controls.hidden = true;
+      if (resultBox) resultBox.hidden = true;
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+      downloadUrl = '';
+    });
+
+    runBtn?.addEventListener('click', async () => {
+      if (!currentFile) return;
+      runBtn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Compressing PDF pages locally...';
+
+      try {
+        const [{ getDocument, GlobalWorkerOptions }, { PDFDocument }] = await Promise.all([
+          import('pdfjs-dist'),
+          import('pdf-lib'),
+        ]);
+
+        if (!GlobalWorkerOptions.workerSrc) {
+          const workerMod = await import('pdfjs-dist/build/pdf.worker.mjs?url');
+          GlobalWorkerOptions.workerSrc = workerMod.default;
+        }
+
+        const buf = await currentFile.arrayBuffer();
+        const pdf = await getDocument({ data: buf }).promise;
+        const outDoc = await PDFDocument.create();
+        const quality = Math.max(0.4, Math.min(0.92, Number(qualityInput?.value || 72) / 100));
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+          if (statusEl) statusEl.textContent = `Compressing page ${i} of ${pdf.numPages}...`;
+          const page = await pdf.getPage(i);
+          const viewport = page.getViewport({ scale: renderScale });
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(viewport.width);
+          canvas.height = Math.round(viewport.height);
+          const ctx = canvas.getContext('2d');
+          if (!ctx) continue;
+
+          await page.render({ canvasContext: ctx, viewport, canvas }).promise;
+          const jpgBlob = await new Promise<Blob | null>((resolve) =>
+            canvas.toBlob(resolve, 'image/jpeg', quality),
+          );
+          if (!jpgBlob) continue;
+
+          const jpgBytes = await jpgBlob.arrayBuffer();
+          const img = await outDoc.embedJpg(jpgBytes);
+          const origViewport = page.getViewport({ scale: 1 });
+          const outPage = outDoc.addPage([origViewport.width, origViewport.height]);
+          outPage.drawImage(img, {
+            x: 0,
+            y: 0,
+            width: origViewport.width,
+            height: origViewport.height,
+          });
+        }
+
+        const outBytes = await outDoc.save({ useObjectStreams: true });
+        const outBlob = new Blob([new Uint8Array(outBytes)], { type: 'application/pdf' });
+
+        if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+        downloadUrl = URL.createObjectURL(outBlob);
+
+        const savedPct = currentFile.size > 0
+          ? Math.max(0, Math.round(((currentFile.size - outBlob.size) / currentFile.size) * 100))
+          : 0;
+
+        if (origEl) origEl.textContent = fmtBytes(currentFile.size);
+        if (compEl) compEl.textContent = fmtBytes(outBlob.size);
+        if (savedEl) savedEl.textContent = `${savedPct}%`;
+        if (downloadLink) {
+          downloadLink.href = downloadUrl;
+          downloadLink.download = currentFile.name.replace(/\.pdf$/i, '') + '-compressed.pdf';
+        }
+        if (resultBox) resultBox.hidden = false;
+        if (statusEl) statusEl.textContent = 'Done. Ready to download.';
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `Failed to compress PDF: ${err instanceof Error ? err.message : 'unknown error'}`;
+        }
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+  }
+</script>

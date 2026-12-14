@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import Badge from '../components/ui/Badge.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools' },
+  { name: 'ToolBox Image vs iLovePDF', href: '/toolbox-vs-ilovepdf' },
+];
+
+const faqs = [
+  { q: 'Is ToolBox Image a free alternative to iLovePDF?', a: 'Yes. Merge PDF, Split PDF, Compress PDF, PDF to Image, and 20+ image tools are 100% free with no account or paywall.' },
+  { q: 'Does ToolBox Image upload my PDFs like iLovePDF?', a: 'No. iLovePDF uploads files to cloud servers. ToolBox Image processes everything locally in your browser.' },
+  { q: 'Are there file size or daily task limits?', a: 'No. Unlike cloud PDF sites, there are no daily task caps or file-size paywalls.' },
+];
+
+const comparisonTable = [
+  { feature: 'Privacy / Uploads', toolbox: 'Zero uploads (100% browser-local)', other: 'Uploaded to remote servers' },
+  { feature: 'Merge & Split PDF', toolbox: 'Free, unlimited', other: 'Free with file/task limits' },
+  { feature: 'Compress PDF', toolbox: 'Free, local', other: 'Extreme compression requires Pro' },
+  { feature: 'PDF to Image', toolbox: 'Free, unlimited pages', other: 'Capped on free tier' },
+  { feature: 'Image + Exam tools', toolbox: '20+ built-in tools', other: 'PDF-focused only' },
+  { feature: 'Account required', toolbox: 'No', other: 'Optional / Pro upsell' },
+];
+---
+
+<Layout
+  title="ToolBox Image vs iLovePDF — Free Browser-Local Alternative (2026)"
+  description="Compare ToolBox Image vs iLovePDF: merge PDF, split PDF, compress PDF, and convert PDF to JPG 100% locally in your browser with zero uploads and no paywall."
+  canonical="https://toolboximage.com/toolbox-vs-ilovepdf/"
+  ogImage="/og-image.png"
+  schemas={[breadcrumbSchema(breadcrumbs), faqSchema(faqs)]}
+>
+  <AppShell>
+    <section class="band hero-band">
+      <div class="container stack stack-lg">
+        <Breadcrumbs items={breadcrumbs} />
+        <Reveal><Badge eyebrow="Comparison" tone="info">PDF &amp; Image Showdown</Badge></Reveal>
+        <Reveal delay={80}><h1 class="text-display-xl page-title">ToolBox Image vs iLovePDF.</h1></Reveal>
+        <Reveal delay={160}>
+          <p class="text-body-lg page-lead">
+            Need to merge, split, or compress PDFs without uploading sensitive documents to a server or hitting Pro limits? Here is how ToolBox Image compares to iLovePDF.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+
+    <section class="band band-canvas">
+      <div class="container-narrow stack stack-lg">
+        <table class="sb-compare-table">
+          <thead>
+            <tr><th>Feature</th><th>ToolBox Image</th><th>iLovePDF</th></tr>
+          </thead>
+          <tbody>
+            {comparisonTable.map((row) => (
+              <tr><td><strong>{row.feature}</strong></td><td>{row.toolbox}</td><td>{row.other}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="stack stack-sm" style="display:flex;flex-wrap:wrap;gap:12px;">
+          <a href="/tools/merge-pdf/" class="sb-btn">Try Merge PDF</a>
+          <a href="/tools/compress-pdf/" class="sb-btn">Try Compress PDF</a>
+          <a href="/tools/split-pdf/" class="sb-btn">Try Split PDF</a>
+        </div>
+        <FAQ items={faqs} />
+      </div>
+    </section>
+  </AppShell>
+</Layout>

@@ -10365,29 +10365,124 @@ document.body.appendChild(img);</code></pre>
 <p>Bir görselin tam <strong>boyutlarını</strong> (genişlik, yükseklik, en boy oranı ve çözünürlük) bilmek, web geliştirme, grafik tasarım, fotoğrafçılık, sosyal medya ve baskı hazırlığı için çok önemlidir. <strong>Görsel Boyut Denetleyicimiz</strong>, herhangi bir görsel hakkında ihtiyacınız olan tüm bilgilere anında erişmenizi sağlar, tümü tarayıcınızda yerel olarak işlenir ve hiçbir yükleme gerektirmez.</p>`,
     },
   ),
-  'free-ilovepdf-alternative-no-uploads': `
-<h2>Why switch to a browser-local iLovePDF alternative?</h2>
-<p>Traditional online PDF and image tools upload your contracts, IDs, and photos to remote servers, then cap free users behind file-size limits or paid Pro tiers. ToolBox Image runs every tool locally in your browser using WebAssembly, pdf-lib, and HTML5 Canvas — nothing ever leaves your device.</p>
-<h3>What you get free</h3>
-<ul>
-  <li><strong>Merge PDF:</strong> Combine multiple PDFs into one file with zero upload wait.</li>
-  <li><strong>Split PDF:</strong> Extract exact page ranges like <code>1-3, 5</code> in seconds.</li>
-  <li><strong>PDF to Image:</strong> Export crisp PNG or JPEG pages locally.</li>
-  <li><strong>Image Compressor &amp; Converter:</strong> Unlimited batch processing with zero watermarks.</li>
-</ul>
-`,
-  'free-ilovepdf-pro-features-browser': `
-<h2>Pro PDF &amp; Image Tools Without the Subscription</h2>
-<p>Features that competitors lock behind monthly paywalls — batch compression, 2x/4x upscaling, screenshot mockups, PDF merging, and PDF splitting — run directly on your CPU/GPU in ToolBox Image.</p>
-<p>Try <a href="/tools/merge-pdf/">Merge PDF</a>, <a href="/tools/split-pdf/">Split PDF</a>, or <a href="/tools/pdf-to-image/">PDF to Image</a> right in your browser.</p>
-`,
-  'merge-split-pdf-offline-browser-guide': `
-<h2>Merge, Split, and Convert PDFs Locally</h2>
+  'free-ilovepdf-alternative-no-uploads': t(
+    { en: 'Best Free iLovePDF Alternative That Never Uploads Your Files (2026)' },
+    { en: 'Compare ToolBox Image vs iLovePDF: merge PDFs, split pages, compress PDFs, and convert PDFs to JPG/PNG 100% locally in your browser with zero uploads.' },
+    { en: ['ilovepdf alternative', 'merge pdf', 'privacy'] },
+    {
+      en: en`<h2>TL;DR — Why switch to a browser-local iLovePDF alternative?</h2>
+<p>Traditional online PDF tools upload your contracts, tax forms, and IDs to remote servers, then cap free users behind file-size limits or paid Pro tiers. <strong>ToolBox Image</strong> runs every PDF and image tool locally in your browser using WebAssembly, <code>pdf-lib</code>, and HTML5 Canvas — nothing ever leaves your device.</p>
+
+<h2>ToolBox Image vs iLovePDF (2026 Comparison)</h2>
+<table>
+  <thead>
+    <tr><th>Feature</th><th>ToolBox Image</th><th>iLovePDF</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>File uploads</td><td>Zero uploads (100% local)</td><td>Uploaded to cloud servers</td></tr>
+    <tr><td>Batch &amp; file limits</td><td>Unlimited free</td><td>Capped on free tier</td></tr>
+    <tr><td>Merge &amp; Split PDF</td><td>Free, instant</td><td>Free with limits</td></tr>
+    <tr><td>Compress PDF</td><td>Free, local</td><td>Pro for extreme compression</td></tr>
+    <tr><td>Account required</td><td>No</td><td>Optional / upsell</td></tr>
+  </tbody>
+</table>
+
+<h2>How to use our free PDF &amp; image suite</h2>
+<ol>
+  <li>Open <a href="/tools/merge-pdf/">Merge PDF</a> to combine multiple PDFs into one file.</li>
+  <li>Open <a href="/tools/split-pdf/">Split PDF</a> to extract exact page ranges like <code>1-3, 5</code>.</li>
+  <li>Open <a href="/tools/compress-pdf/">Compress PDF</a> to shrink PDF size for email or portal uploads.</li>
+  <li>Open <a href="/tools/pdf-to-image/">PDF to Image</a> to export crisp PNG or JPEG pages.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Are my PDFs really never uploaded?</h3>
+<p>Yes. Open your browser DevTools Network tab while merging or compressing a PDF — zero file bytes are sent over the network.</p>
+<h3>Is there a watermark or daily limit?</h3>
+<p>No. All tools are 100% free with no watermarks and no daily task caps.</p>
+<h3>Does it work offline?</h3>
+<p>Yes. Once loaded, ToolBox Image works offline as an installable PWA.</p>
+<h3>Which browsers are supported?</h3>
+<p>Chrome, Edge, Safari, and Firefox on Windows, macOS, Linux, iOS, and Android.</p>`,
+    },
+  ),
+  'free-ilovepdf-pro-features-browser': t(
+    { en: 'Free iLovePDF Pro Features in Your Browser — Merge, Split & PDF to JPG Locally' },
+    { en: 'Get iLovePDF Pro features free in your browser: batch merge PDFs, split page ranges, compress PDFs, and render PDF pages to JPG or PNG without subscriptions.' },
+    { en: ['ilovepdf pro', 'pdf to image', 'free tools'] },
+    {
+      en: en`<h2>TL;DR — Pro PDF &amp; Image Tools Without the Subscription</h2>
+<p>Features that competitors lock behind monthly paywalls — batch compression, PDF compression, 2x/4x upscaling, PDF merging, and PDF splitting — run directly on your CPU/GPU in <strong>ToolBox Image</strong>.</p>
+
+<h2>What Pro features are free here?</h2>
+<table>
+  <thead>
+    <tr><th>Pro Feature</th><th>ToolBox Image</th><th>Typical Paid PDF SaaS</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Unlimited batch image compression</td><td>Free</td><td>$5–$12/month</td></tr>
+    <tr><td>PDF compression for forms</td><td>Free (<a href="/tools/compress-pdf/">Compress PDF</a>)</td><td>Limited on free tier</td></tr>
+    <tr><td>PDF to high-DPI PNG/JPG</td><td>Free (<a href="/tools/pdf-to-image/">PDF to Image</a>)</td><td>Capped pages</td></tr>
+    <tr><td>Exam &amp; passport photo presets</td><td>Free (<a href="/tools/passport/">Passport &amp; Exam</a>)</td><td>Paid add-on</td></tr>
+  </tbody>
+</table>
+
+<h2>Step-by-step workflow</h2>
+<ol>
+  <li>Combine documents with <a href="/tools/merge-pdf/">Merge PDF</a>.</li>
+  <li>Remove unwanted pages using <a href="/tools/split-pdf/">Split PDF</a>.</li>
+  <li>Shrink the final PDF under portal limits with <a href="/tools/compress-pdf/">Compress PDF</a>.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Do I need to create an account?</h3>
+<p>No sign-up or credit card is required.</p>
+<h3>Can I process confidential documents?</h3>
+<p>Yes. Processing happens in browser memory, making it safe for contracts, invoices, and IDs.</p>
+<h3>Can I convert images back into a PDF?</h3>
+<p>Yes, use <a href="/tools/image-to-pdf/">Image to PDF</a> to bundle JPG, PNG, or WebP files.</p>
+<h3>How fast is local processing?</h3>
+<p>Instant — there is zero upload or download queue.</p>`,
+    },
+  ),
+  'merge-split-pdf-offline-browser-guide': t(
+    { en: 'How to Merge, Split & Convert PDFs to Images Free Without File Limits' },
+    { en: 'Step-by-step guide to merging multiple PDFs, splitting specific page ranges, and converting PDF pages to images directly in your browser with zero server uploads.' },
+    { en: ['split pdf', 'merge pdf', 'pdf to jpg'] },
+    {
+      en: en`<h2>TL;DR — Merge, Split, and Convert PDFs Locally</h2>
+<p>You do not need desktop software or cloud uploads to edit PDFs. Follow these three steps in your browser with <strong>ToolBox Image</strong>.</p>
+
+<h2>Step-by-step PDF workflow</h2>
 <ol>
   <li>Open <a href="/tools/merge-pdf/">Merge PDF</a> to combine multiple PDFs into a single document.</li>
   <li>Open <a href="/tools/split-pdf/">Split PDF</a> and enter page ranges such as <code>1-2, 4</code>.</li>
   <li>Open <a href="/tools/pdf-to-image/">PDF to Image</a> to render pages as PNG or JPEG.</li>
+  <li>Need a smaller file? Run <a href="/tools/compress-pdf/">Compress PDF</a> before submitting.</li>
 </ol>
-<p>Every step runs locally in your browser with zero server uploads.</p>
-`,
+
+<h2>Quick comparison</h2>
+<table>
+  <thead>
+    <tr><th>Task</th><th>Tool</th><th>Privacy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Combine PDFs</td><td><a href="/tools/merge-pdf/">Merge PDF</a></td><td>100% local</td></tr>
+    <tr><td>Extract pages</td><td><a href="/tools/split-pdf/">Split PDF</a></td><td>100% local</td></tr>
+    <tr><td>Reduce PDF size</td><td><a href="/tools/compress-pdf/">Compress PDF</a></td><td>100% local</td></tr>
+    <tr><td>Export pages as JPG/PNG</td><td><a href="/tools/pdf-to-image/">PDF to Image</a></td><td>100% local</td></tr>
+  </tbody>
+</table>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is there a page limit when splitting or merging?</h3>
+<p>No artificial limit — your browser handles dozens of pages in seconds.</p>
+<h3>Will my PDF lose text quality when merging?</h3>
+<p>No. Merging and splitting preserve vector text and formatting losslessly.</p>
+<h3>Can I use this on my phone?</h3>
+<p>Yes, all PDF tools work on mobile Chrome and Safari.</p>
+<h3>Where are my files stored?</h3>
+<p>Nowhere. Files stay in temporary browser memory and are cleared when you close the tab.</p>`,
+    },
+  ),
 };

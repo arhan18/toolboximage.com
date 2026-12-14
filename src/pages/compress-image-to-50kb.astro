@@ -1,0 +1,58 @@
+---
+import CompressorPageLayout from '../layouts/CompressorPageLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Reveal from '../components/shared/Reveal.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { faqSchema, howToSchema } from '../lib/seo';
+
+const faqs = [
+  {
+    q: 'How do I compress an image to 50 KB?',
+    a: 'Drop your image above, keep "Target size" set to 50 KB, and click Compress. The encoder automatically adjusts quality and resolution to hit under 50 KB.',
+  },
+  {
+    q: 'Is 50 KB enough for government and exam forms?',
+    a: 'Yes. Most Indian and international exam portals (UPSC, SSC, NEET, PAN, passport forms) require photos between 20 KB and 50 KB.',
+  },
+  {
+    q: 'Are my photos uploaded to a server?',
+    a: 'No. All compression runs locally in your browser with zero uploads.',
+  },
+];
+
+const howToSteps = [
+  { name: 'Drop your photo', text: 'Select or drag a JPG, PNG, or WebP image.' },
+  { name: 'Target 50 KB', text: 'Target size is pre-set to 50 KB.' },
+  { name: 'Download', text: 'Save your sub-50 KB image instantly.' },
+];
+---
+
+<CompressorPageLayout
+  title="Compress Image to 50KB Free Online — Exam & Form Photo Compressor | ToolBox Image"
+  description="Compress any JPG, PNG, or WebP image to under 50KB locally in your browser. Ideal for UPSC, SSC, PAN, passport, and job application forms with zero uploads."
+  canonical="https://toolboximage.com/compress-image-to-50kb/"
+  ogImage="/og-image.png"
+  defaultTargetSize={50}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Image Tools', href: '/image-tools' },
+    { name: 'Compress to 50KB', href: '/compress-image-to-50kb' },
+  ]}
+  schemas={[faqSchema(faqs), howToSchema(howToSteps)]}
+>
+  <section slot="hero">
+    <Reveal><Badge eyebrow="50KB Compressor" tone="info">Free</Badge></Reveal>
+    <Reveal delay={80}><h1 class="text-display-xl cp-title">Compress image to 50KB.</h1></Reveal>
+    <Reveal delay={160}>
+      <p class="text-body-lg cp-lead">
+        Hit exact 50KB upload limits for government portals, exam forms, and resumes — locally in your browser with zero uploads.
+      </p>
+    </Reveal>
+  </section>
+
+  <section class="band band-canvas" slot="content">
+    <div class="container-narrow stack stack-lg">
+      <FAQ items={faqs} />
+    </div>
+  </section>
+</CompressorPageLayout>

@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import HeicConverterTool from '../components/tools/HeicConverterTool.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { breadcrumbSchema, faqSchema, howToSchema, softwareAppSchema } from '../lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Image Tools', href: '/image-tools/' },
+  { name: 'HEIC to JPG', href: '/heic-to-jpg/' },
+];
+
+const faqs = [
+  { q: 'How do I convert iPhone HEIC photos to JPG?', a: 'Drop your .heic or .heif files above and download standard JPG or PNG files locally in seconds.' },
+  { q: 'Are my iPhone photos uploaded?', a: 'No. Conversion runs 100% locally in your browser.' },
+  { q: 'Can I convert multiple HEIC files at once?', a: 'Yes, batch conversion is free with no limits.' },
+];
+
+const howToSteps = [
+  { name: 'Drop HEIC files', text: 'Select .heic or .heif photos from your device.' },
+  { name: 'Pick JPG or PNG', text: 'Choose JPG for compatibility or PNG for lossless output.' },
+  { name: 'Download', text: 'Save converted images immediately.' },
+];
+---
+
+<Layout
+  title="HEIC to JPG Converter Free Online — Convert iPhone Photos Locally | ToolBox Image"
+  description="Convert iPhone HEIC and HEIF photos to JPG or PNG free in your browser. Unlimited batch conversion with zero server uploads."
+  canonical="https://toolboximage.com/heic-to-jpg/"
+  schemas={[
+    softwareAppSchema({ name: 'ToolBox Image — HEIC to JPG', description: 'Convert HEIC to JPG locally in your browser.', url: 'https://toolboximage.com/heic-to-jpg/' }),
+    breadcrumbSchema(breadcrumbs),
+    faqSchema(faqs),
+    howToSchema(howToSteps),
+  ]}
+>
+  <AppShell>
+    <article class="sb-tool-page">
+      <Breadcrumbs items={breadcrumbs} />
+      <header class="stack stack-sm" style="margin-bottom:24px;">
+        <h1 class="text-display-xl">HEIC to JPG Converter.</h1>
+        <p class="text-body-lg">Convert iPhone HEIC/HEIF photos to universal JPG or PNG locally in your browser — zero uploads.</p>
+      </header>
+      <div class="sb-workspace-shell">
+        <HeicConverterTool />
+      </div>
+      <section style="margin-top:40px;">
+        <FAQ items={faqs} />
+      </section>
+    </article>
+  </AppShell>
+</Layout>
