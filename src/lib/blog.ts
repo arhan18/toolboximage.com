@@ -14,37 +14,7 @@ export function getTranslatedDescription(slug: string, lang: LangCode): string {
 }
 
 export function getTranslatedTags(slug: string, lang: LangCode): string[] {
-  return blogTranslations[slug]?.tags[lang] || blogTranslations[slug]?.tags.en || [  {
-    slug: 'free-ilovepdf-alternative-no-uploads',
-    title: 'Best Free iLovePDF Alternative That Never Uploads Your Files (2026)',
-    description: 'Merge PDFs, split pages, and convert PDF to JPG 100% locally in your browser with no file limits, no sign-up, and zero server uploads.',
-    date: '2026-12-14',
-    readingTime: '5 min read',
-    category: 'guides',
-    tags: ['ilovepdf alternative', 'merge pdf', 'privacy'],
-    featured: false,
-  },
-  {
-    slug: 'free-ilovepdf-pro-features-browser',
-    title: 'Free iLovePDF Pro Features in Your Browser — Merge, Split & PDF to JPG Locally',
-    description: 'Get unlimited batch processing, PDF splitting, PDF to image conversion, and 2x/4x upscaling free without a subscription.',
-    date: '2026-12-14',
-    readingTime: '4 min read',
-    category: 'guides',
-    tags: ['ilovepdf pro', 'pdf to image', 'free tools'],
-    featured: false,
-  },
-  {
-    slug: 'merge-split-pdf-offline-browser-guide',
-    title: 'How to Merge, Split & Convert PDFs to Images Free Without File Limits',
-    description: 'Step-by-step guide to combining PDFs, extracting page ranges, and exporting high-res PNGs directly on your device.',
-    date: '2026-12-14',
-    readingTime: '4 min read',
-    category: 'tutorials',
-    tags: ['split pdf', 'merge pdf', 'pdf to jpg'],
-    featured: false,
-  },
-];
+  return blogTranslations[slug]?.tags[lang] || blogTranslations[slug]?.tags.en || [];
 }
 
 export function getTranslatedBody(slug: string, lang: LangCode): string {
@@ -578,6 +548,39 @@ export const posts: BlogPost[] = [
     category: 'guides',
     tags: ['image dimensions', 'image size checker', 'check image dimensions online', 'image resolution', 'aspect ratio calculator'],
     readMinutes: 6,
+  },
+  {
+    slug: 'free-ilovepdf-alternative-no-uploads',
+    title: 'Best Free iLovePDF Alternative That Never Uploads Your Files (2026)',
+    description:
+      'Compare ToolBox Image vs iLovePDF: merge PDFs, split pages, and convert PDFs to JPG/PNG 100% locally in your browser with zero uploads, no file limits, and no paywall.',
+    date: '2026-12-14',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['ilovepdf alternative', 'merge pdf', 'privacy'],
+    readMinutes: 5,
+  },
+  {
+    slug: 'free-ilovepdf-pro-features-browser',
+    title: 'Free iLovePDF Pro Features in Your Browser — Merge, Split & PDF to JPG Locally',
+    description:
+      'Get iLovePDF Pro features free in your browser: batch merge PDFs, extract or split page ranges, and render high-DPI PDF pages to JPG or PNG without subscriptions.',
+    date: '2026-12-14',
+    author: 'ToolBox Image team',
+    category: 'guides',
+    tags: ['ilovepdf pro', 'pdf to image', 'free tools'],
+    readMinutes: 4,
+  },
+  {
+    slug: 'merge-split-pdf-offline-browser-guide',
+    title: 'How to Merge, Split & Convert PDFs to Images Free Without File Limits',
+    description:
+      'Step-by-step guide to merging multiple PDFs, splitting specific page ranges, and converting PDF pages to images directly in your browser with zero server uploads.',
+    date: '2026-12-14',
+    author: 'ToolBox Image team',
+    category: 'tutorials',
+    tags: ['split pdf', 'merge pdf', 'pdf to jpg'],
+    readMinutes: 4,
   },
 ];
 
