@@ -22,6 +22,8 @@ import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
 import ScreenshotMockupTool from '../../components/tools/ScreenshotMockupTool.astro';
 import ImageUpscalerTool from '../../components/tools/ImageUpscalerTool.astro';
+import SplitPdfTool from '../../components/tools/SplitPdfTool.astro';
+import PdfToImageTool from '../../components/tools/PdfToImageTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
 import { tools, getTool } from '../../lib/tools';
 import { CREATOR_TOOL_CONFIGS } from '../../lib/tools/creator-tool-configs';
@@ -102,6 +104,10 @@ if (!tool) {
           <><HeicConverterTool /><ToolSeoContent toolId="heic-converter" lang="en" /></>
         ) : tool.id === 'image-to-pdf' ? (
           <><ImageToPdfTool /><ToolSeoContent toolId="image-to-pdf" lang="en" /></>
+        ) : tool.id === 'split-pdf' ? (
+          <><SplitPdfTool /><ToolSeoContent toolId="split-pdf" lang="en" /></>
+        ) : tool.id === 'pdf-to-image' ? (
+          <><PdfToImageTool /><ToolSeoContent toolId="pdf-to-image" lang="en" /></>
         ) : tool.id === 'circle-crop' ? (
           <><CircleCropTool /><ToolSeoContent toolId="circle-crop" lang="en" /></>
         ) : tool.id === 'image-redactor' ? (

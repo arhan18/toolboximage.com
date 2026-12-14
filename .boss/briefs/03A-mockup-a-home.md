@@ -1,0 +1,47 @@
+
+# Brief 02: static HTML design mockup (NOT Astro — plain HTML, ignore the stack line)
+
+Write exactly ONE file: `.boss/mockups/r1-a-home.html` — a single self-contained HTML page (inline `<style>`, no JS frameworks, no Tailwind). It is a design mockup with ONE full-width section (min-height 100vh) starting with the top nav. Max 170 lines. Only the section described below. Static only: no real upload logic.
+
+## Head (copy verbatim)
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToolBox Image mockups r1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Excalifont;src:url(https://cdn.jsdelivr.net/gh/excalidraw/excalidraw@master/packages/excalidraw/fonts/Excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2) format("woff2");font-display:swap}
+:root{--paper:#F7F5EE;--paper-2:#EFECE2;--card:#FFFFFF;--ink:#16181D;--ink-2:#3F4450;--ink-3:#5E6470;--line:#E4E0D4;--cobalt:#1F3FD1;--cobalt-700:#1832A8;--sun:#FFD84D;--coral:#E4572E;--ok:#1E7A46}
+```
+Then continue the `<style>` yourself using ONLY those variables (no other hex values except `rgba(22,24,29,.x)` for shadows).
+
+## Design rules
+- body: background var(--paper), color var(--ink), font "DM Sans" 17px/1.6.
+- Headings: "Bricolage Grotesque" 800, letter-spacing -0.03em, line-height 1.04.
+- Mono ("JetBrains Mono") for file sizes, dimensions, URL pill.
+- Hand notes: class `.hand` font-family Excalifont, color var(--coral), 26px, absolutely positioned, rotated -4deg, plus an inline SVG curved arrow (stroke var(--coral), stroke-width 2, fill none, round caps).
+- Highlighter: class `.hl` = position relative, z-index 0, white-space nowrap; `.hl::before` = absolute, left -8px right -10px top 52% bottom 2%, background var(--sun), transform rotate(-1.5deg), border-radius 6px 14px 8px 12px, z-index -1.
+- Container max-width 1160px centered. Section padding 20px 48px 96px.
+- Cards: background var(--card), 1px solid var(--line), radius 14px, shadow 0 1px 2px rgba(22,24,29,.06).
+- Browser frame: card + shadow 0 30px 60px -30px rgba(22,24,29,.35); top bar with 3 dots (11px circles var(--line)) and mono URL pill (background var(--paper), 13px, var(--ink-3)).
+- Primary button: background var(--cobalt), white text, radius 10px, padding 13px 22px, weight 700, shadow 0 8px 18px -8px rgba(31,63,209,.6), inset 0 -2px 0 rgba(0,0,0,.25). Ghost button: 1.5px solid var(--ink), transparent.
+- Chips: pill radius 999px, 1px var(--line) border, 14px 500 weight, padding 8px 16px; active chip = cobalt background, white text.
+- Small label `.label` at top-left of each section: black background, white 12px mono text ("A · Home", "B · Tool page", "C · Blog").
+- No gradients. No emoji. Icons: simple inline SVG line icons, 22px, stroke var(--cobalt), stroke-width 1.75.
+
+## Nav (repeat in each section)
+Left: 28px square mark (radius 8px, background var(--cobalt)) containing an inline SVG of two stacked offset rectangles in var(--sun); wordmark `toolbox image` Bricolage 800 21px. Center links: `Tools`, `Blog`, `Guides`, `About` (500, 15px, var(--ink-2)). Right: ghost button `All tools`.
+
+## Section A — Home (id="a")
+- Centered h1, 72px: `Every image tool you need.` line break, then `Nothing <span class="hl">leaves your device.</span>`
+- Lead 19px var(--ink-2), max-width 620px: `Compress, convert, resize and edit images right in your browser. Free, no sign-up, no uploads.`
+- Meta line 14px var(--ink-3): `28 tools · works offline · JPG, PNG, WebP, AVIF, HEIC, SVG`
+- Browser frame (max-width 980px, margin 56px auto 0) with URL `toolboximage.com`. Inside: 48px padding, a dashed drop zone (2px dashed var(--line), radius 12px, background var(--paper), padding 56px, centered): upload icon, `Drop images here or click to browse` (Bricolage 700 24px), primary button `Choose images`, small mono `Max 200 files · processed on your device`.
+- Hand note left of the frame: `try it, nothing uploads` with arrow pointing right-down.
+- Below, h2 42px `Pick a tool`, chips row: `All` (active), `Compress`, `Convert`, `Resize & Crop`, `Edit`, `Analyze`.
+- Grid 4 columns, gap 16px, 8 tool cards (icon, name Bricolage 700 19px, one line 15px var(--ink-3)):
+  Compress — `Shrink files, keep quality` · Convert — `JPG, PNG, WebP, AVIF` · Resize — `Exact pixels or percent` · Crop — `Free or fixed ratio` · Remove background — `Runs on your device` · Image to PDF — `Many images, one PDF` · Passport photo — `Country sizes, print sheet` · Metadata — `View and strip EXIF`

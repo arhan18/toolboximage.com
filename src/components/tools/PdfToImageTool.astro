@@ -1,0 +1,112 @@
+<div data-p2i-dropzone>
+  <input type="file" accept="application/pdf" data-p2i-input aria-label="PDF" />
+</div>
+
+<select data-p2i-format aria-label="Format">
+  <option value="image/png">PNG</option>
+  <option value="image/jpeg">JPEG</option>
+</select>
+
+<select data-p2i-scale aria-label="Scale">
+  <option value="1.5">1.5</option>
+  <option value="2">2</option>
+</select>
+
+<div data-p2i-pages></div>
+
+<script>
+  import * as pdfjsLib from 'pdfjs-dist';
+  import workerSrc from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc;
+
+  const input = document.querySelector<HTMLInputElement>('[data-p2i-input]');
+  const dropzone = document.querySelector<HTMLElement>('[data-p2i-dropzone]');
+  const formatSelect = document.querySelector<HTMLSelectElement>('[data-p2i-format]');
+  const scaleSelect = document.querySelector<HTMLSelectElement>('[data-p2i-scale]');
+  const pagesContainer = document.querySelector<HTMLElement>('[data-p2i-pages]');
+
+  let currentPdf: Awaited<ReturnType<typeof pdfjsLib.getDocument>['promise']> | null = null;
+  let renderVersion = 0;
+  let objectUrls: string[] = [];
+
+  function clearPages() {
+    for (const url of objectUrls) URL.revokeObjectURL(url);
+    objectUrls = [];
+    pagesContainer?.replaceChildren();
+  }
+
+  async function renderPages() {
+    if (!currentPdf || !pagesContainer || !formatSelect || !scaleSelect) return;
+
+    const version = ++renderVersion;
+    clearPages();
+
+    const format = formatSelect.value;
+    const scale = Number(scaleSelect.value);
+    const extension = format === 'image/jpeg' ? 'jpg' : 'png';
+
+    for (let pageNumber = 1; pageNumber <= currentPdf.numPages; pageNumber++) {
+      const page = await currentPdf.getPage(pageNumber);
+      if (version !== renderVersion) return;
+
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+
+      if (!context) continue;
+
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      canvas.setAttribute('aria-label', `Page ${pageNumber}`);
+
+      await page.render({ canvas, canvasContext: context, viewport }).promise;
+      if (version !== renderVersion) return;
+
+      const blob = await new Promise<Blob | null>((resolve) => {
+        canvas.toBlob(resolve, format);
+      });
+      if (!blob || version !== renderVersion) continue;
+
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      objectUrls.push(url);
+      link.href = url;
+      link.download = `page-${pageNumber}.${extension}`;
+      link.textContent = `page-${pageNumber}.${extension}`;
+
+      const pageOutput = document.createElement('div');
+      pageOutput.append(canvas, link);
+      pagesContainer.append(pageOutput);
+    }
+  }
+
+  async function loadFile(file: File) {
+    if (file.type !== 'application/pdf') return;
+
+    clearPages();
+    currentPdf = await pdfjsLib.getDocument({
+      data: await file.arrayBuffer(),
+    }).promise;
+
+    await renderPages();
+  }
+
+  input?.addEventListener('change', () => {
+    const file = input.files?.[0];
+    if (file) void loadFile(file);
+  });
+
+  formatSelect?.addEventListener('change', () => void renderPages());
+  scaleSelect?.addEventListener('change', () => void renderPages());
+
+  dropzone?.addEventListener('dragover', (event) => {
+    event.preventDefault();
+  });
+
+  dropzone?.addEventListener('drop', (event) => {
+    event.preventDefault();
+    const file = event.dataTransfer?.files[0];
+    if (file) void loadFile(file);
+  });
+</script>

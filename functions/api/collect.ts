@@ -1,69 +1,96 @@
-interface D1PreparedStatementLike {
-  bind(...values: unknown[]): D1PreparedStatementLike;
+interface AnalyticsStatement {
+  bind(...values: unknown[]): AnalyticsStatement;
   run(): Promise<unknown>;
 }
 
-interface D1DatabaseLike {
-  prepare(query: string): D1PreparedStatementLike;
+interface AnalyticsDatabase {
+  prepare(query: string): AnalyticsStatement;
 }
 
 interface Env {
-  ANALYTICS_DB?: D1DatabaseLike;
+  ANALYTICS_DB?: AnalyticsDatabase;
 }
 
-interface CollectContext {
-  request: Request & { cf?: { country?: string } };
+type RequestContext = {
+  request: Request;
   env: Env;
-}
+};
 
-interface CollectBody {
+type Body = {
   path?: unknown;
   event?: unknown;
-}
+  source?: unknown;
+};
 
-const BOT_PATTERN = /bot|crawl|spider|headless|lighthouse|curl|python|wget|slurp|bingpreview/i;
-const MAX_FIELD_LENGTH = 120;
-const UPSERT_SQL =
-  'INSERT INTO daily_stats (day, path, event, country, humans, bots) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(day, path, event, country) DO UPDATE SET humans = humans + excluded.humans, bots = bots + excluded.bots';
+const MAX_LENGTH = 120;
 
-function clampField(value: unknown, fallback: string): string {
+function clampString(value: unknown, fallback: string): string {
   if (typeof value !== 'string') return fallback;
-  return value.slice(0, MAX_FIELD_LENGTH);
+  const trimmed = value.trim();
+  if (trimmed.length === 0) return fallback;
+  return trimmed.slice(0, MAX_LENGTH);
 }
 
-async function readBody(request: Request): Promise<CollectBody> {
+function parseBody(raw: string): Body {
+  if (!raw) return {};
   try {
-    const parsed: unknown = await request.json();
-    if (parsed && typeof parsed === 'object') return parsed as CollectBody;
+    const parsed: unknown = JSON.parse(raw);
+    if (parsed !== null && typeof parsed === 'object') {
+      return parsed as Body;
+    }
     return {};
   } catch {
     return {};
   }
 }
 
-export async function onRequestPost(context: CollectContext): Promise<Response> {
+function parseDevice(ua: string): 'Tablet' | 'Mobile' | 'Desktop' {
+  if (/ipad|tablet|playbook|silk/i.test(ua)) return 'Tablet';
+  if (/mobi|android|iphone|ipod/i.test(ua)) return 'Mobile';
+  return 'Desktop';
+}
+
+function parseBrowser(ua: string): 'Edge' | 'Chrome' | 'Firefox' | 'Safari' | 'Other' {
+  if (/edg/i.test(ua)) return 'Edge';
+  if (/chrome|crios/i.test(ua)) return 'Chrome';
+  if (/firefox|fxios/i.test(ua)) return 'Firefox';
+  if (/safari/i.test(ua)) return 'Safari';
+  return 'Other';
+}
+
+const BOT_PATTERN = /bot|crawl|spider|headless|lighthouse|curl|python|wget|slurp|bingpreview/i;
+
+export async function onRequestPost(context: RequestContext): Promise<Response> {
   const { request, env } = context;
 
-  const userAgent = request.headers.get('User-Agent') ?? '';
-  const isBot = BOT_PATTERN.test(userAgent);
+  const ua = request.headers.get('User-Agent') ?? '';
+  const device = parseDevice(ua);
+  const browser = parseBrowser(ua);
+  const isBot = BOT_PATTERN.test(ua);
 
-  const body = await readBody(request);
-  const path = clampField(body.path, '');
-  const event = clampField(body.event, '');
+  const rawBody = await request.text();
+  const body = parseBody(rawBody);
+
+  const path = clampString(body.path, '/');
+  const event = clampString(body.event, 'pageview');
+  const source = clampString(body.source, 'Direct');
+
   const day = new Date().toISOString().slice(0, 10);
-  const country = request.cf?.country || 'XX';
+  const country =
+    (request as Request & { cf?: { country?: string } }).cf?.country || 'XX';
 
   const humans = isBot ? 0 : 1;
   const bots = isBot ? 1 : 0;
 
   if (env.ANALYTICS_DB) {
-    try {
-      await env.ANALYTICS_DB.prepare(UPSERT_SQL)
-        .bind(day, path, event, country, humans, bots)
-        .run();
-    } catch (error) {
-      console.error('analytics collect failed', error);
-    }
+    await env.ANALYTICS_DB.prepare(
+      `INSERT INTO analytics_events (day, path, event, country, device, browser, source, humans, bots)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(day, path, event, country, device, browser, source)
+       DO UPDATE SET humans = humans + excluded.humans, bots = bots + excluded.bots`,
+    )
+      .bind(day, path, event, country, device, browser, source, humans, bots)
+      .run();
   }
 
   return new Response(null, { status: 204 });

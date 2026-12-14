@@ -1,4 +1,7 @@
-const BOT_UA_PATTERN = /bot|crawl|spider|headless|lighthouse/i;
+const BOT_PATTERN = /bot|crawl|spider|headless|lighthouse/i;
+
+const DOWNLOAD_SELECTOR =
+  'a[download], button[data-download], [data-sm-download], [data-up-download], [data-ir-download-btn], [data-rotator-download-btn]';
 
 const COLLECT_ENDPOINT = '/api/collect';
 
@@ -17,73 +20,153 @@ function isHumanEnvironment(): boolean {
     return false;
   }
 
-  return !BOT_UA_PATTERN.test(navigator.userAgent ?? '');
+  if (BOT_PATTERN.test(navigator.userAgent)) {
+    return false;
+  }
+
+  return true;
 }
 
-function referrerHostname(): string {
-  if (!document.referrer) {
-    return '';
+function detectSource(): string {
+  const referrer = document.referrer;
+
+  if (!referrer) {
+    return 'Direct';
   }
+
+  let hostname: string;
 
   try {
-    return new URL(document.referrer).hostname;
+    hostname = new URL(referrer).hostname;
   } catch {
-    return '';
+    return 'Direct';
   }
+
+  if (!hostname) {
+    return 'Direct';
+  }
+
+  if (/google/.test(hostname)) {
+    return 'Google';
+  }
+
+  if (/reddit/.test(hostname)) {
+    return 'Reddit';
+  }
+
+  if (/t\.co|twitter|x\.com/.test(hostname)) {
+    return 'X';
+  }
+
+  if (/youtube|youtu\.be/.test(hostname)) {
+    return 'YouTube';
+  }
+
+  if (/instagram/.test(hostname)) {
+    return 'Instagram';
+  }
+
+  if (/whatsapp/.test(hostname)) {
+    return 'WhatsApp';
+  }
+
+  if (/bing/.test(hostname)) {
+    return 'Bing';
+  }
+
+  if (/duckduckgo/.test(hostname)) {
+    return 'DuckDuckGo';
+  }
+
+  return hostname;
 }
 
-function send(payload: Record<string, string>): void {
-  if (typeof navigator === 'undefined') {
-    return;
-  }
-
-  const body = JSON.stringify(payload);
+function sendEvent(event: string): void {
+  const payload = JSON.stringify({
+    path: window.location.pathname,
+    event,
+    source: detectSource(),
+  });
 
   if (typeof navigator.sendBeacon === 'function') {
-    const blob = new Blob([body], { type: 'application/json' });
+    const body = new Blob([payload], { type: 'application/json' });
 
-    if (navigator.sendBeacon(COLLECT_ENDPOINT, blob)) {
+    if (navigator.sendBeacon(COLLECT_ENDPOINT, body)) {
       return;
     }
-  }
-
-  if (typeof fetch !== 'function') {
-    return;
   }
 
   void fetch(COLLECT_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body,
+    body: payload,
     keepalive: true,
-  }).catch(() => {
-    // Telemetry is non-critical: a failed send must not affect the page.
-  });
+  }).catch(() => undefined);
 }
 
 export function initHumanAnalytics(): void {
-  if (initialized || !isHumanEnvironment()) {
+  if (initialized) {
+    return;
+  }
+
+  if (!isHumanEnvironment()) {
     return;
   }
 
   initialized = true;
 
-  const events: Array<keyof WindowEventMap> = ['pointerdown', 'keydown', 'scroll'];
+  const interactionEvents: Array<'pointerdown' | 'keydown' | 'scroll'> = [
+    'pointerdown',
+    'keydown',
+    'scroll',
+  ];
 
-  const onFirstInteraction = (): void => {
-    events.forEach((type) => {
-      window.removeEventListener(type, onFirstInteraction);
-    });
+  let pageviewSent = false;
 
-    send({
-      path: window.location.pathname,
-      event: 'pageview',
-      ref: referrerHostname(),
-    });
+  const handleFirstInteraction = (): void => {
+    if (pageviewSent) {
+      return;
+    }
+
+    pageviewSent = true;
+
+    for (const eventName of interactionEvents) {
+      document.removeEventListener(eventName, handleFirstInteraction);
+    }
+
+    sendEvent('pageview');
   };
 
-  events.forEach((type) => {
-    window.addEventListener(type, onFirstInteraction, { once: true, passive: true });
+  for (const eventName of interactionEvents) {
+    document.addEventListener(eventName, handleFirstInteraction, {
+      once: true,
+      passive: true,
+    });
+  }
+
+  document.addEventListener(
+    'change',
+    (event: Event): void => {
+      const target = event.target;
+
+      if (
+        target instanceof HTMLInputElement &&
+        target.type === 'file' &&
+        target.files &&
+        target.files.length > 0
+      ) {
+        sendEvent('upload');
+      }
+    },
+    { passive: true },
+  );
+
+  document.addEventListener('click', (event: Event): void => {
+    const target = event.target;
+
+    if (target instanceof Element && target.closest(DOWNLOAD_SELECTOR)) {
+      sendEvent('download');
+    }
   });
 }
 
@@ -92,8 +175,5 @@ export function trackToolEvent(toolId: string, action: 'upload' | 'download'): v
     return;
   }
 
-  send({
-    path: window.location.pathname,
-    event: `${toolId}:${action}`,
-  });
+  sendEvent(`${toolId}:${action}`);
 }
