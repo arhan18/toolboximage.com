@@ -105,6 +105,8 @@ export const tools: ToolConfig[] = [
   // ── Coming soon ───────────────────────────────────────────────────
   {
     id: 'converter',
+    seoTitle: 'Free Image Format Converter — Convert JPG, PNG, WebP, AVIF & HEIC | ToolBox Image',
+    seoDescription: 'Convert images between JPG, PNG, WebP, AVIF, and HEIC free in your browser. Unlimited batch image format converter with zero uploads.',
     name: 'Image Converter',
     shortName: 'Converter',
     description: 'Convert JPG to PNG, WebP to JPEG, and more in your browser',
@@ -120,6 +122,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'resizer',
+    seoTitle: 'Free Online Image & Photo Resizer — Exact Pixels & KB (No Upload) | ToolBox Image',
+    seoDescription: 'Resize images and photos online to exact pixel dimensions or aspect ratios locally in your browser. Free batch photo resizer with zero uploads.',
     name: 'Image Resizer',
     shortName: 'Resizer',
     description: 'Resize photo dimensions for Instagram, Twitter, and LinkedIn',
@@ -134,6 +138,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'cropper',
+    seoTitle: 'Online Image & Photo Cropper — Crop Pictures Free (No Upload) | ToolBox Image',
+    seoDescription: 'Free online image cropper and photo cropper. Crop pictures to custom ratios, social sizes, or exact pixels locally in your browser with zero uploads.',
     name: 'Image Cropper',
     shortName: 'Cropper',
     description: 'Crop photos to 4x5 for Instagram, 16x9 for YouTube, and more',
@@ -149,6 +155,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'rotator',
+    seoTitle: 'Free Online Image Rotator & Flipper — Rotate Photos Locally | ToolBox Image',
+    seoDescription: 'Rotate and flip JPG, PNG, WebP, and AVIF images 90°, 180°, or custom angles online. Free browser-local image rotator with zero uploads.',
     name: 'Image Rotator',
     shortName: 'Rotator',
     description: 'Rotate images 90°, 180°, 270°, or by a custom angle',
@@ -179,6 +187,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'passport',
+    seoTitle: 'Free Passport, UPSC, SSC & Visa Photo Maker — Exact Size Online | ToolBox Image',
+    seoDescription: 'Create passport, visa, UPSC, SSC, PAN, and NEET photos online in exact mm and pixel dimensions locally in your browser with zero uploads.',
     name: 'Passport Photo Maker',
     shortName: 'Passport',
     description: 'Create US passport, UK visa, and India ID photos with correct sizes',
@@ -241,6 +251,8 @@ export const tools: ToolConfig[] = [
 
   {
     id: 'image-redactor',
+    seoTitle: 'Free Online Image Redaction Tool — Blur & Blackout Sensitive Info | ToolBox Image',
+    seoDescription: 'Redact, blur, or blackout sensitive text, faces, and license plates in images locally in your browser. Free online image redaction software with zero uploads.',
     name: 'Image Redactor',
     shortName: 'Redactor',
     description: 'Blur faces, pixelate text, or blackout sensitive info in screenshots',
@@ -273,6 +285,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'metadata',
+    seoTitle: 'Free EXIF Metadata Viewer & Remover — Inspect Photo Data Online | ToolBox Image',
+    seoDescription: 'View and strip EXIF metadata, camera settings, and GPS location from photos online. Free browser-local metadata viewer with zero uploads.',
     name: 'Metadata Viewer',
     shortName: 'Metadata',
     description: 'View, edit, and strip EXIF / XMP / IPTC metadata',
@@ -290,6 +304,8 @@ export const tools: ToolConfig[] = [
 
   {
     id: 'ico-converter',
+    seoTitle: 'Free Favicon & ICO Converter — Create Multi-Size .ico Online | ToolBox Image',
+    seoDescription: 'Convert PNG, JPG, or SVG to multi-size .ico favicons (16x16 to 256x256) locally in your browser. Free favicon converter with zero uploads.',
     name: 'ICO Converter',
     shortName: 'ICO',
     description: 'Convert images to ICO favicon format — create favicon.ico from PNG, JPG, and WebP',
@@ -307,6 +323,8 @@ export const tools: ToolConfig[] = [
 
   {
     id: 'color-picker',
+    seoTitle: 'Color Picker Online — Pick HEX, RGB & HSL From Any Image Free | ToolBox Image',
+    seoDescription: 'Pick HEX, RGB, and HSL colors from any image online with a 3x magnifier lens. Free browser-local color picker with zero uploads.',
     name: 'Color Picker',
     shortName: 'Color Picker',
     description: 'Pick colors from any image — get HEX, RGB, and HSL values with a magnifier',

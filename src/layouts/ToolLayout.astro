@@ -37,8 +37,8 @@ const schemas = tool.status === 'live'
 ---
 
 <Layout
-  title={`Free Online ${tool.name} — ToolBox Image`}
-  description={tool.longDescription ?? tool.description}
+  title={tool.seoTitle ?? `Free Online ${tool.name} — ToolBox Image`}
+  description={tool.seoDescription ?? tool.longDescription ?? tool.description}
   ogImage={`/og-${tool.id}.png`}
   noIndex={tool.status !== 'live'}
   lang={lang}
