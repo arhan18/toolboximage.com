@@ -142,7 +142,37 @@ export function initAnalyticsDashboard() {
   const globeCanvas = root.querySelector<HTMLCanvasElement>('[data-globe]');
   const errorBox = root.querySelector<HTMLElement>('[data-error]');
   const refreshBtn = root.querySelector<HTMLButtonElement>('[data-refresh]');
+  const ignoreSelfBtn = root.querySelector<HTMLButtonElement>('[data-ignore-self]');
   const globeCountEl = root.querySelector<HTMLElement>('[data-globe-count]');
+
+  const syncIgnoreSelfBtn = () => {
+    if (!ignoreSelfBtn) return;
+    let ignored = false;
+    try {
+      ignored = window.localStorage.getItem('tbi_analytics_ignore') === '1';
+    } catch {
+      ignored = false;
+    }
+    ignoreSelfBtn.textContent = ignored ? 'My visits ignored' : 'Ignore my visits';
+    ignoreSelfBtn.setAttribute('aria-pressed', ignored ? 'true' : 'false');
+    ignoreSelfBtn.style.borderColor = ignored ? 'var(--df-emerald)' : '';
+    ignoreSelfBtn.style.color = ignored ? 'var(--df-emerald)' : '';
+  };
+
+  ignoreSelfBtn?.addEventListener('click', () => {
+    try {
+      const next = window.localStorage.getItem('tbi_analytics_ignore') !== '1';
+      if (next) {
+        window.localStorage.setItem('tbi_analytics_ignore', '1');
+      } else {
+        window.localStorage.removeItem('tbi_analytics_ignore');
+      }
+    } catch {
+      // ignore storage errors
+    }
+    syncIgnoreSelfBtn();
+  });
+  syncIgnoreSelfBtn();
 
   let globeCleanup: (() => void) | null = null;
 

@@ -1,6 +1,6 @@
 interface AnalyticsStatement {
   bind(...values: unknown[]): AnalyticsStatement;
-  run(): Promise<unknown>;
+  run(): Promise<{ meta?: { changes?: number } }>;
 }
 
 interface AnalyticsDatabase {
@@ -60,6 +60,12 @@ function parseBrowser(ua: string): 'Edge' | 'Chrome' | 'Firefox' | 'Safari' | 'O
 
 const BOT_PATTERN = /bot|crawl|spider|headless|lighthouse|curl|python|wget|slurp|bingpreview/i;
 
+async function sha256Hex(input: string): Promise<string> {
+  const bytes = new TextEncoder().encode(input);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export async function onRequestPost(context: RequestContext): Promise<Response> {
   const { request, env } = context;
 
@@ -72,6 +78,10 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
   const body = parseBody(rawBody);
 
   const path = clampString(body.path, '/');
+  if (path === '/analytics' || path.startsWith('/analytics/')) {
+    return new Response(null, { status: 204 });
+  }
+
   const event = clampString(body.event, 'pageview');
   const source = clampString(body.source, 'Direct');
 
@@ -83,6 +93,20 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
   const bots = isBot ? 1 : 0;
 
   if (env.ANALYTICS_DB) {
+    if (!isBot && event === 'pageview') {
+      const ip = request.headers.get('CF-Connecting-IP') ?? request.headers.get('X-Forwarded-For') ?? '';
+      const visitorHash = await sha256Hex(`${day}|${ip}|${ua}`);
+      const insertRes = await env.ANALYTICS_DB.prepare(
+        `INSERT OR IGNORE INTO analytics_visitors (day, visitor_hash) VALUES (?, ?)`,
+      )
+        .bind(day, visitorHash)
+        .run();
+
+      if ((insertRes?.meta?.changes ?? 0) === 0) {
+        return new Response(null, { status: 204 });
+      }
+    }
+
     await env.ANALYTICS_DB.prepare(
       `INSERT INTO analytics_events (day, path, event, country, device, browser, source, humans, bots)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)

@@ -24,6 +24,18 @@ function isHumanEnvironment(): boolean {
     return false;
   }
 
+  if (window.location.pathname === '/analytics' || window.location.pathname.startsWith('/analytics/')) {
+    return false;
+  }
+
+  try {
+    if (window.localStorage.getItem('tbi_analytics_ignore') === '1') {
+      return false;
+    }
+  } catch {
+    // ignore storage errors
+  }
+
   return true;
 }
 
@@ -132,6 +144,16 @@ export function initHumanAnalytics(): void {
 
     for (const eventName of interactionEvents) {
       document.removeEventListener(eventName, handleFirstInteraction);
+    }
+
+    const today = new Date().toISOString().slice(0, 10);
+    try {
+      if (window.localStorage.getItem('tbi_v_day') === today) {
+        return;
+      }
+      window.localStorage.setItem('tbi_v_day', today);
+    } catch {
+      // ignore storage errors
     }
 
     sendEvent('pageview');
