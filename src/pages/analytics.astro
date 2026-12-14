@@ -1,77 +1,171 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import AppShell from '../components/layout/AppShell.astro';
+import '../styles/analytics-datafast.css';
 ---
 
-<Layout noIndex={true}>
+<Layout noIndex={true} title="Analytics — ToolBox Image">
   <AppShell>
-    <main class="analytics">
-      <header class="analytics__header">
-        <h1>Real-Human <span class="sketch-highlight">Analytics</span></h1>
-        <p>Bot-filtered telemetry from Cloudflare D1.</p>
-      </header>
-
-      <section class="analytics__kpis" aria-label="Analytics">
-        <article class="analytics__card analytics__kpi">
-          <h2>Visited (Humans)</h2>
-          <p data-kpi="visited" aria-live="polite"></p>
-        </article>
-        <article class="analytics__card analytics__kpi">
-          <h2>Converted / Uploaded</h2>
-          <p data-kpi="converted" aria-live="polite"></p>
-        </article>
-        <article class="analytics__card analytics__kpi">
-          <h2>Downloaded</h2>
-          <p data-kpi="downloaded" aria-live="polite"></p>
-        </article>
-        <article class="analytics__card analytics__kpi">
-          <h2>Conversion Rate</h2>
-          <p data-kpi="rate" aria-live="polite"></p>
-        </article>
-        <article class="analytics__card analytics__kpi">
-          <h2>Bots Blocked</h2>
-          <p data-kpi="bots" aria-live="polite"></p>
-        </article>
-      </section>
-
-      <section class="analytics__hero" aria-label="Traffic overview">
-        <article class="analytics__card analytics__globe">
-          <h2>Countries</h2>
-          <canvas data-globe width="420" height="320" role="img" aria-label="Rotating globe showing active countries"></canvas>
-        </article>
-        <article class="analytics__card analytics__traffic">
-          <h2>14-Day Traffic</h2>
-          <div class="analytics__legend" aria-label="Traffic series">
-            <span><i class="analytics__legend-dot analytics__legend-dot--humans"></i>humans</span>
-            <span><i class="analytics__legend-dot analytics__legend-dot--bots"></i>bots</span>
+    <main class="df-analytics">
+      <div class="df-topbar">
+        <div class="df-topbar__left">
+          <div class="df-pill">
+            <span class="df-pill__dot" aria-hidden="true"></span>
+            <span>toolboximage.com</span>
           </div>
-          <div class="analytics__chart" data-chart></div>
+          <div class="df-pill df-pill--muted">Last 14 days</div>
+          <div class="df-pill df-pill--muted">Daily</div>
+        </div>
+        <div class="df-topbar__right">
+          <div class="df-pill df-pill--muted">Bot-filtered D1</div>
+          <button type="button" class="df-refresh" data-refresh aria-label="Refresh analytics">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="df-card df-hero-card" aria-label="Traffic overview">
+        <div class="df-kpis">
+          <article class="df-kpi">
+            <div class="df-kpi__label">
+              <span class="df-kpi__dot df-kpi__dot--blue" aria-hidden="true"></span>
+              <span>Visited (Humans)</span>
+            </div>
+            <p class="df-kpi__value" data-kpi="visited" aria-live="polite">—</p>
+            <p class="df-kpi__sub">Verified real browsers</p>
+          </article>
+          <article class="df-kpi">
+            <div class="df-kpi__label">
+              <span class="df-kpi__dot df-kpi__dot--coral" aria-hidden="true"></span>
+              <span>Converted / Uploaded</span>
+            </div>
+            <p class="df-kpi__value" data-kpi="converted" aria-live="polite">—</p>
+            <p class="df-kpi__sub">Files processed locally</p>
+          </article>
+          <article class="df-kpi">
+            <div class="df-kpi__label">
+              <span class="df-kpi__dot df-kpi__dot--emerald" aria-hidden="true"></span>
+              <span>Downloaded</span>
+            </div>
+            <p class="df-kpi__value" data-kpi="downloaded" aria-live="polite">—</p>
+            <p class="df-kpi__sub">Completed exports</p>
+          </article>
+          <article class="df-kpi">
+            <div class="df-kpi__label">
+              <span class="df-kpi__dot df-kpi__dot--amber" aria-hidden="true"></span>
+              <span>Conversion Rate</span>
+            </div>
+            <p class="df-kpi__value" data-kpi="rate" aria-live="polite">—</p>
+            <p class="df-kpi__sub">Downloads / humans</p>
+          </article>
+          <article class="df-kpi">
+            <div class="df-kpi__label">
+              <span class="df-kpi__dot df-kpi__dot--rose" aria-hidden="true"></span>
+              <span>Bots Blocked</span>
+            </div>
+            <p class="df-kpi__value" data-kpi="bots" aria-live="polite">—</p>
+            <p class="df-kpi__sub">Crawlers &amp; headless</p>
+          </article>
+          <article class="df-kpi">
+            <div class="df-kpi__label">
+              <span class="df-kpi__dot df-kpi__dot--emerald" aria-hidden="true"></span>
+              <span>Human Share</span>
+            </div>
+            <p class="df-kpi__value" data-kpi="humanShare" aria-live="polite">—</p>
+            <p class="df-kpi__sub">Clean traffic ratio</p>
+          </article>
+        </div>
+
+        <div class="df-chart-wrap">
+          <div class="df-chart-legend">
+            <div class="df-chart-legend__items">
+              <span class="df-chart-legend__item">
+                <i class="df-chart-legend__swatch" style="background: var(--df-blue)"></i>
+                Humans
+              </span>
+              <span class="df-chart-legend__item">
+                <i class="df-chart-legend__swatch" style="background: var(--df-coral)"></i>
+                Uploads &amp; Downloads
+              </span>
+              <span class="df-chart-legend__item">
+                <i class="df-chart-legend__swatch" style="background: var(--df-rose)"></i>
+                Bots Blocked
+              </span>
+            </div>
+            <span class="df-card__sub">14-day trend</span>
+          </div>
+          <div data-chart></div>
+        </div>
+      </section>
+
+      <section class="df-grid-2" aria-label="Geographic analytics">
+        <article class="df-card">
+          <div class="df-card__head">
+            <h2 class="df-card__title">3D Visitor Globe</h2>
+            <span class="df-card__sub">Drag to rotate</span>
+          </div>
+          <div class="df-card__body">
+            <div class="df-globe-stage">
+              <canvas
+                class="df-globe-canvas"
+                data-globe
+                role="img"
+                aria-label="Interactive 3D globe showing active visitor countries"
+              ></canvas>
+              <div class="df-globe-badge">
+                <span class="df-pill__dot" aria-hidden="true"></span>
+                <span data-globe-count>0 active countries</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="df-card">
+          <div class="df-card__head">
+            <h2 class="df-card__title">Countries</h2>
+            <span class="df-card__sub">Visitors &amp; share</span>
+          </div>
+          <div class="df-card__body" data-breakdown="countries"></div>
         </article>
       </section>
 
-      <section class="analytics__breakdowns" aria-label="Breakdowns">
-        <article class="analytics__card analytics__breakdown">
-          <h2>Countries</h2>
-          <div data-breakdown="countries"></div>
+      <section class="df-grid-3" aria-label="Audience breakdowns">
+        <article class="df-card">
+          <div class="df-card__head">
+            <h2 class="df-card__title">Source / App</h2>
+            <span class="df-card__sub">Referrers</span>
+          </div>
+          <div class="df-card__body" data-breakdown="sources"></div>
         </article>
-        <article class="analytics__card analytics__breakdown">
-          <h2>Devices</h2>
-          <div data-breakdown="devices"></div>
+
+        <article class="df-card">
+          <div class="df-card__head">
+            <h2 class="df-card__title">Browsers</h2>
+            <span class="df-card__sub">User agents</span>
+          </div>
+          <div class="df-card__body" data-breakdown="browsers"></div>
         </article>
-        <article class="analytics__card analytics__breakdown">
-          <h2>Browsers</h2>
-          <div data-breakdown="browsers"></div>
-        </article>
-        <article class="analytics__card analytics__breakdown">
-          <h2>Source / App</h2>
-          <div data-breakdown="sources"></div>
+
+        <article class="df-card">
+          <div class="df-card__head">
+            <h2 class="df-card__title">Devices</h2>
+            <span class="df-card__sub">Form factor</span>
+          </div>
+          <div class="df-card__body" data-breakdown="devices"></div>
         </article>
       </section>
 
-      <section class="analytics__card analytics__tools">
-        <h2>Top Tools Funnel</h2>
-        <div class="analytics__table-wrap">
-          <table>
+      <section class="df-card" aria-label="Top tools funnel">
+        <div class="df-card__head">
+          <h2 class="df-card__title">Top Tools Funnel</h2>
+          <span class="df-card__sub">Visit → Process → Download</span>
+        </div>
+        <div class="df-table-wrap">
+          <table class="df-table">
             <thead>
               <tr>
                 <th scope="col">Tool</th>
@@ -86,605 +180,12 @@ import AppShell from '../components/layout/AppShell.astro';
         </div>
       </section>
 
-      <p class="analytics__error" data-error role="status" hidden></p>
+      <p class="df-error" data-error role="status" hidden></p>
     </main>
   </AppShell>
 </Layout>
 
-<style>
-  .analytics {
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 36px 24px 72px;
-    color: inherit;
-  }
-
-  .analytics__header {
-    margin-bottom: 28px;
-  }
-
-  .analytics__header h1 {
-    margin: 0;
-  }
-
-  .analytics__header p {
-    margin: 8px 0 0;
-    opacity: 0.72;
-  }
-
-  .analytics__kpis {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .analytics__card {
-    min-width: 0;
-    border: 1px solid currentColor;
-    border-radius: 12px;
-    padding: 18px;
-  }
-
-  .analytics__kpi h2,
-  .analytics__breakdown h2,
-  .analytics__globe h2,
-  .analytics__traffic h2,
-  .analytics__tools h2 {
-    margin: 0;
-    font-size: 1rem;
-  }
-
-  .analytics__kpi p {
-    min-height: 1.5em;
-    margin: 14px 0 0;
-    font-size: 1.5rem;
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-  }
-
-  .analytics__hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  .analytics__globe,
-  .analytics__traffic {
-    min-height: 360px;
-  }
-
-  .analytics__globe canvas {
-    display: block;
-    width: 100%;
-    max-width: 420px;
-    height: auto;
-    margin: 12px auto 0;
-    aspect-ratio: 420 / 320;
-  }
-
-  .analytics__legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 12px;
-    font-size: 0.875rem;
-  }
-
-  .analytics__legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .analytics__legend-dot {
-    width: 0.65em;
-    height: 0.65em;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  .analytics__legend-dot--humans {
-    color: var(--color-cobalt, currentColor);
-  }
-
-  .analytics__legend-dot--bots {
-    color: var(--color-coral, currentColor);
-  }
-
-  .analytics__chart {
-    display: grid;
-    grid-template-columns: repeat(14, minmax(0, 1fr));
-    align-items: end;
-    gap: 8px;
-    min-height: 240px;
-    margin-top: 18px;
-    border-bottom: 1px solid currentColor;
-  }
-
-  .analytics__day {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    align-items: end;
-    gap: 8px;
-    min-width: 0;
-    height: 100%;
-  }
-
-  .analytics__bars {
-    display: flex;
-    align-items: end;
-    justify-content: center;
-    gap: 3px;
-    height: 100%;
-  }
-
-  .analytics__bar {
-    width: min(42%, 12px);
-    min-height: 2px;
-    border-radius: 4px 4px 0 0;
-    background: currentColor;
-  }
-
-  .analytics__bar--humans {
-    color: var(--color-cobalt, currentColor);
-  }
-
-  .analytics__bar--bots {
-    color: var(--color-coral, currentColor);
-  }
-
-  .analytics__day-label {
-    overflow: hidden;
-    font-size: 0.7rem;
-    opacity: 0.7;
-    text-align: center;
-    text-overflow: clip;
-    white-space: nowrap;
-  }
-
-  .analytics__breakdowns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 16px;
-  }
-
-  .analytics__breakdown h2 {
-    margin-bottom: 16px;
-  }
-
-  .analytics__breakdown-list {
-    display: grid;
-    gap: 12px;
-  }
-
-  .analytics__breakdown-row {
-    display: grid;
-    gap: 6px;
-  }
-
-  .analytics__breakdown-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 0.875rem;
-  }
-
-  .analytics__breakdown-track {
-    overflow: hidden;
-    height: 8px;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: 0.2;
-  }
-
-  .analytics__breakdown-fill {
-    height: 100%;
-    border-radius: inherit;
-    background: var(--color-cobalt, currentColor);
-    opacity: 1;
-  }
-
-  .analytics__tools h2 {
-    margin-bottom: 16px;
-  }
-
-  .analytics__table-wrap {
-    overflow-x: auto;
-  }
-
-  .analytics__tools table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-  }
-
-  .analytics__tools th,
-  .analytics__tools td {
-    padding: 12px 10px;
-    border-bottom: 1px solid currentColor;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .analytics__tools th {
-    font-size: 0.875rem;
-  }
-
-  .analytics__error {
-    margin-top: 16px;
-  }
-
-  .analytics :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-  }
-
-  @media (max-width: 900px) {
-    .analytics__kpis {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 700px) {
-    .analytics {
-      padding: 28px 16px 48px;
-    }
-
-    .analytics__hero,
-    .analytics__breakdowns {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .analytics__globe,
-    .analytics__traffic {
-      min-height: 0;
-    }
-
-    .analytics__chart {
-      min-height: 200px;
-      gap: 4px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .analytics__kpis {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .analytics__card {
-      padding: 14px;
-    }
-
-    .analytics__tools th,
-    .analytics__tools td {
-      padding: 10px 8px;
-      white-space: nowrap;
-    }
-  }
-</style>
-
 <script>
-  type DataRecord = Record<string, unknown>;
-
-  const asRecord = (value: unknown): DataRecord =>
-    value !== null && typeof value === 'object' ? (value as DataRecord) : {};
-
-  const first = (record: DataRecord, keys: string[]): unknown => {
-    for (const key of keys) {
-      if (record[key] !== undefined && record[key] !== null) return record[key];
-    }
-    return undefined;
-  };
-
-  const numberValue = (value: unknown): number => {
-    const parsed = typeof value === 'number' ? value : Number(value);
-    return Number.isFinite(parsed) ? parsed : 0;
-  };
-
-  const listValue = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
-
-  const labelValue = (record: DataRecord): string =>
-    String(first(record, ['name', 'label', 'country', 'device', 'browser', 'source', 'app', 'tool']) ?? '');
-
-  const percentText = (value: number): string =>
-    `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(value)}%`;
-
-  const formatNumber = (value: number): string =>
-    new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(value);
-
-  const root = document.querySelector<HTMLElement>('.analytics');
-  const globe = root?.querySelector<HTMLCanvasElement>('[data-globe]');
-  const error = root?.querySelector<HTMLElement>('[data-error]');
-
-  const renderBreakdown = (name: string, entries: unknown[]) => {
-    const container = root?.querySelector<HTMLElement>(`[data-breakdown="${name}"]`);
-    if (!container) return;
-
-    const rows = entries.map((entry) => {
-      const record = asRecord(entry);
-      return {
-        label: labelValue(record),
-        value: numberValue(first(record, ['visits', 'visited', 'humans', 'count', 'value'])),
-        percent: numberValue(first(record, ['percent', 'percentage', 'share', 'rate'])),
-      };
-    }).filter((item) => item.label);
-
-    const total = rows.reduce((sum, item) => sum + item.value, 0);
-    const list = document.createElement('div');
-    list.className = 'analytics__breakdown-list';
-
-    for (const item of rows) {
-      const percent = item.percent || (total > 0 ? item.value / total * 100 : 0);
-      const row = document.createElement('div');
-      row.className = 'analytics__breakdown-row';
-
-      const label = document.createElement('div');
-      label.className = 'analytics__breakdown-label';
-
-      const name = document.createElement('span');
-      name.textContent = item.label;
-
-      const value = document.createElement('span');
-      value.textContent = percentText(percent);
-
-      const track = document.createElement('div');
-      track.className = 'analytics__breakdown-track';
-      track.setAttribute('aria-label', `${item.label} ${percentText(percent)}`);
-
-      const fill = document.createElement('div');
-      fill.className = 'analytics__breakdown-fill';
-      fill.style.width = `${Math.max(0, Math.min(100, percent))}%`;
-
-      label.append(name, value);
-      track.append(fill);
-      row.append(label, track);
-      list.append(row);
-    }
-
-    container.replaceChildren(list);
-  };
-
-  const renderTools = (entries: unknown[]) => {
-    const body = root?.querySelector<HTMLTableSectionElement>('[data-tools]');
-    if (!body) return;
-
-    const rows = entries.map((entry) => asRecord(entry)).filter((record) => labelValue(record));
-    const fragment = document.createDocumentFragment();
-
-    for (const record of rows) {
-      const visited = numberValue(first(record, ['visited', 'visits', 'humans', 'count']));
-      const converted = numberValue(first(record, ['converted', 'uploaded', 'conversions']));
-      const downloaded = numberValue(first(record, ['downloaded', 'downloads']));
-      const suppliedRate = first(record, ['rate', 'conversionRate', 'conversion_rate']);
-      const rate = suppliedRate === undefined
-        ? (visited > 0 ? converted / visited * 100 : 0)
-        : numberValue(suppliedRate);
-
-      const row = document.createElement('tr');
-      for (const text of [
-        labelValue(record),
-        formatNumber(visited),
-        formatNumber(converted),
-        formatNumber(downloaded),
-        percentText(rate),
-      ]) {
-        const cell = document.createElement('td');
-        cell.textContent = text;
-        row.append(cell);
-      }
-      fragment.append(row);
-    }
-
-    body.replaceChildren(fragment);
-  };
-
-  const renderChart = (entries: unknown[]) => {
-    const chart = root?.querySelector<HTMLElement>('[data-chart]');
-    if (!chart) return;
-
-    const days = entries.slice(-14).map((entry) => {
-      const record = asRecord(entry);
-      const date = first(record, ['date', 'day', 'label']);
-      return {
-        label: date === undefined ? '' : String(date),
-        humans: numberValue(first(record, ['humans', 'visits', 'visited'])),
-        bots: numberValue(first(record, ['bots', 'blocked', 'botVisits'])),
-      };
-    });
-
-    const max = Math.max(1, ...days.map((day) => Math.max(day.humans, day.bots)));
-    const fragment = document.createDocumentFragment();
-
-    for (const day of days) {
-      const column = document.createElement('div');
-      column.className = 'analytics__day';
-
-      const bars = document.createElement('div');
-      bars.className = 'analytics__bars';
-
-      for (const [kind, value] of [['humans', day.humans], ['bots', day.bots]] as const) {
-        const bar = document.createElement('span');
-        bar.className = `analytics__bar analytics__bar--${kind}`;
-        bar.style.height = `${Math.max(1, value / max * 100)}%`;
-        bar.setAttribute('aria-label', `${kind} ${formatNumber(value)}`);
-        bars.append(bar);
-      }
-
-      const label = document.createElement('span');
-      label.className = 'analytics__day-label';
-      label.textContent = day.label;
-
-      column.append(bars, label);
-      fragment.append(column);
-    }
-
-    chart.replaceChildren(fragment);
-  };
-
-  const drawGlobe = (countries: unknown[]) => {
-    if (!globe) return;
-
-    const context = globe.getContext('2d');
-    if (!context) return;
-
-    const width = globe.width;
-    const height = globe.height;
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const radius = Math.min(width * 0.39, height * 0.43);
-    const style = getComputedStyle(document.documentElement);
-    const cobalt = style.getPropertyValue('--color-cobalt').trim() || 'currentColor';
-    const coral = style.getPropertyValue('--color-coral').trim() || 'currentColor';
-    const ink = getComputedStyle(globe).color || 'currentColor';
-    let rotation = 0;
-    let frame = 0;
-    let previous = 0;
-
-    const pins = countries.map((entry) => {
-      const record = asRecord(entry);
-      return {
-        latitude: numberValue(first(record, ['latitude', 'lat'])),
-        longitude: numberValue(first(record, ['longitude', 'lon', 'lng'])),
-        color: numberValue(first(record, ['converted', 'conversions'])) > 0 ? coral : cobalt,
-      };
-    }).filter((pin) =>
-      Number.isFinite(pin.latitude) &&
-      Number.isFinite(pin.longitude) &&
-      Math.abs(pin.latitude) <= 90 &&
-      Math.abs(pin.longitude) <= 180
-    );
-
-    const project = (latitude: number, longitude: number) => {
-      const lat = latitude * Math.PI / 180;
-      const lon = longitude * Math.PI / 180 + rotation;
-      const x = Math.cos(lat) * Math.sin(lon);
-      const y = Math.sin(lat);
-      const z = Math.cos(lat) * Math.cos(lon);
-      return { x: centerX + x * radius, y: centerY - y * radius, z };
-    };
-
-    const drawLine = (points: Array<{ x: number; y: number; z: number }>) => {
-      context.beginPath();
-      let started = false;
-      for (const point of points) {
-        if (point.z < 0) {
-          started = false;
-          continue;
-        }
-        if (!started) {
-          context.moveTo(point.x, point.y);
-          started = true;
-        } else {
-          context.lineTo(point.x, point.y);
-        }
-      }
-      context.stroke();
-    };
-
-    const render = (time: number) => {
-      if (time - previous > 40) {
-        previous = time;
-        rotation += 0.004;
-        context.clearRect(0, 0, width, height);
-        context.lineWidth = 1;
-        context.strokeStyle = ink;
-        context.globalAlpha = 0.28;
-
-        for (let latitude = -75; latitude <= 75; latitude += 15) {
-          const points = [];
-          for (let longitude = -180; longitude <= 180; longitude += 4) {
-            points.push(project(latitude, longitude));
-          }
-          drawLine(points);
-        }
-
-        for (let longitude = -180; longitude < 180; longitude += 15) {
-          const points = [];
-          for (let latitude = -90; latitude <= 90; latitude += 3) {
-            points.push(project(latitude, longitude));
-          }
-          drawLine(points);
-        }
-
-        context.globalAlpha = 1;
-        for (const pin of pins) {
-          const point = project(pin.latitude, pin.longitude);
-          if (point.z < 0) continue;
-
-          context.beginPath();
-          context.fillStyle = pin.color;
-          context.shadowColor = pin.color;
-          context.shadowBlur = 12;
-          context.arc(point.x, point.y, 3 + point.z * 2, 0, Math.PI * 2);
-          context.fill();
-        }
-
-        context.shadowBlur = 0;
-      }
-      frame = requestAnimationFrame(render);
-    };
-
-    const start = () => {
-      if (!frame) frame = requestAnimationFrame(render);
-    };
-    const stop = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) start();
-      else stop();
-    });
-    observer.observe(globe);
-  };
-
-  const populate = (payload: unknown) => {
-    const data = asRecord(payload);
-    const summary = asRecord(first(data, ['summary', 'totals', 'overview']));
-    const metrics = { ...data, ...summary };
-
-    const values: Record<string, unknown> = {
-      visited: first(metrics, ['visited', 'humanVisits', 'human_visits', 'humans', 'visits']),
-      converted: first(metrics, ['converted', 'uploaded', 'conversions', 'uploads']),
-      downloaded: first(metrics, ['downloaded', 'downloads']),
-      rate: first(metrics, ['conversionRate', 'conversion_rate', 'rate']),
-      bots: first(metrics, ['botsBlocked', 'bots_blocked', 'blockedBots', 'bots']),
-    };
-
-    const visited = numberValue(values.visited);
-    const converted = numberValue(values.converted);
-
-    for (const [key, value] of Object.entries(values)) {
-      const target = root?.querySelector<HTMLElement>(`[data-kpi="${key}"]`);
-      if (!target || value === undefined) continue;
-      target.textContent = key === 'rate'
-        ? percentText(numberValue(value) || (visited > 0 ? converted / visited * 100 : 0))
-        : formatNumber(numberValue(value));
-    }
-
-    const countries = listValue(first(data, ['countries', 'countryBreakdown']));
-    renderBreakdown('countries', countries);
-    renderBreakdown('devices', listValue(first(data, ['devices', 'deviceBreakdown'])));
-    renderBreakdown('browsers', listValue(first(data, ['browsers', 'browserBreakdown'])));
-    renderBreakdown('sources', listValue(first(data, ['sources', 'sourceApp', 'sourceBreakdown'])));
-    renderTools(listValue(first(data, ['tools', 'topTools'])));
-    renderChart(listValue(first(data, ['daily', 'days', 'traffic', 'dailyTraffic'])));
-    drawGlobe(countries);
-  };
-
-  fetch('/api/stats')
-    .then((response) => {
-      if (!response.ok) throw new Error(String(response.status));
-      return response.json() as Promise<unknown>;
-    })
-    .then(populate)
-    .catch(() => {
-      if (error) {
-        error.textContent = 'Bot-filtered telemetry from Cloudflare D1.';
-        error.hidden = false;
-      }
-    });
+  import { initAnalyticsDashboard } from '../lib/analytics-dashboard';
+  initAnalyticsDashboard();
 </script>
