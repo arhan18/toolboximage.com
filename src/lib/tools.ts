@@ -3,6 +3,20 @@ import { CREATOR_TOOL_CONFIGS } from './tools/creator-tool-configs';
 
 export const tools: ToolConfig[] = [
   {
+    id: 'merge-pdf',
+    name: 'Merge PDF',
+    shortName: 'Merge PDF',
+    description: 'Combine multiple PDFs into one document locally in your browser — free, no uploads',
+    icon: 'convert',
+    path: '/tools/merge-pdf/',
+    category: 'convert',
+    status: 'live',
+    inputFormats: ['application/pdf'],
+    outputFormats: ['PDF'],
+    maxInputs: 50,
+    steps: ['upload', 'configure', 'process', 'results'],
+  },
+  {
     id: 'split-pdf',
     name: 'Split PDF',
     shortName: 'Split PDF',

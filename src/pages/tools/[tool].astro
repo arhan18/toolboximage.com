@@ -22,6 +22,7 @@ import IcoConverterTool from '../../components/tools/IcoConverterTool.astro';
 import BackgroundRemoverTool from '../../components/tools/BackgroundRemoverTool.astro';
 import ScreenshotMockupTool from '../../components/tools/ScreenshotMockupTool.astro';
 import ImageUpscalerTool from '../../components/tools/ImageUpscalerTool.astro';
+import MergePdfTool from '../../components/tools/MergePdfTool.astro';
 import SplitPdfTool from '../../components/tools/SplitPdfTool.astro';
 import PdfToImageTool from '../../components/tools/PdfToImageTool.astro';
 import ToolSeoContent from '../../components/seo/ToolSeoContent.astro';
@@ -104,6 +105,8 @@ if (!tool) {
           <><HeicConverterTool /><ToolSeoContent toolId="heic-converter" lang="en" /></>
         ) : tool.id === 'image-to-pdf' ? (
           <><ImageToPdfTool /><ToolSeoContent toolId="image-to-pdf" lang="en" /></>
+        ) : tool.id === 'merge-pdf' ? (
+          <><MergePdfTool /><ToolSeoContent toolId="merge-pdf" lang="en" /></>
         ) : tool.id === 'split-pdf' ? (
           <><SplitPdfTool /><ToolSeoContent toolId="split-pdf" lang="en" /></>
         ) : tool.id === 'pdf-to-image' ? (

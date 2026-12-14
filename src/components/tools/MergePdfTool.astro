@@ -1,0 +1,113 @@
+<section>
+  <label>
+    <input type="file" accept="application/pdf" multiple data-mp-input />
+    <span>Drop PDF files here or click to browse</span>
+  </label>
+
+  <ul data-mp-list></ul>
+
+  <button type="button" class="results-btn results-btn-primary" data-mp-merge disabled>
+    Merge PDFs
+  </button>
+  <p data-mp-status role="status" aria-live="polite"></p>
+</section>
+
+<script>
+  import { PDFDocument } from 'pdf-lib';
+
+  const input = document.querySelector<HTMLInputElement>('[data-mp-input]');
+  const list = document.querySelector<HTMLUListElement>('[data-mp-list]');
+  const mergeButton = document.querySelector<HTMLButtonElement>('[data-mp-merge]');
+  const status = document.querySelector<HTMLParagraphElement>('[data-mp-status]');
+
+  if (!input || !list || !mergeButton || !status) {
+    throw new Error('PDF merger elements are missing.');
+  }
+
+  let files: File[] = [];
+
+  const renderFiles = () => {
+    list.replaceChildren();
+
+    for (const [index, file] of files.entries()) {
+      const item = document.createElement('li');
+      const name = document.createElement('span');
+      const removeButton = document.createElement('button');
+
+      name.textContent = file.name;
+      removeButton.type = 'button';
+      removeButton.textContent = '×';
+      removeButton.setAttribute('aria-label', `Remove ${file.name}`);
+      removeButton.addEventListener('click', () => {
+        files = files.filter((_, fileIndex) => fileIndex !== index);
+        renderFiles();
+      });
+
+      item.append(name, removeButton);
+      list.append(item);
+    }
+
+    mergeButton.disabled = files.length === 0;
+  };
+
+  const addFiles = (selectedFiles: FileList | File[]) => {
+    const pdfFiles = Array.from(selectedFiles).filter(
+      (file) => file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'),
+    );
+
+    files = [...files, ...pdfFiles];
+    status.textContent = '';
+    renderFiles();
+  };
+
+  input.addEventListener('change', () => {
+    addFiles(input.files ?? []);
+    input.value = '';
+  });
+
+  const dropZone = input.closest('label');
+
+  dropZone?.addEventListener('dragover', (event) => {
+    event.preventDefault();
+  });
+
+  dropZone?.addEventListener('drop', (event) => {
+    event.preventDefault();
+
+    if (event.dataTransfer) {
+      addFiles(event.dataTransfer.files);
+    }
+  });
+
+  mergeButton.addEventListener('click', async () => {
+    mergeButton.disabled = true;
+    status.textContent = '';
+
+    try {
+      const merged = await PDFDocument.create();
+
+      for (const file of files) {
+        const source = await PDFDocument.load(await file.arrayBuffer());
+        const pages = await merged.copyPages(source, source.getPageIndices());
+
+        for (const page of pages) {
+          merged.addPage(page);
+        }
+      }
+
+      const bytes = await merged.save();
+      const blob = new Blob([bytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const downloadLink = document.createElement('a');
+
+      downloadLink.href = url;
+      downloadLink.download = 'merged.pdf';
+      downloadLink.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : '';
+    } finally {
+      mergeButton.disabled = files.length === 0;
+    }
+  });
+</script>

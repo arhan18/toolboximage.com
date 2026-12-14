@@ -10365,4 +10365,29 @@ document.body.appendChild(img);</code></pre>
 <p>Bir görselin tam <strong>boyutlarını</strong> (genişlik, yükseklik, en boy oranı ve çözünürlük) bilmek, web geliştirme, grafik tasarım, fotoğrafçılık, sosyal medya ve baskı hazırlığı için çok önemlidir. <strong>Görsel Boyut Denetleyicimiz</strong>, herhangi bir görsel hakkında ihtiyacınız olan tüm bilgilere anında erişmenizi sağlar, tümü tarayıcınızda yerel olarak işlenir ve hiçbir yükleme gerektirmez.</p>`,
     },
   ),
+  'free-ilovepdf-alternative-no-uploads': `
+<h2>Why switch to a browser-local iLovePDF alternative?</h2>
+<p>Traditional online PDF and image tools upload your contracts, IDs, and photos to remote servers, then cap free users behind file-size limits or paid Pro tiers. ToolBox Image runs every tool locally in your browser using WebAssembly, pdf-lib, and HTML5 Canvas — nothing ever leaves your device.</p>
+<h3>What you get free</h3>
+<ul>
+  <li><strong>Merge PDF:</strong> Combine multiple PDFs into one file with zero upload wait.</li>
+  <li><strong>Split PDF:</strong> Extract exact page ranges like <code>1-3, 5</code> in seconds.</li>
+  <li><strong>PDF to Image:</strong> Export crisp PNG or JPEG pages locally.</li>
+  <li><strong>Image Compressor &amp; Converter:</strong> Unlimited batch processing with zero watermarks.</li>
+</ul>
+`,
+  'free-ilovepdf-pro-features-browser': `
+<h2>Pro PDF &amp; Image Tools Without the Subscription</h2>
+<p>Features that competitors lock behind monthly paywalls — batch compression, 2x/4x upscaling, screenshot mockups, PDF merging, and PDF splitting — run directly on your CPU/GPU in ToolBox Image.</p>
+<p>Try <a href="/tools/merge-pdf/">Merge PDF</a>, <a href="/tools/split-pdf/">Split PDF</a>, or <a href="/tools/pdf-to-image/">PDF to Image</a> right in your browser.</p>
+`,
+  'merge-split-pdf-offline-browser-guide': `
+<h2>Merge, Split, and Convert PDFs Locally</h2>
+<ol>
+  <li>Open <a href="/tools/merge-pdf/">Merge PDF</a> to combine multiple PDFs into a single document.</li>
+  <li>Open <a href="/tools/split-pdf/">Split PDF</a> and enter page ranges such as <code>1-2, 4</code>.</li>
+  <li>Open <a href="/tools/pdf-to-image/">PDF to Image</a> to render pages as PNG or JPEG.</li>
+</ol>
+<p>Every step runs locally in your browser with zero server uploads.</p>
+`,
 };

@@ -11,6 +11,7 @@ type ToolId =
   | 'rotator'
   | 'format-viewer'
   | 'image-to-pdf'
+  | 'merge-pdf'
   | 'split-pdf'
   | 'pdf-to-image'
   | 'circle-crop'
