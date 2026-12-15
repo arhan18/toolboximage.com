@@ -337,10 +337,8 @@ const fits = [
 
   const generatePdf = async (): Promise<void> => {
     if (!images.length) return;
-    await loadPdfLib();
-
-    const PDFLib = (window as any).PDFLib;
-    const doc = await PDFLib.PDFDocument.create();
+    const { PDFDocument } = await import('pdf-lib');
+    const doc = await PDFDocument.create();
 
     for (const item of images) {
       let width = item.img.naturalWidth;

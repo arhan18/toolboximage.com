@@ -129,22 +129,25 @@ export class CompressionEngine {
     const sourceBytes = source.bytes;
 
     // Try encoding with the primary format + quality
-    const primaryResult = await this.tryEncodeOnce(canvas, mime, settings, sourceBytes, t0);
+    const encodeMime =
+      settings.targetSizeKb > 0 && mime === 'image/png'
+        ? (await supportsEncode('image/webp'))
+          ? 'image/webp'
+          : 'image/jpeg'
+        : mime;
+
+    const primaryResult = await this.tryEncodeOnce(canvas, encodeMime, settings, sourceBytes, t0);
     if (primaryResult) return primaryResult;
 
     // Try progressive quality levels for lossy formats
-    if (isLossyFormat(mime)) {
-      const initialQuality = qualityFor(settings, mime) / 100;
-      const better = await tryProgressiveQuality(canvas, mime, initialQuality, sourceBytes);
+    if (isLossyFormat(encodeMime)) {
+      const initialQuality = qualityFor(settings, encodeMime) / 100;
+      const better = await tryProgressiveQuality(canvas, encodeMime, initialQuality, sourceBytes);
       if (better) {
-        if (!settings.removeMetadata && marginalGain(better.size, sourceBytes)) {
-          return this.returnOriginal(source, t0,
-            'Metadata preserved — compression savings below threshold.');
-        }
         return {
           blob: better,
-          mime,
-          outputExt: extFor(mime),
+          mime: encodeMime,
+          outputExt: extFor(encodeMime),
           bytes: better.size,
           durationMs: performance.now() - t0,
           compressed: true,
@@ -195,9 +198,6 @@ export class CompressionEngine {
     }
 
     if (blob.size < sourceBytes) {
-      if (!settings.removeMetadata && marginalGain(blob.size, sourceBytes)) {
-        return null;
-      }
       return {
         blob,
         mime,
@@ -233,9 +233,6 @@ export class CompressionEngine {
       const blob = await canvasToBlob(canvas, targetMime, q);
       validateBlob(blob);
       if (blob.size < sourceBytes) {
-        if (!settings.removeMetadata && marginalGain(blob.size, sourceBytes)) {
-          return null;
-        }
         return {
           blob,
           mime: targetMime,
@@ -446,6 +443,17 @@ async function binarySearchTargetSize(
     } else {
       hi = mid;
     }
+  }
+  let workCanvas = canvas;
+  for (let pass = 0; pass < 6; pass++) {
+    const nextW = Math.max(64, Math.round(workCanvas.width * 0.8));
+    const nextH = Math.max(64, Math.round(workCanvas.height * 0.8));
+    if (nextW === workCanvas.width && nextH === workCanvas.height) break;
+    workCanvas = drawResized(workCanvas, nextW, nextH, '#ffffff');
+    const downscaled = await canvasToBlob(workCanvas, mime, 0.2);
+    validateBlob(downscaled);
+    if (!smallest || downscaled.size < smallest.size) smallest = downscaled;
+    if (downscaled.size <= target) return downscaled;
   }
   return best ?? smallest ?? (await canvasToBlob(canvas, mime, lo));
 }
