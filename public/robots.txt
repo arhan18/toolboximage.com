@@ -8,7 +8,7 @@ Disallow: /_assets
 Disallow: /private
 
 # Specify sitemap for search engines
-Sitemap: https://toolboximage.com/sitemap.xml
+Sitemap: https://toolboximage.com/sitemap-index.xml
 
 # Crawl-delay for polite crawling
 Crawl-delay: 1
