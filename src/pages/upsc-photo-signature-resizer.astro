@@ -8,29 +8,60 @@ import { breadcrumbSchema, faqSchema, howToSchema, softwareAppSchema } from '../
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
-  { name: 'Image Tools', href: '/image-tools/' },
-  { name: 'UPSC & Exam Photo Resizer', href: '/upsc-photo-signature-resizer/' },
-];
-
-const faqs = [
-  { q: 'What dimensions does UPSC / SSC require?', a: 'UPSC & SSC photos use 35×45 mm (350×450 px) and signatures use 35×15 mm (350×150 px). Select either preset above.' },
-  { q: 'How do I get the file under 50 KB or 20 KB?', a: 'After cropping here, use our 50KB or 20KB Compressor to hit the exact portal KB limit.' },
-  { q: 'Are my ID photos uploaded?', a: 'Never. Cropping and background selection happen locally in your browser.' },
+  { name: 'Tools', href: '/tools/' },
+  {
+    name: 'UPSC & SSC Photo and Signature Resizer',
+    href: '/upsc-photo-signature-resizer/',
+  },
 ];
 
 const howToSteps = [
-  { name: 'Upload photo or signature', text: 'Select your photo or signature scan.' },
-  { name: 'Pick exam preset', text: 'Choose UPSC / SSC Photo, UPSC / SSC Signature, PAN Card, NEET, or US Visa.' },
-  { name: 'Download', text: 'Export your formatted image locally.' },
+  {
+    name: 'Check the rules for your exam',
+    text: 'Find your exam in the table below and note the file size and shape it asks for.',
+  },
+  {
+    name: 'Crop and resize your image',
+    text: 'Upload your photo or signature scan above and crop it with the preset closest to the rule.',
+  },
+  {
+    name: 'Compress to the KB limit',
+    text: 'Use the 20 KB, 50 KB or 200 KB compressor so the file lands inside the size range, then upload it.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'What size is the UPSC photo?',
+    answer:
+      'The UPSC instruction sheet asks for a JPG between 20 KB and 200 KB with a plain white background, with the face covering at least three quarters of the photo. Confirm against the notice for your exam.',
+  },
+  {
+    question: 'What size is the SSC signature?',
+    answer:
+      'The SSC CGL 2025 notice asks for a JPEG or JPG signature between 10 KB and 20 KB, about 6.0 cm wide by 2.0 cm high.',
+  },
+  {
+    question: 'Do I upload a photo for SSC?',
+    answer:
+      'In the SSC CGL 2025 notice the photo is captured live by the application module, so you do not upload one. Check the notice of your exam.',
+  },
+  {
+    question: 'Are my photos uploaded to a server?',
+    answer: 'No. Cropping and resizing happen locally in your browser.',
+  },
 ];
 ---
 
 <Layout
-  title="UPSC, SSC, PAN & NEET Photo & Signature Resizer Free | ToolBox Image"
-  description="Resize photos and signatures for UPSC, SSC, PAN Card, NEET, JEE, and US Visa forms locally in your browser with zero uploads."
+  title="UPSC & SSC Photo and Signature Size: Official Specs + Free Resizer | ToolBox Image"
+  description="Official UPSC and SSC photo and signature upload rules (checked 2026-12-19) plus a free browser-only resizer. Nothing is uploaded to a server."
   canonical="https://toolboximage.com/upsc-photo-signature-resizer/"
   schemas={[
-    softwareAppSchema({ name: 'ToolBox Image — UPSC & Exam Photo Resizer', description: 'Resize exam and passport photos locally.', url: 'https://toolboximage.com/upsc-photo-signature-resizer/' }),
+    softwareAppSchema({
+      name: 'ToolBox Image: UPSC and SSC Photo and Signature Resizer',
+      description: 'Crop and resize exam photos and signatures locally in the browser.',
+    }),
     breadcrumbSchema(breadcrumbs),
     faqSchema(faqs),
     howToSchema(howToSteps),
@@ -39,16 +70,139 @@ const howToSteps = [
   <AppShell>
     <article class="sb-tool-page">
       <Breadcrumbs items={breadcrumbs} />
-      <header class="stack stack-sm" style="margin-bottom:24px;">
-        <h1 class="text-display-xl">UPSC, SSC &amp; Exam Photo Resizer.</h1>
-        <p class="text-body-lg">One-click presets for UPSC, SSC, PAN Card, NEET/JEE, and Visa photos — 100% browser-local.</p>
+
+      <header class="sb-tool-header">
+        <h1 class="text-display-xl">UPSC &amp; SSC Photo and Signature Resizer.</h1>
+        <p class="text-body-lg">
+          Check the official size rules, crop your image in your browser, then compress it to the KB limit. Your files never leave your device.
+        </p>
       </header>
+
       <div class="sb-workspace-shell">
         <PassportTool />
       </div>
-      <section style="margin-top:40px;">
+
+      <section class="sb-rules" aria-labelledby="official-upload-rules">
+        <h2 id="official-upload-rules">Official upload rules (checked 2026-12-19)</h2>
+        <p>
+          Rules change between notices. These are the rules in the official documents named below. Always confirm against the notice of the exam you are applying for before you upload.
+        </p>
+
+        <div class="sb-table-wrap">
+          <table>
+            <caption>Photo and signature rules by exam</caption>
+            <thead>
+              <tr>
+                <th scope="col">Exam</th>
+                <th scope="col">Photo</th>
+                <th scope="col">Signature</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">UPSC</th>
+                <td>JPG, 20 KB to 200 KB. Plain white background. Face covers at least three quarters of the photo, both ears visible. A live photo is also captured during the application.</td>
+                <td>Three signatures one below the other, in one JPG image on plain white paper in black ink. 20 KB to 100 KB. The document lists image dimensions as "350 - 500 pixels" and does not say if that is width or height.</td>
+                <td>
+                  <a
+                    href="https://upsconline.nic.in/caf/assets/PDF/instruction-photo-signature-upload-upsc.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >UPSC: Instructions for uploading photo and signature</a>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">SSC (CGL 2025 notice dated 21-05-2026)</th>
+                <td>Not uploaded. The application module captures a live photo: good light, plain background, no cap, mask or glasses, face inside the marked area.</td>
+                <td>JPEG or JPG, 10 KB to 20 KB, about 6.0 cm wide by 2.0 cm high. Blurred or miniature signatures are rejected.</td>
+                <td>
+                  <a
+                    href="https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >SSC: CGL 2025 notice, paragraphs 9.4 to 9.6</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Other SSC exams and older notices may use different sizes. PAN, NEET and JEE rules are not listed here because we have not verified them against the current official documents yet.
+        </p>
+
+        <p>
+          Next step: shrink the file with the <a href="/compress-image-to-20kb/">20 KB compressor</a>, <a href="/compress-image-to-50kb/">50 KB compressor</a> or <a href="/compress-image-to-200kb/">200 KB compressor</a>.
+        </p>
+
+        <p>
+          The size presets in the tool above are general passport-style crops. They are not an official requirement of UPSC or SSC.
+        </p>
+      </section>
+
+      <section class="sb-faq">
         <FAQ items={faqs} />
       </section>
     </article>
   </AppShell>
 </Layout>
+
+<style>
+  .sb-rules {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .sb-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--color-canvas-soft);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--color-ink);
+  }
+
+  caption {
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+    color: var(--color-mute);
+    font-weight: 600;
+  }
+
+  th,
+  td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: 1px solid var(--color-hairline);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    background: var(--color-canvas-soft);
+    color: var(--color-ink);
+  }
+
+  tbody th {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  a {
+    color: var(--color-ink);
+  }
+
+  a:focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: var(--space-sm);
+  }
+</style>
