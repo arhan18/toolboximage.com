@@ -1,0 +1,22 @@
+// Run: node .boss/tests/worker.test.mjs   (tests workers/text-to-image-worker/index.js)
+import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import assert from "node:assert";
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "w-")); const f = path.join(tmp, "w.mjs");
+fs.copyFileSync(new URL("../../workers/text-to-image-worker/index.js", import.meta.url), f);
+const worker = (await import(f)).default;
+let aiCalls = 0; const kv = new Map();
+const env = { RATE_LIMIT_KV: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } }, AI: { run: async () => { aiCalls++; return new Uint8Array([1, 2, 3]); } } };
+const call = (body, { origin, method = "POST", headers = {} } = {}) => worker.fetch(new Request("https://w.example/api/generate", { method, headers: { "content-type": "application/json", "CF-Connecting-IP": "1.2.3.4", ...(origin ? { Origin: origin } : {}), ...headers }, body }), env);
+let n = 0; const t = async (name, fn) => { try { await fn(); console.log("ok  ", name); } catch (e) { n++; console.log("FAIL", name, "-", e.message.split("\n")[0]); } };
+await t("valid request from allowed origin returns image", async () => { const r = await call(JSON.stringify({ prompt: "a cat" }), { origin: "https://toolboximage.com" }); assert.equal(r.status, 200); assert.equal(r.headers.get("content-type"), "image/png"); });
+await t("allowed origin is reflected, not wildcard", async () => { const r = await call(JSON.stringify({ prompt: "a cat" }), { origin: "https://www.toolboximage.com" }); assert.equal(r.headers.get("access-control-allow-origin"), "https://www.toolboximage.com"); assert.match(r.headers.get("vary") || "", /origin/i); });
+await t("localhost dev origin allowed", async () => { const r = await call(JSON.stringify({ prompt: "a cat" }), { origin: "http://localhost:4321" }); assert.equal(r.status, 200); });
+await t("foreign origin gets 403 and no AI call", async () => { const before = aiCalls; const r = await call(JSON.stringify({ prompt: "a cat" }), { origin: "https://evil.example" }); assert.equal(r.status, 403); assert.equal(aiCalls, before); assert.notEqual(r.headers.get("access-control-allow-origin"), "*"); });
+await t("OPTIONS preflight from foreign origin has no allow-origin", async () => { const r = await call(null, { method: "OPTIONS", origin: "https://evil.example" }); assert.equal(r.headers.get("access-control-allow-origin"), null); });
+await t("malformed JSON returns 400", async () => { const r = await call("{not json", { origin: "https://toolboximage.com" }); assert.equal(r.status, 400); });
+await t("JSON null body returns 400", async () => { const r = await call("null", { origin: "https://toolboximage.com" }); assert.equal(r.status, 400); });
+await t("JSON array body returns 400", async () => { const r = await call("[1]", { origin: "https://toolboximage.com" }); assert.equal(r.status, 400); });
+await t("prompt over 500 chars returns 400 and no AI call", async () => { const before = aiCalls; const r = await call(JSON.stringify({ prompt: "x".repeat(501) }), { origin: "https://toolboximage.com" }); assert.equal(r.status, 400); assert.equal(aiCalls, before); });
+await t("prompt of exactly 500 chars works", async () => { const r = await call(JSON.stringify({ prompt: "x".repeat(500) }), { origin: "https://toolboximage.com" }); assert.equal(r.status, 200); });
+await t("oversized body (over 4096 bytes) returns 413", async () => { const r = await call(JSON.stringify({ prompt: "a", pad: "y".repeat(5000) }), { origin: "https://toolboximage.com" }); assert.equal(r.status, 413); });
+await t("rate limit still enforced after 10 calls", async () => { kv.clear(); let last; for (let i = 0; i < 11; i++) last = await call(JSON.stringify({ prompt: "a cat" }), { origin: "https://toolboximage.com" }); assert.equal(last.status, 429); });
+console.log(n ? `${n} FAILED` : "ALL PASS"); process.exit(n ? 1 : 0);

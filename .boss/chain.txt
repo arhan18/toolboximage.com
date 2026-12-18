@@ -1,0 +1,18 @@
+# Boss Mode worker order (first = tried first). Default timeout 90s; 'model @150' sets its own timeout. Lines starting with agy: run Gemini through the Antigravity CLI.
+# Order from 2026-12-18 benchmark (medium effort): muse-ember 26s, deepseek 33s, hy4 36s, big-pickle 52s, subq-savant 53s; iceman unreliable -> last native
+# 1) native OpenCode free models (benchmark order 2026-12-10; tinsel-alpha is deprecated -> muse-ember)
+opencode/muse-ember-1.1-free
+opencode/deepseek-v4.1-flash-free
+opencode/hy4-flash-free
+opencode/big-pickle
+opencode/subq-savant-1.4-free
+opencode/nemotron-3.5-super-vl-free
+opencode/iceman-free
+# 2) experimental-lab models
+explabs/openai/gpt-6-luna:free
+explabs/deepseek-v4.1-flash:free
+# 3) FreeLLMAPI (needs: bash .boss/freellm.sh start)
+freellmapi/auto:reliable @150
+freellmapi/auto:smart @150
+# 4) Gemini Hydrogen
+agy:gemini-4-hydrogen @150

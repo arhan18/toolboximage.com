@@ -1,13 +1,26 @@
+const ALLOWED_ORIGINS = [
+  'https://toolboximage.com',
+  'https://www.toolboximage.com',
+  'http://localhost:4321',
+  'http://127.0.0.1:4321',
+];
+
 export default {
   async fetch(request, env) {
+    const origin = request.headers.get('Origin');
     const corsHeaders = {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
+      Vary: 'Origin',
     };
 
+    if (origin && ALLOWED_ORIGINS.includes(origin)) {
+      corsHeaders['Access-Control-Allow-Origin'] = origin;
+      corsHeaders['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+      corsHeaders['Access-Control-Allow-Headers'] = 'Content-Type';
+      corsHeaders['Access-Control-Max-Age'] = '86400';
+    }
+
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
     if (request.method !== 'POST') {
@@ -19,11 +32,57 @@ export default {
       return new Response('Not found', { status: 404, headers: corsHeaders });
     }
 
-    const body = await request.json();
+    if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+      return new Response(JSON.stringify({ error: 'Origin not allowed' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const contentLength = request.headers.get('Content-Length');
+    if (contentLength !== null && Number(contentLength) > 4096) {
+      return new Response(JSON.stringify({ error: 'Request too large' }), {
+        status: 413,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const bodyText = await request.text();
+    if (bodyText.length > 4096) {
+      return new Response(JSON.stringify({ error: 'Request too large' }), {
+        status: 413,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    let body;
+    try {
+      body = JSON.parse(bodyText);
+    } catch {
+      return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (body === null || typeof body !== 'object' || Array.isArray(body)) {
+      return new Response(JSON.stringify({ error: 'Invalid request body' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const { prompt, width = 1024, height = 1024 } = body;
 
     if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
       return new Response(JSON.stringify({ error: 'Prompt is required' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (prompt.trim().length > 500) {
+      return new Response(JSON.stringify({ error: 'Prompt too long (max 500 characters)' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
