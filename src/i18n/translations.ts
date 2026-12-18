@@ -647,6 +647,7 @@ export const t: Record<LangCode, Record<string, string>> = {
     'signature.customLabel': 'Custom',
     'pdfPage.pageSize': 'Page Size',
     'pdfPage.fit': 'Fit to Image',
+    'pdfPage.quality': 'Quality',
     'pdfPage.a4': 'A4',
     'pdfPage.letter': 'Letter',
     'pdfPage.orientation': 'Orientation',

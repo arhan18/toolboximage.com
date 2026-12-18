@@ -137,13 +137,21 @@ const tool = getTool('image-redactor')!;
     return resultCanvas?.getContext('2d') ?? null;
   }
 
+  function getExport(): { type: string; quality: number | undefined; ext: string } {
+    const t = currentFile?.type;
+    if (t === 'image/jpeg') return { type: 'image/jpeg', quality: 0.92, ext: 'jpg' };
+    if (t === 'image/webp') return { type: 'image/webp', quality: 0.92, ext: 'webp' };
+    return { type: 'image/png', quality: undefined, ext: 'png' };
+  }
+
   function updateResultInfo() {
     if (!resultCanvas) return;
+    const exp = getExport();
     resultCanvas.toBlob((blob) => {
       if (blob && resultSize) {
         resultSize.textContent = `${resultCanvas!.width} × ${resultCanvas!.height} · ${formatBytes(blob.size)}`;
       }
-    }, 'image/png');
+    }, exp.type, exp.quality);
   }
 
   function saveLayer() {
@@ -338,17 +346,17 @@ const tool = getTool('image-redactor')!;
   if (downloadBtn) {
     downloadBtn.addEventListener('click', () => {
       if (!currentFile || !resultCanvas) return;
-      const ext = currentFile.name.split('.').pop() || 'jpg';
-      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_redacted.' + ext;
+      const exp = getExport();
+      const name = currentFile.name.replace(/\.[^.]+$/, '') + '_redacted.' + exp.ext;
       resultCanvas.toBlob((blob) => {
         if (!blob) return;
-        const url = URL.createObjectURL(blob);
+        const url = URL.createObjectURL(new Blob([blob], { type: exp.type }));
         const a = document.createElement('a');
         a.href = url;
         a.download = name;
         a.click();
         URL.revokeObjectURL(url);
-      }, 'image/png');
+      }, exp.type, exp.quality);
     });
   }
 
@@ -398,7 +406,7 @@ const tool = getTool('image-redactor')!;
     initCanvas(img);
 
     if (downloadNameEl) {
-      downloadNameEl.textContent = file.name.replace(/\.[^.]+$/, '') + '_redacted.png';
+      downloadNameEl.textContent = file.name.replace(/\.[^.]+$/, '') + '_redacted.' + getExport().ext;
     }
 
     previewArea?.scrollIntoView({ behavior: 'smooth', block: 'start' });

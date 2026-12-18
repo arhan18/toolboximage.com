@@ -310,22 +310,27 @@
         const outBytes = await outDoc.save({ useObjectStreams: true });
         const outBlob = new Blob([new Uint8Array(outBytes)], { type: 'application/pdf' });
 
+        const keepOriginal = outBlob.size >= currentFile.size;
+        const finalBlob: Blob = keepOriginal ? currentFile : outBlob;
+
         if (downloadUrl) URL.revokeObjectURL(downloadUrl);
-        downloadUrl = URL.createObjectURL(outBlob);
+        downloadUrl = URL.createObjectURL(finalBlob);
 
         const savedPct = currentFile.size > 0
-          ? Math.max(0, Math.round(((currentFile.size - outBlob.size) / currentFile.size) * 100))
+          ? Math.max(0, Math.round(((currentFile.size - finalBlob.size) / currentFile.size) * 100))
           : 0;
 
         if (origEl) origEl.textContent = fmtBytes(currentFile.size);
-        if (compEl) compEl.textContent = fmtBytes(outBlob.size);
+        if (compEl) compEl.textContent = fmtBytes(finalBlob.size);
         if (savedEl) savedEl.textContent = `${savedPct}%`;
         if (downloadLink) {
           downloadLink.href = downloadUrl;
           downloadLink.download = currentFile.name.replace(/\.pdf$/i, '') + '-compressed.pdf';
         }
         if (resultBox) resultBox.hidden = false;
-        if (statusEl) statusEl.textContent = 'Done. Ready to download.';
+        if (statusEl) statusEl.textContent = keepOriginal
+          ? 'This PDF is already as small as it can get, so your original file is kept.'
+          : 'Done. Ready to download.';
       } catch (err) {
         if (statusEl) {
           statusEl.textContent = `Failed to compress PDF: ${err instanceof Error ? err.message : 'unknown error'}`;

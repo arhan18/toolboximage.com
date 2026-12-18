@@ -15,7 +15,7 @@ import {
 import { useTranslations, type LangCode } from '../../i18n';
 
 interface Props {
-  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg' | 'background-remover' | 'art-filter' | 'text-to-image' | 'meme-generator' | 'aspect-ratio-calculator' | 'image-to-base64' | 'qr-code-generator' | 'image-dimension-checker';
+  toolId: 'converter' | 'resizer' | 'rotator' | 'cropper' | 'watermark' | 'metadata' | 'passport' | 'heic-converter' | 'signature' | 'image-to-pdf' | 'circle-crop' | 'image-redactor' | 'sharpen' | 'color-picker' | 'dominant-color-extractor' | 'svg-optimizer' | 'ico-converter' | 'denoiser' | 'batch-renamer' | 'flipper' | 'color-correction' | 'blur-image' | 'avif-to-jpg' | 'background-remover' | 'art-filter' | 'text-to-image' | 'meme-generator' | 'aspect-ratio-calculator' | 'image-to-base64' | 'qr-code-generator' | 'image-dimension-checker' | 'compress-pdf' | 'merge-pdf' | 'split-pdf' | 'pdf-to-image' | 'screenshot-mockup' | 'image-upscaler';
   lang?: string;
 }
 
@@ -53,6 +53,7 @@ const isAspectRatio = toolId === 'aspect-ratio-calculator';
 const isImageToBase64 = toolId === 'image-to-base64';
 const isQrCodeGenerator = toolId === 'qr-code-generator';
 const isImageDimensionChecker = toolId === 'image-dimension-checker';
+const hasNoSeoContent = ['compress-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-image', 'screenshot-mockup', 'image-upscaler'].includes(toolId);
 
 const toolName = isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isRotator ? 'Rotate Image' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isSharpen ? 'Image Sharpen' : isColorPicker ? 'Color Picker from Image' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isBatchRenamer ? 'Batch Image Renamer' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload, Browser-Based' : isTextToImage ? 'Text to Image Generator — Create AI Images from Text' : isArtFilter ? 'Art Filter — Apply Artistic Effects to Photos' : isMemeGenerator ? 'Meme Generator — Create Custom Memes Online Free' : isAspectRatio ? 'Calculate Image Aspect Ratio Online Free — Aspect Ratio Calculator' : isImageToBase64 ? 'Image to Base64 Converter — Encode Images Online Free' : isQrCodeGenerator ? 'QR Code Generator — Create Custom QR Codes Online Free' : isImageDimensionChecker ? 'Image Dimension Checker — Check Image Size &amp; Resolution Online Free' : 'Rotate Image';
 const toolSlug = isConverter ? 'tools/converter' : isResizer ? 'tools/resizer' : isRotator ? 'tools/rotator' : isCropper ? 'tools/cropper' : isWatermark ? 'tools/watermark' : isMetadata ? 'tools/metadata' : isPassport ? 'tools/passport' : isHeicConverter ? 'tools/heic-converter' : isSignature ? 'tools/signature' : isImageToPdf ? 'tools/image-to-pdf' : isCircleCrop ? 'tools/circle-crop' : isImageRedactor ? 'tools/image-redactor' : isSharpen ? 'tools/sharpen' : isColorPicker ? 'tools/color-picker' : isDominantColorExtractor ? 'tools/dominant-color-extractor' : isSvgOptimizer ? 'tools/svg-optimizer' : isIcoConverter ? 'tools/ico-converter' : isDenoiser ? 'tools/denoiser' : isFlipper ? 'tools/flipper' : isBatchRenamer ? 'tools/batch-renamer' : isAvifToJpg ? 'tools/avif-to-jpg' : isBackgroundRemover ? 'tools/background-remover' : isTextToImage ? 'tools/text-to-image' : isArtFilter ? 'tools/art-filter' : isMemeGenerator ? 'tools/meme-generator' : isAspectRatio ? 'tools/aspect-ratio-calculator' : isImageToBase64 ? 'tools/image-to-base64' : isQrCodeGenerator ? 'tools/qr-code-generator' : isImageDimensionChecker ? 'tools/image-dimension-checker' : 'tools/flipper';
@@ -820,6 +821,7 @@ const faq = faqSchema(faqItems);
 const howToLd = howToSchema(howTo.steps);
 ---
 
+{!hasNoSeoContent && (<>
 <section class="band band-canvas" id="seo-content">
   <div class="container stack stack-3xl">
     <!-- Breadcrumb -->
@@ -3223,6 +3225,7 @@ const howToLd = howToSchema(howTo.steps);
 
 <!-- JSON-LD Structured Data -->
 <Fragment set:html={renderJsonLd(faq, breadcrumb, appSchema, howToLd as Record<string, unknown>)} />
+</>)}
 
 <style>
   .band { position: relative; padding: var(--space-5xl) 0; }

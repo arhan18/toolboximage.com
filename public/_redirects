@@ -62,3 +62,7 @@
 /tools/image-to-base64/* /image-tools/ 301
 /tools/aspect-ratio-calculator /image-tools/ 301
 /tools/aspect-ratio-calculator/* /image-tools/ 301
+
+# Compressor lives at /compressor/
+/tools/compressor/ /compressor/ 301
+/tools/compressor /compressor/ 301

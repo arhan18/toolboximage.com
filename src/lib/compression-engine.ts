@@ -34,7 +34,7 @@ async function supportsEncode(mime: string): Promise<boolean> {
       if (ctx) {
         ctx.fillRect(0, 0, 2, 2);
         const blob = await canvas.convertToBlob({ type: mime, quality: 0.5 });
-        if (blob && blob.size > 0) {
+        if (blob && blob.size > 0 && blob.type === mime) {
           formatCache.set(mime, true);
           return true;
         }
@@ -50,7 +50,7 @@ async function supportsEncode(mime: string): Promise<boolean> {
     const blob = await new Promise<Blob | null>((resolve) => {
       canvas.toBlob((b) => resolve(b), mime, 0.5);
     });
-    const ok = !!blob && blob.size > 0;
+    const ok = !!blob && blob.size > 0 && blob.type === mime;
     formatCache.set(mime, ok);
     return ok;
   } catch {
@@ -70,6 +70,7 @@ export class CompressionEngine {
 
     const outFormat = resolveOutputFormat(source.mime, settings.output);
     const mime = resolveMime(outFormat, source.mime);
+    const explicit = ['jpeg', 'png', 'webp', 'avif', 'gif'].includes(String(settings.output));
 
     if (mime === 'image/svg+xml') {
       return this.encodeSvg(opts, mime, t0);
@@ -82,13 +83,16 @@ export class CompressionEngine {
     if (mime === 'image/avif' && !(await supportsEncode('image/avif'))) {
       const fallbackMime = 'image/webp';
       if (await supportsEncode(fallbackMime)) {
-        return this.encodeRaster(source, fallbackMime, settings, t0);
+        const r = await this.encodeRaster(source, fallbackMime, settings, t0, explicit);
+        return { ...r, note: 'AVIF output is not supported by this browser, so the file was saved as WebP.' };
       }
       const jpegMime = 'image/jpeg';
       if (await supportsEncode(jpegMime)) {
-        return this.encodeRaster(source, jpegMime, settings, t0);
+        const r = await this.encodeRaster(source, jpegMime, settings, t0, explicit);
+        return { ...r, note: 'AVIF output is not supported by this browser, so the file was saved as JPEG.' };
       }
-      return this.encodeRaster(source, 'image/png', settings, t0);
+      const r = await this.encodeRaster(source, 'image/png', settings, t0, explicit);
+      return { ...r, note: 'AVIF output is not supported by this browser, so the file was saved as PNG.' };
     }
 
     if (mime === 'image/webp' && !(await supportsEncode('image/webp'))) {
@@ -99,14 +103,15 @@ export class CompressionEngine {
       return this.encodeRaster(source, 'image/png', settings, t0);
     }
 
-    return this.encodeRaster(source, mime, settings, t0);
+    return this.encodeRaster(source, mime, settings, t0, explicit);
   }
 
   private async encodeRaster(
     source: { mime: string; url: string; bytes: number },
     mime: string,
     settings: CompressionSettings,
-    t0: number
+    t0: number,
+    explicit = false
   ): Promise<EncodeResult> {
     const { canvas, naturalWidth, naturalHeight } = await loadCanvas(source.url);
 
@@ -135,6 +140,11 @@ export class CompressionEngine {
           ? 'image/webp'
           : 'image/jpeg'
         : mime;
+
+    if (explicit && (await supportsEncode(encodeMime))) {
+      const primaryResult = await this.tryEncodeOnce(canvas, encodeMime, settings, sourceBytes, t0, true);
+      if (primaryResult) return primaryResult;
+    }
 
     const primaryResult = await this.tryEncodeOnce(canvas, encodeMime, settings, sourceBytes, t0);
     if (primaryResult) return primaryResult;
@@ -179,12 +189,14 @@ export class CompressionEngine {
     mime: string,
     settings: CompressionSettings,
     sourceBytes: number,
-    t0: number
+    t0: number,
+    keepLarger = false
   ): Promise<EncodeResult | null> {
     const quality = qualityFor(settings, mime) / 100;
 
     let blob = await canvasToBlob(canvas, mime, quality);
     validateBlob(blob);
+    if (blob.type && blob.type !== mime) return null;
 
     if (settings.targetSizeKb > 0 && !(mime === 'image/png' || mime === 'image/gif')) {
       blob = await binarySearchTargetSize(
@@ -195,6 +207,7 @@ export class CompressionEngine {
         blob.size
       );
       validateBlob(blob);
+      if (blob.type && blob.type !== mime) return null;
     }
 
     if (blob.size < sourceBytes) {
@@ -208,6 +221,18 @@ export class CompressionEngine {
         note: !settings.removeMetadata
           ? 'Re-encoded — metadata stripped (browser limitation).'
           : undefined,
+      };
+    }
+
+    if (keepLarger) {
+      return {
+        blob,
+        mime,
+        outputExt: extFor(mime),
+        bytes: blob.size,
+        durationMs: performance.now() - t0,
+        compressed: false,
+        note: 'Saved in the format you chose. The file is larger than the original.',
       };
     }
 
@@ -232,6 +257,7 @@ export class CompressionEngine {
       if (q < 0.05) break;
       const blob = await canvasToBlob(canvas, targetMime, q);
       validateBlob(blob);
+      if (blob.type && blob.type !== targetMime) return null;
       if (blob.size < sourceBytes) {
         return {
           blob,
@@ -436,6 +462,7 @@ async function binarySearchTargetSize(
     const mid = (lo + hi) / 2;
     const blob = await canvasToBlob(canvas, mime, mid);
     validateBlob(blob);
+    if (blob.type && blob.type !== mime) return blob;
     if (!smallest || blob.size < smallest.size) smallest = blob;
     if (blob.size <= target) {
       lo = mid;
@@ -452,6 +479,7 @@ async function binarySearchTargetSize(
     workCanvas = drawResized(workCanvas, nextW, nextH, '#ffffff');
     const downscaled = await canvasToBlob(workCanvas, mime, 0.2);
     validateBlob(downscaled);
+    if (downscaled.type && downscaled.type !== mime) return downscaled;
     if (!smallest || downscaled.size < smallest.size) smallest = downscaled;
     if (downscaled.size <= target) return downscaled;
   }
@@ -471,6 +499,7 @@ async function tryProgressiveQuality(
     if (q < 0.05) break;
     const blob = await canvasToBlob(canvas, mime, q);
     validateBlob(blob);
+    if (blob.type && blob.type !== mime) return null;
     if (blob.size < sourceBytes) {
       best = blob;
       break;
