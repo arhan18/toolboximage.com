@@ -63,15 +63,11 @@ describe('softwareAppSchema', () => {
 });
 
 describe('websiteSchema', () => {
-  it('returns valid WebSite schema with SearchAction', () => {
+  it('returns valid WebSite schema without a search action, because the site has no search page', () => {
     const result = websiteSchema();
     expect(result['@type']).toBe('WebSite');
     expect(result.name).toBe('ToolBox Image');
-    expect(result.potentialAction['@type']).toBe('SearchAction');
-    expect(result.potentialAction.target['@type']).toBe('EntryPoint');
-    expect(result.potentialAction.target.urlTemplate).toContain('/search?q=');
-    expect(result.potentialAction['query-input']).toBe('required name=search_term_string');
-    expect(result.inLanguage).toBe('en-US');
+    expect(result).not.toHaveProperty('potentialAction');
   });
 });
 

@@ -5358,7 +5358,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
     {
       en: en`<p>Flipping an image is one of the simplest yet most useful photo edits you can make. Whether you need to <strong>mirror a selfie online</strong>, create a water reflection effect, prepare a design for iron-on transfer, or simply <strong>flip a photo horizontally online</strong> to fix a reversed scan, a dedicated <strong>free online image flipper</strong> does the job in one click.</p>
 
-<p>In this guide, you'll learn how to <strong>flip images online</strong> with ToolBox Image's free <a href="/tools/flipper/">Image Flipper</a>, understand the difference between horizontal and vertical flipping, and discover creative use cases for flipping photos in your workflow.</p>
+<p>In this guide, you'll learn how to <strong>flip images online</strong> with ToolBox Image's free <a href="/tools/rotator/">Image Flipper</a>, understand the difference between horizontal and vertical flipping, and discover creative use cases for flipping photos in your workflow.</p>
 
 <h2>What Does It Mean to Flip an Image?</h2>
 <p><strong>Flipping an image</strong> (also called mirroring) reverses the pixel order along an axis. A <strong>horizontal flip</strong> swaps left and right — like looking at yourself in a mirror. Text becomes reversed, and the left side of the image appears on the right. A <strong>vertical flip</strong> turns the image upside down, swapping top and bottom. You can also apply both flips simultaneously to rotate the image 180 degrees without losing orientation information.</p>
@@ -5386,9 +5386,9 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <p>In page layouts and web design, you may need a person or object to face a specific direction for better visual flow. A horizontal flip changes the direction without requiring a new photo — useful when the subject is looking "out" of the page rather than "in" toward the content.</p>
 
 <h2>How to Flip an Image Online Free — Step by Step</h2>
-<p>Using ToolBox Image's <a href="/tools/flipper/">free image flipper</a> is fast and straightforward:</p>
+<p>Using ToolBox Image's <a href="/tools/rotator/">free image flipper</a> is fast and straightforward:</p>
 <ol>
-<li><strong>Open the Image Flipper tool.</strong> Go to the <a href="/tools/flipper/">Image Flipper</a> page on ToolBox Image.</li>
+<li><strong>Open the Image Flipper tool.</strong> Go to the <a href="/tools/rotator/">Image Flipper</a> page on ToolBox Image.</li>
 <li><strong>Upload your image.</strong> Click the upload area or drag and drop an image file. Supported formats: JPEG, PNG, WebP, AVIF, GIF, and BMP.</li>
 <li><strong>Click Flip Horizontal</strong> to mirror the image left-to-right. The preview updates instantly so you can see the effect immediately.</li>
 <li><strong>Click Flip Vertical</strong> to turn the image upside down. You can combine both flips by activating both buttons — the result applies both transformations.</li>
@@ -5415,7 +5415,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <li><strong>Vertical Flip:</strong> Only swaps top and bottom. Left and right stay in their original positions. Text reads left-to-right but upside down.</li>
 <li><strong>Horizontal Flip:</strong> Only swaps left and right. Top and bottom stay in their original positions. Text becomes reversed (mirrored).</li>
 </ul>
-<p>ToolBox Image provides both a dedicated <a href="/tools/flipper/">Image Flipper</a> for mirror effects and a <a href="/tools/rotator/">Rotate Image</a> tool for precise rotation control, so you always have the right tool for the job.</p>
+<p>ToolBox Image provides both a dedicated <a href="/tools/rotator/">Image Flipper</a> for mirror effects and a <a href="/tools/rotator/">Rotate Image</a> tool for precise rotation control, so you always have the right tool for the job.</p>
 
 <h2>Browser-Based Flipping vs Desktop Software</h2>
 <p>Before browser-based tools like ToolBox Image, flipping an image required desktop software such as Photoshop, GIMP, or Preview. Here's how they compare:</p>
@@ -5443,7 +5443,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <p>ToolBox Image Flipper supports JPEG, PNG, WebP, AVIF, GIF, and BMP input formats. The flipped result is downloadable as a PNG file to preserve full visual quality including transparency support for images with alpha channels. All source formats — including transparent PNG and WebP images — retain their transparency in the flipped output.</p>
 
 <h2>Frequently Asked Questions</h2>
-<p><strong>How do I flip an image online for free?</strong> Upload your image to <a href="/tools/flipper/">ToolBox Image Flipper</a>, click "Flip Horizontal" or "Flip Vertical," and download. No sign-up, no uploads, no watermarks. It's completely free and unlimited.</p>
+<p><strong>How do I flip an image online for free?</strong> Upload your image to <a href="/tools/rotator/">ToolBox Image Flipper</a>, click "Flip Horizontal" or "Flip Vertical," and download. No sign-up, no uploads, no watermarks. It's completely free and unlimited.</p>
 <p><strong>What's the difference between flipping horizontally and vertically?</strong> Flipping horizontally mirrors the image left-to-right (reversing text and swapping left/right sides). Flipping vertically mirrors the image top-to-bottom (turning it upside down). Both flips can be applied simultaneously for a combined effect.</p>
 <p><strong>Does flipping reduce image quality?</strong> No. Flipping is a completely lossless pixel operation. It simply reorders pixels along an axis without any interpolation, resampling, or compression. The flipped image retains 100% original sharpness, color accuracy, and detail.</p>
 <p><strong>Why would I need to flip a photo?</strong> Common reasons include correcting mirrored front-camera selfies, creating water reflection effects, preparing designs for iron-on transfers, correcting upside-down scanned documents, creating symmetrical compositions, and adjusting photo direction for layouts.</p>
@@ -5453,7 +5453,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 
 <h2>Related Tools</h2>
 <ul>
-<li><a href="/tools/flipper/">Image Flipper</a> — Mirror images horizontally or vertically online free</li>
+<li><a href="/tools/rotator/">Image Flipper</a> — Mirror images horizontally or vertically online free</li>
 <li><a href="/tools/rotator/">Rotate Image</a> — Rotate images by custom angles</li>
 <li><a href="/tools/resizer/">Image Resizer</a> — Resize images for any platform</li>
 <li><a href="/tools/cropper/">Image Cropper</a> — Crop images with preset aspect ratios</li>
@@ -8250,7 +8250,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       es: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8322,7 +8322,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       fr: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8394,7 +8394,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       de: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8466,7 +8466,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       it: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8538,7 +8538,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       pt: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8610,7 +8610,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       ru: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8682,7 +8682,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       zh: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8754,7 +8754,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       ja: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8826,7 +8826,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       ko: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8898,7 +8898,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       ar: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -8970,7 +8970,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       hi: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -9042,7 +9042,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
       tr: `
 <h2>Why Convert AVIF to JPG?</h2>
@@ -9114,7 +9114,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <h3>What browsers support AVIF decoding?</h3>
 <p>Chrome, Firefox, Safari, and Edge all support AVIF decoding as of 2025. The tool works in any modern browser.</p>
 
-<p>Ready to convert your AVIF images? Try our <a href="/tools/avif-to-jpg/">free online AVIF to JPG converter</a> now.</p>
+<p>Ready to convert your AVIF images? Try our <a href="/tools/converter/">free online AVIF to JPG converter</a> now.</p>
     `,
     },
   ),
@@ -9414,7 +9414,7 @@ export const blogTranslations: Record<string, BlogTranslation> = {
 <ul>
 <li><a href="/tools/sharpen/">Image Sharpen</a> — Sharpen blurry photos before applying artistic effects</li>
 <li><a href="/tools/rotator/">Rotate Image</a> — Fix image orientation before filtering</li>
-<li><a href="/tools/flipper/">Image Flipper</a> — Mirror images for creative compositions</li>
+<li><a href="/tools/rotator/">Image Flipper</a> — Mirror images for creative compositions</li>
 <li><a href="/tools/resizer/">Image Resizer</a> — Resize your artwork for any platform</li>
 <li><a href="/compressor/">Image Compressor</a> — Compress your art-filtered images for web sharing</li>
 </ul>`,

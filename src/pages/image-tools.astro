@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import AppShell from '../components/layout/AppShell.astro';
 import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
-import { breadcrumbSchema, softwareAppSchema } from '../lib/seo';
+import { breadcrumbSchema } from '../lib/seo';
+import { EXAM_PAGES } from '../lib/exam-pages';
 
 const categories = [
   { id: 'compress', label: 'Compress' },
@@ -11,6 +12,7 @@ const categories = [
   { id: 'edit', label: 'Edit' },
   { id: 'analyze', label: 'Analyze' },
   { id: 'creators', label: 'Creators' },
+  { id: 'exam', label: 'Exam photos' },
 ] as const;
 
 const filters = [{ id: 'all', label: 'All' }, ...categories] as const;
@@ -50,14 +52,15 @@ const tools = [
   { name: 'Instagram Reels Safe Zone', href: '/tools/instagram-reels-safe-zone/', cat: 'creators' },
   { name: 'YouTube Banner Safe Area', href: '/tools/youtube-banner-safe-area/', cat: 'creators' },
   { name: 'YouTube Title & Thumbnail Preview', href: '/tools/youtube-title-thumbnail-preview/', cat: 'creators' },
+  { name: 'Exam photo size chart', href: '/exam-photo-signature-size/', cat: 'exam' },
+  ...EXAM_PAGES.map((page) => ({ name: page.navLabel, href: `/${page.slug}/`, cat: 'exam' })),
 ];
 ---
 
 <Layout
   title="All Image Tools — ToolBox Image"
-  description="Browse all 21 free, browser-local image tools: compress, convert, resize, crop, edit, and creator safe-zone previews."
+  description="Free image and PDF tools that work in your browser: compress, convert, resize, crop, edit, and prepare exam photos and signatures."
   schemas={[
-    softwareAppSchema(),
     breadcrumbSchema([
       { name: 'Home', href: '/' },
       { name: 'Image Tools', href: '/image-tools/' },
@@ -70,7 +73,7 @@ const tools = [
 
       <h1 class="sb-page-h1"><span class="sketch-highlight">All image tools</span></h1>
       <p class="sb-lede">
-        21 focused tools that run 100% in your browser. Zero uploads, zero sign-up.
+        {tools.length} free tools that run in your browser. Your files are not uploaded and you do not need an account.
       </p>
 
       <div class="sb-filters" role="group" aria-label="Filter image tools by category">
@@ -109,6 +112,46 @@ const tools = [
           ))
         }
       </ul>
+      <div class="sb-more">
+        <section>
+          <h2>Format guides</h2>
+          <ul>
+            <li><a href="/best-image-format-websites/">Best image format for websites</a></li>
+            <li><a href="/best-image-format-seo/">Best image format for SEO</a></li>
+            <li><a href="/best-image-format-wordpress/">Best image format for WordPress</a></li>
+            <li><a href="/jpeg-vs-png-compression/">JPEG and PNG compared</a></li>
+            <li><a href="/png-vs-webp-compression/">PNG and WebP compared</a></li>
+            <li><a href="/webp-vs-avif-compression/">WebP and AVIF compared</a></li>
+            <li><a href="/heic-vs-jpeg-compression/">HEIC and JPEG compared</a></li>
+            <li><a href="/lossy-vs-lossless-compression/">Lossy and lossless compression</a></li>
+            <li><a href="/browser-vs-server-image-compression/">Browser and server compression</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Compress for one purpose</h2>
+          <ul>
+            <li><a href="/compress-image-to-20kb/">To 20 KB</a></li>
+            <li><a href="/compress-image-to-50kb/">To 50 KB</a></li>
+            <li><a href="/image-compressor-100kb/">To 100 KB</a></li>
+            <li><a href="/compress-image-to-200kb/">To 200 KB</a></li>
+            <li><a href="/compress-gif/">GIF files</a></li>
+            <li><a href="/compress-for-ecommerce/">Online stores</a></li>
+            <li><a href="/compress-for-email/">Email</a></li>
+            <li><a href="/compress-for-whatsapp/">WhatsApp</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Comparisons with other tools</h2>
+          <ul>
+            <li><a href="/toolbox-vs-tinypng/">TinyPNG</a></li>
+            <li><a href="/toolbox-vs-squoosh/">Squoosh</a></li>
+            <li><a href="/toolbox-vs-tinycompressor/">TinyCompressor</a></li>
+            <li><a href="/toolbox-vs-removebg/">remove.bg</a></li>
+            <li><a href="/toolbox-vs-ilovepdf/">iLovePDF</a></li>
+            <li><a href="/toolbox-vs-smallpdf/">Smallpdf</a></li>
+          </ul>
+        </section>
+      </div>
     </main>
 
     <script>
@@ -156,6 +199,11 @@ const tools = [
 </Layout>
 
 <style>
+  .sb-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: var(--space-lg); margin-top: calc(var(--space-lg) * 2); }
+  .sb-more h2 { font-size: 1.25rem; margin: 0 0 var(--space-xs); color: var(--color-ink); }
+  .sb-more ul { list-style: none; margin: 0; padding: 0; }
+  .sb-more a { min-height: 44px; display: inline-flex; align-items: center; color: var(--color-link); text-decoration: underline; }
+
   .sb-tools-dir {
     max-width: 1120px;
     margin: 0 auto;

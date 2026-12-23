@@ -76,14 +76,6 @@ export function websiteSchema(lang: LangCode = 'en') {
     url: SITE_URL,
     description: SITE_DESCRIPTION,
     inLanguage: locale,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -176,12 +168,11 @@ export function softwareAppSchema(overrides?: {
 }
 
 /** HowTo schema — steps for image compression tasks. */
-export function howToSchema(steps: { name: string; text: string }[]) {
+export function howToSchema(steps: { name: string; text: string }[], name = 'How to Compress Images') {
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'How to Compress Images',
-    description: 'A step-by-step guide to compressing images using ToolBox Image.',
+    name,
     step: steps.map((s, i) => ({
       '@type': 'HowToStep',
       position: i + 1,

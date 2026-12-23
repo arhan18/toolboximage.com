@@ -43,7 +43,9 @@ const {
 
 const locale = ogLocaleFromLang(lang as LangCode);
 
-const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
+const baseTitle = title.replace(new RegExp(`\\s+[—|]\\s+${SITE_NAME}$`), '');
+const brandedTitle = baseTitle.includes(SITE_NAME) ? baseTitle : `${baseTitle} — ${SITE_NAME}`;
+const fullTitle = brandedTitle.length <= 60 ? brandedTitle : baseTitle;
 
 // Extract language-independent path for hreflang
 let slug = Astro.url.pathname;

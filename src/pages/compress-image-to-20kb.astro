@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'Why do portals ask for 20 KB signatures?',
-    a: 'UPSC, SSC, IBPS, and university portals cap signature scans at 10 KB–20 KB to keep form submissions fast.',
+    a: 'SSC, IBPS and SBI forms ask for a signature between 10 KB and 20 KB. UPSC is different: its signature sheet can be 20 KB to 100 KB. Check the size chart for your form.',
   },
   {
     q: 'Is my signature stored anywhere?',
@@ -28,8 +28,8 @@ const howToSteps = [
 ---
 
 <CompressorPageLayout
-  title="Compress Image to 20KB Free Online — Signature & Form Compressor | ToolBox Image"
-  description="Compress signatures and ID photos to under 20KB locally in your browser. Built for UPSC, SSC, IBPS, and online application forms with zero uploads."
+  title="Compress Image to 20KB: Signature and Photo"
+  description="Compress a signature or photo to under 20 KB for SSC, IBPS, SBI and PAN forms. Free, in your browser, with no upload."
   canonical="https://toolboximage.com/compress-image-to-20kb/"
   ogImage="/og-image.png"
   defaultTargetSize={20}
@@ -52,6 +52,7 @@ const howToSteps = [
 
   <section class="band band-canvas" slot="content">
     <div class="container-narrow stack stack-lg">
+      <p class="text-body-md">For an exam or PAN form, open the <a href="/exam-photo-signature-size/">exam photo and signature size chart</a>. It lists the KB range and pixels from each official document, with a tool that sets both.</p>
       <FAQ items={faqs} />
     </div>
   </section>

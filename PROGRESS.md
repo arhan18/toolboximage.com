@@ -43,3 +43,12 @@ Full redesign of `toolboximage.com` (Astro 7 + Tailwind v4 on Cloudflare Pages) 
 1. Get user confirmation on Design Gate, secret rotation, and `node_modules` handling.
 2. Scrub secrets from `AGENTS.md` if rotated.
 3. Re-smoke `.boss/chain.txt` and write `DESIGN.md` + `PLAN.md`.
+
+## 2026-12-23: SEO work and exam pages (built, not deployed)
+- **Completed:** 8 form pages from `src/lib/exam-pages.ts` through `src/pages/[exam].astro`, and the hub `/exam-photo-signature-size/`. Sizes are in `src/lib/exam-specs.ts`, each with an official source and check date.
+- **Completed:** robots.txt no longer blocks `/_assets`. Footer 404 links, FAQ schema, titles, descriptions, llms.txt, sitemap filter, orphan pages, 9 thin tool pages and 5 empty blog posts fixed. 14 posts and `/toolbox-vs-coolors/` about removed tools redirect.
+- **Last verification:** 121 sitemap pages load at 375 px with no script error, missing file or overflow. Exam tests 20 of 20 in Chrome (desktop and phone size). No broken internal links.
+- **Not verified:** Firefox and Safari (Playwright browsers are not installed). RRB sizes (no official text found).
+- **Known issues:** older e2e tests cover removed tools, removed languages and PNG-only downloads. Merge, split and PDF-to-image tools work but look unstyled.
+- **Next steps:** deploy, submit the sitemap and new URLs in Search Console, IndexNow, check results after 4 weeks.
+

@@ -1,0 +1,238 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import FAQ from '../components/shared/FAQ.astro';
+import { breadcrumbSchema, faqSchema } from '../lib/seo';
+import { EXAM_PAGES } from '../lib/exam-pages';
+import { EXAM_SPECS, kbText } from '../lib/exam-specs';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Exam photo sizes', href: '/exam-photo-signature-size/' },
+];
+
+const faqs = [
+  {
+    q: 'Can I use one photo for every exam form?',
+    a: 'Not always. NTA exams ask for 80% face, GATE asks for 60 to 70%, and IBPS and SBI need exactly 200 × 230 pixels as the preferred size.',
+  },
+  {
+    q: 'How do I increase a photo from 8 KB to 20 KB?',
+    a: 'Open the page for your exam and load the photo. If the best quality is still too small, the tool adds invisible padding inside the JPG until it reaches the minimum.',
+  },
+  {
+    q: 'What does DPI mean on an exam form?',
+    a: 'DPI links pixels to centimetres. At 200 DPI, 3 cm is 236 pixels. Forms usually check pixels and KB, not DPI.',
+  },
+  {
+    q: 'Do you store my photo?',
+    a: 'No. The tools run in your browser and your file is not uploaded to us.',
+  },
+];
+---
+
+<Layout
+  title="Exam Photo and Signature Size Chart 2026 (KB, Pixels)"
+  description="Photo and signature sizes for UPSC, SSC, NEET, JEE Main, IBPS, SBI, CUET, UGC NET, GATE and PAN, each checked against the official document."
+  canonical="https://toolboximage.com/exam-photo-signature-size/"
+  schemas={[breadcrumbSchema(crumbs), faqSchema(faqs)]}
+>
+  <AppShell>
+    <article class="exam-hub">
+      <Breadcrumbs items={crumbs} />
+
+      <header class="exam-intro">
+        <h1>Exam Photo and Signature Size Chart</h1>
+        <p>
+          Upload sizes for Indian exam and PAN forms, taken from the official notice or bulletin of each one. Open a form to resize your file in the browser.
+        </p>
+      </header>
+
+      <section aria-labelledby="size-chart-title">
+        <h2 id="size-chart-title">Which size does each form need?</h2>
+        <div class="exam-table-wrap" tabindex="0" role="region" aria-label="Exam size table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Form</th>
+                <th scope="col">Document</th>
+                <th scope="col">File size</th>
+                <th scope="col">Pixels this tool makes</th>
+                <th scope="col">Official source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EXAM_PAGES.map((page) =>
+                page.specIds.map((specId) => {
+                  const spec = EXAM_SPECS.find((item) => item.id === specId);
+
+                  return spec ? (
+                    <tr>
+                      <td><a href={`/${page.slug}/`}>{spec.exam}</a></td>
+                      <td>{spec.label}</td>
+                      <td>{kbText(spec)}</td>
+                      <td>{spec.widthPx} × {spec.heightPx}</td>
+                      <td>
+                        <a
+                          href={spec.source.url}
+                          aria-label={`Official source: ${spec.source.label}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Source
+                        </a>, checked {spec.source.checked}
+                      </td>
+                    </tr>
+                  ) : null;
+                }),
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pixel sizes for UPSC, NEET, JEE Main, CUET and UGC NET photos are our choice, because the official documents give only a KB range.
+        </p>
+      </section>
+
+      <section aria-labelledby="choose-form-title">
+        <h2 id="choose-form-title">Choose your form</h2>
+        <ul class="exam-links">
+          {EXAM_PAGES.map((page) => (
+            <li><a href={`/${page.slug}/`}>{page.navLabel}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="other-exam-title">
+        <h2 id="other-exam-title">What if my exam is not in the table?</h2>
+        <p>
+          Read the upload instructions in your own notice and note the KB range, the pixels and the file type. Then use the <a href="/tools/resizer/">image resizer</a> for the pixels and the <a href="/compress-image-to-20kb/">20 KB</a>, <a href="/compress-image-to-50kb/">50 KB</a> or <a href="/image-compressor-100kb/">100 KB</a> compressor for the file size.
+        </p>
+        <p>We leave out RRB and state exams until we have read their official documents.</p>
+      </section>
+
+      <section aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions</h2>
+        <FAQ items={faqs} />
+      </section>
+    </article>
+  </AppShell>
+</Layout>
+
+<style>
+  .exam-hub {
+    max-width: 1000px;
+    margin-inline: auto;
+    padding: var(--space-lg) var(--space-md);
+    display: grid;
+    gap: calc(var(--space-lg) * 1.5);
+  }
+
+  .exam-hub > * {
+    min-width: 0;
+  }
+
+  .exam-hub h1,
+  .exam-hub h2 {
+    color: var(--color-ink);
+    margin: 0 0 var(--space-sm);
+  }
+
+  .exam-hub h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    max-width: 20ch;
+  }
+
+  .exam-hub h2 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  .exam-hub p,
+  .exam-hub li {
+    line-height: 1.6;
+    max-width: 68ch;
+  }
+
+  .exam-hub a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .exam-hub a:focus-visible,
+  .exam-table-wrap:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+
+  .exam-intro p {
+    margin-bottom: 0;
+    color: var(--color-mute);
+  }
+
+  .exam-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+  }
+
+  .exam-table-wrap table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .exam-table-wrap th,
+  .exam-table-wrap td {
+    padding: var(--space-xs) var(--space-sm);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+
+  .exam-table-wrap th {
+    color: var(--color-mute);
+    background: var(--color-canvas-soft);
+    font-weight: 600;
+  }
+
+  .exam-table-wrap tbody tr:nth-child(even) {
+    background: var(--color-canvas-soft);
+  }
+
+  .exam-table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .exam-table-wrap + p {
+    margin-bottom: 0;
+    color: var(--color-mute);
+  }
+
+  .exam-links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-xs);
+  }
+
+  .exam-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-hairline-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-canvas);
+  }
+
+  .exam-links a:hover {
+    background: var(--color-canvas-soft);
+  }
+  td:nth-child(3), td:nth-child(4), td:nth-child(5) { white-space: nowrap; }
+</style>

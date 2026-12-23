@@ -1,0 +1,250 @@
+---
+import Breadcrumbs from '../shared/Breadcrumbs.astro';
+import FAQ from '../shared/FAQ.astro';
+import ExamPhotoTool from '../tools/ExamPhotoTool.astro';
+import { EXAM_PAGES, EXAM_HUB, type ExamPage } from '../../lib/exam-pages';
+import { getSpec, kbText, type ExamSpec } from '../../lib/exam-specs';
+
+interface Props {
+  page: ExamPage;
+}
+
+const { page } = Astro.props;
+
+const specs: ExamSpec[] = page.specIds.map((id) => getSpec(id));
+
+const sourceByUrl = new Map<string, ExamSpec['source']>();
+for (const spec of specs) {
+  if (!sourceByUrl.has(spec.source.url)) {
+    sourceByUrl.set(spec.source.url, spec.source);
+  }
+}
+const sources = [...sourceByUrl.values()];
+
+const otherPages = EXAM_PAGES.filter((item) => item.slug !== page.slug);
+---
+
+<article class="exam-page">
+  <Breadcrumbs
+    items={[
+      { name: 'Home', href: '/' },
+      { name: 'Exam photo sizes', href: EXAM_HUB },
+      { name: page.navLabel, href: `/${page.slug}/` },
+    ]}
+  />
+
+  <header class="exam-page-head">
+    <h1>{page.h1}</h1>
+    <p class="exam-lede">{page.intro}</p>
+  </header>
+
+  <div class="exam-page-tool">
+    <ExamPhotoTool ids={page.specIds} />
+  </div>
+
+  <section>
+    <h2>{page.question}</h2>
+    <p class="exam-answer">{page.answer}</p>
+
+    <div class="exam-table-wrap" tabindex="0" role="region" aria-label="Size table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Document</th>
+            <th scope="col">File size</th>
+            <th scope="col">Output of this tool</th>
+            <th scope="col">Print density</th>
+          </tr>
+        </thead>
+        <tbody>
+          {specs.map((spec) => (
+            <tr>
+              <th scope="row">{spec.label}</th>
+              <td>{kbText(spec)}</td>
+              <td>{spec.widthPx} × {spec.heightPx} px</td>
+              <td>{spec.dpi} DPI</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {page.sections.map((section) => (
+    <section>
+      <h2>{section.h2}</h2>
+      {section.paras.map((para) => (
+        <p set:html={para} />
+      ))}
+      {section.list && (
+        <ul>
+          {section.list.map((item) => (
+            <li set:html={item} />
+          ))}
+        </ul>
+      )}
+    </section>
+  ))}
+
+  <section>
+    <h2>Official sources</h2>
+    <ul>
+      {sources.map((source) => (
+        <li>
+          <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a>, checked {source.checked}
+        </li>
+      ))}
+    </ul>
+    <p>Rules change with each notice. If the upload screen of your form shows a different size, follow the form.</p>
+  </section>
+
+  <section>
+    <h2>Questions</h2>
+    <FAQ items={page.faqs} />
+  </section>
+
+  <nav aria-labelledby="exam-more">
+    <h2 id="exam-more">Other exam forms</h2>
+    <ul class="exam-links">
+      {otherPages.map((other) => (
+        <li>
+          <a href={`/${other.slug}/`}>{other.navLabel}</a>
+        </li>
+      ))}
+      <li><a href={EXAM_HUB}>All exam sizes in one table</a></li>
+      <li><a href="/compress-image-to-20kb/">Compress an image to 20 KB</a></li>
+      <li><a href="/compress-image-to-50kb/">Compress an image to 50 KB</a></li>
+      <li><a href="/tools/background-remover/">Remove a photo background</a></li>
+    </ul>
+  </nav>
+</article>
+
+<style>
+  .exam-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: var(--space-lg) var(--space-md);
+    display: grid;
+    gap: calc(var(--space-lg) * 1.5);
+  }
+
+  .exam-page > * {
+    min-width: 0;
+  }
+
+  .exam-page h1,
+  .exam-page h2 {
+    color: var(--color-ink);
+    margin: 0 0 var(--space-sm);
+  }
+
+  .exam-page h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .exam-page h2 {
+    font-size: 1.375rem;
+  }
+
+  .exam-page p,
+  .exam-page ul {
+    line-height: 1.6;
+    max-width: 68ch;
+    margin: 0 0 var(--space-sm);
+  }
+
+  .exam-page section :global(a) {
+    color: var(--color-link);
+    text-decoration: underline;
+  }
+
+  .exam-lede {
+    color: var(--color-mute);
+    font-size: 1.125rem;
+  }
+
+  .exam-answer {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  .exam-page-tool {
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    padding: var(--space-md);
+  }
+
+  .exam-table-wrap {
+    overflow-x: auto;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+  }
+
+  .exam-table-wrap table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+  }
+
+  .exam-table-wrap th,
+  .exam-table-wrap td {
+    text-align: left;
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 1px solid var(--color-hairline);
+    vertical-align: top;
+  }
+
+  .exam-table-wrap thead th {
+    color: var(--color-mute);
+    background: var(--color-canvas-soft);
+    border-bottom-color: var(--color-hairline-strong);
+    font-weight: 600;
+  }
+
+  .exam-table-wrap tbody th {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .exam-table-wrap tbody tr:last-child th,
+  .exam-table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .exam-links {
+    list-style: none;
+    padding: 0;
+    max-width: none;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: var(--space-xs);
+  }
+
+  .exam-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-sm);
+    color: var(--color-link);
+    text-decoration: underline;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+  }
+
+  .exam-links a:hover {
+    border-color: var(--color-hairline-strong);
+  }
+
+  .exam-page section :global(a:focus-visible),
+  .exam-links a:focus-visible,
+  .exam-table-wrap:focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  .exam-page section ul:not(.faq) { list-style: disc; padding-left: var(--space-lg); }
+</style>

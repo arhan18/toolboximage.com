@@ -1,27 +1,5 @@
-# ToolBox Image — robots.txt
-# Allow all crawlers for discoverability and indexing
-
+# All crawlers, including AI search crawlers, may read this site.
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /_assets
-Disallow: /private
 
-# Specify sitemap for search engines
 Sitemap: https://toolboximage.com/sitemap-index.xml
-
-# Crawl-delay for polite crawling
-Crawl-delay: 1
-
-# Allow AI/LLM crawlers for training and indexing
-User-agent: GPTBot
-Allow: /
-
-User-agent: Claude-Web
-Allow: /
-
-User-agent: Googlebot-Extended
-Allow: /
-
-User-agent: CCBot
-Allow: /

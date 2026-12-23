@@ -4,6 +4,8 @@ import { CREATOR_TOOL_CONFIGS } from './tools/creator-tool-configs';
 export const tools: ToolConfig[] = [
   {
     id: 'compress-pdf',
+    seoTitle: 'Compress PDF Free, No Upload',
+    seoDescription: 'Make a scanned PDF smaller in your browser. Choose from three levels and compare the size before you download. The file is not uploaded.',
     name: 'Compress PDF',
     shortName: 'Compress PDF',
     description: 'Reduce PDF file size locally in your browser — free, no uploads, no watermarks',
@@ -18,6 +20,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'merge-pdf',
+    seoTitle: 'Merge PDF Files Free, No Upload',
+    seoDescription: 'Join PDF files into one document in your browser. No watermark, no sign-up, and your files are not uploaded.',
     name: 'Merge PDF',
     shortName: 'Merge PDF',
     description: 'Combine multiple PDFs into one document locally in your browser — free, no uploads',
@@ -32,6 +36,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'split-pdf',
+    seoTitle: 'Split PDF: Extract Pages Free',
+    seoDescription: 'Type the pages you want, such as 1-3, 5, and save them as a new PDF. Works in your browser with no upload.',
     name: 'Split PDF',
     shortName: 'Split PDF',
     description: 'Extract pages or ranges from a PDF locally in your browser — free, no uploads',
@@ -46,6 +52,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'pdf-to-image',
+    seoTitle: 'PDF to PNG or JPG, No Upload',
+    seoDescription: 'Turn each PDF page into a PNG or JPG image in your browser. Free, with no watermark and no upload.',
     name: 'PDF to Image',
     shortName: 'PDF to Image',
     description: 'Convert PDF pages to high-res PNG or JPEG images locally in your browser',
@@ -60,6 +68,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'screenshot-mockup',
+    seoTitle: 'Screenshot Mockup Maker Free',
+    seoDescription: 'Put a screenshot in a browser or app window frame with a clean background. Download a PNG with no watermark.',
     name: 'Screenshot Mockup Maker',
     shortName: 'Mockup',
     description: 'Wrap screenshots in clean browser or window frames with custom backgrounds — 100% local',
@@ -74,6 +84,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'image-upscaler',
+    seoTitle: 'Image Upscaler: Enlarge 2x or 4x',
+    seoDescription: 'Enlarge an image 2x or 4x and sharpen the edges in your browser. Free, up to 4096 pixels, with no upload.',
     name: '2x / 4x Image Upscaler',
     shortName: 'Upscaler',
     description: 'Upscale photos 2x or 4x locally in your browser with unsharp-mask sharpening',
@@ -105,7 +117,7 @@ export const tools: ToolConfig[] = [
   // ── Coming soon ───────────────────────────────────────────────────
   {
     id: 'converter',
-    seoTitle: 'Free Image Format Converter — Convert JPG, PNG, WebP, AVIF & HEIC | ToolBox Image',
+    seoTitle: 'Image Converter: JPG, PNG, WebP and AVIF',
     seoDescription: 'Convert images between JPG, PNG, WebP, AVIF, and HEIC free in your browser. Unlimited batch image format converter with zero uploads.',
     name: 'Image Converter',
     shortName: 'Converter',
@@ -122,7 +134,7 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'resizer',
-    seoTitle: 'Free Online Image & Photo Resizer — Exact Pixels & KB (No Upload) | ToolBox Image',
+    seoTitle: 'Image Resizer: Exact Pixels, No Upload',
     seoDescription: 'Resize images and photos online to exact pixel dimensions or aspect ratios locally in your browser. Free batch photo resizer with zero uploads.',
     name: 'Image Resizer',
     shortName: 'Resizer',
@@ -172,6 +184,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'watermark',
+    seoTitle: 'Add a Text Watermark to a Photo',
+    seoDescription: 'Add a text watermark to a photo. Set the font, colour, opacity, angle and position, or tile it. Free, with no upload.',
     name: 'Image Watermark',
     shortName: 'Watermark',
     description: 'Add text watermarks to images with custom opacity, position, and styling',
@@ -187,8 +201,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'passport',
-    seoTitle: 'Free Passport, UPSC, SSC & Visa Photo Maker — Exact Size Online | ToolBox Image',
-    seoDescription: 'Create passport, visa, UPSC, SSC, PAN, and NEET photos online in exact mm and pixel dimensions locally in your browser with zero uploads.',
+    seoTitle: 'Passport and Visa Photo Maker Free',
+    seoDescription: 'Make a passport or visa photo at the right size and a 4 x 6 inch print sheet. Free, in your browser, and your photo is not uploaded.',
     name: 'Passport Photo Maker',
     shortName: 'Passport',
     description: 'Create US passport, UK visa, and India ID photos with correct sizes',
@@ -220,6 +234,8 @@ export const tools: ToolConfig[] = [
 
   {
     id: 'image-to-pdf',
+    seoTitle: 'Image to PDF: JPG, PNG and WebP',
+    seoDescription: 'Turn JPG, PNG and WebP images into a PDF in your browser. Free, with no watermark and no upload.',
     name: 'Image to PDF',
     shortName: 'PDF',
     description: 'Merge multiple JPG and PNG into a single PDF in your browser',
@@ -235,6 +251,8 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'circle-crop',
+    seoTitle: 'Circle Crop: Round Profile Pictures',
+    seoDescription: 'Crop a photo into a circle with a transparent background for a profile picture. Free, in your browser, with no upload.',
     name: 'Circle Crop',
     shortName: 'Circle Crop',
     description: 'Crop images into perfect circles for profile pictures, logos, and round thumbnails',
@@ -251,7 +269,7 @@ export const tools: ToolConfig[] = [
 
   {
     id: 'image-redactor',
-    seoTitle: 'Free Online Image Redaction Tool — Blur & Blackout Sensitive Info | ToolBox Image',
+    seoTitle: 'Image Redactor: Blur or Black Out Details',
     seoDescription: 'Redact, blur, or blackout sensitive text, faces, and license plates in images locally in your browser. Free online image redaction software with zero uploads.',
     name: 'Image Redactor',
     shortName: 'Redactor',
@@ -270,6 +288,8 @@ export const tools: ToolConfig[] = [
   // ── Planned ───────────────────────────────────────────────────────
   {
     id: 'background-remover',
+    seoTitle: 'Background Remover, No Upload',
+    seoDescription: 'Remove the background from a photo with a model that runs on your device. Free, with no sign-up, and your photo is not uploaded.',
     name: 'Private AI Background Remover',
     shortName: 'Bg Remover',
     description: 'Remove image background without uploading — private AI background remover, free',
@@ -285,7 +305,7 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'metadata',
-    seoTitle: 'Free EXIF Metadata Viewer & Remover — Inspect Photo Data Online | ToolBox Image',
+    seoTitle: 'EXIF Viewer and Metadata Remover',
     seoDescription: 'View and strip EXIF metadata, camera settings, and GPS location from photos online. Free browser-local metadata viewer with zero uploads.',
     name: 'Metadata Viewer',
     shortName: 'Metadata',
@@ -341,6 +361,8 @@ export const tools: ToolConfig[] = [
 
   {
     id: 'svg-optimizer',
+    seoTitle: 'SVG Optimizer: Make SVG Files Smaller',
+    seoDescription: 'Remove editor data, comments and unused code from an SVG file. Free, in your browser, with no upload.',
     name: 'SVG Optimizer',
     shortName: 'SVG Optimizer',
     description: 'Optimize and minify SVG files — remove metadata, comments, and redundant data to reduce file size',

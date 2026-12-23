@@ -1,0 +1,117 @@
+---
+import FAQ from '../shared/FAQ.astro';
+import { faqSchema, renderJsonLd } from '../../lib/seo';
+import { TOOL_INFO } from '../../lib/tool-info';
+
+interface Props {
+  infoId: string;
+}
+
+const { infoId } = Astro.props;
+const info = TOOL_INFO[infoId];
+---
+
+{info && (
+  <section class="tool-info">
+    <div>
+      <h2>{info.heading}</h2>
+      <p class="tool-info-answer">{info.answer}</p>
+      <ol>
+        {info.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    </div>
+
+    {info.sections.map((section) => (
+      <div>
+        <h2>{section.h2}</h2>
+        {section.paras.map((para) => <p set:html={para} />)}
+      </div>
+    ))}
+
+    {info.faqs.length > 0 && (
+      <div>
+        <h2>Questions</h2>
+        <FAQ items={info.faqs} />
+        <Fragment set:html={renderJsonLd(faqSchema(info.faqs))} />
+      </div>
+    )}
+
+    <nav aria-label="Related tools">
+      <ul>
+        {info.links.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </section>
+)}
+
+<style>
+  .tool-info {
+    max-width: 760px;
+    margin: calc(var(--space-lg) * 2) auto 0;
+    padding: 0 var(--space-md);
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .tool-info > * {
+    min-width: 0;
+  }
+
+  .tool-info h2 {
+    color: var(--color-ink);
+    font-size: 1.375rem;
+    margin: 0 0 var(--space-sm);
+  }
+
+  .tool-info p,
+  .tool-info li {
+    line-height: 1.6;
+    max-width: 68ch;
+  }
+
+  .tool-info p {
+    margin: 0 0 var(--space-sm);
+  }
+
+  .tool-info .tool-info-answer {
+    color: var(--color-mute);
+  }
+
+  .tool-info ol {
+    padding-left: var(--space-lg);
+    margin: 0;
+  }
+
+  .tool-info ol li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .tool-info :global(a) {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: var(--space-xs);
+  }
+
+  .tool-info :global(a:focus-visible) {
+    outline: 2px solid var(--color-link);
+    outline-offset: var(--space-xs);
+  }
+
+  .tool-info nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+  }
+
+  .tool-info nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .tool-info ol { list-style: decimal; }
+</style>

@@ -1,4 +1,5 @@
 ---
+import { EXAM_PAGES } from '../../lib/exam-pages';
 interface Tool {
   name: string;
   category: string;
@@ -110,6 +111,18 @@ const filters = [
   </div>
 </section>
 
+<section class="sb-section sb-exams" aria-labelledby="exams-title">
+  <div class="sb-exams-inner">
+    <h2 id="exams-title">Exam and PAN card photos</h2>
+    <p class="sb-section-copy">Get the KB and pixels that your form asks for. Each size comes from the official document. <a href="/exam-photo-signature-size/">See all sizes in one chart</a>.</p>
+    <ul class="sb-exams-list">
+      {EXAM_PAGES.map((page) => (
+        <li><a href={`/${page.slug}/`}>{page.navLabel}</a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
 <section class="sb-section sb-safe-zones" aria-labelledby="safe-zones-title">
   <div class="sb-safe-inner">
     <div>
@@ -151,6 +164,12 @@ const filters = [
 </div>
 
 <style>
+  .sb-exams-inner { max-width: 1120px; margin: 0 auto; padding: var(--space-lg) 0; }
+  .sb-exams h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 var(--space-xs); }
+  .sb-exams a { color: var(--color-link); text-decoration: underline; }
+  .sb-exams-list { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--space-xs) var(--space-lg); }
+  .sb-exams-list a { min-height: 44px; display: inline-flex; align-items: center; }
+
   h1,
   h2 {
     font-family: var(--font-display);

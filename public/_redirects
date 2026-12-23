@@ -66,3 +66,37 @@
 # Compressor lives at /compressor/
 /tools/compressor/ /compressor/ 301
 /tools/compressor /compressor/ 301
+
+# Posts about tools that no longer exist
+/blog/how-to-sharpen-images-online /tools/image-upscaler/ 301
+/blog/how-to-sharpen-images-online/ /tools/image-upscaler/ 301
+/blog/how-to-create-memes-online /blog/ 301
+/blog/how-to-create-memes-online/ /blog/ 301
+/blog/how-to-denoise-images-online /blog/ 301
+/blog/how-to-denoise-images-online/ /blog/ 301
+/blog/how-to-adjust-brightness-contrast-online /blog/ 301
+/blog/how-to-adjust-brightness-contrast-online/ /blog/ 301
+/blog/how-to-apply-art-filters-to-photos /blog/ 301
+/blog/how-to-apply-art-filters-to-photos/ /blog/ 301
+/blog/how-to-generate-ai-images-online /blog/ 301
+/blog/how-to-generate-ai-images-online/ /blog/ 301
+/blog/how-to-rename-multiple-images-at-once /blog/ 301
+/blog/how-to-rename-multiple-images-at-once/ /blog/ 301
+/blog/image-to-base64-guide /blog/ 301
+/blog/image-to-base64-guide/ /blog/ 301
+/blog/qr-code-generator-guide /blog/ 301
+/blog/qr-code-generator-guide/ /blog/ 301
+/blog/aspect-ratio-calculator-guide /tools/cropper/ 301
+/blog/aspect-ratio-calculator-guide/ /tools/cropper/ 301
+/blog/image-dimension-checker-guide /tools/metadata/ 301
+/blog/image-dimension-checker-guide/ /tools/metadata/ 301
+/blog/dominant-color-extractor-guide /blog/color-picker-from-image-guide/ 301
+/blog/dominant-color-extractor-guide/ /blog/color-picker-from-image-guide/ 301
+/blog/how-to-blur-image-online-free /blog/how-to-redact-an-image-online/ 301
+/blog/how-to-blur-image-online-free/ /blog/how-to-redact-an-image-online/ 301
+/blog/how-to-resize-signature-for-email /tools/resizer/ 301
+/blog/how-to-resize-signature-for-email/ /tools/resizer/ 301
+
+# Compared a palette tool that no longer exists
+/toolbox-vs-coolors /tools/color-picker/ 301
+/toolbox-vs-coolors/ /tools/color-picker/ 301

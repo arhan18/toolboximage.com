@@ -4,6 +4,7 @@ import AppShell from '../components/layout/AppShell.astro';
 import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
 import ConverterTool from '../components/tools/ConverterTool.astro';
 import FAQ from '../components/shared/FAQ.astro';
+import ToolInfoSection from '../components/seo/ToolInfoSection.astro';
 import { breadcrumbSchema, faqSchema, howToSchema, softwareAppSchema } from '../lib/seo';
 
 const breadcrumbs = [
@@ -15,25 +16,25 @@ const breadcrumbs = [
 const faqs = [
   { q: 'How do I convert PNG to JPG?', a: 'Drop your PNG files above, select JPG as the output format, and download.' },
   { q: 'Why convert PNG to JPG?', a: 'JPG files are much smaller for photos and accepted by every upload form and email client.' },
-  { q: 'Is there a file limit?', a: 'No. Convert unlimited PNG files locally in your browser.' },
+  { q: 'Is there a file limit?', a: 'There is no daily limit. The tool converts one image at a time.' },
 ];
 
 const howToSteps = [
-  { name: 'Drop PNG images', text: 'Select one or more .png files.' },
+  { name: 'Drop PNG images', text: 'Select a .png file.' },
   { name: 'Select JPG', text: 'Choose JPG output and quality.' },
   { name: 'Download', text: 'Save your JPG files instantly.' },
 ];
 ---
 
 <Layout
-  title="PNG to JPG Converter Free Online — Fast Batch Conversion | ToolBox Image"
-  description="Convert PNG images to smaller JPG files free in your browser. Unlimited batch conversion with zero uploads."
+  title="PNG to JPG Converter Free Online"
+  description="Convert a PNG image to a smaller JPG free in your browser. Set the quality and download. The image is not uploaded."
   canonical="https://toolboximage.com/png-to-jpg/"
   schemas={[
     softwareAppSchema({ name: 'ToolBox Image — PNG to JPG', description: 'Convert PNG to JPG locally in your browser.', url: 'https://toolboximage.com/png-to-jpg/' }),
     breadcrumbSchema(breadcrumbs),
     faqSchema(faqs),
-    howToSchema(howToSteps),
+    howToSchema(howToSteps, 'How to convert PNG to JPG'),
   ]}
 >
   <AppShell>
@@ -46,6 +47,7 @@ const howToSteps = [
       <div class="sb-workspace-shell">
         <ConverterTool />
       </div>
+      <ToolInfoSection infoId="png-to-jpg" />
       <section style="margin-top:40px;">
         <FAQ items={faqs} />
       </section>

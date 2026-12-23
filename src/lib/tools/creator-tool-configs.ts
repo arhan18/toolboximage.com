@@ -6,6 +6,7 @@ export type { CreatorSafeZoneToolId };
 export const CREATOR_TOOL_CONFIGS: Record<CreatorSafeZoneToolId, ToolConfig> = {
   'youtube-thumbnail-safe-zone': {
     id: 'youtube-thumbnail-safe-zone',
+    seoDescription: 'See which parts of a YouTube thumbnail the time stamp and small screens can hide. Test your own thumbnail in the browser.',
     status: 'live',
     category: 'analyze',
     icon: 'crop',
@@ -16,6 +17,7 @@ export const CREATOR_TOOL_CONFIGS: Record<CreatorSafeZoneToolId, ToolConfig> = {
   },
   'youtube-title-thumbnail-preview': {
     id: 'youtube-title-thumbnail-preview',
+    seoDescription: 'Preview a YouTube title and thumbnail together before you publish, and see where a long title is cut.',
     status: 'live',
     category: 'analyze',
     icon: 'crop',
@@ -26,6 +28,7 @@ export const CREATOR_TOOL_CONFIGS: Record<CreatorSafeZoneToolId, ToolConfig> = {
   },
   'youtube-shorts-safe-zone': {
     id: 'youtube-shorts-safe-zone',
+    seoDescription: 'See where the YouTube Shorts buttons and captions cover a 1080 x 1920 video, and keep your text in the clear area.',
     status: 'live',
     category: 'analyze',
     icon: 'crop',
@@ -36,6 +39,7 @@ export const CREATOR_TOOL_CONFIGS: Record<CreatorSafeZoneToolId, ToolConfig> = {
   },
   'instagram-reels-safe-zone': {
     id: 'instagram-reels-safe-zone',
+    seoDescription: 'See where the Instagram Reels buttons and caption cover a 1080 x 1920 video, and keep your text in the clear area.',
     status: 'live',
     category: 'analyze',
     icon: 'crop',
@@ -46,6 +50,7 @@ export const CREATOR_TOOL_CONFIGS: Record<CreatorSafeZoneToolId, ToolConfig> = {
   },
   'youtube-banner-safe-area': {
     id: 'youtube-banner-safe-area',
+    seoDescription: 'See which part of a YouTube banner shows on phones, computers and TVs, and place your logo and text in the safe area.',
     status: 'live',
     category: 'analyze',
     icon: 'crop',

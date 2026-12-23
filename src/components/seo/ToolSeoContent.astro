@@ -8,6 +8,7 @@
 import Prose from '../shared/Prose.astro';
 import SectionHeader from '../shared/SectionHeader.astro';
 import FAQ from '../shared/FAQ.astro';
+import ToolInfoSection from './ToolInfoSection.astro';
 import {
   SITE_URL, faqSchema, breadcrumbSchema,
   softwareAppSchema, howToSchema, renderJsonLd,
@@ -821,6 +822,7 @@ const faq = faqSchema(faqItems);
 const howToLd = howToSchema(howTo.steps);
 ---
 
+{hasNoSeoContent && <ToolInfoSection infoId={toolId} />}
 {!hasNoSeoContent && (<>
 <section class="band band-canvas" id="seo-content">
   <div class="container stack stack-3xl">
@@ -1821,7 +1823,7 @@ const howToLd = howToSchema(howTo.steps);
         <h3>Related Tools</h3>
         <nav class="related-tools">
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-picker/`}>Color Picker from Image</a>
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/dominant-color-extractor/`}>Dominant Color Extractor</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-picker/`}>Color Picker</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}blog/how-to-optimize-svg-files-online/`}>SVG Optimization Guide</a>
         </nav>
@@ -1963,7 +1965,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`}>Image Upscaler</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}compressor/`}>Image Compressor</a>
@@ -2066,7 +2068,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`}>Image Upscaler</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/denoiser/`}>Image Denoiser</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
@@ -2116,7 +2118,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`}>Image Upscaler</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/denoiser/`}>Image Denoiser</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/converter/`}>Image Converter</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
@@ -2281,7 +2283,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`}>Image Upscaler</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/cropper/`}>Image Cropper</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/circle-crop/`}>Circle Crop</a>
@@ -2395,7 +2397,7 @@ const howToLd = howToSchema(howTo.steps);
 
         <h3>Related Tools</h3>
         <nav class="related-tools">
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`}>Image Upscaler</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/rotator/`}>Rotate Image</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/flipper/`}>Image Flipper</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/resizer/`}>Image Resizer</a>
@@ -2450,7 +2452,7 @@ const howToLd = howToSchema(howTo.steps);
         <h3>Related Tools</h3>
         <nav class="related-tools">
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/art-filter/`}>AI Art Filter</a>
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`}>Image Sharpen</a>
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`}>Image Upscaler</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}tools/color-correction/`}>Color Correction</a>
           <a href={`/${lang === 'en' ? '' : lang + '/'}image-tools/`}>All Image Tools</a>
         </nav>
@@ -2756,7 +2758,7 @@ const howToLd = howToSchema(howTo.steps);
           <a href={lang === 'en' ? '/tools/resizer/' : `/${lang}/tools/resizer/`}>Image Resizer</a>
           <a href={lang === 'en' ? '/tools/cropper/' : `/${lang}/tools/cropper/`}>Image Cropper</a>
           <a href={lang === 'en' ? '/tools/color-picker/' : `/${lang}/tools/color-picker/`}>Color Picker</a>
-          <a href={lang === 'en' ? '/tools/dominant-color-extractor/' : `/${lang}/tools/dominant-color-extractor/`}>Color Extractor</a>
+          <a href={lang === 'en' ? '/tools/dominant-color-extractor/' : `/${lang}/tools/color-picker/`}>Color Extractor</a>
           <a href={lang === 'en' ? '/image-tools/' : `/${lang}/image-tools/`}>All Image Tools</a>
         </nav>
       </>}
@@ -3044,7 +3046,7 @@ const howToLd = howToSchema(howTo.steps);
             <strong>Circle Crop</strong>
             <span>Crop images into circles</span>
           </a>
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`} class="seo-related-card">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`} class="seo-related-card">
             <strong>Image Sharpen</strong>
             <span>Sharpen blurry images</span>
           </a>
@@ -3070,7 +3072,7 @@ const howToLd = howToSchema(howTo.steps);
             <span>Compress images without losing quality</span>
           </a>
         </> : isArtFilter ? <>
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`} class="seo-related-card">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`} class="seo-related-card">
             <strong>Image Sharpen</strong>
             <span>Sharpen blurry photos</span>
           </a>
@@ -3091,7 +3093,7 @@ const howToLd = howToSchema(howTo.steps);
             <strong>AI Art Filter</strong>
             <span>Apply artistic effects to photos</span>
           </a>
-          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/sharpen/`} class="seo-related-card">
+          <a href={`/${lang === 'en' ? '' : lang + '/'}tools/image-upscaler/`} class="seo-related-card">
             <strong>Image Sharpen</strong>
             <span>Enhance image details and clarity</span>
           </a>

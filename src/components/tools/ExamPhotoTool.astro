@@ -1,0 +1,424 @@
+---
+import { EXAM_SPECS } from '../../lib/exam-specs';
+
+interface Props { ids?: string[]; lang?: string }
+
+const { ids } = Astro.props;
+const specs = ids ? EXAM_SPECS.filter((s) => ids.includes(s.id)) : EXAM_SPECS;
+---
+
+<section class="exam-tool" data-exam-tool aria-label="Exam photo and signature tool">
+  <div role="group" aria-label="Choose exam document" class="exam-presets">
+    {specs.map((spec, i) => (
+      <button type="button" class="exam-preset" data-exam-preset={spec.id} aria-pressed={i === 0 ? 'true' : 'false'}>{spec.label}</button>
+    ))}
+  </div>
+
+  <div data-exam-rules class="exam-rules">
+    {specs[0] && (
+      <>
+        <ul>
+          {specs[0].rules.map((rule) => <li>{rule}</li>)}
+        </ul>
+        <p>Output size: {specs[0].widthPx} × {specs[0].heightPx} px. {specs[0].sizeNote}</p>
+        {specs[0].note && <p>{specs[0].note}</p>}
+        <p>Source: <a href={specs[0].source.url} target="_blank" rel="noopener noreferrer">{specs[0].source.label}</a>, checked {specs[0].source.checked}.</p>
+      </>
+    )}
+  </div>
+
+  <label class="exam-drop" data-exam-drop>
+    <span>Drop an image here or click to choose</span>
+    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-exam-file class="exam-file" />
+  </label>
+  <button type="button" data-exam-paste class="exam-btn">Paste from clipboard</button>
+
+  <div data-exam-editor hidden class="exam-editor">
+    <p class="exam-hint">Drag the image to move it. Use the slider to zoom.</p>
+    <div class="exam-crop" data-exam-crop role="group" aria-label="Crop area. Drag, or use the arrow keys, to move the image. Use plus and minus to zoom." tabindex="0">
+      <img data-exam-img alt="" draggable="false" />
+    </div>
+
+    <label class="exam-zoom">Zoom <input type="range" min="1" max="4" step="0.01" value="1" data-exam-zoom /></label>
+
+    <div data-exam-result aria-live="polite" class="exam-result">
+      <img data-exam-out alt="Result preview" />
+      <ul data-exam-checks class="exam-checks"></ul>
+      <p data-exam-status></p>
+    </div>
+
+    <button type="button" data-exam-download disabled class="exam-btn exam-btn-primary">Download JPG</button>
+  </div>
+</section>
+
+<style>
+  .exam-rules :global(ul) { list-style: disc; }
+  .exam-tool { color: var(--color-ink); display: grid; gap: var(--space-md); }
+  .exam-presets { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .exam-preset, .exam-btn {
+    min-height: 44px; padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-sm);
+    background: var(--color-canvas); color: var(--color-ink); cursor: pointer; font: inherit;
+  }
+  .exam-preset[aria-pressed="true"] { border-color: var(--color-link); color: var(--color-link); }
+  .exam-btn-primary { background: var(--color-link); color: var(--color-canvas); border-color: var(--color-link); }
+  .exam-preset:focus-visible, .exam-btn:focus-visible, .exam-crop:focus-visible, .exam-zoom input:focus-visible {
+    outline: 2px solid var(--color-link); outline-offset: 2px;
+  }
+  .exam-btn:disabled { color: var(--color-mute); cursor: not-allowed; background: var(--color-canvas); border-color: var(--color-hairline-strong); }
+  .exam-rules { color: var(--color-mute); display: grid; gap: var(--space-xs); }
+  .exam-rules :global(ul) { margin: 0; padding-left: var(--space-lg); }
+  .exam-rules :global(p) { margin: 0; }
+  .exam-rules :global(a) { color: var(--color-link); }
+  .exam-drop {
+    display: block; padding: var(--space-lg); text-align: center; cursor: pointer;
+    border: 1px dashed var(--color-hairline-strong); border-radius: var(--radius-sm);
+    background: var(--color-canvas-soft);
+  }
+  .exam-drop:focus-within { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  .exam-file {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .exam-editor { display: grid; gap: var(--space-md); justify-items: start; }
+  .exam-editor[hidden] { display: none; }
+  .exam-hint { color: var(--color-mute); margin: 0; }
+  .exam-crop {
+    position: relative; overflow: hidden; width: 100%; max-width: 420px;
+    border: 1px solid var(--color-hairline-strong); background: var(--color-canvas-soft);
+    cursor: grab; touch-action: none;
+  }
+  .exam-crop:active { cursor: grabbing; }
+  .exam-crop img { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; user-select: none; }
+  .exam-zoom { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; }
+  .exam-result { display: grid; gap: var(--space-sm); }
+  .exam-result img { max-width: 100%; height: auto; }
+  .exam-result img:not([src]) { display: none; }
+  .exam-checks { margin: 0; padding-left: var(--space-lg); display: grid; gap: var(--space-xs); }
+  .exam-checks :global(li.ok), .exam-checks :global(li.bad) { list-style: none; margin-left: calc(var(--space-lg) * -1); }
+  .exam-result p { margin: 0; color: var(--color-mute); }
+  @media (prefers-reduced-motion: reduce) {
+    .exam-tool * { transition: none; animation: none; }
+  }
+</style>
+
+<script>
+  import { EXAM_SPECS, getSpec, byteRange, kbText, type ExamSpec } from '../../lib/exam-specs';
+  import { drawCropToCanvas, encodeJpegInRange, type CropRect, type EncodeResult } from '../../lib/exam-encode';
+
+  const root = document.querySelector<HTMLElement>('[data-exam-tool]');
+  if (root) {
+    const presetBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-exam-preset]'));
+    const rulesEl = root.querySelector<HTMLElement>('[data-exam-rules]')!;
+    const dropEl = root.querySelector<HTMLElement>('[data-exam-drop]')!;
+    const fileInput = root.querySelector<HTMLInputElement>('[data-exam-file]')!;
+    const pasteBtn = root.querySelector<HTMLButtonElement>('[data-exam-paste]')!;
+    const editorEl = root.querySelector<HTMLElement>('[data-exam-editor]')!;
+    const cropEl = root.querySelector<HTMLElement>('[data-exam-crop]')!;
+    const imgEl = root.querySelector<HTMLImageElement>('[data-exam-img]')!;
+    const zoomEl = root.querySelector<HTMLInputElement>('[data-exam-zoom]')!;
+    const outEl = root.querySelector<HTMLImageElement>('[data-exam-out]')!;
+    const checksEl = root.querySelector<HTMLUListElement>('[data-exam-checks]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-exam-status]')!;
+    const downloadBtn = root.querySelector<HTMLButtonElement>('[data-exam-download]')!;
+
+    let spec: ExamSpec = getSpec(presetBtns[0]?.dataset.examPreset ?? '') ?? EXAM_SPECS[0];
+    let img: HTMLImageElement | null = null;
+    let fileName = 'image';
+    let scale = 1;
+    let offX = 0;
+    let offY = 0;
+    let zoom = 1;
+    let lastBlobUrl = '';
+    let sourceUrl = '';
+    let lastResult: EncodeResult | null = null;
+    let encodeTimer: number | undefined;
+    let runCounter = 0;
+    let dragId: number | null = null;
+    let lastPX = 0;
+    let lastPY = 0;
+
+    const ACCEPTED = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif']);
+
+    function setStatus(text: string) { statusEl.textContent = text; }
+
+    function renderRules() {
+      rulesEl.replaceChildren();
+      const ul = document.createElement('ul');
+      for (const rule of spec.rules) {
+        const li = document.createElement('li');
+        li.textContent = rule;
+        ul.appendChild(li);
+      }
+      rulesEl.appendChild(ul);
+      const sizeP = document.createElement('p');
+      sizeP.textContent = `Output size: ${spec.widthPx} × ${spec.heightPx} px. ${spec.sizeNote}`;
+      rulesEl.appendChild(sizeP);
+      if (spec.note) {
+        const noteP = document.createElement('p');
+        noteP.textContent = spec.note;
+        rulesEl.appendChild(noteP);
+      }
+      const sourceP = document.createElement('p');
+      sourceP.appendChild(document.createTextNode('Source: '));
+      const a = document.createElement('a');
+      a.href = spec.source.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = spec.source.label;
+      sourceP.appendChild(a);
+      sourceP.appendChild(document.createTextNode(`, checked ${spec.source.checked}.`));
+      rulesEl.appendChild(sourceP);
+    }
+
+    function applyAspect() {
+      cropEl.style.aspectRatio = `${spec.widthPx} / ${spec.heightPx}`;
+      cropEl.style.maxWidth = spec.heightPx > spec.widthPx ? '300px' : '420px';
+    }
+
+    function viewportSize() {
+      const r = cropEl.getBoundingClientRect();
+      return { vw: r.width, vh: r.height };
+    }
+
+    function clampOffsets() {
+      if (!img) return;
+      const { vw, vh } = viewportSize();
+      const nw = img.naturalWidth * scale;
+      const nh = img.naturalHeight * scale;
+      offX = Math.min(0, Math.max(vw - nw, offX));
+      offY = Math.min(0, Math.max(vh - nh, offY));
+    }
+
+    function applyTransform() {
+      if (!img) return;
+      clampOffsets();
+      imgEl.style.width = `${img.naturalWidth * scale}px`;
+      imgEl.style.height = `${img.naturalHeight * scale}px`;
+      imgEl.style.position = 'absolute';
+      imgEl.style.left = '0';
+      imgEl.style.top = '0';
+      imgEl.style.maxWidth = 'none';
+      imgEl.style.transform = `translate(${offX}px, ${offY}px)`;
+    }
+
+    function fit(resetZoom = true) {
+      if (!img) return;
+      if (resetZoom) { zoom = 1; zoomEl.value = '1'; }
+      const { vw, vh } = viewportSize();
+      const base = Math.max(vw / img.naturalWidth, vh / img.naturalHeight);
+      scale = base * zoom;
+      offX = (vw - img.naturalWidth * scale) / 2;
+      offY = (vh - img.naturalHeight * scale) / 2;
+      applyTransform();
+    }
+
+    function cropRect(): CropRect {
+      const { vw, vh } = viewportSize();
+      return { sx: -offX / scale, sy: -offY / scale, sw: vw / scale, sh: vh / scale };
+    }
+
+    function renderChecks(result: EncodeResult) {
+      checksEl.replaceChildren();
+      const kb = (result.bytes / 1024).toFixed(1);
+      const items: Array<{ text: string; ok: boolean }> = [
+        { text: 'Format: JPG', ok: result.bytes > 0 },
+        { text: `Size: ${spec.widthPx} × ${spec.heightPx} px`, ok: result.bytes > 0 },
+        { text: `Print density: ${spec.dpi} DPI`, ok: result.bytes > 0 },
+        { text: `File size: ${kb} KB (allowed: ${kbText(spec)})`, ok: result.withinRange },
+      ];
+      for (const item of items) {
+        const li = document.createElement('li');
+        li.className = item.ok ? 'ok' : 'bad';
+        li.textContent = `${item.ok ? '✓ ' : '✗ '}${item.text}`;
+        checksEl.appendChild(li);
+      }
+    }
+
+    function statusFor(result: EncodeResult) {
+      if (result.reason === 'too-large') return 'This image cannot be made small enough without becoming unreadable. Try a simpler image on a plain white background.';
+      if (result.reason === 'encode-failed') return 'Your browser could not create the JPG. Try another browser.';
+      if (result.padded) return `The image was below the minimum size, so invisible padding was added inside the file to reach ${spec.minKB} KB. The picture itself is unchanged.`;
+      return 'Ready. Check the crop above, then download.';
+    }
+
+    async function encodeNow() {
+      if (!img) return;
+      const run = ++runCounter;
+      const canvas = drawCropToCanvas(img, cropRect(), spec.widthPx, spec.heightPx);
+      const { minBytes, maxBytes } = byteRange(spec);
+      const result = await encodeJpegInRange(canvas, minBytes, maxBytes, spec.dpi);
+      if (run !== runCounter) return;
+      lastResult = result;
+      if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
+      lastBlobUrl = URL.createObjectURL(result.blob);
+      outEl.src = lastBlobUrl;
+      downloadBtn.disabled = !result.withinRange;
+      renderChecks(result);
+      setStatus(statusFor(result));
+    }
+
+    function scheduleEncode() {
+      window.clearTimeout(encodeTimer);
+      encodeTimer = window.setTimeout(() => { void encodeNow(); }, 200);
+    }
+
+    function loadBlob(blob: Blob, name: string) {
+      if (!ACCEPTED.has(blob.type)) {
+        editorEl.hidden = false;
+        setStatus('Please choose a JPG, PNG, WebP or AVIF image.');
+        return;
+      }
+      downloadBtn.disabled = true;
+      fileName = name || 'image';
+      const url = URL.createObjectURL(blob);
+      const image = new Image();
+      image.onload = () => {
+        if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+        sourceUrl = url;
+        img = image;
+        imgEl.src = url;
+        imgEl.alt = '';
+        editorEl.hidden = false;
+        fit(true);
+        scheduleEncode();
+      };
+      image.onerror = () => {
+        URL.revokeObjectURL(url);
+        editorEl.hidden = false;
+        setStatus('Please choose a JPG, PNG, WebP or AVIF image.');
+      };
+      image.src = url;
+    }
+
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (f) loadBlob(f, f.name);
+      fileInput.value = '';
+    });
+
+    dropEl.addEventListener('dragover', (e) => e.preventDefault());
+    dropEl.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const f = (e as DragEvent).dataTransfer?.files?.[0];
+      if (f) loadBlob(f, f.name);
+    });
+
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const items = await navigator.clipboard.read();
+        for (const item of items) {
+          const type = item.types.find((t) => t.startsWith('image/'));
+          if (type) {
+            const blob = await item.getType(type);
+            loadBlob(blob, 'pasted-image');
+            return;
+          }
+        }
+        editorEl.hidden = false;
+        setStatus('Could not read the clipboard. Choose a file instead.');
+      } catch {
+        editorEl.hidden = false;
+        setStatus('Could not read the clipboard. Choose a file instead.');
+      }
+    });
+
+    zoomEl.addEventListener('input', () => {
+      if (!img) return;
+      const newZoom = Number(zoomEl.value);
+      const { vw, vh } = viewportSize();
+      const base = Math.max(vw / img.naturalWidth, vh / img.naturalHeight);
+      const cx = (vw / 2 - offX) / scale;
+      const cy = (vh / 2 - offY) / scale;
+      zoom = newZoom;
+      scale = base * zoom;
+      offX = vw / 2 - cx * scale;
+      offY = vh / 2 - cy * scale;
+      applyTransform();
+      scheduleEncode();
+    });
+
+    cropEl.addEventListener('pointerdown', (e) => {
+      if (!img) return;
+      dragId = e.pointerId;
+      lastPX = e.clientX;
+      lastPY = e.clientY;
+      cropEl.setPointerCapture(e.pointerId);
+    });
+    cropEl.addEventListener('pointermove', (e) => {
+      if (dragId !== e.pointerId || !img) return;
+      offX += e.clientX - lastPX;
+      offY += e.clientY - lastPY;
+      lastPX = e.clientX;
+      lastPY = e.clientY;
+      applyTransform();
+      scheduleEncode();
+    });
+    const endDrag = (e: PointerEvent) => {
+      if (dragId === e.pointerId) {
+        dragId = null;
+        try { cropEl.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+      }
+    };
+    cropEl.addEventListener('pointerup', endDrag);
+    cropEl.addEventListener('pointercancel', endDrag);
+
+    cropEl.addEventListener('keydown', (e) => {
+      if (!img) return;
+      const step = 10;
+      if (e.key === 'ArrowLeft') { offX += step; e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { offX -= step; e.preventDefault(); }
+      else if (e.key === 'ArrowUp') { offY += step; e.preventDefault(); }
+      else if (e.key === 'ArrowDown') { offY -= step; e.preventDefault(); }
+      else if (e.key === '+' || e.key === '=') {
+        zoom = Math.min(4, zoom + 0.1);
+        zoomEl.value = String(zoom);
+        zoomEl.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      } else if (e.key === '-' || e.key === '_') {
+        zoom = Math.max(1, zoom - 0.1);
+        zoomEl.value = String(zoom);
+        zoomEl.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      } else return;
+      applyTransform();
+      scheduleEncode();
+    });
+
+    for (const btn of presetBtns) {
+      btn.addEventListener('click', () => {
+        const next = getSpec(btn.dataset.examPreset ?? '');
+        if (!next) return;
+        spec = next;
+        for (const b of presetBtns) b.setAttribute('aria-pressed', String(b === btn));
+        renderRules();
+        applyAspect();
+        if (img) {
+          downloadBtn.disabled = true;
+          fit(true);
+          scheduleEncode();
+        }
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      if (!img) return;
+      fit(false);
+      scheduleEncode();
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (!lastResult || !lastBlobUrl || downloadBtn.disabled) return;
+      const baseName = fileName.replace(/\.[^.]*$/, '').replace(/[^A-Za-z0-9._-]/g, '_') || 'image';
+      const a = document.createElement('a');
+      a.href = lastBlobUrl;
+      a.download = `${baseName}_${spec.id}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    renderRules();
+    applyAspect();
+  }
+</script>

@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: 'Is 50 KB enough for government and exam forms?',
-    a: 'Yes. Most Indian and international exam portals (UPSC, SSC, NEET, PAN, passport forms) require photos between 20 KB and 50 KB.',
+    a: 'It depends on the form. IBPS and SBI ask for a photo of 20 KB to 50 KB. UPSC, NEET and JEE Main accept up to 200 KB, and the PAN guidelines say 20 KB. Check the size chart for your form.',
   },
   {
     q: 'Are my photos uploaded to a server?',
@@ -28,8 +28,8 @@ const howToSteps = [
 ---
 
 <CompressorPageLayout
-  title="Compress Image to 50KB Free Online — Exam & Form Photo Compressor | ToolBox Image"
-  description="Compress any JPG, PNG, or WebP image to under 50KB locally in your browser. Ideal for UPSC, SSC, PAN, passport, and job application forms with zero uploads."
+  title="Compress Image to 50KB for Forms and Exams"
+  description="Compress a JPG, PNG or WebP image to under 50 KB for IBPS, SBI, CUET and other forms. Free, in your browser, with no upload."
   canonical="https://toolboximage.com/compress-image-to-50kb/"
   ogImage="/og-image.png"
   defaultTargetSize={50}
@@ -52,6 +52,7 @@ const howToSteps = [
 
   <section class="band band-canvas" slot="content">
     <div class="container-narrow stack stack-lg">
+      <p class="text-body-md">For an exam or PAN form, open the <a href="/exam-photo-signature-size/">exam photo and signature size chart</a>. It lists the KB range and pixels from each official document, with a tool that sets both.</p>
       <FAQ items={faqs} />
     </div>
   </section>

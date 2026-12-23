@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppShell from '../components/layout/AppShell.astro';
+import ExamPageBody from '../components/exam/ExamPageBody.astro';
+import { EXAM_PAGES, EXAM_HUB, type ExamPage } from '../lib/exam-pages';
+import { breadcrumbSchema, faqSchema, softwareAppSchema } from '../lib/seo';
+
+export function getStaticPaths() {
+  return EXAM_PAGES.map((page) => ({ params: { exam: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: ExamPage };
+const url = `https://toolboximage.com/${page.slug}/`;
+---
+
+<Layout
+  title={page.title}
+  description={page.description}
+  canonical={url}
+  schemas={[
+    softwareAppSchema({ name: page.h1, description: page.description, url }),
+    breadcrumbSchema([
+      { name: 'Home', href: '/' },
+      { name: 'Exam photo sizes', href: EXAM_HUB },
+      { name: page.navLabel, href: `/${page.slug}/` },
+    ]),
+    faqSchema(page.faqs),
+  ]}
+>
+  <AppShell>
+    <ExamPageBody {page} />
+  </AppShell>
+</Layout>

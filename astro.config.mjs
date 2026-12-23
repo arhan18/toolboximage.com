@@ -57,6 +57,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // These pages are noindex, so they do not belong in the sitemap.
+      filter: (page) => !/\/(analytics|support)\/?$/.test(page),
       changefreq: 'weekly',
       priority: 0.7,
 

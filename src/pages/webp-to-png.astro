@@ -4,6 +4,7 @@ import AppShell from '../components/layout/AppShell.astro';
 import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
 import ConverterTool from '../components/tools/ConverterTool.astro';
 import FAQ from '../components/shared/FAQ.astro';
+import ToolInfoSection from '../components/seo/ToolInfoSection.astro';
 import { breadcrumbSchema, faqSchema, howToSchema, softwareAppSchema } from '../lib/seo';
 
 const breadcrumbs = [
@@ -19,7 +20,7 @@ const faqs = [
 ];
 
 const howToSteps = [
-  { name: 'Drop WebP images', text: 'Upload one or more .webp files.' },
+  { name: 'Drop WebP images', text: 'Choose a .webp file.' },
   { name: 'Select PNG', text: 'Pick PNG in the format selector.' },
   { name: 'Download', text: 'Save your PNG files locally.' },
 ];
@@ -27,13 +28,13 @@ const howToSteps = [
 
 <Layout
   title="WebP to PNG Converter Free Online — Keep Transparency | ToolBox Image"
-  description="Convert WebP images to PNG free in your browser while preserving transparency. Unlimited batch conversion with zero uploads."
+  description="Convert a WebP image to PNG free in your browser and keep the transparent background. The image is not uploaded."
   canonical="https://toolboximage.com/webp-to-png/"
   schemas={[
     softwareAppSchema({ name: 'ToolBox Image — WebP to PNG', description: 'Convert WebP to PNG locally in your browser.', url: 'https://toolboximage.com/webp-to-png/' }),
     breadcrumbSchema(breadcrumbs),
     faqSchema(faqs),
-    howToSchema(howToSteps),
+    howToSchema(howToSteps, 'How to convert WebP to PNG'),
   ]}
 >
   <AppShell>
@@ -46,6 +47,7 @@ const howToSteps = [
       <div class="sb-workspace-shell">
         <ConverterTool />
       </div>
+      <ToolInfoSection infoId="webp-to-png" />
       <section style="margin-top:40px;">
         <FAQ items={faqs} />
       </section>
