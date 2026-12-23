@@ -17,6 +17,7 @@ const url = `https://toolboximage.com/${page.slug}/`;
   title={page.title}
   description={page.description}
   canonical={url}
+  enableAds
   schemas={[
     softwareAppSchema({ name: page.h1, description: page.description, url }),
     breadcrumbSchema([

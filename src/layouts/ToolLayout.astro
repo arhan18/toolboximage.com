@@ -41,6 +41,7 @@ const schemas = tool.status === 'live'
   description={tool.seoDescription ?? tool.longDescription ?? tool.description}
   ogImage={`/og-${tool.id}.png`}
   noIndex={tool.status !== 'live'}
+  enableAds={tool.status === 'live'}
   lang={lang}
   {schemas}
 >

@@ -44,11 +44,17 @@ Full redesign of `toolboximage.com` (Astro 7 + Tailwind v4 on Cloudflare Pages) 
 2. Scrub secrets from `AGENTS.md` if rotated.
 3. Re-smoke `.boss/chain.txt` and write `DESIGN.md` + `PLAN.md`.
 
-## 2026-12-23: SEO work and exam pages (built, not deployed)
+## 2026-12-23: SEO work and exam pages (live, commit d536ae2)
 - **Completed:** 8 form pages from `src/lib/exam-pages.ts` through `src/pages/[exam].astro`, and the hub `/exam-photo-signature-size/`. Sizes are in `src/lib/exam-specs.ts`, each with an official source and check date.
 - **Completed:** robots.txt no longer blocks `/_assets`. Footer 404 links, FAQ schema, titles, descriptions, llms.txt, sitemap filter, orphan pages, 9 thin tool pages and 5 empty blog posts fixed. 14 posts and `/toolbox-vs-coolors/` about removed tools redirect.
 - **Last verification:** 121 sitemap pages load at 375 px with no script error, missing file or overflow. Exam tests 20 of 20 in Chrome (desktop and phone size). No broken internal links.
 - **Not verified:** Firefox and Safari (Playwright browsers are not installed). RRB sizes (no official text found).
 - **Known issues:** older e2e tests cover removed tools, removed languages and PNG-only downloads. Merge, split and PDF-to-image tools work but look unstyled.
-- **Next steps:** deploy, submit the sitemap and new URLs in Search Console, IndexNow, check results after 4 weeks.
+- **Submitted 2026-12-24:** sitemap and indexing requests for the 8 exam pages and the hub in Search Console. IndexNow returned 403 (UserForbiddedToAccessSite) although the key file is correct.
+- **Baseline (22 Sep to 21 Dec 2026):** 11 clicks, 298 impressions, position 51.4, 104 pages indexed.
+- **Next steps:** verify the site in Bing Webmaster Tools, then compare Search Console with the baseline in late January 2027.
 
+## 2026-12-24: AdSense
+- **Completed:** ad unit `1231958940` in `src/components/blog/AdSlot.astro`, used on blog, tool, compressor and exam pages. CSP in `public/_headers` allows Google ad hosts.
+- **Account state:** site Ready, ads.txt authorised, Auto ads on, European consent message active.
+- **Not verified:** a real ad load. The local network resolves Google ad hosts to 0.0.0.0.

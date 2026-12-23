@@ -1,5 +1,6 @@
 ---
 import FAQ from '../shared/FAQ.astro';
+import AdSlot from '../blog/AdSlot.astro';
 import { faqSchema, renderJsonLd } from '../../lib/seo';
 import { TOOL_INFO } from '../../lib/tool-info';
 
@@ -27,6 +28,8 @@ const info = TOOL_INFO[infoId];
         {section.paras.map((para) => <p set:html={para} />)}
       </div>
     ))}
+
+    <AdSlot spaced />
 
     {info.faqs.length > 0 && (
       <div>

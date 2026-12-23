@@ -5,6 +5,7 @@ import CompressorShell from '../components/compressor/CompressorShell.astro';
 import CompressorLinks from '../components/compressor/CompressorLinks.astro';
 import ImageToolsLinks from '../components/compressor/ImageToolsLinks.astro';
 import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import AdSlot from '../components/blog/AdSlot.astro';
 import Reveal from '../components/shared/Reveal.astro';
 import { softwareAppSchema, breadcrumbSchema } from '../lib/seo';
 
@@ -39,6 +40,7 @@ const currentPath = breadcrumbs.length > 0 ? breadcrumbs[breadcrumbs.length - 1]
   {title}
   {description}
   canonical={canonical}
+  enableAds={!noIndex}
   ogImage={ogImage}
   {noIndex}
   schemas={[
@@ -61,6 +63,10 @@ const currentPath = breadcrumbs.length > 0 ? breadcrumbs[breadcrumbs.length - 1]
     <CompressorShell {defaultFormat} {defaultTargetSize} />
 
     <slot name="content" />
+
+    <div class="container">
+      <AdSlot spaced />
+    </div>
 
     <ImageToolsLinks currentPath={currentPath} />
 

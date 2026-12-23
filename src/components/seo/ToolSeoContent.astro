@@ -9,6 +9,7 @@ import Prose from '../shared/Prose.astro';
 import SectionHeader from '../shared/SectionHeader.astro';
 import FAQ from '../shared/FAQ.astro';
 import ToolInfoSection from './ToolInfoSection.astro';
+import AdSlot from '../blog/AdSlot.astro';
 import {
   SITE_URL, faqSchema, breadcrumbSchema,
   softwareAppSchema, howToSchema, renderJsonLd,
@@ -2765,6 +2766,8 @@ const howToLd = howToSchema(howTo.steps);
     </Prose>
 
     <!-- FAQ -->
+    <AdSlot spaced />
+
     <section class="seo-faq">
       <SectionHeader eyebrow={isConverter ? 'Image Converter' : isResizer ? 'Image Resizer' : isCropper ? 'Image Cropper' : isWatermark ? 'Image Watermark' : isMetadata ? 'Image Metadata Viewer' : isPassport ? 'Passport Photo Maker' : isHeicConverter ? 'HEIC Converter' : isSignature ? 'Signature Resizer' : isImageToPdf ? 'Image to PDF' : isCircleCrop ? 'Circle Crop' : isImageRedactor ? 'Image Redactor' : isDominantColorExtractor ? 'Dominant Color Extractor' : isSvgOptimizer ? 'SVG Optimizer' : isIcoConverter ? 'ICO Converter' : isSharpen ? 'Image Sharpen' : isDenoiser ? 'Image Denoiser' : isFlipper ? 'Image Flipper' : isBatchRenamer ? 'Batch Image Renamer' : isColorCorrection ? 'Color Correction' : isBlurImage ? 'Blur Image' : isAvifToJpg ? 'AVIF to JPG Converter' : isBackgroundRemover ? 'Private AI Background Remover — No Upload, Browser-Based' : isTextToImage ? 'Text to Image Generator' : isArtFilter ? 'Art Filter — Apply Artistic Effects' : isMemeGenerator ? 'Meme Generator' : isAspectRatio ? 'Aspect Ratio Calculator' : isImageToBase64 ? 'Image to Base64 Converter' : isQrCodeGenerator ? 'QR Code Generator' : isImageDimensionChecker ? 'Image Dimension Checker' : 'Rotate Image'}>
         <h2 class="text-display-lg">Frequently Asked Questions</h2>

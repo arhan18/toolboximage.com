@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '../shared/Breadcrumbs.astro';
 import FAQ from '../shared/FAQ.astro';
+import AdSlot from '../blog/AdSlot.astro';
 import ExamPhotoTool from '../tools/ExamPhotoTool.astro';
 import { EXAM_PAGES, EXAM_HUB, type ExamPage } from '../../lib/exam-pages';
 import { getSpec, kbText, type ExamSpec } from '../../lib/exam-specs';
@@ -69,6 +70,8 @@ const otherPages = EXAM_PAGES.filter((item) => item.slug !== page.slug);
       </table>
     </div>
   </section>
+
+  <AdSlot spaced />
 
   {page.sections.map((section) => (
     <section>
