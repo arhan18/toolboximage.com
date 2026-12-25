@@ -43,16 +43,6 @@ export default defineConfig({
     ],
     build: {
       cssMinify: 'lightningcss',
-      rollupOptions: {
-        output: {
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              // Keep vendor chunks lean — no heavy framework deps.
-              return 'vendor';
-            }
-          },
-        },
-      },
     },
   },
   integrations: [

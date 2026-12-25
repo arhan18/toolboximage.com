@@ -14,23 +14,23 @@ const breadcrumbs = [
 ];
 
 const faqs = [
-  { q: 'Why choose ToolBox Image over Smallpdf?', a: 'Smallpdf limits free users to 2 tasks per day and uploads files to servers. ToolBox Image is unlimited, free, and 100% browser-local.' },
+  { q: 'Why choose ToolBox Image over Smallpdf?', a: 'Smallpdf is a cloud service with a daily download limit on its free plan. ToolBox Image has no set daily limit and processes files in your browser.' },
   { q: 'Can I compress and merge PDFs without signing up?', a: 'Yes. No account or trial card is ever required.' },
   { q: 'Does ToolBox Image work offline?', a: 'Yes, it installs as a PWA and processes files locally.' },
 ];
 
 const comparisonTable = [
-  { feature: 'Daily task limit', toolbox: 'Unlimited', other: '2 free tasks/day' },
-  { feature: 'File uploads', toolbox: 'Zero uploads (local)', other: 'Uploaded to cloud' },
-  { feature: 'Compress PDF', toolbox: 'Free', other: 'Pro for strong compression' },
-  { feature: 'Merge & Split PDF', toolbox: 'Free', other: 'Limited on free tier' },
-  { feature: 'Image toolkit', toolbox: '20+ tools included', other: 'Limited' },
+  { feature: 'Free plan limit', toolbox: 'No set daily limit', other: 'Daily download limit' },
+  { feature: 'Where files are processed', toolbox: 'In your browser', other: 'Cloud service' },
+  { feature: 'Compress PDF', toolbox: 'Free', other: 'Basic free, strong compression on Pro' },
+  { feature: 'Merge & Split PDF', toolbox: 'Free', other: 'Free with daily limit' },
+  { feature: 'OCR and e-signature', toolbox: 'No', other: 'Yes, some on Pro' },
 ];
 ---
 
 <Layout
   title="ToolBox Image vs Smallpdf (2026)"
-  description="Compare ToolBox Image vs Smallpdf: no 2-task daily limit, no server uploads, and free Merge, Split, Compress PDF, and PDF to Image tools."
+  description="Compare ToolBox Image and Smallpdf: free plan limits, where your files are processed, and when Smallpdf is the better choice."
   canonical="https://toolboximage.com/toolbox-vs-smallpdf/"
   ogImage="/og-image.png"
   schemas={[breadcrumbSchema(breadcrumbs), faqSchema(faqs)]}
@@ -43,7 +43,7 @@ const comparisonTable = [
         <Reveal delay={80}><h1 class="text-display-xl page-title">ToolBox Image vs Smallpdf.</h1></Reveal>
         <Reveal delay={160}>
           <p class="text-body-lg page-lead">
-            Skip the 2-task daily cap and cloud uploads. ToolBox Image runs PDF and image tools directly in your browser for free.
+            Skip daily download limits and cloud uploads. ToolBox Image runs PDF and image tools directly in your browser for free.
           </p>
         </Reveal>
       </div>
@@ -66,6 +66,11 @@ const comparisonTable = [
           <a href="/tools/merge-pdf/" class="sb-btn">Try Merge PDF</a>
         </div>
         <FAQ items={faqs} />
+        <h2>When Smallpdf is the better choice</h2>
+        <p>Choose Smallpdf if you need OCR, editing of text inside a PDF, e-signatures, or a mobile app.</p>
+        <h2>Where ToolBox Image has limits</h2>
+        <p>Files are processed on your own device, so very large files depend on its memory and speed. There is no OCR, e-signature or cloud storage.</p>
+        <p>Facts about Smallpdf checked on 25 December 2026. Sources: <a href="https://smallpdf.com/pricing">Smallpdf pricing</a>.</p>
       </div>
     </section>
   </AppShell>

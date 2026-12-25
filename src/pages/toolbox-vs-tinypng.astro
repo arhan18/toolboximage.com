@@ -14,23 +14,23 @@ const breadcrumbs = [
 ];
 
 const faqs = [
-  { q: 'How is ToolBox Image different from TinyPNG?', a: 'TinyPNG caps free users at 20 images per batch (5 MB max) and uploads them to servers. ToolBox Image compresses unlimited images locally with target-KB mode.' },
+  { q: 'How is ToolBox Image different from TinyPNG?', a: 'TinyPNG allows 20 images per session on the free web plan, up to 5 MB each, and keeps uploads for up to 48 hours. ToolBox Image compresses in your browser and has a target-KB mode.' },
   { q: 'Does ToolBox Image support AVIF and HEIC?', a: 'Yes, alongside JPG, PNG, and WebP.' },
   { q: 'Can I compress to an exact KB like 50KB or 100KB?', a: 'Yes, target-size mode automatically hits 20KB, 50KB, 100KB, or 200KB.' },
 ];
 
 const comparisonTable = [
-  { feature: 'Batch limit', toolbox: 'Unlimited', other: '20 images (5 MB max)' },
-  { feature: 'Privacy', toolbox: '100% browser-local', other: 'Uploaded to TinyPNG servers' },
-  { feature: 'Target KB mode', toolbox: 'Yes (20KB, 50KB, 100KB, custom)', other: 'No' },
-  { feature: 'Formats', toolbox: 'JPG, PNG, WebP, AVIF, HEIC', other: 'WebP, PNG, JPG' },
-  { feature: 'Extra tools', toolbox: 'Resize, Crop, PDF, Upscale, BG Remove', other: 'Compression only' },
+  { feature: 'Free web limit', toolbox: 'No set limit', other: '20 images per session, 5 MB each' },
+  { feature: 'Where files are processed', toolbox: 'In your browser', other: 'Uploaded, kept up to 48 hours' },
+  { feature: 'Exact KB target', toolbox: 'Yes (20KB, 50KB, 100KB, custom)', other: 'Not listed on the pages checked' },
+  { feature: 'Formats', toolbox: 'JPG, PNG, WebP, AVIF, HEIC', other: 'JPG, PNG, WebP, AVIF, JPEG XL, HEIC, SVG' },
+  { feature: 'Other features', toolbox: 'Resize, crop, PDF tools, background removal', other: 'Conversion and background removal' },
 ];
 ---
 
 <Layout
   title="ToolBox Image vs TinyPNG (2026)"
-  description="Compare ToolBox Image vs TinyPNG: unlimited batch compression, no 5MB limit, target-KB mode, and zero server uploads."
+  description="Compare ToolBox Image and TinyPNG: free limits, where your images are processed, target-KB mode, and when TinyPNG is the better choice."
   canonical="https://toolboximage.com/toolbox-vs-tinypng/"
   ogImage="/og-image.png"
   schemas={[breadcrumbSchema(breadcrumbs), faqSchema(faqs)]}
@@ -66,6 +66,11 @@ const comparisonTable = [
           <a href="/compress-image-to-50kb/" class="sb-btn">Compress to 50KB</a>
         </div>
         <FAQ items={faqs} />
+        <h2>When TinyPNG is the better choice</h2>
+        <p>Choose TinyPNG if you work with JPEG XL, or if uploading images is fine for you and your batches are small.</p>
+        <h2>Where ToolBox Image has limits</h2>
+        <p>Files are processed on your own device, so very large files depend on its memory and speed. There is no OCR, e-signature or cloud storage.</p>
+        <p>Facts about TinyPNG checked on 25 December 2026. Sources: <a href="https://tinypng.com">TinyPNG home</a>, <a href="https://tinypng.com/pricing/web">TinyPNG pricing</a>.</p>
       </div>
     </section>
   </AppShell>

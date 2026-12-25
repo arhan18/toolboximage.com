@@ -305,7 +305,7 @@ export const tools: ToolConfig[] = [
   },
   {
     id: 'metadata',
-    seoTitle: 'EXIF Viewer and Metadata Remover',
+    seoTitle: 'Metadata Viewer and EXIF Remover',
     seoDescription: 'View and strip EXIF metadata, camera settings, and GPS location from photos online. Free browser-local metadata viewer with zero uploads.',
     name: 'Metadata Viewer',
     shortName: 'Metadata',

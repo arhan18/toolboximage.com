@@ -3,6 +3,7 @@ import Layout from './Layout.astro';
 import AppShell from '../components/layout/AppShell.astro';
 import ToolHeader from '../components/tools/ToolHeader.astro';
 import Breadcrumbs from '../components/shared/Breadcrumbs.astro';
+import ToolGuides from '../components/tools/ToolGuides.astro';
 import type { ToolConfig } from '../types';
 import { softwareAppSchema, breadcrumbSchema } from '../lib/seo';
 import type { LangCode } from '../i18n';
@@ -64,12 +65,11 @@ const schemas = tool.status === 'live'
         <a href="/tools/converter/">Convert</a>
         <a href="/tools/resizer/">Resize</a>
         <a href="/tools/passport/">Exam &amp; Passport</a>
-        <a href="/tools/converter/">Convert</a>
-        <a href="/tools/resizer/">Resize</a>
         <a href="/tools/image-upscaler/">Upscale 2x/4x</a>
         <a href="/tools/screenshot-mockup/">Screenshot Mockup</a>
         <a href="/tools/image-to-pdf/">Image to PDF</a>
       </nav>
+      {lang === 'en' && <ToolGuides path={tool.path} />}
     </article>
   </AppShell>
 </Layout>

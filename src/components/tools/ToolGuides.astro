@@ -1,0 +1,53 @@
+---
+import { posts } from '../../lib/blog';
+
+interface Props {
+  path: string;
+}
+
+// Last URL segment of a tool page -> blog guide slugs for that tool.
+const GUIDES: Record<string, string[]> = {
+  compressor: ['batch-compression-guide', 'compress-to-exact-file-size', 'reduce-image-size-without-losing-quality'],
+  converter: ['how-to-convert-images-online', 'how-to-convert-avif-to-jpg', 'choose-image-format'],
+  resizer: ['how-to-resize-images-for-social-media', 'social-media-image-sizes'],
+  cropper: ['crop-image-online'],
+  'circle-crop': ['circle-crop-image-online'],
+  rotator: ['how-to-rotate-images-online', 'how-to-flip-images-online'],
+  watermark: ['how-to-watermark-images-online'],
+  passport: ['how-to-create-passport-photos-online'],
+  'heic-converter': ['heic-to-jpg-guide'],
+  'image-to-pdf': ['image-to-pdf-guide'],
+  'image-redactor': ['how-to-redact-an-image-online'],
+  'background-remover': ['how-to-remove-background-from-image-online'],
+  metadata: ['remove-exif-data-online'],
+  'ico-converter': ['how-to-create-favicon-online'],
+  'color-picker': ['color-picker-from-image-guide'],
+  'svg-optimizer': ['how-to-optimize-svg-files-online'],
+  'merge-pdf': ['merge-split-pdf-offline-browser-guide', 'free-ilovepdf-alternative-no-uploads'],
+  'split-pdf': ['merge-split-pdf-offline-browser-guide'],
+  'compress-pdf': ['free-ilovepdf-alternative-no-uploads'],
+  'pdf-to-image': ['free-ilovepdf-pro-features-browser'],
+};
+
+const key = Astro.props.path.split('/').filter(Boolean).pop() ?? '';
+const guides = (GUIDES[key] ?? []).flatMap((slug) => posts.filter((post) => post.slug === slug));
+---
+
+{guides.length > 0 && (
+  <section class="tool-guides" aria-labelledby="tool-guides-title">
+    <h2 id="tool-guides-title">Guides for this tool</h2>
+    <ul>
+      {guides.map((post) => (
+        <li><a href={`/blog/${post.slug}/`}>{post.title}</a></li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .tool-guides { max-width: 1120px; margin: 20px auto 0; padding: 14px 18px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 12px; }
+  .tool-guides h2 { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+  .tool-guides ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .tool-guides a { color: var(--cobalt); font-weight: 600; font-size: 14px; text-decoration: none; }
+  .tool-guides a:hover, .tool-guides a:focus-visible { text-decoration: underline; }
+</style>

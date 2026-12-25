@@ -15,17 +15,16 @@ const breadcrumbs = [
 
 const faqs = [
   { q: 'Is ToolBox Image a free alternative to iLovePDF?', a: 'Yes. Merge PDF, Split PDF, Compress PDF, PDF to Image, and 20+ image tools are 100% free with no account or paywall.' },
-  { q: 'Does ToolBox Image upload my PDFs like iLovePDF?', a: 'No. iLovePDF uploads files to cloud servers. ToolBox Image processes everything locally in your browser.' },
+  { q: 'Does ToolBox Image upload my PDFs like iLovePDF?', a: 'No. ToolBox Image processes files in your browser. The iLovePDF website uploads files and deletes them within 2 hours; iLovePDF also sells a desktop app that works offline.' },
   { q: 'Are there file size or daily task limits?', a: 'No. Unlike cloud PDF sites, there are no daily task caps or file-size paywalls.' },
 ];
 
 const comparisonTable = [
-  { feature: 'Privacy / Uploads', toolbox: 'Zero uploads (100% browser-local)', other: 'Uploaded to remote servers' },
-  { feature: 'Merge & Split PDF', toolbox: 'Free, unlimited', other: 'Free with file/task limits' },
-  { feature: 'Compress PDF', toolbox: 'Free, local', other: 'Extreme compression requires Pro' },
-  { feature: 'PDF to Image', toolbox: 'Free, unlimited pages', other: 'Capped on free tier' },
-  { feature: 'Image + Exam tools', toolbox: '20+ built-in tools', other: 'PDF-focused only' },
-  { feature: 'Account required', toolbox: 'No', other: 'Optional / Pro upsell' },
+  { feature: 'Where files are processed', toolbox: 'In your browser', other: 'Website: uploaded, deleted within 2 hours' },
+  { feature: 'Free file size', toolbox: 'No set limit', other: 'Merge 100 MB, Compress 200 MB, PDF to JPG 25 MB' },
+  { feature: 'Free task count', toolbox: 'No set limit', other: 'Limited per tool' },
+  { feature: 'Desktop app', toolbox: 'No (runs in the browser)', other: 'Mac and Windows' },
+  { feature: 'Account required', toolbox: 'No', other: 'Optional' },
 ];
 ---
 
@@ -68,6 +67,11 @@ const comparisonTable = [
           <a href="/tools/split-pdf/" class="sb-btn">Try Split PDF</a>
         </div>
         <FAQ items={faqs} />
+        <h2>When iLovePDF is the better choice</h2>
+        <p>Choose iLovePDF if you want a desktop app for Mac or Windows, or PDF tools that ToolBox Image does not have.</p>
+        <h2>Where ToolBox Image has limits</h2>
+        <p>Files are processed on your own device, so very large files depend on its memory and speed. There is no OCR, e-signature or cloud storage.</p>
+        <p>Facts about iLovePDF checked on 25 December 2026. Sources: <a href="https://www.ilovepdf.com/pricing">iLovePDF pricing</a>, <a href="https://www.ilovepdf.com/help/security">iLovePDF security</a>, <a href="https://www.ilovepdf.com/desktop">iLovePDF desktop</a>.</p>
       </div>
     </section>
   </AppShell>
